@@ -1,8 +1,8 @@
 
 <!DOCTYPE html>
 <!--
-  destress-studio.html — De-Stress Studio — v5.7.9
-  v5.7.9: подключён общий GY-GY EDITOR (Fabric.js prototype) вместо прежнего визуального прототипа.
+  destress-studio.html — De-Stress Studio — v5.8.0
+  v5.8.0: THE ABSURDITY LAB — единые команды СТАРТ/СТОП для четырёх окон; добавлен обмен слов между окнами перетаскиванием мышью или касанием.\n  v5.7.9: подключён общий GY-GY EDITOR (Fabric.js prototype) вместо прежнего визуального прототипа.
   De-Stress Studio v5.3.16
   Основа: v5.3.3; сохранены существующие функции. Passport отображается компактной кнопкой как в BAR; исправлена ширина панели управления; пять функциональных рамок вписаны в подложку и усилены по контуру; заголовки групп оформлены отдельно.
   Добавлено: отдельные действия Passport, выбор случая и выражения,
@@ -1309,20 +1309,24 @@ a:focus-visible {
   from { transform:translateY(-2px); filter:blur(1px); opacity:.72; }
   to { transform:translateY(2px); filter:blur(0); opacity:1; }
 }
-.absurd-freeze {
-  min-height:36px;
-  padding:6px 8px;
+.absurd-drag-handle {
+  align-self:center;
+  width:42px;
+  min-height:34px;
   border:1px solid rgba(216,179,106,.36);
   border-radius:6px;
-  color:var(--light);
+  color:var(--gold);
   background:transparent;
-  font:12px/1.2 'Share Tech Mono',monospace;
-  letter-spacing:.06em;
+  font:22px/1 'Share Tech Mono',monospace;
+  cursor:grab;
+  touch-action:none;
 }
-.absurd-slot.is-frozen { border-color:rgba(240,214,157,.72); background:rgba(68,49,25,.30); }
-.absurd-slot.is-frozen .absurd-freeze { color:var(--light); background:rgba(216,179,106,.10); border-color:var(--light); }
+.absurd-drag-handle:active { cursor:grabbing; }
+.absurd-slot.is-dragging { opacity:.58; border-style:dashed; }
+.absurd-slot.is-drop-target { border-color:var(--light); background:rgba(216,179,106,.16); transform:translateY(-2px); }
 .absurd-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:16px auto 8px; }
-.absurd-actions button { min-width:190px; min-height:46px; }
+.absurd-actions button { min-width:150px; min-height:46px; }
+.absurd-actions button:disabled { opacity:.42; cursor:not-allowed; }
 .absurd-status { min-height:24px; color:var(--muted); font-size:13px; }
 @media(max-width:760px) { .absurd-slots { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:420px) { .absurd-slots { gap:7px; } .absurd-slot { padding:8px; } .absurd-word { min-height:58px; font-size:17px; } }
@@ -1550,29 +1554,30 @@ a:focus-visible {
         <div class="absurd-slot" data-absurd-slot="0">
           <label for="absurdWord0">ОКНО 1</label>
           <input id="absurdWord0" class="absurd-word" value="вчера" maxlength="80" aria-label="Слово в окне 1">
-          <button type="button" class="absurd-freeze" aria-pressed="false">ЗАМРИ</button>
+          <button type="button" class="absurd-drag-handle" aria-label="Перетащить слово из окна 1" title="Перетащи в другое окно">↔</button>
         </div>
         <div class="absurd-slot" data-absurd-slot="1">
           <label for="absurdWord1">ОКНО 2</label>
           <input id="absurdWord1" class="absurd-word" value="депутат" maxlength="80" aria-label="Слово в окне 2">
-          <button type="button" class="absurd-freeze" aria-pressed="false">ЗАМРИ</button>
+          <button type="button" class="absurd-drag-handle" aria-label="Перетащить слово из окна 2" title="Перетащи в другое окно">↔</button>
         </div>
         <div class="absurd-slot" data-absurd-slot="2">
           <label for="absurdWord2">ОКНО 3</label>
           <input id="absurdWord2" class="absurd-word" value="шуруп" maxlength="80" aria-label="Слово в окне 3">
-          <button type="button" class="absurd-freeze" aria-pressed="false">ЗАМРИ</button>
+          <button type="button" class="absurd-drag-handle" aria-label="Перетащить слово из окна 3" title="Перетащи в другое окно">↔</button>
         </div>
         <div class="absurd-slot" data-absurd-slot="3">
           <label for="absurdWord3">ОКНО 4</label>
           <input id="absurdWord3" class="absurd-word" value="облака" maxlength="80" aria-label="Слово в окне 4">
-          <button type="button" class="absurd-freeze" aria-pressed="false">ЗАМРИ</button>
+          <button type="button" class="absurd-drag-handle" aria-label="Перетащить слово из окна 4" title="Перетащи в другое окно">↔</button>
         </div>
       </div>
       <div class="absurd-actions">
-        <button type="button" class="gold-button" id="absurdSpin">ПУСК</button>
+        <button type="button" class="gold-button" id="absurdStart">СТАРТ</button>
+        <button type="button" class="outline-button" id="absurdStop" disabled>СТОП</button>
         <button type="button" class="outline-button" id="absurdCopy">Копировать комбинацию</button>
       </div>
-      <p class="absurd-status" id="absurdStatus" role="status" aria-live="polite">Измени слова вручную или нажми «ПУСК». Любое окно можно заморозить отдельно.</p>
+      <p class="absurd-status" id="absurdStatus" role="status" aria-live="polite">Нажми «СТАРТ», чтобы запустить все четыре окна. После остановки слова можно менять местами перетаскиванием.</p>
       <p class="studio-coming-note">Живое сотворчество с AI подключим отдельно через настоящий AI-сервис. Сейчас AI-ответы не имитируются.</p>
     </section>
 
@@ -2682,7 +2687,7 @@ $('destressPrintPrev')?.addEventListener('click', () => scrollDestressPrints(-1)
 $('destressPrintNext')?.addEventListener('click', () => scrollDestressPrints(1));
 
 
- // ---------- Лаборатория абсурда: четыре независимых окна ----------
+ // ---------- Лаборатория абсурда: общий СТАРТ / СТОП и обмен слов ----------
 const absurdVocabulary = [
  'вчера','сегодня','завтра','смеркалось','рассвет','полночь','понедельник','праздник',
  'депутат','директор','почтальон','пингвин','маркиз','сосед','генерал','космонавт',
@@ -2696,47 +2701,91 @@ const absurdTimers = new Map();
 const absurdSlots = [...document.querySelectorAll('[data-absurd-slot]')];
 const absurdWord = slot => slot.querySelector('.absurd-word');
 const absurdStatus = message => { if ($('absurdStatus')) $('absurdStatus').textContent=message; };
+let absurdDragSource = null;
 function randomAbsurdWord() {
     return absurdVocabulary[Math.floor(Math.random()*absurdVocabulary.length)];
 }
+function startAbsurdSlot(slot) {
+    if (absurdTimers.has(slot)) return;
+    slot.classList.add('is-spinning');
+    const interval=setInterval(()=>{ absurdWord(slot).value=randomAbsurdWord(); },75);
+    absurdTimers.set(slot,interval);
+}
 function stopAbsurdSlot(slot) {
-    const timer=absurdTimers.get(slot);
-    if (!timer) return;
-    clearInterval(timer.interval);
-    clearTimeout(timer.timeout);
+    const interval=absurdTimers.get(slot);
+    if (!interval) return;
+    clearInterval(interval);
     absurdTimers.delete(slot);
     slot.classList.remove('is-spinning');
+    absurdWord(slot).value=randomAbsurdWord();
 }
-function spinAbsurdSlot(slot) {
-    stopAbsurdSlot(slot);
-    slot.classList.add('is-spinning');
-    const input=absurdWord(slot);
-    const interval=setInterval(()=>{ input.value=randomAbsurdWord(); },75);
-    const timeout=setTimeout(()=>{
-        clearInterval(interval);
-        input.value=randomAbsurdWord();
-        slot.classList.remove('is-spinning');
-        absurdTimers.delete(slot);
-    },650+Math.floor(Math.random()*450));
-    absurdTimers.set(slot,{interval,timeout});
+function startAbsurdGame() {
+    absurdSlots.forEach(startAbsurdSlot);
+    $('absurdStart').disabled=true;
+    $('absurdStop').disabled=false;
+    absurdStatus('Все четыре окна вращаются. Нажми «СТОП», чтобы зафиксировать комбинацию.');
 }
+function stopAbsurdGame() {
+    if (!absurdTimers.size) return;
+    absurdSlots.forEach(stopAbsurdSlot);
+    $('absurdStart').disabled=false;
+    $('absurdStop').disabled=true;
+    absurdStatus('Комбинация зафиксирована. Перетаскивай слова между окнами, чтобы поменять их местами.');
+}
+function swapAbsurdWords(source, target) {
+    if (!source || !target || source===target) return false;
+    const a=absurdWord(source), b=absurdWord(target), value=a.value;
+    a.value=b.value;
+    b.value=value;
+    source.classList.remove('is-drop-target');
+    target.classList.remove('is-drop-target');
+    absurdStatus('Слова поменялись местами. Комбинация сохранена.');
+    return true;
+}
+$('absurdStart')?.addEventListener('click',startAbsurdGame);
+$('absurdStop')?.addEventListener('click',stopAbsurdGame);
 absurdSlots.forEach(slot=>{
-    const freeze=slot.querySelector('.absurd-freeze');
-    freeze.addEventListener('click',()=>{
-        const frozen=freeze.getAttribute('aria-pressed')==='true';
-        const nextFrozen=!frozen;
-        if(nextFrozen) stopAbsurdSlot(slot);
-        freeze.setAttribute('aria-pressed',String(nextFrozen));
-        freeze.textContent=nextFrozen?'ОТОМРИ':'ЗАМРИ';
-        slot.classList.toggle('is-frozen',nextFrozen);
-        absurdStatus(nextFrozen?'Окно заморожено. Его слово сохранится при следующем запуске.':'Окно снова участвует в запуске.');
+    const handle=slot.querySelector('.absurd-drag-handle');
+    handle.addEventListener('pointerdown',event=>{
+        if (absurdTimers.size) { event.preventDefault(); absurdStatus('Сначала нажми «СТОП», затем меняй слова местами.'); return; }
+        absurdDragSource=slot;
+        slot.classList.add('is-dragging');
+        try { handle.setPointerCapture(event.pointerId); } catch {}
+        event.preventDefault();
+    });
+    handle.addEventListener('dragstart',event=>{
+        if (absurdTimers.size) { event.preventDefault(); return; }
+        absurdDragSource=slot;
+        event.dataTransfer?.setData('text/plain',slot.dataset.absurdSlot);
+        if (event.dataTransfer) event.dataTransfer.effectAllowed='move';
+        slot.classList.add('is-dragging');
+    });
+    slot.addEventListener('dragover',event=>{
+        if (!absurdDragSource || absurdTimers.size) return;
+        event.preventDefault();
+        slot.classList.add('is-drop-target');
+    });
+    slot.addEventListener('dragleave',()=>slot.classList.remove('is-drop-target'));
+    slot.addEventListener('drop',event=>{
+        if (!absurdDragSource || absurdTimers.size) return;
+        event.preventDefault();
+        swapAbsurdWords(absurdDragSource,slot);
+        absurdDragSource.classList.remove('is-dragging');
+        absurdDragSource=null;
     });
 });
-$('absurdSpin')?.addEventListener('click',()=>{
-    const active=absurdSlots.filter(slot=>slot.querySelector('.absurd-freeze').getAttribute('aria-pressed')!=='true');
-    if(!active.length){absurdStatus('Все четыре окна заморожены. Отомри хотя бы одно.');return;}
-    active.forEach(spinAbsurdSlot);
-    absurdStatus('Крутим незамороженные окна…');
+document.addEventListener('pointerup',event=>{
+    if (!absurdDragSource) return;
+    const source=absurdDragSource;
+    const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-absurd-slot]');
+    source.classList.remove('is-dragging');
+    document.querySelectorAll('.absurd-slot.is-drop-target').forEach(slot=>slot.classList.remove('is-drop-target'));
+    if (target) swapAbsurdWords(source,target);
+    absurdDragSource=null;
+});
+document.addEventListener('pointercancel',()=>{
+    if (absurdDragSource) absurdDragSource.classList.remove('is-dragging');
+    absurdDragSource=null;
 });
 $('absurdCopy')?.addEventListener('click',async()=>{
     const text=absurdSlots.map(absurdWord).map(input=>input.value.trim()).join(' · ');
