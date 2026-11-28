@@ -1,8 +1,8 @@
 
 <!DOCTYPE html>
 <!--
-  destress-studio.html — De-Stress Studio — v5.8.2
-  v5.8.2: исправлена синтаксическая ошибка после обработчика копирования комбинации в Лаборатории абсурда; восстановлена загрузка основного сценария.
+  destress-studio.html — De-Stress Studio — v5.8.3
+  v5.8.3: ЛАБОРАТОРИЯ АБСУРДА — в каждой ячейке двойной светофор активности (красный/зелёный); единая нижняя кнопка запускает перебор только в активных ячейках. Светофор не запускает перебор.\n  v5.8.2: исправлена синтаксическая ошибка после обработчика копирования комбинации в Лаборатории абсурда; восстановлена загрузка основного сценария.
   v5.8.1: ЛАБОРАТОРИЯ АБСУРДА — одна переключаемая общая кнопка СТАРТ/СТОП; индивидуальные кнопки СТАРТ/СТОП у каждой ячейки; перетаскивание слов непосредственно через ячейки без стрелок.\n  v5.7.9: подключён общий GY-GY EDITOR (Fabric.js prototype) вместо прежнего визуального прототипа.
   De-Stress Studio v5.3.16
   Основа: v5.3.3; сохранены существующие функции. Passport отображается компактной кнопкой как в BAR; исправлена ширина панели управления; пять функциональных рамок вписаны в подложку и усилены по контуру; заголовки групп оформлены отдельно.
@@ -1313,15 +1313,34 @@ a:focus-visible {
 .absurd-slot { cursor:grab; }
 .absurd-slot:active { cursor:grabbing; }
 .absurd-slot-toggle {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
   width:100%;
-  min-height:38px;
+  min-height:42px;
   padding:6px 10px;
   touch-action:manipulation;
 }
-.absurd-slot-toggle[aria-pressed="true"] {
-  border-color:var(--light);
-  color:var(--light);
-  background:rgba(216,179,106,.12);
+.traffic-light {
+  display:block;
+  width:17px;
+  height:17px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.8);
+  opacity:.3;
+  transition:opacity .18s, box-shadow .18s;
+}
+.traffic-red { background:#b32620; }
+.traffic-green { background:#278b45; }
+.absurd-slot-toggle[aria-pressed="false"] .traffic-red {
+  opacity:1;
+  box-shadow:0 0 9px rgba(220,45,35,.75),inset 0 1px 3px rgba(0,0,0,.45);
+}
+.absurd-slot-toggle[aria-pressed="true"] .traffic-green {
+  opacity:1;
+  box-shadow:0 0 10px rgba(55,210,100,.8),inset 0 1px 3px rgba(0,0,0,.4);
 }
 .absurd-slot.is-dragging { opacity:.58; border-style:dashed; }
 .absurd-slot.is-drop-target { border-color:var(--light); background:rgba(216,179,106,.16); transform:translateY(-2px); }
@@ -1556,29 +1575,29 @@ a:focus-visible {
         <div class="absurd-slot" data-absurd-slot="0">
           <label for="absurdWord0">ОКНО 1</label>
           <input id="absurdWord0" class="absurd-word" value="вчера" maxlength="80" aria-label="Слово в окне 1">
-          <button type="button" class="outline-button absurd-slot-toggle" data-absurd-toggle="0" aria-label="Запустить окно 1">СТАРТ</button>
+          <button type="button" class="outline-button absurd-slot-toggle" data-absurd-active="0" aria-pressed="false" aria-label="Ячейка 1 выключена"><span class="traffic-light traffic-red" aria-hidden="true"></span><span class="traffic-light traffic-green" aria-hidden="true"></span></button>
         </div>
         <div class="absurd-slot" data-absurd-slot="1">
           <label for="absurdWord1">ОКНО 2</label>
           <input id="absurdWord1" class="absurd-word" value="депутат" maxlength="80" aria-label="Слово в окне 2">
-          <button type="button" class="outline-button absurd-slot-toggle" data-absurd-toggle="1" aria-label="Запустить окно 2">СТАРТ</button>
+          <button type="button" class="outline-button absurd-slot-toggle" data-absurd-active="1" aria-pressed="false" aria-label="Ячейка 2 выключена"><span class="traffic-light traffic-red" aria-hidden="true"></span><span class="traffic-light traffic-green" aria-hidden="true"></span></button>
         </div>
         <div class="absurd-slot" data-absurd-slot="2">
           <label for="absurdWord2">ОКНО 3</label>
           <input id="absurdWord2" class="absurd-word" value="шуруп" maxlength="80" aria-label="Слово в окне 3">
-          <button type="button" class="outline-button absurd-slot-toggle" data-absurd-toggle="2" aria-label="Запустить окно 3">СТАРТ</button>
+          <button type="button" class="outline-button absurd-slot-toggle" data-absurd-active="2" aria-pressed="false" aria-label="Ячейка 3 выключена"><span class="traffic-light traffic-red" aria-hidden="true"></span><span class="traffic-light traffic-green" aria-hidden="true"></span></button>
         </div>
         <div class="absurd-slot" data-absurd-slot="3">
           <label for="absurdWord3">ОКНО 4</label>
           <input id="absurdWord3" class="absurd-word" value="облака" maxlength="80" aria-label="Слово в окне 4">
-          <button type="button" class="outline-button absurd-slot-toggle" data-absurd-toggle="3" aria-label="Запустить окно 4">СТАРТ</button>
+          <button type="button" class="outline-button absurd-slot-toggle" data-absurd-active="3" aria-pressed="false" aria-label="Ячейка 4 выключена"><span class="traffic-light traffic-red" aria-hidden="true"></span><span class="traffic-light traffic-green" aria-hidden="true"></span></button>
         </div>
       </div>
       <div class="absurd-actions">
         <button type="button" class="gold-button" id="absurdToggle" aria-pressed="false">СТАРТ</button>
         <button type="button" class="outline-button" id="absurdCopy">Копировать комбинацию</button>
       </div>
-      <p class="absurd-status" id="absurdStatus" role="status" aria-live="polite">Общая кнопка запускает и останавливает все четыре окна. Кнопка в каждой ячейке управляет только своим окном. Перетаскивай слова прямо за ячейку.</p>
+      <p class="absurd-status" id="absurdStatus" role="status" aria-live="polite">Светофор выбирает, участвует ли ячейка в игре. Нижняя кнопка запускает и останавливает перебор активных ячеек.</p>
       <p class="studio-coming-note">Живое сотворчество с AI подключим отдельно через настоящий AI-сервис. Сейчас AI-ответы не имитируются.</p>
     </section>
 
@@ -2687,7 +2706,7 @@ function scrollDestressPrints(direction) {
 $('destressPrintPrev')?.addEventListener('click', () => scrollDestressPrints(-1));
 $('destressPrintNext')?.addEventListener('click', () => scrollDestressPrints(1));
 
-// ---------- Лаборатория абсурда: общее и индивидуальное управление окнами ----------
+// ---------- Лаборатория абсурда: светофоры активности и общий перебор ----------
 const absurdVocabulary = [
  'вчера','сегодня','завтра','смеркалось','рассвет','полночь','понедельник','праздник',
  'депутат','директор','почтальон','пингвин','маркиз','сосед','генерал','космонавт',
@@ -2701,6 +2720,7 @@ const absurdTimers = new Map();
 const absurdSlots = [...document.querySelectorAll('[data-absurd-slot]')];
 const absurdWord = slot => slot.querySelector('.absurd-word');
 const absurdStatus = message => { if ($('absurdStatus')) $('absurdStatus').textContent=message; };
+const absurdActive = slot => slot.dataset.absurdActive === 'true';
 let absurdDragSource = null;
 let absurdPointerDrag = null;
 
@@ -2708,29 +2728,29 @@ function randomAbsurdWord() {
     return absurdVocabulary[Math.floor(Math.random()*absurdVocabulary.length)];
 }
 function updateAbsurdControls() {
-    const anyRunning = absurdTimers.size > 0;
+    const running = absurdTimers.size > 0;
     const globalButton = $('absurdToggle');
     if (globalButton) {
-        globalButton.textContent = anyRunning ? 'СТОП' : 'СТАРТ';
-        globalButton.setAttribute('aria-pressed',String(anyRunning));
-        globalButton.classList.toggle('is-active',anyRunning);
-        globalButton.setAttribute('aria-label',anyRunning ? 'Остановить все четыре окна' : 'Запустить все четыре окна');
+        globalButton.textContent = running ? 'СТОП' : 'СТАРТ';
+        globalButton.setAttribute('aria-pressed',String(running));
+        globalButton.classList.toggle('is-active',running);
+        globalButton.setAttribute('aria-label',running ? 'Остановить перебор активных ячеек' : 'Запустить перебор активных ячеек');
+        globalButton.disabled = !running && !absurdSlots.some(absurdActive);
     }
     absurdSlots.forEach(slot => {
-        const button = slot.querySelector('[data-absurd-toggle]');
-        const running = absurdTimers.has(slot);
+        const button = slot.querySelector('[data-absurd-active]');
         if (!button) return;
-        button.textContent = running ? 'СТОП' : 'СТАРТ';
-        button.setAttribute('aria-pressed',String(running));
-        button.setAttribute('aria-label',(running ? 'Остановить окно ' : 'Запустить окно ')+(Number(slot.dataset.absurdSlot)+1));
+        const active = absurdActive(slot);
+        button.setAttribute('aria-pressed',String(active));
+        button.setAttribute('aria-label','Ячейка '+(Number(slot.dataset.absurdSlot)+1)+(active ? ' активна' : ' выключена'));
+        button.title = active ? 'Ячейка участвует в переборе' : 'Ячейка не участвует в переборе';
     });
 }
 function startAbsurdSlot(slot) {
-    if (absurdTimers.has(slot)) return;
+    if (!absurdActive(slot) || absurdTimers.has(slot)) return;
     slot.classList.add('is-spinning');
     const interval=setInterval(()=>{ absurdWord(slot).value=randomAbsurdWord(); },75);
     absurdTimers.set(slot,interval);
-    updateAbsurdControls();
 }
 function stopAbsurdSlot(slot) {
     const interval=absurdTimers.get(slot);
@@ -2738,32 +2758,34 @@ function stopAbsurdSlot(slot) {
     clearInterval(interval);
     absurdTimers.delete(slot);
     slot.classList.remove('is-spinning');
-    absurdWord(slot).value=randomAbsurdWord();
-    updateAbsurdControls();
 }
 function toggleAbsurdGame() {
     if (absurdTimers.size) {
         absurdSlots.forEach(stopAbsurdSlot);
-        absurdStatus('Все окна остановлены. Можно перетаскивать слова между ячейками или запускать их по отдельности.');
+        absurdStatus('Перебор остановлен. Все слова зафиксированы.');
     } else {
-        absurdSlots.forEach(startAbsurdSlot);
-        absurdStatus('Все четыре окна вращаются. Нажми «СТОП», чтобы зафиксировать их.');
+        const activeSlots = absurdSlots.filter(absurdActive);
+        if (!activeSlots.length) {
+            absurdStatus('Сначала включи зелёный сигнал хотя бы у одной ячейки.');
+            return;
+        }
+        activeSlots.forEach(startAbsurdSlot);
+        absurdStatus('Перебор запущен в активных ячейках. Красные ячейки остаются неподвижными.');
     }
+    updateAbsurdControls();
 }
-function toggleAbsurdSlot(slot) {
+function toggleAbsurdSlotActivity(slot) {
     if (!slot) return;
-    if (absurdTimers.has(slot)) {
-        stopAbsurdSlot(slot);
-        absurdStatus('Окно '+(Number(slot.dataset.absurdSlot)+1)+' остановлено.');
-    } else {
-        startAbsurdSlot(slot);
-        absurdStatus('Окно '+(Number(slot.dataset.absurdSlot)+1)+' вращается. Остальными окнами можно управлять отдельно.');
-    }
+    const nextActive = !absurdActive(slot);
+    slot.dataset.absurdActive = String(nextActive);
+    if (!nextActive) stopAbsurdSlot(slot);
+    updateAbsurdControls();
+    absurdStatus('Ячейка '+(Number(slot.dataset.absurdSlot)+1)+(nextActive ? ' включена — зелёный сигнал.' : ' выключена — красный сигнал.'));
 }
 function swapAbsurdWords(source, target) {
     if (!source || !target || source===target) return false;
     if (absurdTimers.has(source) || absurdTimers.has(target)) {
-        absurdStatus('Чтобы поменять слова, останови оба соответствующих окна.');
+        absurdStatus('Чтобы поменять слова, сначала останови перебор.');
         return false;
     }
     const a=absurdWord(source), b=absurdWord(target), value=a.value;
@@ -2787,13 +2809,13 @@ $('absurdCopy')?.addEventListener('click',async()=>{
 });
 
 absurdSlots.forEach(slot=>{
+    slot.dataset.absurdActive = 'false';
     slot.draggable=true;
-    slot.querySelector('[data-absurd-toggle]')?.addEventListener('click',event=>{
+    slot.querySelector('[data-absurd-active]')?.addEventListener('click',event=>{
         event.stopPropagation();
-        toggleAbsurdSlot(slot);
+        toggleAbsurdSlotActivity(slot);
     });
 
-    // Перетаскивание начинается прямо на поверхности ячейки, без отдельной стрелки.
     slot.addEventListener('dragstart',event=>{
         if (event.target.closest('button') || absurdTimers.has(slot)) { event.preventDefault(); return; }
         absurdDragSource=slot;
@@ -2820,7 +2842,6 @@ absurdSlots.forEach(slot=>{
         absurdDragSource=null;
     });
 
-    // Pointer drag для сенсорных экранов и мыши; обычный клик по полю сохраняет редактирование текста.
     slot.addEventListener('pointerdown',event=>{
         if (event.target.closest('button') || absurdTimers.has(slot) || event.button===2) return;
         absurdPointerDrag={source:slot,id:event.pointerId,x:event.clientX,y:event.clientY,active:false};
