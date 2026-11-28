@@ -154,6 +154,7 @@ export async function saveProfile(data = {}) {
             newSecret: randomSecret(),
             profile: profileForRegistry(nextPassport),
             previousProfile: existing ? profileForRegistry(existing) : {},
+            localAvatar: nextPassport.avatar
         };
 
         // Сохраняем заявку до обращения к серверу: повтор после сетевого сбоя
@@ -161,7 +162,6 @@ export async function saveProfile(data = {}) {
         if (!set('passportRegistrationPending', pending)) {
             throw new Error('Не удалось сохранить заявку на регистрацию в этом браузере.');
         }
-        pending.localAvatar = nextPassport.avatar;
     }
 
     const { data: result, error } = await supabase.functions.invoke('passport-register', {
