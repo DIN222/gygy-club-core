@@ -188,6 +188,7 @@
         transition: filter 0.3s ease;
     }
     .btn-gy:hover { filter: brightness(1.1); }
+    .btn-gy:disabled { opacity: 0.45; cursor: default; filter: none; }
 
     .gy-passport-overlay {
         position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000;
@@ -255,7 +256,8 @@
     </div>
 </div>
 
-<button id="btn-enter" class="btn-gy" data-translate="btn_enter">ENTER</button>
+<button id="btn-enter" class="btn-gy" data-translate="btn_save_passport">SAVE</button>
+<button id="btn-go-hall" class="btn-gy" data-translate="btn_go_hall" hidden>GO TO THE HALL</button>
 
 <script type="module">
        import { init as initLocalization, t, onLanguageChange } from './core/localization.js';
@@ -288,6 +290,26 @@
     const clubNickLabel = document.getElementById('club-nick-label');
     const idLabel = document.getElementById('id-label');
     const qrBox = document.getElementById('qr-box');
+    const saveBtn = document.getElementById('btn-enter');
+    const hallBtn = document.getElementById('btn-go-hall');
+    let lastSavedData = null;
+
+    function currentFormData() {
+        return {
+            nickname: inputOwnNick.value.trim(),
+            nicknameType: selectedNickType,
+            avatar: currentAvatar,
+            avatarSource: currentAvatarSource,
+            clubNickname: previewClubNick
+        };
+    }
+
+    function markEdited() {
+        if (lastSavedData === null) return;
+        const changed = JSON.stringify(currentFormData()) !== lastSavedData;
+        saveBtn.disabled = !changed;
+        if (changed) hallBtn.hidden = true;
+    }
     const boxAvatar = document.getElementById('box-avatar');
     const photoPreview = document.getElementById('photo-preview');
     const avatarPreview = document.getElementById('avatar-preview');
@@ -312,6 +334,7 @@
             clubNickLabel.style.display = 'block';
             txtClubNick.style.display = 'none';
         }
+        markEdited();
     }
 
     if (existing) {
@@ -355,6 +378,7 @@
         }
         previewClubNick = next;
            clubNickLabel.textContent = previewClubNick;
+        markEdited();
     onLanguageChange(() => {
         if (!existing?.clubNickname) { previewClubNick = pickNick(); clubNickLabel.textContent = previewClubNick; }
     });
@@ -372,6 +396,7 @@
             txtPhoto.style.display = 'none';
             avatarPreview.style.display = 'none';
             txtAvatar.style.display = 'block';
+            markEdited();
         };
         reader.readAsDataURL(file);
     });
@@ -385,16 +410,31 @@
         txtAvatar.style.display = 'none';
         photoPreview.style.display = 'none';
         txtPhoto.style.display = 'block';
+        markEdited();
     });
 
-    document.getElementById('btn-enter').addEventListener('click', () => {
-        saveProfile({
-            nickname: inputOwnNick.value.trim(),
-            nicknameType: selectedNickType,
-            avatar: currentAvatar,
-            avatarSource: currentAvatarSource,
-            clubNickname: previewClubNick
-        });
+    inputOwnNick.addEventListener('input', markEdited);
+    document.getElementById('file-input').addEventListener('click', () => {
+        // Выбор нового файла считается изменением после чтения файла.
+    });
+
+    saveBtn.addEventListener('click', async () => {
+        saveBtn.disabled = true;
+        try {
+            const passport = await saveProfile(currentFormData());
+            idLabel.textContent = passport.id;
+            renderQr(passport.id);
+            lastSavedData = JSON.stringify(currentFormData());
+            saveBtn.disabled = true;
+            hallBtn.hidden = false;
+        } catch (error) {
+            console.error('[identity] Passport registration failed:', error);
+            alert(t('passport_save_failed', 'Passport could not be saved. Please try again.'));
+            saveBtn.disabled = false;
+        }
+    });
+
+    hallBtn.addEventListener('click', () => {
         window.location.href = 'hall.html';
     });
 
