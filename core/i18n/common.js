@@ -32,6 +32,9 @@ export const COMMON_DICT = {
         txt_photo: 'OR PHOTO',
         txt_avatar: 'OR AVATAR',
         btn_enter: 'ENTER',
+        btn_save_passport: 'SAVE',
+        btn_go_hall: 'GO TO THE HALL',
+        passport_save_failed: 'Passport could not be saved. Please try again.',
         nick_enter: 'Enter nick',
         nick_reroll: 'Another one',
         service_info: 'Service info',
@@ -101,6 +104,9 @@ export const COMMON_DICT = {
         txt_photo: 'OU PHOTO',
         txt_avatar: 'OU AVATAR',
         btn_enter: 'ENTRER',
+        btn_save_passport: 'ENREGISTRER',
+        btn_go_hall: 'ALLER AU HALL',
+        passport_save_failed: 'Le passeport n’a pas pu être enregistré. Veuillez réessayer.',
         nick_enter: 'Votre pseudo',
         nick_reroll: 'Un autre',
         service_info: 'Infos de service',
@@ -144,6 +150,9 @@ export const COMMON_DICT = {
     },
 
     ru: {
-        btn_who_are_you: 'А ВЫ КТО?'
+        btn_who_are_you: 'А ВЫ КТО?',
+        btn_save_passport: 'СОХРАНИТЬ',
+        btn_go_hall: 'ПЕРЕЙТИ В ХОЛЛ',
+        passport_save_failed: 'Не удалось сохранить паспорт. Попробуйте ещё раз.'
     }
 };
