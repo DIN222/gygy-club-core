@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!--
   identity.html
-  v1.4.0 — 2026-08-26
-  Изменения: верхние блоки с никами приведены к единому паттерну поведения
+  v1.5.0 — 2026-11-29
+  Изменения: серверная регистрация Passport; отдельные шаги сохранения и входа в HALL.
+  Верхние блоки с никами приведены к единому паттерну поведения
   с блоками фото/аватара (активный показывает поле/значение и скрывает метку,
   неактивный — наоборот).
 -->
@@ -414,14 +415,17 @@
     });
 
     inputOwnNick.addEventListener('input', markEdited);
-    document.getElementById('file-input').addEventListener('click', () => {
-        // Выбор нового файла считается изменением после чтения файла.
-    });
-
     saveBtn.addEventListener('click', async () => {
         saveBtn.disabled = true;
         try {
             const passport = await saveProfile(currentFormData());
+            inputOwnNick.value = passport.nickname || '';
+            selectedNickType = passport.nicknameType || 'own';
+            previewClubNick = passport.clubNickname || previewClubNick;
+            clubNickLabel.textContent = previewClubNick;
+            currentAvatar = passport.avatar || '';
+            currentAvatarSource = passport.avatarSource || 'photo';
+            setNickType(selectedNickType);
             idLabel.textContent = passport.id;
             renderQr(passport.id);
             lastSavedData = JSON.stringify(currentFormData());
