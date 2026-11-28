@@ -1,0 +1,45 @@
+/* GY-GY Club — shared UI scale tokens
+   v0.1.0 | 2026-11-29
+   Tokens only: page-specific layouts remain responsible for composition.
+   Do not add blanket element selectors here.
+*/
+:root {
+  /* Typography */
+  --gy-ui-font-xs: 0.75rem;
+  --gy-ui-font-sm: 0.875rem;
+  --gy-ui-font-base: 1rem;
+  --gy-ui-font-lg: 1.125rem;
+  --gy-ui-font-title: clamp(1.25rem, 2vw, 1.5rem);
+
+  /* Controls */
+  --gy-ui-control-height: 2.75rem;
+  --gy-ui-control-height-compact: 2.5rem;
+  --gy-ui-control-padding-x: 1rem;
+  --gy-ui-control-radius: 0.25rem;
+
+  /* Shared identity and navigation */
+  --gy-ui-avatar-size: 2.375rem;
+  --gy-ui-avatar-size-small: 1.875rem;
+  --gy-ui-flag-width: 1rem;
+  --gy-ui-flag-height: 0.6875rem;
+  --gy-ui-nav-icon-size: 1.5rem;
+  --gy-ui-header-min-height: 3.75rem;
+  --gy-ui-header-gap: clamp(0.5625rem, 1.4vw, 1.125rem);
+
+  /* Layout rhythm */
+  --gy-ui-space-1: 0.25rem;
+  --gy-ui-space-2: 0.5rem;
+  --gy-ui-space-3: 0.75rem;
+  --gy-ui-space-4: 1rem;
+  --gy-ui-space-5: 1.5rem;
+  --gy-ui-page-gutter: clamp(0.75rem, 2vw, 1.5rem);
+  --gy-ui-content-max: 100rem;
+}
+
+/* Compact viewports: reduce gaps, not readability. */
+@media (max-width: 700px) {
+  :root {
+    --gy-ui-page-gutter: 0.75rem;
+    --gy-ui-header-gap: 0.5rem;
+  }
+}
