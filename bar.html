@@ -159,13 +159,13 @@
             background: radial-gradient(ellipse at center, #292116 0%, #17130e 48%, #090807 78%, #020202 100%) !important;
         }
 
-        /* Компьютерный Конь: +12% к прежним 101.2vw/101.2vh. */
+        /* Компьютерный Конь: сцена ограничена viewport и не создаёт горизонтального/вертикального выхода. */
         #block-bar img.bar-bg-horse {
             position: absolute !important;
-            width: 105.944vw !important;
-            height: 105.944vh !important;
-            max-width: none !important;
-            max-height: none !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: 100vw !important;
+            max-height: 100vh !important;
             top: 50% !important; left: 50% !important;
             right: auto !important; bottom: auto !important;
             transform: translate(-50%, -50%) !important;
