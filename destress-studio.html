@@ -1921,9 +1921,8 @@ import { playEffect } from '././modules/soundscape.js';
 import { initCreationActions } from './modules/creation-actions.js?v=1.1.0';
 import { initDestressPersonalSpace } from './modules/destress-personal-space.js?v=1.1.0';
 
-// Временно фиксируем русский язык только для этой страницы.
-setScope('admin');
-selectLanguage('ru');
+// De-Stress Studio использует клиентский язык клуба (langCode).
+// Служебный язык OFFICE (adminLang) здесь не применяется.
 initLocalization(document.body);
 const passportContainer = document.getElementById('passport-badge-container');
 initPassport(passportContainer, {
