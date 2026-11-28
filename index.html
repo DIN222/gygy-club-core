@@ -44,6 +44,15 @@ const first = validPage(go)
         ? saved
         : 'entrance.html';
 
+        // Язык оболочки синхронизируется с текущей страницей внутри iframe.
+        window.addEventListener('storage', (event) => {
+            if (event.key !== 'gygy:langCode' && event.key !== 'gygy:adminLang') return;
+            try {
+                const code = JSON.parse(event.newValue);
+                if (typeof code === 'string') document.documentElement.lang = code;
+            } catch (e) { /* некорректное или пустое значение */ }
+        });
+
         frame.addEventListener('load', () => {
             let win;
             try { win = frame.contentWindow; } catch (e) { return; }
@@ -54,6 +63,7 @@ const first = validPage(go)
 }
                 window.GY_SOUND.applyForPage(name);
                 document.title = win.document.title || 'GY-GY Club';
+                document.documentElement.lang = win.document.documentElement.lang || 'en';
             } catch (e) { /* страница ещё не готова */ }
             // касание внутри вложенного окна даёт оболочке право запустить звук
             ['click', 'touchstart', 'keydown'].forEach(ev => {
