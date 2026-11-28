@@ -2683,7 +2683,10 @@ function scrollDestressPrints(direction) {
     const step = firstCard ? firstCard.getBoundingClientRect().width + gap : destressPrintTrack.clientWidth * 0.8;
     destressPrintTrack.scrollBy({ left: direction * step, behavior: 'smooth' });
 }
-$('destressPrintPrev')?.addEventListener('click', () => scrollDestressP // ---------- Лаборатория абсурда: общее и индивидуальное управление окнами ----------
+$('destressPrintPrev')?.addEventListener('click', () => scrollDestressPrints(-1));
+$('destressPrintNext')?.addEventListener('click', () => scrollDestressPrints(1));
+
+// ---------- Лаборатория абсурда: общее и индивидуальное управление окнами ----------
 const absurdVocabulary = [
  'вчера','сегодня','завтра','смеркалось','рассвет','полночь','понедельник','праздник',
  'депутат','директор','почтальон','пингвин','маркиз','сосед','генерал','космонавт',
