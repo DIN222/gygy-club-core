@@ -20,7 +20,8 @@
  */
 
 import { on, off, emit } from '../core/eventBus.js';
-import { get, getLegacy, set } from '../core/storage.js';
+import { get, getLegacy, set, remove } from '../core/storage.js';
+import { supabase } from '../core/supabase-init.js';
 import { applyTranslations } from '../core/localization.js';
 
 const CLUB_NICKNAMES = [
@@ -77,13 +78,6 @@ export function getPassport() {
     return migrateLegacyPassport();
 }
 
-function generateId() {
-    const seq = get('residentSeq', 0) + 1;
-    set('residentSeq', seq);
-    const random4 = Math.floor(1000 + Math.random() * 9000);
-    return `GY-${seq}${random4}`;
-}
-
 function randomClubNickname() {
     return CLUB_NICKNAMES[Math.floor(Math.random() * CLUB_NICKNAMES.length)];
 }
@@ -119,19 +113,87 @@ export function generateAvatar(id) {
     return `data:image/svg+xml;base64,${btoa(svg)}`;
 }
 
-export function saveProfile(data = {}) {
-    const existing = getPassport();
-    const passport = {
-        id: existing?.id || generateId(),
-        nickname: data.nickname ?? existing?.nickname ?? '',
-        nicknameType: data.nicknameType ?? existing?.nicknameType ?? 'own',
-        clubNickname: data.clubNickname || existing?.clubNickname || randomClubNickname(),
-        avatar: data.avatar ?? existing?.avatar ?? '',
-        avatarSource: data.avatarSource || existing?.avatarSource || 'photo',
-        flagCountry: existing?.flagCountry || get('flagCountry', 'gb'),
-        createdAt: existing?.createdAt || Date.now()
+function randomSecret() {
+    const bytes = new Uint8Array(32);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function profileForRegistry(passport) {
+    return {
+        nickname: passport.nickname || '',
+        nicknameType: passport.nicknameType || 'own',
+        clubNickname: passport.clubNickname || '',
+        avatarSource: passport.avatarSource || 'photo',
+        flagCountry: passport.flagCountry || 'gb',
+        createdAt: passport.createdAt || Date.now()
     };
-    set('passport', passport);
+}
+
+export async function saveProfile(data = {}) {
+    const existing = getPassport();
+    let pending = get('passportRegistrationPending', null);
+
+    if (!pending) {
+        const nextPassport = {
+            id: null,
+            nickname: data.nickname ?? existing?.nickname ?? '',
+            nicknameType: data.nicknameType ?? existing?.nicknameType ?? 'own',
+            clubNickname: data.clubNickname || existing?.clubNickname || randomClubNickname(),
+            avatar: data.avatar ?? existing?.avatar ?? '',
+            avatarSource: data.avatarSource || existing?.avatarSource || 'photo',
+            flagCountry: existing?.flagCountry || get('flagCountry', 'gb'),
+            createdAt: Date.now()
+        };
+
+        pending = {
+            requestId: crypto.randomUUID(),
+            previousId: existing?.id || null,
+            previousSecret: existing?.ownerSecret || '',
+            legacyClaim: !!existing && !existing.ownerSecret,
+            newSecret: randomSecret(),
+            profile: profileForRegistry(nextPassport),
+            previousProfile: existing ? profileForRegistry(existing) : {},
+        };
+
+        // Сохраняем заявку до обращения к серверу: повтор после сетевого сбоя
+        // использует тот же requestId и не создаёт второй Passport.
+        if (!set('passportRegistrationPending', pending)) {
+            throw new Error('Не удалось сохранить заявку на регистрацию в этом браузере.');
+        }
+        pending.localAvatar = nextPassport.avatar;
+    }
+
+    const { data: result, error } = await supabase.functions.invoke('passport-register', {
+        body: {
+            requestId: pending.requestId,
+            previousId: pending.previousId,
+            previousSecret: pending.previousSecret || null,
+            legacyClaim: pending.legacyClaim === true,
+            newSecret: pending.newSecret,
+            profile: pending.profile,
+            previousProfile: pending.previousProfile
+        }
+    });
+
+    if (error || !result?.passport_id) {
+        const code = result?.error || error?.message || 'REGISTRATION_FAILED';
+        throw new Error(code);
+    }
+
+    const passport = {
+        id: result.passport_id,
+        ...pending.profile,
+        avatar: pending.localAvatar ?? existing?.avatar ?? '',
+        ownerSecret: pending.newSecret,
+        createdAt: Date.now()
+    };
+
+    if (!set('passport', passport)) {
+        throw new Error('Сервер зарегистрировал паспорт, но браузер не смог сохранить его. Нажмите «Сохранить» ещё раз.');
+    }
+
+    remove('passportRegistrationPending');
     emit('PROFILE_SAVED', passport);
     if (boundContainer) renderBadge();
     return passport;
