@@ -74,7 +74,7 @@ button { cursor: pointer; }
 .sp-lock { text-align: center; padding: 40px 10px; }
 
 /* паспорт (общий модуль modules/passport.js) */
-.gy-user-badge { position: fixed; top: 9px; left: 50%; transform: translateX(-50%); width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--gold); background: #111; z-index: 1000000; cursor: pointer; display: none; }
+.gy-user-badge { position: fixed; top: 9px; left: 50%; transform: translateX(-50%); width: var(--gy-ui-avatar-size); height: var(--gy-ui-avatar-size); border-radius: 50%; border: 2px solid var(--gold); background: #111; z-index: 1000000; cursor: pointer; display: none; }
 .gy-user-badge .badge-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #fff; }
 .gy-user-badge .badge-flag { position: absolute; bottom: -2px; right: -4px; width: 17px; height: 12px; object-fit: cover; border: 1px solid var(--gold); }
 .gy-passport-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 2000000; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity .3s ease; }
