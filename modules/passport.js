@@ -1,6 +1,6 @@
 /**
  * modules/passport.js
- * v1.4.0 — 2026-08-26
+ * v1.5.0 — 2026-11-29
  * Изменения: автоматический перенос старого Passport из отдельных ключей localStorage.
  * Флаг страны паспорта хранится независимо от языка интерфейса и не меняется
  * при переключении языка.
@@ -13,7 +13,8 @@
  * подключается на странице отдельным <script> ДО импорта этого модуля.
  *
  * Данные паспорта — единый объект в Storage под ключом 'passport':
- *   { id, nickname, nicknameType, avatar, flagCountry, createdAt }
+ *   { id, nickname, nicknameType, avatar, flagCountry, createdAt, ownerSecret }
+ * Passport ID is issued by the server; ownerSecret is private local proof and is never displayed.
  * Замена старой схемы из отдельных ключей (gygy_id, gygy_nickname,
  * gy_user_img и т.д.) на один структурированный объект — см. CONTRACT.md,
  * core/storage.js теперь поддерживает объекты через JSON.
