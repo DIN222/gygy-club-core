@@ -10,6 +10,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="core/ui-scale.css">
 <title>GY-GY Club — Изделия с вышивкой</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
@@ -83,6 +84,16 @@
         .three { grid-template-columns: 1fr; }
         .b-data { grid-template-columns: 1fr; }
     }
+</style>
+
+<style id="gygy-shared-ui-scale-overrides">
+/* Shared visual scale. Positioning and z-index remain page-specific. */
+.header-cluster { gap: var(--gy-ui-header-gap); max-width: calc(100vw - 2 * var(--gy-ui-page-gutter)); min-width: 0; }
+.header-right { font-size: var(--gy-ui-font-title); letter-spacing: clamp(2px, 0.4vw, 5px); line-height: 1; }
+.ui-nav-arrows { gap: var(--gy-ui-header-gap); font-size: var(--gy-ui-nav-icon-size); }
+.arrow-item, .back-arrow { font-size: var(--gy-ui-nav-icon-size); line-height: 1; }
+.gy-user-badge { width: var(--gy-ui-avatar-size); height: var(--gy-ui-avatar-size); }
+.gy-user-badge .badge-flag { width: var(--gy-ui-flag-width); min-width: var(--gy-ui-flag-width); height: var(--gy-ui-flag-height); }
 </style>
 </head>
 <body>
