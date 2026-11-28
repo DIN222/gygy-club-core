@@ -2,10 +2,8 @@
  * modules/passport.js
  * v1.4.0 — 2026-08-26
  * Изменения: автоматический перенос старого Passport из отдельных ключей localStorage.
- * Дополнительно: сохранена реакция на 'language:changed' — при смене языка
- * флаг в уже сохранённом паспорте обновляется сразу, без похода в
- * identity.html. Раньше флаг паспорта был "снимком" на момент последнего
- * saveProfile() и рассинхронизировался с реальным выбранным языком.
+ * Флаг страны паспорта хранится независимо от языка интерфейса и не меняется
+ * при переключении языка.
  *
  * Цифровой паспорт резидента: бейдж в шапке + модальное окно с QR-кодом.
  * Переиспользуемый узел — рендерит себя в переданный container на ЛЮБОЙ
@@ -130,7 +128,7 @@ export function saveProfile(data = {}) {
         clubNickname: data.clubNickname || existing?.clubNickname || randomClubNickname(),
         avatar: data.avatar ?? existing?.avatar ?? '',
         avatarSource: data.avatarSource || existing?.avatarSource || 'photo',
-        flagCountry: get('flagCountry', 'gb'),
+        flagCountry: existing?.flagCountry || get('flagCountry', 'gb'),
         createdAt: existing?.createdAt || Date.now()
     };
     set('passport', passport);
@@ -238,16 +236,7 @@ export function init(container, options = {}) {
     on('PROFILE_SAVED', handleSave);
     unsubscribers.push({ event: 'PROFILE_SAVED', handler: handleSave });
 
-    const handleLangChange = ({ country }) => {
-        const passport = getPassport();
-        if (passport && passport.flagCountry !== country) {
-            passport.flagCountry = country;
-            set('passport', passport);
-            renderBadge();
-        }
-    };
-    on('language:changed', handleLangChange);
-    unsubscribers.push({ event: 'language:changed', handler: handleLangChange });
+    // Смена языка интерфейса не изменяет страну в паспорте.
 
     emit('MODULE_INIT', { module: MODULE_NAME, at: Date.now() });
 }
