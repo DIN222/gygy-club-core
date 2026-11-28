@@ -79,13 +79,26 @@ function interpolate(str, vars) {
 }
 
 /**
- * Текущий язык (код) для текущей области. Если сохранён язык, которого нет
- * в списке области, возвращается язык области по умолчанию.
+ * Текущий язык для области. Для клиентской витрины приоритет:
+ * сохранённый выбор → язык страны в паспорте → язык по умолчанию.
+ * Флаг паспорта используется только как начальная подсказка и не меняется
+ * при последующем переключении языка.
  */
 export function getCurrentLang() {
     const sc = SCOPES[scope];
-    const stored = get(sc.key, sc.def);
-    return sc.enabled.includes(stored) ? stored : sc.def;
+    const stored = get(sc.key, null);
+    if (sc.enabled.includes(stored)) return stored;
+
+    if (scope === 'client') {
+        const passport = get('passport', null);
+        const country = passport?.flagCountry || get('flagCountry', null);
+        const passportLanguage = FULL_LANGUAGES.find(
+            lang => lang.country === country && sc.enabled.includes(lang.code)
+        );
+        if (passportLanguage) return passportLanguage.code;
+    }
+
+    return sc.def;
 }
 
 /**
@@ -134,9 +147,9 @@ export function applyTranslations(container = document) {
 }
 
 /**
- * Выбрать язык в текущей области. Витрина: сохраняет язык, название и флаг страны
- * (паспорт подхватывает флаг). Служебные страницы: меняется только adminLang,
- * флаг и паспорт не затрагиваются.
+ * Выбрать язык в текущей области. Витрина сохраняет langCode и название языка.
+ * Страна/флаг паспорта независимы от выбора языка. Служебные страницы меняют
+ * только adminLang.
  */
 export function selectLanguage(langCode) {
     const sc = SCOPES[scope];
@@ -147,7 +160,7 @@ export function selectLanguage(langCode) {
     let country;
     if (scope === 'client') {
         set('langName', lang.name);
-        set('flagCountry', lang.country);
+        // Флаг в переключателе обозначает язык; паспортная страна не меняется.
         country = lang.country;
     } else {
         country = get('flagCountry', 'gb');
