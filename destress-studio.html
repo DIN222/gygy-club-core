@@ -1376,8 +1376,8 @@ a:focus-visible {
   }
 
   .container {
-    margin: 8px 0;
-    padding: 12px 16px;
+    margin: 12px 0;
+    padding: 16px 20px;
   }
 
   .title-with-charlie {
@@ -1401,16 +1401,16 @@ a:focus-visible {
   }
 
   .studio-attraction-card {
-    min-height: 154px;
+    min-height: 176px;
   }
 
   .studio-attraction-art {
-    min-height: 86px;
+    min-height: 100px;
     font-size: clamp(58px, 6vw, 82px);
   }
 
   .studio-attraction-copy {
-    min-height: 64px;
+    min-height: 68px;
     gap: 3px;
     padding: 7px 10px 8px;
   }
@@ -1449,52 +1449,8 @@ a:focus-visible {
   }
 }
 
-/* На невысоких desktop-окнах дополнительно сокращаем вертикальные интервалы,
-   сохраняя все четыре карточки, аватар и личные инструменты. */
-@media (min-width: 681px) and (max-height: 820px) {
-  .container {
-    margin: 4px 0;
-    padding: 8px 12px;
-  }
-
-  .title-with-charlie {
-    gap: 9px;
-    margin-bottom: 5px;
-  }
-
-  .title-charlie {
-    width: 48px;
-    height: 48px;
-  }
-
-  .studio-title {
-    font-size: 22px;
-  }
-
-  .studio-attractions-grid {
-    gap: 7px;
-    margin: 2px 0 6px;
-  }
-
-  .studio-attraction-card {
-    min-height: 138px;
-  }
-
-  .studio-attraction-art {
-    min-height: 74px;
-    font-size: 58px;
-  }
-
-  .studio-attraction-copy {
-    min-height: 60px;
-    padding: 6px 8px;
-  }
-
-  .personal-space-tools {
-    margin-top: 6px;
-    padding: 7px 10px;
-  }
-}
+/* Низкое окно не должно принудительно уменьшать карточки и заголовок.
+   При нехватке вертикального места используется естественная прокрутка страницы. */
 
 </style>
 </head>
