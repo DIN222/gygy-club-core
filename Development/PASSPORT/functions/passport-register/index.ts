@@ -1,5 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { withSupabase } from "jsr:@supabase/server@^1";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "https://din222.github.io",
@@ -18,9 +18,10 @@ function cleanText(value: unknown, max = 120): string {
 
 function cleanProfile(value: unknown) {
   const p = value && typeof value === "object" ? value as Record<string, unknown> : {};
+  const nicknameType = p.nicknameType === "club" ? "club" : "own";
   return {
     nickname: cleanText(p.nickname, 40),
-    nicknameType: p.nicknameType === "club" ? "club" : "own",
+    nicknameType,
     clubNickname: cleanText(p.clubNickname, 40),
     avatarSource: p.avatarSource === "generated" ? "generated" : "photo",
     flagCountry: cleanText(p.flagCountry, 8).toLowerCase() || "gb",
@@ -42,7 +43,7 @@ async function sha256(value: string): Promise<string> {
   return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-Deno.serve(async (req: Request) => {
+Deno.serve(withSupabase({ auth: ["publishable"] }, async (req: Request, ctx) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return response(405, { error: "METHOD_NOT_ALLOWED" });
 
@@ -79,16 +80,7 @@ Deno.serve(async (req: Request) => {
     const previousProfile = cleanProfile(body?.previousProfile);
     const changes = changedFields(previousProfile, profile);
 
-    const supabaseUrl = Deno.env.get("SUPABASE_URL");
-    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    if (!supabaseUrl || !serviceKey) {
-      console.error("Passport registration secrets are not configured");
-      return response(503, { error: "REGISTRATION_SERVICE_UNAVAILABLE" });
-    }
-
-    const admin = createClient(supabaseUrl, serviceKey, {
-      auth: { autoRefreshToken: false, persistSession: false },
-    });
+    const admin = ctx.supabaseAdmin;
 
     const { data, error } = await admin.rpc("issue_passport_registration", {
       p_request_id: requestId,
@@ -121,4 +113,4 @@ Deno.serve(async (req: Request) => {
     console.error("Passport registration failed", error);
     return response(500, { error: "REGISTRATION_SERVICE_ERROR" });
   }
-});
+}));
