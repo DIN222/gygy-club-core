@@ -84,7 +84,7 @@
     }
 
     .config-body {
-        display: grid; grid-template-columns: 240px 380px 240px; gap: 22px;
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(12px, 2vw, 22px);
         align-items: start; justify-content: center; width: 100%; max-width: 1000px;
     }
     .buttons-col { display: flex; flex-direction: column; gap: 8px; width: 100%; }
