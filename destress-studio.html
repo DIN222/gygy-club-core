@@ -1,8 +1,8 @@
 
 <!DOCTYPE html>
 <!--
-  destress-studio.html — De-Stress Studio — v5.8.0
-  v5.8.0: THE ABSURDITY LAB — единые команды СТАРТ/СТОП для четырёх окон; добавлен обмен слов между окнами перетаскиванием мышью или касанием.\n  v5.7.9: подключён общий GY-GY EDITOR (Fabric.js prototype) вместо прежнего визуального прототипа.
+  destress-studio.html — De-Stress Studio — v5.8.1
+  v5.8.1: ЛАБОРАТОРИЯ АБСУРДА — одна переключаемая общая кнопка СТАРТ/СТОП; индивидуальные кнопки СТАРТ/СТОП у каждой ячейки; перетаскивание слов непосредственно через ячейки без стрелок.\n  v5.7.9: подключён общий GY-GY EDITOR (Fabric.js prototype) вместо прежнего визуального прототипа.
   De-Stress Studio v5.3.16
   Основа: v5.3.3; сохранены существующие функции. Passport отображается компактной кнопкой как в BAR; исправлена ширина панели управления; пять функциональных рамок вписаны в подложку и усилены по контуру; заголовки групп оформлены отдельно.
   Добавлено: отдельные действия Passport, выбор случая и выражения,
@@ -1309,21 +1309,22 @@ a:focus-visible {
   from { transform:translateY(-2px); filter:blur(1px); opacity:.72; }
   to { transform:translateY(2px); filter:blur(0); opacity:1; }
 }
-.absurd-drag-handle {
-  align-self:center;
-  width:42px;
-  min-height:34px;
-  border:1px solid rgba(216,179,106,.36);
-  border-radius:6px;
-  color:var(--gold);
-  background:transparent;
-  font:22px/1 'Share Tech Mono',monospace;
-  cursor:grab;
-  touch-action:none;
+.absurd-slot { cursor:grab; }
+.absurd-slot:active { cursor:grabbing; }
+.absurd-slot-toggle {
+  width:100%;
+  min-height:38px;
+  padding:6px 10px;
+  touch-action:manipulation;
 }
-.absurd-drag-handle:active { cursor:grabbing; }
+.absurd-slot-toggle[aria-pressed="true"] {
+  border-color:var(--light);
+  color:var(--light);
+  background:rgba(216,179,106,.12);
+}
 .absurd-slot.is-dragging { opacity:.58; border-style:dashed; }
 .absurd-slot.is-drop-target { border-color:var(--light); background:rgba(216,179,106,.16); transform:translateY(-2px); }
+.absurd-slot.is-spinning { border-color:var(--light); box-shadow:0 0 0 1px rgba(216,179,106,.12),0 0 18px rgba(216,179,106,.12); }
 .absurd-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:16px auto 8px; }
 .absurd-actions button { min-width:150px; min-height:46px; }
 .absurd-actions button:disabled { opacity:.42; cursor:not-allowed; }
@@ -1554,30 +1555,29 @@ a:focus-visible {
         <div class="absurd-slot" data-absurd-slot="0">
           <label for="absurdWord0">ОКНО 1</label>
           <input id="absurdWord0" class="absurd-word" value="вчера" maxlength="80" aria-label="Слово в окне 1">
-          <button type="button" class="absurd-drag-handle" aria-label="Перетащить слово из окна 1" title="Перетащи в другое окно">↔</button>
+          <button type="button" class="outline-button absurd-slot-toggle" data-absurd-toggle="0" aria-label="Запустить окно 1">СТАРТ</button>
         </div>
         <div class="absurd-slot" data-absurd-slot="1">
           <label for="absurdWord1">ОКНО 2</label>
           <input id="absurdWord1" class="absurd-word" value="депутат" maxlength="80" aria-label="Слово в окне 2">
-          <button type="button" class="absurd-drag-handle" aria-label="Перетащить слово из окна 2" title="Перетащи в другое окно">↔</button>
+          <button type="button" class="outline-button absurd-slot-toggle" data-absurd-toggle="1" aria-label="Запустить окно 2">СТАРТ</button>
         </div>
         <div class="absurd-slot" data-absurd-slot="2">
           <label for="absurdWord2">ОКНО 3</label>
           <input id="absurdWord2" class="absurd-word" value="шуруп" maxlength="80" aria-label="Слово в окне 3">
-          <button type="button" class="absurd-drag-handle" aria-label="Перетащить слово из окна 3" title="Перетащи в другое окно">↔</button>
+          <button type="button" class="outline-button absurd-slot-toggle" data-absurd-toggle="2" aria-label="Запустить окно 3">СТАРТ</button>
         </div>
         <div class="absurd-slot" data-absurd-slot="3">
           <label for="absurdWord3">ОКНО 4</label>
           <input id="absurdWord3" class="absurd-word" value="облака" maxlength="80" aria-label="Слово в окне 4">
-          <button type="button" class="absurd-drag-handle" aria-label="Перетащить слово из окна 4" title="Перетащи в другое окно">↔</button>
+          <button type="button" class="outline-button absurd-slot-toggle" data-absurd-toggle="3" aria-label="Запустить окно 4">СТАРТ</button>
         </div>
       </div>
       <div class="absurd-actions">
-        <button type="button" class="gold-button" id="absurdStart">СТАРТ</button>
-        <button type="button" class="outline-button" id="absurdStop" disabled>СТОП</button>
+        <button type="button" class="gold-button" id="absurdToggle" aria-pressed="false">СТАРТ</button>
         <button type="button" class="outline-button" id="absurdCopy">Копировать комбинацию</button>
       </div>
-      <p class="absurd-status" id="absurdStatus" role="status" aria-live="polite">Нажми «СТАРТ», чтобы запустить все четыре окна. После остановки слова можно менять местами перетаскиванием.</p>
+      <p class="absurd-status" id="absurdStatus" role="status" aria-live="polite">Общая кнопка запускает и останавливает все четыре окна. Кнопка в каждой ячейке управляет только своим окном. Перетаскивай слова прямо за ячейку.</p>
       <p class="studio-coming-note">Живое сотворчество с AI подключим отдельно через настоящий AI-сервис. Сейчас AI-ответы не имитируются.</p>
     </section>
 
@@ -2683,11 +2683,7 @@ function scrollDestressPrints(direction) {
     const step = firstCard ? firstCard.getBoundingClientRect().width + gap : destressPrintTrack.clientWidth * 0.8;
     destressPrintTrack.scrollBy({ left: direction * step, behavior: 'smooth' });
 }
-$('destressPrintPrev')?.addEventListener('click', () => scrollDestressPrints(-1));
-$('destressPrintNext')?.addEventListener('click', () => scrollDestressPrints(1));
-
-
- // ---------- Лаборатория абсурда: общий СТАРТ / СТОП и обмен слов ----------
+$('destressPrintPrev')?.addEventListener('click', () => scrollDestressP // ---------- Лаборатория абсурда: общее и индивидуальное управление окнами ----------
 const absurdVocabulary = [
  'вчера','сегодня','завтра','смеркалось','рассвет','полночь','понедельник','праздник',
  'депутат','директор','почтальон','пингвин','маркиз','сосед','генерал','космонавт',
@@ -2702,14 +2698,35 @@ const absurdSlots = [...document.querySelectorAll('[data-absurd-slot]')];
 const absurdWord = slot => slot.querySelector('.absurd-word');
 const absurdStatus = message => { if ($('absurdStatus')) $('absurdStatus').textContent=message; };
 let absurdDragSource = null;
+let absurdPointerDrag = null;
+
 function randomAbsurdWord() {
     return absurdVocabulary[Math.floor(Math.random()*absurdVocabulary.length)];
+}
+function updateAbsurdControls() {
+    const anyRunning = absurdTimers.size > 0;
+    const globalButton = $('absurdToggle');
+    if (globalButton) {
+        globalButton.textContent = anyRunning ? 'СТОП' : 'СТАРТ';
+        globalButton.setAttribute('aria-pressed',String(anyRunning));
+        globalButton.classList.toggle('is-active',anyRunning);
+        globalButton.setAttribute('aria-label',anyRunning ? 'Остановить все четыре окна' : 'Запустить все четыре окна');
+    }
+    absurdSlots.forEach(slot => {
+        const button = slot.querySelector('[data-absurd-toggle]');
+        const running = absurdTimers.has(slot);
+        if (!button) return;
+        button.textContent = running ? 'СТОП' : 'СТАРТ';
+        button.setAttribute('aria-pressed',String(running));
+        button.setAttribute('aria-label',(running ? 'Остановить окно ' : 'Запустить окно ')+(Number(slot.dataset.absurdSlot)+1));
+    });
 }
 function startAbsurdSlot(slot) {
     if (absurdTimers.has(slot)) return;
     slot.classList.add('is-spinning');
     const interval=setInterval(()=>{ absurdWord(slot).value=randomAbsurdWord(); },75);
     absurdTimers.set(slot,interval);
+    updateAbsurdControls();
 }
 function stopAbsurdSlot(slot) {
     const interval=absurdTimers.get(slot);
@@ -2718,75 +2735,43 @@ function stopAbsurdSlot(slot) {
     absurdTimers.delete(slot);
     slot.classList.remove('is-spinning');
     absurdWord(slot).value=randomAbsurdWord();
+    updateAbsurdControls();
 }
-function startAbsurdGame() {
-    absurdSlots.forEach(startAbsurdSlot);
-    $('absurdStart').disabled=true;
-    $('absurdStop').disabled=false;
-    absurdStatus('Все четыре окна вращаются. Нажми «СТОП», чтобы зафиксировать комбинацию.');
+function toggleAbsurdGame() {
+    if (absurdTimers.size) {
+        absurdSlots.forEach(stopAbsurdSlot);
+        absurdStatus('Все окна остановлены. Можно перетаскивать слова между ячейками или запускать их по отдельности.');
+    } else {
+        absurdSlots.forEach(startAbsurdSlot);
+        absurdStatus('Все четыре окна вращаются. Нажми «СТОП», чтобы зафиксировать их.');
+    }
 }
-function stopAbsurdGame() {
-    if (!absurdTimers.size) return;
-    absurdSlots.forEach(stopAbsurdSlot);
-    $('absurdStart').disabled=false;
-    $('absurdStop').disabled=true;
-    absurdStatus('Комбинация зафиксирована. Перетаскивай слова между окнами, чтобы поменять их местами.');
+function toggleAbsurdSlot(slot) {
+    if (!slot) return;
+    if (absurdTimers.has(slot)) {
+        stopAbsurdSlot(slot);
+        absurdStatus('Окно '+(Number(slot.dataset.absurdSlot)+1)+' остановлено.');
+    } else {
+        startAbsurdSlot(slot);
+        absurdStatus('Окно '+(Number(slot.dataset.absurdSlot)+1)+' вращается. Остальными окнами можно управлять отдельно.');
+    }
 }
 function swapAbsurdWords(source, target) {
     if (!source || !target || source===target) return false;
+    if (absurdTimers.has(source) || absurdTimers.has(target)) {
+        absurdStatus('Чтобы поменять слова, останови оба соответствующих окна.');
+        return false;
+    }
     const a=absurdWord(source), b=absurdWord(target), value=a.value;
     a.value=b.value;
     b.value=value;
     source.classList.remove('is-drop-target');
     target.classList.remove('is-drop-target');
-    absurdStatus('Слова поменялись местами. Комбинация сохранена.');
+    absurdStatus('Слова поменялись местами.');
     return true;
 }
-$('absurdStart')?.addEventListener('click',startAbsurdGame);
-$('absurdStop')?.addEventListener('click',stopAbsurdGame);
-absurdSlots.forEach(slot=>{
-    const handle=slot.querySelector('.absurd-drag-handle');
-    handle.addEventListener('pointerdown',event=>{
-        if (absurdTimers.size) { event.preventDefault(); absurdStatus('Сначала нажми «СТОП», затем меняй слова местами.'); return; }
-        absurdDragSource=slot;
-        slot.classList.add('is-dragging');
-        try { handle.setPointerCapture(event.pointerId); } catch {}
-        event.preventDefault();
-    });
-    handle.addEventListener('dragstart',event=>{
-        if (absurdTimers.size) { event.preventDefault(); return; }
-        absurdDragSource=slot;
-        event.dataTransfer?.setData('text/plain',slot.dataset.absurdSlot);
-        if (event.dataTransfer) event.dataTransfer.effectAllowed='move';
-        slot.classList.add('is-dragging');
-    });
-    slot.addEventListener('dragover',event=>{
-        if (!absurdDragSource || absurdTimers.size) return;
-        event.preventDefault();
-        slot.classList.add('is-drop-target');
-    });
-    slot.addEventListener('dragleave',()=>slot.classList.remove('is-drop-target'));
-    slot.addEventListener('drop',event=>{
-        if (!absurdDragSource || absurdTimers.size) return;
-        event.preventDefault();
-        swapAbsurdWords(absurdDragSource,slot);
-        absurdDragSource.classList.remove('is-dragging');
-        absurdDragSource=null;
-    });
-});
-document.addEventListener('pointerup',event=>{
-    if (!absurdDragSource) return;
-    const source=absurdDragSource;
-    const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-absurd-slot]');
-    source.classList.remove('is-dragging');
-    document.querySelectorAll('.absurd-slot.is-drop-target').forEach(slot=>slot.classList.remove('is-drop-target'));
-    if (target) swapAbsurdWords(source,target);
-    absurdDragSource=null;
-});
-document.addEventListener('pointercancel',()=>{
-    if (absurdDragSource) absurdDragSource.classList.remove('is-dragging');
-    absurdDragSource=null;
-});
+
+$('absurdToggle')?.addEventListener('click',toggleAbsurdGame);
 $('absurdCopy')?.addEventListener('click',async()=>{
     const text=absurdSlots.map(absurdWord).map(input=>input.value.trim()).join(' · ');
     try {
@@ -2794,6 +2779,82 @@ $('absurdCopy')?.addEventListener('click',async()=>{
         absurdStatus('Комбинация скопирована.');
     } catch {
         absurdStatus('Не удалось скопировать автоматически. Выдели слова и скопируй их вручную.');
+    }
+});
+
+absurdSlots.forEach(slot=>{
+    slot.draggable=true;
+    slot.querySelector('[data-absurd-toggle]')?.addEventListener('click',event=>{
+        event.stopPropagation();
+        toggleAbsurdSlot(slot);
+    });
+
+    // Перетаскивание начинается прямо на поверхности ячейки, без отдельной стрелки.
+    slot.addEventListener('dragstart',event=>{
+        if (event.target.closest('button') || absurdTimers.has(slot)) { event.preventDefault(); return; }
+        absurdDragSource=slot;
+        event.dataTransfer?.setData('text/plain',slot.dataset.absurdSlot);
+        if (event.dataTransfer) event.dataTransfer.effectAllowed='move';
+        slot.classList.add('is-dragging');
+    });
+    slot.addEventListener('dragover',event=>{
+        if (!absurdDragSource || absurdTimers.has(slot) || absurdTimers.has(absurdDragSource)) return;
+        event.preventDefault();
+        slot.classList.add('is-drop-target');
+    });
+    slot.addEventListener('dragleave',()=>slot.classList.remove('is-drop-target'));
+    slot.addEventListener('drop',event=>{
+        if (!absurdDragSource) return;
+        event.preventDefault();
+        swapAbsurdWords(absurdDragSource,slot);
+        absurdDragSource.classList.remove('is-dragging');
+        absurdDragSource=null;
+    });
+    slot.addEventListener('dragend',()=>{
+        slot.classList.remove('is-dragging');
+        document.querySelectorAll('.absurd-slot.is-drop-target').forEach(node=>node.classList.remove('is-drop-target'));
+        absurdDragSource=null;
+    });
+
+    // Pointer drag для сенсорных экранов и мыши; обычный клик по полю сохраняет редактирование текста.
+    slot.addEventListener('pointerdown',event=>{
+        if (event.target.closest('button') || absurdTimers.has(slot) || event.button===2) return;
+        absurdPointerDrag={source:slot,id:event.pointerId,x:event.clientX,y:event.clientY,active:false};
+    });
+});
+document.addEventListener('pointermove',event=>{
+    if (!absurdPointerDrag || event.pointerId!==absurdPointerDrag.id) return;
+    const dx=event.clientX-absurdPointerDrag.x, dy=event.clientY-absurdPointerDrag.y;
+    if (!absurdPointerDrag.active && Math.hypot(dx,dy)<8) return;
+    if (!absurdPointerDrag.active) {
+        absurdPointerDrag.active=true;
+        absurdDragSource=absurdPointerDrag.source;
+        absurdDragSource.classList.add('is-dragging');
+    }
+    event.preventDefault();
+    const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-absurd-slot]');
+    document.querySelectorAll('.absurd-slot.is-drop-target').forEach(node=>node.classList.toggle('is-drop-target',node===target && node!==absurdDragSource && !absurdTimers.has(node)));
+},{passive:false});
+document.addEventListener('pointerup',event=>{
+    if (!absurdPointerDrag || event.pointerId!==absurdPointerDrag.id) return;
+    const drag=absurdPointerDrag;
+    absurdPointerDrag=null;
+    if (!drag.active) return;
+    const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-absurd-slot]');
+    drag.source.classList.remove('is-dragging');
+    document.querySelectorAll('.absurd-slot.is-drop-target').forEach(node=>node.classList.remove('is-drop-target'));
+    if (target) swapAbsurdWords(drag.source,target);
+    absurdDragSource=null;
+});
+document.addEventListener('pointercancel',()=>{
+    if (absurdPointerDrag?.active) absurdPointerDrag.source.classList.remove('is-dragging');
+    absurdPointerDrag=null;
+    absurdDragSource=null;
+    document.querySelectorAll('.absurd-slot.is-drop-target').forEach(node=>node.classList.remove('is-drop-target'));
+});
+updateAbsurdControls();
+
+Status('Не удалось скопировать автоматически. Выдели слова и скопируй их вручную.');
     }
 });
 
