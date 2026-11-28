@@ -22,7 +22,6 @@
 
 import { on, off, emit } from '../core/eventBus.js';
 import { get, getLegacy, set, remove } from '../core/storage.js';
-import { supabase } from '../core/supabase-init.js';
 import { applyTranslations } from '../core/localization.js';
 
 const CLUB_NICKNAMES = [
@@ -165,6 +164,7 @@ export async function saveProfile(data = {}) {
         }
     }
 
+    const { supabase } = await import('../core/supabase-init.js');
     const { data: result, error } = await supabase.functions.invoke('passport-register', {
         body: {
             requestId: pending.requestId,
