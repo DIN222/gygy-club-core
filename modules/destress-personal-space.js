@@ -1,6 +1,6 @@
 /**
  * GY-GY Club — Personal Space local adapter
- * v1.6.0 — archive actions: prepare a draft in the page chat, keep Club publication as a placeholder, or return work to its source.
+ * v1.6.1 — archive cards use a two-column layout; deletion requires confirmation. Archive actions: prepare a draft in the page chat, keep Club publication as a placeholder, or return work to its source.
  * Chat delivery is not server-confirmed; archive remains local to this browser.
  */
 const KEYS = {
@@ -91,15 +91,20 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
           '<button type="button" class="outline-button" data-personal-publish-chat="' + escapeHtml(item.id) + '">Опубликовать в чате</button>' +
           '<button type="button" class="outline-button" data-personal-publish-club="' + escapeHtml(item.id) + '">Опубликовать в Клубе</button>' +
           '<button type="button" class="outline-button" data-personal-revision="' + escapeHtml(item.id) + '">Вернуть в работу</button>' +
+          '<button type="button" class="personal-space-remove" data-personal-remove="' + escapeHtml(item.id) + '" data-personal-collection="' + activeCollection + '">Удалить</button>' +
           '</div>'
         : '';
+      const workBody = item.type === 'text'
+        ? '<p class="personal-space-work-content">' + escapeHtml(item.content) + '</p>'
+        : (item.phrase ? '<p>' + escapeHtml(item.phrase) + '</p>' : '');
       return '<article class="personal-space-item">' +
-        '<div class="personal-space-item-date">' + escapeHtml(date) + '</div>' +
-        '<h3>' + escapeHtml(item.title || item.situation || 'Сохранённая работа') + '</h3>' +
-        (item.type === 'text' ? '<p class="personal-space-work-content">' + escapeHtml(item.content) + '</p>' : (item.phrase ? '<p>' + escapeHtml(item.phrase) + '</p>' : '')) +
-        (publicationLabel ? '<p class="personal-space-publication-state">' + escapeHtml(publicationLabel) + '</p>' : '') +
-        archiveActions +
-        '<button type="button" class="personal-space-remove" data-personal-remove="' + escapeHtml(item.id) + '" data-personal-collection="' + activeCollection + '">Удалить</button>' +
+        '<div class="personal-space-item-main">' +
+          '<div class="personal-space-item-date">' + escapeHtml(date) + '</div>' +
+          '<h3>' + escapeHtml(item.title || item.situation || 'Сохранённая работа') + '</h3>' +
+          workBody +
+          (publicationLabel ? '<p class="personal-space-publication-state">' + escapeHtml(publicationLabel) + '</p>' : '') +
+        '</div>' +
+        (isArchive ? '<aside class="personal-space-item-side">' + archiveActions + '</aside>' : '') +
         '</article>';
     }).join('');
   }
@@ -171,6 +176,7 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
     if (removeButton) {
       const collection = removeButton.dataset.personalCollection;
       if (!KEYS[collection]) return;
+      if (!window.confirm('Удалить эту работу из архива? Это действие нельзя отменить.')) return;
       const items = readItems(KEYS[collection]).filter(item => item.id !== removeButton.dataset.personalRemove);
       writeItems(KEYS[collection], items);
       render();
