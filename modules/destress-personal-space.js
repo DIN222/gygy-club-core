@@ -1,6 +1,6 @@
 /**
  * GY-GY Club — Personal Space local adapter
- * v1.6.2 — archive actions stay in a fixed side panel while messages scroll; duplicate text saves complete the move from the Generator.
+ * v1.6.3 — returning a work item moves it back to its source workspace and removes the archive entry; published destinations are not touched.
  * Chat delivery is not server-confirmed; archive remains local to this browser.
  */
 const KEYS = {
@@ -158,14 +158,28 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
     showStatus('Публикация в Клубе пока не подключена. Работа остаётся в архиве.');
   }
   function returnToWork(id) {
-    const item = readItems(KEYS.archive).find(entry => entry.id === id);
+    const items = readItems(KEYS.archive);
+    const item = items.find(entry => entry.id === id);
     if (!item) return;
     const work = item.type === 'text'
-      ? { type: 'text', title: item.title || 'Работа из Генератора', content: item.content || '', archiveId: item.id }
-      : { situation: item.situation, phrase: item.phrase || '', archiveId: item.id };
+      ? { type: 'text', title: item.title || 'Работа из Генератора', content: item.content || '', archiveId: item.id, source: item.source || '' }
+      : { situation: item.situation, phrase: item.phrase || '', archiveId: item.id, source: item.source || '' };
+    try {
+      // Сначала передаём содержимое обратно в рабочую область. Если обработчик завершится ошибкой,
+      // запись останется в архиве и работа не будет потеряна.
+      onRevision(work);
+    } catch (error) {
+      showStatus('Не удалось вернуть работу в исходную область. Запись сохранена в архиве.');
+      return;
+    }
+    const remaining = readItems(KEYS.archive).filter(entry => entry.id !== id);
+    if (!writeItems(KEYS.archive, remaining)) {
+      showStatus('Работа передана в рабочую область, но удалить архивную запись не удалось. Она осталась в архиве.');
+      return;
+    }
     close();
-    onRevision(work);
-    showStatus('Работа возвращена в исходное рабочее поле. Архивная копия сохранена.');
+    if (panel && !panel.hidden) render();
+    showStatus('Работа перенесена обратно в исходную рабочую область. Архивная запись снята; публикации не затронуты.');
   }
 
   const onClick = event => {
