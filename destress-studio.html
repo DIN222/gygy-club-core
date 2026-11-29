@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
 <!--
-  destress-studio.html — De-Stress Studio — v5.9.6
+  destress-studio.html — De-Stress Studio — v5.9.7
   v5.9.6: в MON ESPACE добавлены три кнопки-заглушки: публикация в чате страницы, публикация в чате клуба и возврат на доработку; выбор сохраняется локально. Права автора остаются отдельной настройкой для двух режимов публикации.
   v5.9.5: MON ESPACE перенесён с входной страницы в рабочие разделы; архив получил настройки публикации в чат страницы или чат клуба с отдельным выбором прав автора. Пока сохраняется локальная подготовка, без серверной отправки.
   v5.9.4: поле собранного выражения сохраняет четыре видимые строки, прокручивается при дальнейшем вводе; снят лимит в четыре вставки, чтобы можно было писать длинные тексты.\n  v5.8.9: вертикальные промежутки между рядами четырёх карточек и перед рамкой личного пространства увеличены на 5 мм; горизонтальный промежуток и размеры рамок сохранены.\n  v5.8.5: аватар Чарли возле заголовка увеличен на 15%; остальная компоновка и логика сохранены.\n  v5.8.3: ЛАБОРАТОРИЯ АБСУРДА — в каждой ячейке двойной светофор активности (красный/зелёный); единая нижняя кнопка запускает перебор только в активных ячейках. Светофор не запускает перебор.\n  v5.8.2: исправлена синтаксическая ошибка после обработчика копирования комбинации в Лаборатории абсурда; восстановлена загрузка основного сценария.
@@ -2002,7 +2002,7 @@ import { init as initPassport } from '././modules/passport.js';
 import { supabase } from '././core/supabase-init.js';
 import { playEffect } from '././modules/soundscape.js';
 import { initCreationActions } from './modules/creation-actions.js?v=1.1.0';
-import { initDestressPersonalSpace } from './modules/destress-personal-space.js?v=1.3.0';
+import { initDestressPersonalSpace } from './modules/destress-personal-space.js?v=1.4.0';
 
 // De-Stress Studio использует клиентский язык клуба (langCode).
 // Служебный язык OFFICE (adminLang) здесь не применяется.
@@ -2597,6 +2597,26 @@ function atelierLink(ai) {
 const personalSpace = initDestressPersonalSpace({
     root: document.body,
     getWork: () => ({ situation: currentSituationText().trim(), phrase: currentPhraseText().trim() }),
+    onRevision: work => {
+        showStudioRoute('heavy');
+        $('customSituationForm').hidden = false;
+        $('caseEntry').hidden = false;
+        $('phraseEntry').hidden = false;
+        $('customSituationInput').value = work.situation || '';
+        $('customRecipeInput').value = work.phrase || '';
+        state.customSituation = work.situation || '';
+        state.customRecipe = work.phrase || '';
+        state.situationIndex = null;
+        state.situationConfirmed = !!work.situation;
+        state.mode = work.phrase ? 'my' : 'random';
+        state.phrase = work.phrase ? { id: null, text: work.phrase, translations: {}, source: 'session' } : null;
+        state.phraseConfirmed = !!work.phrase;
+        $('work-actions-screen').hidden = true;
+        showPhraseLayer(false);
+        updateSubmitVisibility();
+        $('customSituationInput').focus({ preventScroll: true });
+        $('customSituationForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    },
     onStatus: say
 });
 window.addEventListener('pagehide', () => personalSpace.destroy(), { once: true });
