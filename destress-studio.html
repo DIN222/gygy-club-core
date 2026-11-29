@@ -1,8 +1,8 @@
 
 <!DOCTYPE html>
 <!--
-  destress-studio.html — De-Stress Studio — v5.8.8
-  v5.8.8: вертикальные промежутки между рядами четырёх карточек и перед рамкой личного пространства увеличены на 5 мм; горизонтальный промежуток и размеры рамок сохранены.\n  v5.8.5: аватар Чарли возле заголовка увеличен на 15%; остальная компоновка и логика сохранены.\n  v5.8.3: ЛАБОРАТОРИЯ АБСУРДА — в каждой ячейке двойной светофор активности (красный/зелёный); единая нижняя кнопка запускает перебор только в активных ячейках. Светофор не запускает перебор.\n  v5.8.2: исправлена синтаксическая ошибка после обработчика копирования комбинации в Лаборатории абсурда; восстановлена загрузка основного сценария.
+  destress-studio.html — De-Stress Studio — v5.8.9
+  v5.8.9: вертикальные промежутки между рядами четырёх карточек и перед рамкой личного пространства увеличены на 5 мм; горизонтальный промежуток и размеры рамок сохранены.\n  v5.8.5: аватар Чарли возле заголовка увеличен на 15%; остальная компоновка и логика сохранены.\n  v5.8.3: ЛАБОРАТОРИЯ АБСУРДА — в каждой ячейке двойной светофор активности (красный/зелёный); единая нижняя кнопка запускает перебор только в активных ячейках. Светофор не запускает перебор.\n  v5.8.2: исправлена синтаксическая ошибка после обработчика копирования комбинации в Лаборатории абсурда; восстановлена загрузка основного сценария.
   v5.8.1: ЛАБОРАТОРИЯ АБСУРДА — одна переключаемая общая кнопка СТАРТ/СТОП; индивидуальные кнопки СТАРТ/СТОП у каждой ячейки; перетаскивание слов непосредственно через ячейки без стрелок.\n  v5.7.9: подключён общий GY-GY EDITOR (Fabric.js prototype) вместо прежнего визуального прототипа.
   De-Stress Studio v5.3.16
   Основа: v5.3.3; сохранены существующие функции. Passport отображается компактной кнопкой как в BAR; исправлена ширина панели управления; пять функциональных рамок вписаны в подложку и усилены по контуру; заголовки групп оформлены отдельно.
@@ -1349,6 +1349,28 @@ a:focus-visible {
   box-shadow:0 0 10px rgba(55,210,100,.8),inset 0 1px 3px rgba(0,0,0,.4);
 }
 .absurd-slot.is-dragging { opacity:.58; border-style:dashed; }
+.absurd-word.is-drag-source { opacity:.22; border-style:dashed; }
+.absurd-word::selection,
+.absurd-slots ::selection { color:var(--light); background:rgba(216,179,106,.28); }
+.absurd-drag-ghost {
+  position:fixed;
+  z-index:99999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:66px;
+  padding:8px 14px;
+  border:1px solid rgba(216,179,106,.9);
+  border-radius:7px;
+  color:var(--light);
+  background:rgba(8,7,5,.96);
+  box-shadow:0 10px 28px rgba(0,0,0,.62),0 0 16px rgba(216,179,106,.22);
+  font:700 22px/1.2 'Playfair Display',Georgia,serif;
+  white-space:nowrap;
+  pointer-events:none;
+  transform:translate(-50%,-50%) scale(1.035);
+  opacity:.98;
+}
 .absurd-slot.is-drop-target { border-color:var(--light); background:rgba(216,179,106,.16); transform:translateY(-2px); }
 .absurd-slot.is-spinning { border-color:var(--light); box-shadow:0 0 0 1px rgba(216,179,106,.12),0 0 18px rgba(216,179,106,.12); }
 .absurd-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:16px auto 8px; }
@@ -2826,16 +2848,41 @@ absurdSlots.forEach(slot=>{
         absurdPointerDrag={source:slot,id:event.pointerId,x:event.clientX,y:event.clientY,active:false};
     });
 });
+function clearAbsurdDragVisuals() {
+    document.querySelector('.absurd-drag-ghost')?.remove();
+    document.querySelectorAll('.absurd-word.is-drag-source').forEach(node=>node.classList.remove('is-drag-source'));
+    document.querySelectorAll('.absurd-slot.is-dragging,.absurd-slot.is-drop-target').forEach(node=>{
+        node.classList.remove('is-dragging','is-drop-target');
+    });
+}
+function moveAbsurdDragGhost(x,y) {
+    const ghost=document.querySelector('.absurd-drag-ghost');
+    if (ghost) {
+        ghost.style.left=x+'px';
+        ghost.style.top=y+'px';
+    }
+}
 document.addEventListener('pointermove',event=>{
     if (!absurdPointerDrag || event.pointerId!==absurdPointerDrag.id) return;
-    const dx=event.clientX-absurdPointerDrag.x, dy=event.clientY-absurdPointerDrag.y;
-    if (!absurdPointerDrag.active && Math.hypot(dx,dy)<8) return;
-    if (!absurdPointerDrag.active) {
-        absurdPointerDrag.active=true;
-        absurdDragSource=absurdPointerDrag.source;
+    const drag=absurdPointerDrag;
+    const dx=event.clientX-drag.x, dy=event.clientY-drag.y;
+    if (!drag.active && Math.hypot(dx,dy)<8) return;
+    if (!drag.active) {
+        drag.active=true;
+        absurdDragSource=drag.source;
         absurdDragSource.classList.add('is-dragging');
+        const word=absurdWord(drag.source);
+        word.classList.add('is-drag-source');
+        const rect=word.getBoundingClientRect();
+        const ghost=document.createElement('div');
+        ghost.className='absurd-drag-ghost';
+        ghost.textContent=word.value;
+        ghost.style.width=Math.max(110,rect.width)+'px';
+        ghost.style.minHeight=rect.height+'px';
+        document.body.appendChild(ghost);
     }
     event.preventDefault();
+    moveAbsurdDragGhost(event.clientX,event.clientY);
     const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-absurd-slot]');
     document.querySelectorAll('.absurd-slot.is-drop-target').forEach(node=>node.classList.toggle('is-drop-target',node===target && node!==absurdDragSource && !absurdTimers.has(node)));
 },{passive:false});
@@ -2845,16 +2892,14 @@ document.addEventListener('pointerup',event=>{
     absurdPointerDrag=null;
     if (!drag.active) return;
     const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-absurd-slot]');
-    drag.source.classList.remove('is-dragging');
-    document.querySelectorAll('.absurd-slot.is-drop-target').forEach(node=>node.classList.remove('is-drop-target'));
+    clearAbsurdDragVisuals();
     if (target && target!==drag.source) swapAbsurdWords(drag.source,target);
     absurdDragSource=null;
 });
 document.addEventListener('pointercancel',()=>{
-    if (absurdPointerDrag?.active) absurdPointerDrag.source.classList.remove('is-dragging');
+    clearAbsurdDragVisuals();
     absurdPointerDrag=null;
     absurdDragSource=null;
-    document.querySelectorAll('.absurd-slot.is-drop-target').forEach(node=>node.classList.remove('is-drop-target'));
 });
 updateAbsurdControls();
 
