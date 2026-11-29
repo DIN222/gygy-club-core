@@ -158,7 +158,7 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onSta
     }
     publishingId = null;
     render();
-    showStatus('Настройки публикации сохранены. Работа ещё не отправлена в чат.');
+    showStatus(destination === 'revision' ? 'Запрос возврата на доработку сохранён локально. Автору пока не отправлен.' : 'Настройки публикации сохранены. Работа ещё не отправлена в чат.');
   }
 
   const onClick = event => {
