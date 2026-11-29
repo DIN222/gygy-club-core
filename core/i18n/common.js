@@ -7,6 +7,7 @@
 export const COMMON_DICT = {
     en: {
         btn_who_are_you: 'WHO ARE YOU?',
+        btn_enter_club: 'ENTER CLUB',
         welcome_charlie: "I'M CHARLIE",
         welcome_quote: 'In every joke there is a share of whisky',
         welcome_title: 'WELCOME',
@@ -79,6 +80,7 @@ export const COMMON_DICT = {
 
     fr: {
         btn_who_are_you: 'QUI ÊTES-VOUS ?',
+        btn_enter_club: 'ENTRER AU CLUB',
         welcome_charlie: 'JE SUIS CHARLIE',
         welcome_quote: 'Dans chaque blague, il y a une part de whisky',
         welcome_title: 'BIENVENUE',
@@ -151,6 +153,7 @@ export const COMMON_DICT = {
 
     ru: {
         btn_who_are_you: 'А ВЫ КТО?',
+        btn_enter_club: 'ВОЙТИ В КЛУБ',
         btn_save_passport: 'СОХРАНИТЬ',
         btn_go_hall: 'ПЕРЕЙТИ В ХОЛЛ',
         passport_save_failed: 'Не удалось сохранить паспорт. Попробуйте ещё раз.'
