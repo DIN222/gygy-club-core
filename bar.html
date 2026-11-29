@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  bar.html — GY-GY Club BAR — v1.81
+  bar.html — GY-GY Club BAR — v1.82
   Изменения относительно v1.71:
   1. Компьютерный Конь уменьшен на 3% относительно v1.72 (113.344 → 109.944vw/vh).
   2. Мобильный bar_horse.jpg сохранён в прежнем масштабе 94vw/78vh.
@@ -16,7 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="stylesheet" href="core/ui-scale.css">
     <meta name="google" content="notranslate">
-    <title>GY-GY Club - BAR (v1.81)</title>
+    <title>GY-GY Club - BAR (v1.82)</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -184,7 +184,7 @@
             max-width: 34vw !important;
             box-sizing: border-box !important;
             padding: 0 !important; margin: 0 !important;
-            transform: translate(8cm, -50%) !important;
+            transform: translate(8cm, calc(-50% + 1cm)) !important;
             display: flex !important; flex-direction: column !important;
             align-items: center !important; justify-content: center !important;
             gap: 0 !important;
@@ -257,7 +257,7 @@
                 left: calc(50vw + min(24.44vw, 20.28vh) + 2cm) !important;
                 width: max-content !important;
                 max-width: 42vw !important;
-                transform: translateY(-50%) !important;
+                transform: translateY(calc(-50% + 1cm)) !important;
                 gap: 0 !important;
             }
             #block-bar > .bar-top-content {
