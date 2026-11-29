@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  bar.html — GY-GY Club BAR — v1.79
+  bar.html — GY-GY Club BAR — v1.80
   Изменения относительно v1.71:
   1. Компьютерный Конь уменьшен на 3% относительно v1.72 (113.344 → 109.944vw/vh).
   2. Мобильный bar_horse.jpg сохранён в прежнем масштабе 94vw/78vh.
@@ -16,7 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="stylesheet" href="core/ui-scale.css">
     <meta name="google" content="notranslate">
-    <title>GY-GY Club - BAR (v1.79)</title>
+    <title>GY-GY Club - BAR (v1.80)</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -174,17 +174,17 @@
             z-index: 1 !important;
         }
 
-        /* Единая композиция бара: слоган и кнопки центрируются вместе. */
-        /* Кнопка привязана к кончику указательного пальца Чарли, а не к центру экрана. */
+        /* Кнопки привязаны к кончику указательного пальца на изображении:
+           край кнопки начинается на 2 см правее пальца. */
         #block-bar .bar-content-stack {
             position: absolute !important;
-            top: 53% !important;
-            left: 64% !important;
+            top: 46.7vh !important;
+            left: calc(50vw + 26vh + 2cm) !important;
             width: max-content !important;
             max-width: 34vw !important;
             box-sizing: border-box !important;
             padding: 0 !important; margin: 0 !important;
-            transform: translate(-50%, -50%) !important;
+            transform: translateY(-50%) !important;
             display: flex !important; flex-direction: column !important;
             align-items: center !important; justify-content: center !important;
             gap: 0 !important;
@@ -252,10 +252,11 @@
             }
 
             #block-bar .bar-content-stack {
-                top: 53% !important;
-                left: 64% !important;
+                top: calc(50vh - min(3.1vw, 2.57vh)) !important;
+                left: calc(50vw + min(24.44vw, 20.28vh) + 2cm) !important;
                 width: max-content !important;
                 max-width: 42vw !important;
+                transform: translateY(-50%) !important;
                 gap: 0 !important;
             }
             #block-bar > .bar-top-content {
