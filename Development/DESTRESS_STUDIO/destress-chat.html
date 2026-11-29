@@ -134,7 +134,7 @@ window.addEventListener('message',event=>{
  if(event.origin!==location.origin||event.source!==window.parent||event.data?.type!=='GYGY_CHAT_PREFILL')return;
  const text=String(event.data.text||'').trim();if(!text)return;
  pendingArchiveDraft=text;
- if(activeId!==null){$('messageInput').value=text;pendingArchiveDraft='';$('composerTitle').textContent='Ваше сообщение из архива';$('composerHint').textContent='Черновик из архива · проверь текст и нажми «Опубликовать»';}
+ if(activeId!==null){$('messageInput').value=text;pendingArchiveDraft='';$('composerTitle').textContent='Ваше сообщение из архива';$('composerHint').textContent='Черновик из архива · проверь текст и нажми «Опубликовать»';$('archiveDraftNotice').hidden=true;}
  else $('archiveDraftNotice').hidden=false;
 });
 fillEmojiPickers();
