@@ -80,16 +80,19 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onSta
       const date = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : '';
       const publication = item.publication;
       const publicationLabel = publication
-        ? 'Подготовлено локально · не отправлено · ' + (publication.destination === 'club_chat' ? 'Чат клуба' : 'Чат страницы') + ' · ' +
-          ({view_only:'Только просмотр',production:'Разрешено производство',club_collection:'Передача в коллекцию клуба'}[publication.rights] || 'Права не указаны')
+        ? 'Подготовлено локально · не отправлено · ' + ({page_chat:'Чат страницы',club_chat:'Чат клуба',revision:'Возврат на доработку'}[publication.destination] || 'Действие не выбрано') + (publication.destination === 'revision' ? '' : ' · ') +
+          (publication.destination === 'revision' ? '' : ({view_only:'Только просмотр',production:'Разрешено производство',club_collection:'Передача в коллекцию клуба'}[publication.rights] || 'Права не указаны'))
         : '';
       const publishForm = isArchive && publishingId === item.id
         ? '<div class="personal-space-publish-form" data-publish-form="' + escapeHtml(item.id) + '">' +
-          '<label>Куда разместить работу<select data-publish-destination="' + escapeHtml(item.id) + '">' +
-          '<option value="page_chat"' + (!publication || publication.destination === 'page_chat' ? ' selected' : '') + '>В чате этой страницы</option>' +
-          '<option value="club_chat"' + (publication?.destination === 'club_chat' ? ' selected' : '') + '>В чате клуба</option>' +
-          '</select></label>' +
-          '<label>Права и разрешения автора<select data-publish-rights="' + escapeHtml(item.id) + '">' +
+          '<div class="personal-space-publish-destinations">' +
+          '<span class="personal-space-publish-label">МЕСТО / ДЕЙСТВИЕ</span>' +
+          '<div class="personal-space-publish-choices">' +
+          '<button type="button" class="outline-button personal-space-destination' + (!publication || publication.destination === 'page_chat' ? ' is-selected' : '') + '" data-publish-destination-choice="page_chat" aria-pressed="' + (!publication || publication.destination === 'page_chat') + '">Опубликовать в чате страницы</button>' +
+          '<button type="button" class="outline-button personal-space-destination' + (publication?.destination === 'club_chat' ? ' is-selected' : '') + '" data-publish-destination-choice="club_chat" aria-pressed="' + (publication?.destination === 'club_chat') + '">Опубликовать в чате клуба</button>' +
+          '<button type="button" class="outline-button personal-space-destination' + (publication?.destination === 'revision' ? ' is-selected' : '') + '" data-publish-destination-choice="revision" aria-pressed="' + (publication?.destination === 'revision') + '">Вернуть на доработку</button>' +
+          '</div></div>' +
+          '<label data-publish-rights-wrap="' + escapeHtml(item.id) + '">Права и разрешения автора<select data-publish-rights="' + escapeHtml(item.id) + '">' +
           '<option value="view_only"' + (!publication || publication.rights === 'view_only' ? ' selected' : '') + '>Только просмотр</option>' +
           '<option value="production"' + (publication?.rights === 'production' ? ' selected' : '') + '>Разрешить использование в производстве</option>' +
           '<option value="club_collection"' + (publication?.rights === 'club_collection' ? ' selected' : '') + '>Передать работу в коллекцию клуба</option>' +
@@ -98,7 +101,7 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onSta
           '<button type="button" class="outline-button" data-personal-publish-save="' + escapeHtml(item.id) + '">Сохранить настройки</button>' +
           '<button type="button" class="personal-space-remove" data-personal-publish-cancel>Отмена</button>' +
           '</div>' +
-          '<p class="personal-space-publish-note">Пока сохраняется только решение автора на этом устройстве. Отправка в чат и публикация в клубе будут подключены через общий CHAT CORE.</p>' +
+          '<p class="personal-space-publish-note">Кнопки пока являются заглушками общего процесса. Выбор сохраняется на этом устройстве; отправка в чаты и возврат на доработку будут подключены через CHAT CORE и общий механизм работ.</p>' +
           '</div>'
         : '';
       return '<article class="personal-space-item">' +
@@ -131,17 +134,21 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onSta
     const items = readItems(KEYS.archive);
     const item = items.find(entry => entry.id === id);
     if (!item) return;
-    const destinationControl = list.querySelector('[data-publish-destination="' + CSS.escape(id) + '"]');
+    const selectedDestination = list.querySelector('[data-publish-destination-choice].is-selected');
+    const destination = selectedDestination?.dataset.publishDestinationChoice;
     const rightsControl = list.querySelector('[data-publish-rights="' + CSS.escape(id) + '"]');
-    const destination = destinationControl?.value;
-    const rights = rightsControl?.value;
-    if (!['page_chat','club_chat'].includes(destination) || !['view_only','production','club_collection'].includes(rights)) {
-      showStatus('Выбери место публикации и разрешения автора.');
+    const rights = rightsControl?.value || null;
+    if (!['page_chat','club_chat','revision'].includes(destination)) {
+      showStatus('Выбери действие с работой.');
+      return;
+    }
+    if (destination !== 'revision' && !['view_only','production','club_collection'].includes(rights)) {
+      showStatus('Выбери разрешения автора.');
       return;
     }
     item.publication = {
       destination,
-      rights,
+      rights: destination === 'revision' ? null : rights,
       requestedAt: new Date().toISOString(),
       status: 'prepared_local'
     };
@@ -168,6 +175,18 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onSta
     if (publishStart) {
       publishingId = publishStart.dataset.personalPublishStart;
       render();
+      return;
+    }
+    const destinationChoice = event.target.closest('[data-publish-destination-choice]');
+    if (destinationChoice) {
+      const form = destinationChoice.closest('.personal-space-publish-form');
+      form?.querySelectorAll('[data-publish-destination-choice]').forEach(button => {
+        const selected = button === destinationChoice;
+        button.classList.toggle('is-selected', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+      const rightsWrap = form?.querySelector('[data-publish-rights-wrap]');
+      if (rightsWrap) rightsWrap.hidden = destinationChoice.dataset.publishDestinationChoice === 'revision';
       return;
     }
     const publishSave = event.target.closest('[data-personal-publish-save]');
