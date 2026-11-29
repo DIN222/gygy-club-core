@@ -68,7 +68,26 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
 
   const panel = root.querySelector('#personalSpacePanel');
   const list = root.querySelector('#personalSpaceList');
+  const actions = root.querySelector('#personalSpaceActions');
   const title = root.querySelector('#personalSpacePanelTitle');
+  let activeItemId = null;
+
+  function updateActiveActions() {
+    if (!actions) return;
+    const cards = [...(list?.querySelectorAll('[data-personal-item]') || [])];
+    if (!cards.length || activeCollection !== 'archive') { actions.innerHTML = ''; return; }
+    const top = list.getBoundingClientRect().top;
+    const current = cards.reduce((best, card) => {
+      const distance = Math.abs(card.getBoundingClientRect().top - top);
+      return !best || distance < best.distance ? { card, distance } : best;
+    }, null)?.card;
+    activeItemId = current?.dataset.personalItem || cards[0].dataset.personalItem;
+    actions.innerHTML = '<button type="button" class="outline-button" data-personal-publish-chat="' + escapeHtml(activeItemId) + '">Опубликовать в чате</button>' +
+      '<button type="button" class="outline-button" data-personal-publish-club="' + escapeHtml(activeItemId) + '">Опубликовать в Клубе</button>' +
+      '<button type="button" class="outline-button" data-personal-revision="' + escapeHtml(activeItemId) + '">Вернуть в работу</button>' +
+      '<button type="button" class="personal-space-remove" data-personal-remove="' + escapeHtml(activeItemId) + '" data-personal-collection="archive">Удалить</button>';
+  }
+  list?.addEventListener('scroll', updateActiveActions, { passive: true });
 
   function render() {
     if (!panel || !list || !title) return;
@@ -77,6 +96,8 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
     title.textContent = isArchive ? 'МОЙ АРХИВ' : 'ЗАКЛАДКИ';
     if (!items.length) {
       list.innerHTML = '<p class="personal-space-empty">Пока здесь ничего нет.</p>';
+      if (actions) actions.innerHTML = '';
+      activeItemId = null;
       return;
     }
     list.innerHTML = items.map(item => {
@@ -86,27 +107,18 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
         : item.publication?.status === 'prepared_local'
           ? 'Ранее сохранён выбор публикации · фактическая отправка не подтверждена'
           : '';
-      const archiveActions = isArchive
-        ? '<div class="personal-space-item-actions">' +
-          '<button type="button" class="outline-button" data-personal-publish-chat="' + escapeHtml(item.id) + '">Опубликовать в чате</button>' +
-          '<button type="button" class="outline-button" data-personal-publish-club="' + escapeHtml(item.id) + '">Опубликовать в Клубе</button>' +
-          '<button type="button" class="outline-button" data-personal-revision="' + escapeHtml(item.id) + '">Вернуть в работу</button>' +
-          '<button type="button" class="personal-space-remove" data-personal-remove="' + escapeHtml(item.id) + '" data-personal-collection="' + activeCollection + '">Удалить</button>' +
-          '</div>'
-        : '';
       const workBody = item.type === 'text'
         ? '<p class="personal-space-work-content">' + escapeHtml(item.content) + '</p>'
         : (item.phrase ? '<p>' + escapeHtml(item.phrase) + '</p>' : '');
-      return '<article class="personal-space-item">' +
-        '<div class="personal-space-item-main">' +
-          '<div class="personal-space-item-date">' + escapeHtml(date) + '</div>' +
-          '<h3>' + escapeHtml(item.title || item.situation || 'Сохранённая работа') + '</h3>' +
-          workBody +
-          (publicationLabel ? '<p class="personal-space-publication-state">' + escapeHtml(publicationLabel) + '</p>' : '') +
-        '</div>' +
-        (isArchive ? '<aside class="personal-space-item-side">' + archiveActions + '</aside>' : '') +
+      return '<article class="personal-space-item" data-personal-item="' + escapeHtml(item.id) + '">' +
+        '<div class="personal-space-item-date">' + escapeHtml(date) + '</div>' +
+        '<h3>' + escapeHtml(item.title || item.situation || 'Сохранённая работа') + '</h3>' +
+        workBody +
+        (publicationLabel ? '<p class="personal-space-publication-state">' + escapeHtml(publicationLabel) + '</p>' : '') +
         '</article>';
     }).join('');
+    if (list) list.scrollTop = 0;
+    updateActiveActions();
   }
   function open(collection) {
     if (!KEYS[collection]) return;
@@ -193,6 +205,8 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
     saveTextArchive: content => {
       const text = String(content || '').trim();
       if (!text) { showStatus('Сначала напиши текст в рабочем поле Генератора.'); return false; }
+      const existing = readItems(KEYS.archive).some(item => item.type === 'text' && item.content === text);
+      if (existing) { showStatus('Эта работа уже есть в «Моём архиве». Рабочее поле можно очистить.'); return true; }
       return save('archive', { type: 'text', title: 'Работа из Генератора', content: text });
     },
     close,
