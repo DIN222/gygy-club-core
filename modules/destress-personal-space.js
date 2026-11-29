@@ -1,6 +1,6 @@
 /**
  * GY-GY Club — Personal Space local adapter
- * v1.6.1 — archive cards use a two-column layout; deletion requires confirmation. Archive actions: prepare a draft in the page chat, keep Club publication as a placeholder, or return work to its source.
+ * v1.6.2 — archive actions stay in a fixed side panel while messages scroll; duplicate text saves complete the move from the Generator.
  * Chat delivery is not server-confirmed; archive remains local to this browser.
  */
 const KEYS = {
