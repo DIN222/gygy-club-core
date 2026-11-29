@@ -31,10 +31,16 @@
     }
 
     #identity-bg {
-        position: fixed; inset: 0; z-index: -1; pointer-events: none;
+        position: fixed; inset: 0; z-index: 0; pointer-events: none;
         background:
             linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
             url('registration-bg.jpg') center/cover no-repeat;
+    }
+
+    /* Фон находится на отдельном слое; содержимое регистрации — над ним. */
+    .quote-text, .identity-grid {
+        position: relative;
+        z-index: 1;
     }
 
     body {
