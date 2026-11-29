@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   index.html
-  v1.4.1 — 2026-11-29
-  Изменения: фото Чарли увеличено ещё на 15% (совокупно ~44% от исходного 22vh);
-  добавлен стиль кнопки EDIT в модалке паспорта.
+  v1.4.2 — 2026-11-29
+  Изменения: зона приветствия увеличена пропорционально viewport; композиция остаётся ограниченной по высоте;
+  верхняя панель и логика перехода не изменены.
 
   Предыдущие изменения (v1.4.0): языковая панель сворачивается в иконку-флаг
   для резидентов с паспортом. (v1.3.0): стрелки на block-welcome, одна кнопка.
@@ -169,31 +169,31 @@
 
     .quote-text {
         font-family: 'Cormorant Garamond', serif; font-style: italic;
-        font-size: clamp(21px, 2.1vw, 30px);
+        font-size: clamp(23px, 2.4vw, 34px);
         line-height: 1.15;
         text-align: center; max-width: min(90%, 1100px); margin-bottom: clamp(6px, 0.8vh, 12px);
     }
     #block-welcome img {
-        height: clamp(260px, 40vh, 460px);
-        max-height: 42vh;
-        max-width: min(82vw, 620px);
+        height: clamp(300px, 52vh, 560px);
+        max-height: 54vh;
+        max-width: min(86vw, 720px);
         width: auto; object-fit: contain;
-        margin: clamp(4px, 0.7vh, 10px) 0;
+        margin: clamp(5px, 0.8vh, 12px) 0;
         filter: drop-shadow(0 0 15px rgba(255,215,0,0.6));
     }
     .welcome-title {
-        font-size: clamp(26px, 2.8vw, 38px); font-weight: 700;
-        letter-spacing: clamp(5px, 0.65vw, 10px); font-style: italic;
+        font-size: clamp(30px, 3.2vw, 44px); font-weight: 700;
+        letter-spacing: clamp(5px, 0.7vw, 11px); font-style: italic;
         line-height: 1.1; margin-bottom: 8px; font-family: 'Cinzel', serif;
     }
 
     .btn-gy {
-        min-width: clamp(240px, 22vw, 320px);
-        min-height: clamp(48px, 6vh, 62px);
+        min-width: clamp(260px, 24vw, 360px);
+        min-height: clamp(54px, 6.5vh, 68px);
         padding: 12px 22px; background: #000; border: 2px solid var(--gold);
         color: var(--gold); cursor: pointer; text-transform: uppercase; font-weight: 700;
         margin: 5px 0; font-family: 'Montserrat', 'Cinzel', sans-serif;
-        font-size: clamp(14px, 1.15vw, 18px);
+        font-size: clamp(15px, 1.3vw, 20px);
         transition: filter 0.3s ease;
     }
     .btn-gy:hover:not(.btn-sleep) { filter: brightness(1.1); }
@@ -201,10 +201,10 @@
 
     /* Keep the welcome composition readable in short and narrow viewports. */
     @media (max-height: 700px) {
-        #block-welcome img { height: min(34vh, 300px); max-height: 34vh; }
-        .quote-text { font-size: clamp(18px, 2vw, 24px); margin-bottom: 4px; }
-        .welcome-title { font-size: clamp(23px, 2.5vw, 30px); margin-bottom: 4px; }
-        .btn-gy { min-height: 44px; padding: 9px 18px; }
+        #block-welcome img { height: min(44vh, 300px); max-height: 44vh; }
+        .quote-text { font-size: clamp(20px, 2.2vw, 28px); margin-bottom: 4px; }
+        .welcome-title { font-size: clamp(26px, 2.8vw, 34px); margin-bottom: 4px; }
+        .btn-gy { min-height: 48px; padding: 10px 20px; }
         #main-door { height: 56vh; max-height: 56vh; }
     }
     @media (max-width: 600px) {
