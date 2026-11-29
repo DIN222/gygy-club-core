@@ -1,8 +1,8 @@
 
 <!DOCTYPE html>
 <!--
-  destress-studio.html — De-Stress Studio — v5.10.1
-  v5.10.1: архив показывает одну работу за раз; прокрутка переключает карточки по одной, текст прокручивается внутри карточки отдельно от закреплённых действий.\n  v5.10.0: архивные записи перестроены в две колонки — текст слева, четыре действия справа; удаление требует подтверждения.\n  v5.9.9: архив получил три прямых действия; «Опубликовать в чате» передаёт текст в композер THE CHAT ROOM, «Опубликовать в Клубе» остаётся честной заглушкой, «Вернуть в работу» восстанавливает текст; после успешного сохранения поле Генератора очищается.
+  destress-studio.html — De-Stress Studio — v5.10.2
+  v5.10.2: четыре действия архива вынесены из прокручиваемых сообщений в постоянную боковую панель; сообщения прокручиваются отдельно. Повторное сохранение уже архивированного текста также очищает рабочее поле.\n  v5.10.0: архивные записи перестроены в две колонки — текст слева, четыре действия справа; удаление требует подтверждения.\n  v5.9.9: архив получил три прямых действия; «Опубликовать в чате» передаёт текст в композер THE CHAT ROOM, «Опубликовать в Клубе» остаётся честной заглушкой, «Вернуть в работу» восстанавливает текст; после успешного сохранения поле Генератора очищается.
   v5.9.7: действие «Вернуть на доработку» открывает сохранённую работу из архива в рабочем квадрате; архивный оригинал остаётся нетронутым.
   v5.9.6: в MON ESPACE добавлены три кнопки-заглушки: публикация в чате страницы, публикация в чате клуба и возврат на доработку; выбор сохраняется локально. Права автора остаются отдельной настройкой для двух режимов публикации.
   v5.9.5: MON ESPACE перенесён с входной страницы в рабочие разделы; архив получил настройки публикации в чат страницы или чат клуба с отдельным выбором прав автора. Пока сохраняется локальная подготовка, без серверной отправки.
@@ -1107,20 +1107,20 @@ a:focus-visible {
 .personal-space-close { border:0; color:var(--light); background:transparent; font-size:25px; cursor:pointer; }
 .personal-space-empty { margin:8px 0; color:var(--muted); text-align:center; }
 .personal-space-panel { overflow:hidden; }
+.personal-space-panel-body { display:grid; grid-template-columns:minmax(0,1fr) minmax(190px,240px); gap:16px; align-items:stretch; }
 #personalSpaceList { display:flex; flex-direction:column; height:min(62vh,600px); min-height:320px; overflow-y:auto; overscroll-behavior:contain; scroll-snap-type:y mandatory; scroll-behavior:smooth; scrollbar-width:thin; scrollbar-color:var(--dark) transparent; }
 #personalSpaceList::-webkit-scrollbar { width:6px; }
 #personalSpaceList::-webkit-scrollbar-thumb { background:var(--dark); border-radius:6px; }
-.personal-space-item { display:grid; flex:0 0 100%; grid-template-columns:minmax(0,1fr) minmax(190px,240px); gap:16px; align-items:stretch; width:100%; height:100%; min-height:100%; margin:0; padding:12px; border:1px solid rgba(216,179,106,.20); border-radius:7px; background:rgba(12,10,8,.52); text-align:left; overflow:hidden; scroll-snap-align:start; scroll-snap-stop:always; box-sizing:border-box; }
-.personal-space-item-main { min-width:0; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--dark) transparent; }
+.personal-space-item { display:block; flex:0 0 100%; width:100%; height:100%; min-height:100%; margin:0; padding:12px; border:1px solid rgba(216,179,106,.20); border-radius:7px; background:rgba(12,10,8,.52); text-align:left; overflow-y:auto; overflow-wrap:anywhere; scroll-snap-align:start; scroll-snap-stop:always; box-sizing:border-box; }
 .personal-space-item-date { color:var(--muted); font-size:11px; }
-.personal-space-item-side { min-width:0; align-self:start; position:sticky; top:0; }
-.personal-space-item-actions button { width:100%; min-height:40px; padding:8px 10px; white-space:normal; line-height:1.3; }
+#personalSpaceActions { display:flex; flex-direction:column; align-items:stretch; gap:10px; align-self:start; position:sticky; top:0; }
+#personalSpaceActions button { width:100%; min-height:42px; padding:8px 10px; white-space:normal; line-height:1.3; }
 .personal-space-item h3 { margin:5px 0; color:var(--light); font:600 16px/1.35 Georgia,serif; }
 .personal-space-item p { margin:0 0 8px; color:var(--text); overflow-wrap:anywhere; }
 .personal-space-work-content { white-space:pre-wrap; overflow-wrap:anywhere; }
 .personal-space-remove { border:1px solid rgba(216,179,106,.35); color:var(--muted); background:transparent; font-size:12px; cursor:pointer; }
 .personal-space-remove:hover { color:var(--light); border-color:var(--gold); }
-@media (max-width:680px) { .personal-space-item { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; } .personal-space-item-side { position:static; } .personal-space-item-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:680px) { .personal-space-panel-body { grid-template-columns:minmax(0,1fr); } #personalSpaceList { height:min(48vh,420px); min-height:240px; } #personalSpaceActions { position:static; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .personal-space-publish-trigger { margin:8px 10px 6px 0; }
 .personal-space-publish-destinations { grid-column:1/-1; display:grid; gap:8px; }
 .personal-space-publish-label { color:var(--gold); font:600 11px/1.3 'Share Tech Mono',monospace; letter-spacing:.12em; }
@@ -1656,7 +1656,7 @@ a:focus-visible {
           <h3 id="personalSpacePanelTitle">МОЙ АРХИВ</h3>
           <button class="personal-space-close" type="button" data-personal-close aria-label="Закрыть">×</button>
         </div>
-        <div id="personalSpaceList"></div>
+        <div class="personal-space-panel-body"><div id="personalSpaceList"></div><aside id="personalSpaceActions" aria-label="Действия с выбранной работой"></aside></div>
       </section>
     </section>
     </section>
