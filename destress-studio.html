@@ -1,7 +1,8 @@
 
 <!DOCTYPE html>
 <!--
-  destress-studio.html — De-Stress Studio — v5.9.5
+  destress-studio.html — De-Stress Studio — v5.9.6
+  v5.9.6: в MON ESPACE добавлены три кнопки-заглушки: публикация в чате страницы, публикация в чате клуба и возврат на доработку; выбор сохраняется локально. Права автора остаются отдельной настройкой для двух режимов публикации.
   v5.9.5: MON ESPACE перенесён с входной страницы в рабочие разделы; архив получил настройки публикации в чат страницы или чат клуба с отдельным выбором прав автора. Пока сохраняется локальная подготовка, без серверной отправки.
   v5.9.4: поле собранного выражения сохраняет четыре видимые строки, прокручивается при дальнейшем вводе; снят лимит в четыре вставки, чтобы можно было писать длинные тексты.\n  v5.8.9: вертикальные промежутки между рядами четырёх карточек и перед рамкой личного пространства увеличены на 5 мм; горизонтальный промежуток и размеры рамок сохранены.\n  v5.8.5: аватар Чарли возле заголовка увеличен на 15%; остальная компоновка и логика сохранены.\n  v5.8.3: ЛАБОРАТОРИЯ АБСУРДА — в каждой ячейке двойной светофор активности (красный/зелёный); единая нижняя кнопка запускает перебор только в активных ячейках. Светофор не запускает перебор.\n  v5.8.2: исправлена синтаксическая ошибка после обработчика копирования комбинации в Лаборатории абсурда; восстановлена загрузка основного сценария.
   v5.8.1: ЛАБОРАТОРИЯ АБСУРДА — одна переключаемая общая кнопка СТАРТ/СТОП; индивидуальные кнопки СТАРТ/СТОП у каждой ячейки; перетаскивание слов непосредственно через ячейки без стрелок.\n  v5.7.9: подключён общий GY-GY EDITOR (Fabric.js prototype) вместо прежнего визуального прототипа.
@@ -1109,12 +1110,18 @@ a:focus-visible {
 .personal-space-item p { margin:0 0 8px; color:var(--text); overflow-wrap:anywhere; }
 .personal-space-remove { padding:4px 0; border:0; color:var(--muted); background:transparent; font-size:11px; text-decoration:underline; cursor:pointer; }
 .personal-space-publish-trigger { margin:8px 10px 6px 0; }
+.personal-space-publish-destinations { grid-column:1/-1; display:grid; gap:8px; }
+.personal-space-publish-label { color:var(--gold); font:600 11px/1.3 'Share Tech Mono',monospace; letter-spacing:.12em; }
+.personal-space-publish-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.personal-space-destination { min-height:46px; padding:8px 10px; white-space:normal; line-height:1.3; }
+.personal-space-destination.is-selected { border-color:var(--light); color:var(--light); background:rgba(216,179,106,.13); box-shadow:inset 0 0 0 1px rgba(216,179,106,.24); }
+.personal-space-publish-form [hidden] { display:none !important; }
 .personal-space-publish-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0; padding:12px; border:1px solid rgba(216,179,106,.28); border-radius:8px; background:rgba(0,0,0,.28); }
 .personal-space-publish-form label { display:grid; gap:6px; color:var(--light); font-size:12px; }
 .personal-space-publish-form select { width:100%; min-height:40px; padding:7px 9px; color:var(--text); background:#17120c; border:1px solid var(--gold); border-radius:6px; }
 .personal-space-publish-actions { grid-column:1/-1; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
 .personal-space-publish-note, .personal-space-publication-state { grid-column:1/-1; margin:0 !important; color:var(--muted) !important; font-size:11px; line-height:1.45; }
-@media (max-width:560px) { .personal-space-tools { padding:11px; } .personal-space-shortcuts button { flex-basis:100%; } .personal-space-publish-form { grid-template-columns:1fr; } }
+@media (max-width:560px) { .personal-space-tools { padding:11px; } .personal-space-shortcuts button { flex-basis:100%; } .personal-space-publish-form { grid-template-columns:1fr; } .personal-space-publish-choices { grid-template-columns:1fr; } }
 
 
 /* DE-STRESS PRINTS — отдельная тематическая лента клуба */
@@ -1995,7 +2002,7 @@ import { init as initPassport } from '././modules/passport.js';
 import { supabase } from '././core/supabase-init.js';
 import { playEffect } from '././modules/soundscape.js';
 import { initCreationActions } from './modules/creation-actions.js?v=1.1.0';
-import { initDestressPersonalSpace } from './modules/destress-personal-space.js?v=1.2.0';
+import { initDestressPersonalSpace } from './modules/destress-personal-space.js?v=1.3.0';
 
 // De-Stress Studio использует клиентский язык клуба (langCode).
 // Служебный язык OFFICE (adminLang) здесь не применяется.
