@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
 <!--
-  destress-studio.html — De-Stress Studio — v5.9.0
+  destress-studio.html — De-Stress Studio — v5.9.1
   v5.8.9: вертикальные промежутки между рядами четырёх карточек и перед рамкой личного пространства увеличены на 5 мм; горизонтальный промежуток и размеры рамок сохранены.\n  v5.8.5: аватар Чарли возле заголовка увеличен на 15%; остальная компоновка и логика сохранены.\n  v5.8.3: ЛАБОРАТОРИЯ АБСУРДА — в каждой ячейке двойной светофор активности (красный/зелёный); единая нижняя кнопка запускает перебор только в активных ячейках. Светофор не запускает перебор.\n  v5.8.2: исправлена синтаксическая ошибка после обработчика копирования комбинации в Лаборатории абсурда; восстановлена загрузка основного сценария.
   v5.8.1: ЛАБОРАТОРИЯ АБСУРДА — одна переключаемая общая кнопка СТАРТ/СТОП; индивидуальные кнопки СТАРТ/СТОП у каждой ячейки; перетаскивание слов непосредственно через ячейки без стрелок.\n  v5.7.9: подключён общий GY-GY EDITOR (Fabric.js prototype) вместо прежнего визуального прототипа.
   De-Stress Studio v5.3.16
@@ -1401,7 +1401,7 @@ a:focus-visible {
   border-radius:6px;
   color:var(--light);
   background:rgba(8,7,5,.88);
-  font:16px/1.65 'Segoe UI',Arial,sans-serif;
+  font:20px/1.8 'Segoe UI',Arial,sans-serif;
   resize:vertical;
 }
 .absurd-composer textarea::placeholder { color:var(--muted); opacity:.85; }
@@ -2853,6 +2853,21 @@ function swapAbsurdWords(source, target) {
 }
 
 $('absurdToggle')?.addEventListener('click',toggleAbsurdGame);
+const absurdComposition = $('absurdComposition');
+absurdComposition?.addEventListener('paste',event=>{
+    event.preventDefault();
+    const pasted=(event.clipboardData?.getData('text') || '').replace(/[\\r\\n]+/g,' ').trim();
+    if (!pasted) return;
+    const existing=absurdComposition.value.split('\\n').map(line=>line.trim()).filter(Boolean);
+    if (existing.length>=4) {
+        absurdStatus('Все четыре строки уже заполнены.');
+        return;
+    }
+    existing.push(pasted);
+    absurdComposition.value=existing.join('\\n');
+    absurdComposition.setSelectionRange(absurdComposition.value.length,absurdComposition.value.length);
+    absurdStatus('Выражение добавлено в следующую строку.');
+});
 $('absurdCopy')?.addEventListener('click',async()=>{
     const text=absurdSlots.map(absurdWord).map(input=>input.value.trim()).join(' · ');
     try {
