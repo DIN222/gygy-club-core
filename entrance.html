@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   index.html
-  v1.4.0 — 2026-08-26
+  v1.4.1 — 2026-11-29
   Изменения: фото Чарли увеличено ещё на 15% (совокупно ~44% от исходного 22vh);
   добавлен стиль кнопки EDIT в модалке паспорта.
 
@@ -283,7 +283,7 @@
     <div class="quote-text" data-translate="welcome_quote">In every joke there is a share of whisky</div>
     <img src="horse_welcome.png" alt="Charlie">
     <div class="welcome-title" data-translate="welcome_title">WELCOME</div>
-    <button id="btn-go-register" class="btn-gy" data-translate="btn_who_are_you">WHO ARE YOU?</button>
+    <button id="btn-enter-club" class="btn-gy" data-translate="btn_enter_club">ENTER CLUB</button>
 </section>
 
 <audio id="snd-door" src="door_open.mp3" preload="auto"></audio>
@@ -364,8 +364,10 @@
         }, 700);
     });
 
-    document.getElementById('btn-go-register').addEventListener('click', () => {
-        window.location.href = 'identity.html';
+    // Temporary construction mode: allow entry to the Hall without registration.
+    // This transition does not create, replace, or modify a Passport ID.
+    document.getElementById('btn-enter-club').addEventListener('click', () => {
+        window.location.href = 'hall.html';
     });
 
     // Обе стрелки на экране приветствия возвращают к дверям и выключают звук
