@@ -31,7 +31,7 @@ function createNewsChoice(root, onSubmit, onCancel) {
 }
 export function initCreationActions({root,getWork,getAtelierUrl,onStatus=()=>{}}={}) {
   if(!root||typeof getWork!=='function') throw new TypeError('[creation-actions] root and getWork are required.');
-  let destroyed=false,newsPanel=null,chatFrame=null,chatMessageHandler=null;
+  let destroyed=false,newsPanel=null,chatFrame=null,chatMessageHandler=null,chatReady=false,pendingChatDraft='';
   const status=message=>{if(!destroyed)onStatus(message);};
   const getShareableWork=()=>{const work=normalizeWork(getWork());if(!work.situation){status('Сначала расскажи, что произошло.');return null;}return work;};
   // Hide the chat on return to Studio, but keep its live document mounted.
@@ -47,19 +47,33 @@ export function initCreationActions({root,getWork,getAtelierUrl,onStatus=()=>{}}
     chatMessageHandler=null;
     chatFrame.remove();
     chatFrame=null;
+    chatReady=false;
+    pendingChatDraft='';
     document.documentElement.style.overflow='';
   };
-  const openChat=()=>{
+  const openChat=(draft='')=>{
+    if(draft) pendingChatDraft=String(draft).trim();
     if(chatFrame){
       chatFrame.style.display='block';
       document.documentElement.style.overflow='hidden';
-      return;
+      if(chatReady && pendingChatDraft){
+        chatFrame.contentWindow.postMessage({type:'GYGY_CHAT_PREFILL',text:pendingChatDraft},location.origin);
+        pendingChatDraft='';
+      }
+      return true;
     }
     chatFrame=document.createElement('iframe');
     chatFrame.title='GY-GY Club — THE CHAT ROOM';
-    chatFrame.src=new URL('./Development/DESTRESS_STUDIO/destress-chat.html',document.baseURI).href;
+    chatFrame.src=new URL('./Development/DESTRESS_STUDIO/destress-chat.html?v=1.1.0',document.baseURI).href;
     chatFrame.setAttribute('allow','clipboard-read; clipboard-write');
     chatFrame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;background:#100e0b;';
+    chatFrame.addEventListener('load',()=>{
+      chatReady=true;
+      if(pendingChatDraft){
+        chatFrame.contentWindow.postMessage({type:'GYGY_CHAT_PREFILL',text:pendingChatDraft},location.origin);
+        pendingChatDraft='';
+      }
+    },{once:true});
     chatMessageHandler=event=>{
       if(event.source!==chatFrame?.contentWindow||event.origin!==location.origin)return;
       if(event.data?.type==='GYGY_CHAT_CLOSE')hideChat();
@@ -67,6 +81,7 @@ export function initCreationActions({root,getWork,getAtelierUrl,onStatus=()=>{}}
     window.addEventListener('message',chatMessageHandler);
     document.documentElement.style.overflow='hidden';
     document.body.append(chatFrame);
+    return true;
   };
   const openTelegram=work=>{
     const text=formatWork(work);
@@ -118,6 +133,7 @@ export function initCreationActions({root,getWork,getAtelierUrl,onStatus=()=>{}}
   };
   root.addEventListener('click',onClick);
   return {
+    openChatWithDraft(text){const draft=String(text||'').trim();if(!draft)return false;return openChat(draft);},
     destroy(){
       if(destroyed)return;destroyed=true;root.removeEventListener('click',onClick);
       newsPanel?.remove();newsPanel=null;destroyChat();
