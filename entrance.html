@@ -142,7 +142,11 @@
     .lang-wrapper.collapsed .lang-list { width: 165px; left: 0; }
 
     #main-door {
-        display: block; height: 48vh; max-height: 400px; width: auto; max-width: 100%;
+        display: block;
+        height: 60vh;
+        max-height: min(62vh, 620px);
+        width: auto;
+        max-width: min(90vw, 900px);
         object-fit: contain; cursor: pointer;
         transform: scale(1);
         transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.6s ease-out;
@@ -164,23 +168,51 @@
     .back-arrow:hover { opacity: 0.8; transform: scale(1.35); }
 
     .quote-text {
-        font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px;
-        text-align: center; max-width: 85%; margin-bottom: 8px;
+        font-family: 'Cormorant Garamond', serif; font-style: italic;
+        font-size: clamp(21px, 2.1vw, 30px);
+        line-height: 1.15;
+        text-align: center; max-width: min(90%, 1100px); margin-bottom: clamp(6px, 0.8vh, 12px);
     }
-    #block-welcome img { max-height: 29.1vh; width: auto; object-fit: contain; margin: 6px 0; filter: drop-shadow(0 0 15px rgba(255,215,0,0.6)); }
+    #block-welcome img {
+        height: clamp(260px, 40vh, 460px);
+        max-height: 42vh;
+        max-width: min(82vw, 620px);
+        width: auto; object-fit: contain;
+        margin: clamp(4px, 0.7vh, 10px) 0;
+        filter: drop-shadow(0 0 15px rgba(255,215,0,0.6));
+    }
     .welcome-title {
-        font-size: 24px; font-weight: 700; letter-spacing: 8px; font-style: italic;
-        margin-bottom: 6px; font-family: 'Cinzel', serif;
+        font-size: clamp(26px, 2.8vw, 38px); font-weight: 700;
+        letter-spacing: clamp(5px, 0.65vw, 10px); font-style: italic;
+        line-height: 1.1; margin-bottom: 8px; font-family: 'Cinzel', serif;
     }
 
     .btn-gy {
-        min-width: 240px; padding: 10px 18px; background: #000; border: 2px solid var(--gold);
+        min-width: clamp(240px, 22vw, 320px);
+        min-height: clamp(48px, 6vh, 62px);
+        padding: 12px 22px; background: #000; border: 2px solid var(--gold);
         color: var(--gold); cursor: pointer; text-transform: uppercase; font-weight: 700;
-        margin: 4px 0; font-family: 'Montserrat', 'Cinzel', sans-serif; font-size: 12px;
+        margin: 5px 0; font-family: 'Montserrat', 'Cinzel', sans-serif;
+        font-size: clamp(14px, 1.15vw, 18px);
         transition: filter 0.3s ease;
     }
     .btn-gy:hover:not(.btn-sleep) { filter: brightness(1.1); }
     .btn-sleep { opacity: 0.15; pointer-events: none; cursor: not-allowed; }
+
+    /* Keep the welcome composition readable in short and narrow viewports. */
+    @media (max-height: 700px) {
+        #block-welcome img { height: min(34vh, 300px); max-height: 34vh; }
+        .quote-text { font-size: clamp(18px, 2vw, 24px); margin-bottom: 4px; }
+        .welcome-title { font-size: clamp(23px, 2.5vw, 30px); margin-bottom: 4px; }
+        .btn-gy { min-height: 44px; padding: 9px 18px; }
+        #main-door { height: 56vh; max-height: 56vh; }
+    }
+    @media (max-width: 600px) {
+        #main-door { max-width: 88vw; }
+        #block-welcome img { max-width: 76vw; }
+        .quote-text { max-width: 88%; }
+        .welcome-title { letter-spacing: 4px; }
+    }
 
     .gy-passport-overlay {
         position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000;
