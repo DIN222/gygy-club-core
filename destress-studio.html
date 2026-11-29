@@ -1682,6 +1682,7 @@ a:focus-visible {
       <div class="absurd-composer">
         <label class="absurd-composer-label" for="absurdComposition">СОБРАННОЕ ВЫРАЖЕНИЕ</label>
         <textarea id="absurdComposition" rows="4" maxlength="10000" placeholder="Вставляй скопированные выражения — по одному в каждую строку…" aria-label="Четыре строки для составления выражения"></textarea>
+        <div class="absurd-composer-actions"><button type="button" class="outline-button" id="saveAbsurdWork">Сохранить в архив</button></div>
       </div>
     </section>
 
@@ -2599,6 +2600,13 @@ const personalSpace = initDestressPersonalSpace({
     root: document.body,
     getWork: () => ({ situation: currentSituationText().trim(), phrase: currentPhraseText().trim() }),
     onRevision: work => {
+        if (work.type === 'text') {
+            showStudioRoute('lab');
+            $('absurdComposition').value = work.content || '';
+            $('absurdComposition').focus({ preventScroll: true });
+            $('absurdComposition').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
         showStudioRoute('heavy');
         $('customSituationForm').hidden = false;
         $('caseEntry').hidden = false;
@@ -2620,6 +2628,7 @@ const personalSpace = initDestressPersonalSpace({
     },
     onStatus: say
 });
+$('saveAbsurdWork')?.addEventListener('click', () => personalSpace.saveTextArchive($('absurdComposition')?.value || ''));
 window.addEventListener('pagehide', () => personalSpace.destroy(), { once: true });
 
 const creationActions = initCreationActions({
