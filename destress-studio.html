@@ -2858,13 +2858,13 @@ absurdComposition?.addEventListener('paste',event=>{
     event.preventDefault();
     const pasted=(event.clipboardData?.getData('text') || '').replace(/[\r\n]+/g,' ').trim();
     if (!pasted) return;
-    const existing=absurdComposition.value.split('\\n').map(line=>line.trim()).filter(Boolean);
+    const existing=absurdComposition.value.split('\n').map(line=>line.trim()).filter(Boolean);
     if (existing.length>=4) {
         absurdStatus('Все четыре строки уже заполнены.');
         return;
     }
     existing.push(pasted);
-    absurdComposition.value=existing.join('\\n');
+    absurdComposition.value=existing.join('\n');
     absurdComposition.setSelectionRange(absurdComposition.value.length,absurdComposition.value.length);
     absurdStatus('Выражение добавлено в следующую строку.');
 });
