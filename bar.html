@@ -16,7 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="stylesheet" href="core/ui-scale.css">
     <meta name="google" content="notranslate">
-    <title>GY-GY Club - BAR (v1.76)</title>
+    <title>GY-GY Club - BAR (v1.77)</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -177,7 +177,8 @@
         /* Единая композиция бара: слоган и кнопки центрируются вместе. */
         #block-bar .bar-content-stack {
             position: absolute !important;
-            top: 50% !important; left: 50% !important;
+            top: calc(50% + clamp(30px, 5vh, 48px)) !important;
+            left: 50% !important;
             width: min(92vw, 760px) !important;
             max-width: calc(100vw - 32px) !important;
             box-sizing: border-box !important;
@@ -247,6 +248,7 @@
             }
 
             #block-bar .bar-content-stack {
+                top: calc(50% + 30px) !important;
                 width: 92% !important;
                 gap: 22px !important;
             }
