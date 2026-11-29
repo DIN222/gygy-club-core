@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  bar.html — GY-GY Club BAR — v1.73
+  bar.html — GY-GY Club BAR — v1.75
   Изменения относительно v1.71:
   1. Компьютерный Конь уменьшен на 3% относительно v1.72 (113.344 → 109.944vw/vh).
   2. Мобильный bar_horse.jpg сохранён в прежнем масштабе 94vw/78vh.
@@ -16,7 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="stylesheet" href="core/ui-scale.css">
     <meta name="google" content="notranslate">
-    <title>GY-GY Club - BAR (v1.74)</title>
+    <title>GY-GY Club - BAR (v1.75)</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -200,8 +200,12 @@
         #block-bar .bar-top-content .quote-text {
             width: 100% !important; max-width: 100% !important;
             text-align: center !important; color: #f5f0df !important;
-            font-size: clamp(19px, 2.64vw, 29px) !important;
-            line-height: 1.35 !important;
+            font-size: clamp(16px, 1.9vw, 26px) !important;
+            line-height: 1.3 !important;
+            max-width: calc(100vw - 40px) !important;
+            overflow-wrap: anywhere !important;
+            word-break: normal !important;
+            text-wrap: balance !important;
             -webkit-text-stroke: 0 !important; paint-order: normal !important;
             text-shadow: 2px 2px 6px #000 !important;
         }
@@ -244,7 +248,8 @@
                 width: 100% !important; max-width: 100% !important;
             }
             #block-bar .bar-top-content .quote-text {
-                font-size: clamp(18px, 4.8vw, 25px) !important;
+                font-size: clamp(16px, 4.2vw, 22px) !important;
+                max-width: calc(100vw - 32px) !important;
             }
 
             #block-bar .bar-bottom-panel {
