@@ -2856,7 +2856,7 @@ $('absurdToggle')?.addEventListener('click',toggleAbsurdGame);
 const absurdComposition = $('absurdComposition');
 absurdComposition?.addEventListener('paste',event=>{
     event.preventDefault();
-    const pasted=(event.clipboardData?.getData('text') || '').replace(/[\\r\\n]+/g,' ').trim();
+    const pasted=(event.clipboardData?.getData('text') || '').replace(/[\r\n]+/g,' ').trim();
     if (!pasted) return;
     const existing=absurdComposition.value.split('\\n').map(line=>line.trim()).filter(Boolean);
     if (existing.length>=4) {
