@@ -1,6 +1,6 @@
 /**
  * GY-GY Club — reusable actions for a completed creative work.
- * v1.1.0 — Sharing accepts a case-only story; phrase-dependent Atelier actions still require a phrase.
+ * v1.2.0 — Supports transferring an archived draft into the De-Stress page chat composer.
  */
 
 function normalizeWork(value) {
