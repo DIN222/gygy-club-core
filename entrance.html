@@ -242,6 +242,13 @@
   min-width: var(--gy-ui-flag-width);
   height: var(--gy-ui-flag-height);
 }
+
+/* Entrance screen: enlarge the four shared header controls by 10%.
+   Scale is component-local; page composition and content geometry stay unchanged. */
+.lang-wrapper { transform: scale(1.1); transform-origin: top left; }
+.header-cluster { transform: scale(1.1); transform-origin: top right; }
+.ui-nav-arrows { transform: scale(1.1); transform-origin: top left; }
+#welcome-flag { transform: scale(1.1); transform-origin: top right; }
 </style>
 </head>
 <body>
