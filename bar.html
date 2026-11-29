@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  bar.html — GY-GY Club BAR — v1.75
+  bar.html — GY-GY Club BAR — v1.78
   Изменения относительно v1.71:
   1. Компьютерный Конь уменьшен на 3% относительно v1.72 (113.344 → 109.944vw/vh).
   2. Мобильный bar_horse.jpg сохранён в прежнем масштабе 94vw/78vh.
@@ -16,7 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="stylesheet" href="core/ui-scale.css">
     <meta name="google" content="notranslate">
-    <title>GY-GY Club - BAR (v1.77)</title>
+    <title>GY-GY Club - BAR (v1.78)</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -177,7 +177,7 @@
         /* Единая композиция бара: слоган и кнопки центрируются вместе. */
         #block-bar .bar-content-stack {
             position: absolute !important;
-            top: calc(50% + clamp(30px, 5vh, 48px)) !important;
+            top: 50% !important;
             left: 50% !important;
             width: min(92vw, 760px) !important;
             max-width: calc(100vw - 32px) !important;
@@ -190,11 +190,14 @@
             background: transparent !important; border: none !important;
             border-radius: 0 !important; z-index: 2 !important;
         }
-        #block-bar .bar-top-content {
-            position: static !important;
-            width: 100% !important; max-width: 100% !important;
+        #block-bar > .bar-top-content {
+            position: absolute !important;
+            top: clamp(24px, 3.5vh, 38px) !important;
+            left: 50% !important;
+            width: min(92vw, 760px) !important;
+            max-width: calc(100vw - 32px) !important;
             padding: 0 !important; margin: 0 !important;
-            transform: none !important;
+            transform: translateX(-50%) !important;
             display: flex !important; flex-direction: column !important;
             align-items: center !important; justify-content: center !important;
             background: transparent !important; border: none !important;
@@ -248,12 +251,13 @@
             }
 
             #block-bar .bar-content-stack {
-                top: calc(50% + 30px) !important;
+                top: 50% !important;
                 width: 92% !important;
                 gap: 22px !important;
             }
-            #block-bar .bar-top-content {
-                width: 100% !important; max-width: 100% !important;
+            #block-bar > .bar-top-content {
+                top: clamp(24px, 4vh, 34px) !important;
+                width: 92vw !important; max-width: 92vw !important;
             }
             #block-bar .bar-top-content .quote-text {
                 font-size: clamp(14px, 4vw, 20px) !important;
@@ -336,10 +340,10 @@
             <source srcset="bar_horse_desktop.png">
             <img src="bar_horse.jpg" class="bar-bg-horse" alt="">
         </picture>
+        <div class="bar-top-content notranslate" translate="no">
+            <div class="quote-text">In every joke there is a share of whisky</div>
+        </div>
         <div class="bar-content-stack">
-            <div class="bar-top-content">
-                <div class="quote-text" data-translate="welcome_quote">In every joke there is a share of whisky</div>
-            </div>
             <div class="bar-bottom-panel">
                 <button class="btn-gy" data-translate="bar_tables" onclick="event.stopPropagation(); goToTablesZone();">TABLES ZONE</button>
                 <button class="btn-gy" translate="no" onclick="openSarcasmBook()">DE-STRESS STUDIO</button>
