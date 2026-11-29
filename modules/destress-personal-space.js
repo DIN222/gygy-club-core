@@ -1,6 +1,9 @@
+import { getCurrentLang, onLanguageChange } from '../core/localization.js';
+
 /**
  * GY-GY Club — Personal Space local adapter
- * v1.6.3 — returning a work item moves it back to its source workspace and removes the archive entry; published destinations are not touched.
+ * v1.6.4 — archive action labels render directly in the active interface language without a Russian flash or machine-translation pass.
+ * Returning a work item moves it back to its source workspace; published destinations are not touched.
  * Chat delivery is not server-confirmed; archive remains local to this browser.
  */
 const KEYS = {
@@ -82,12 +85,17 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
       return !best || distance < best.distance ? { card, distance } : best;
     }, null)?.card;
     activeItemId = current?.dataset.personalItem || cards[0].dataset.personalItem;
-    actions.innerHTML = '<button type="button" class="outline-button" data-personal-publish-chat="' + escapeHtml(activeItemId) + '">Опубликовать в чате</button>' +
-      '<button type="button" class="outline-button" data-personal-publish-club="' + escapeHtml(activeItemId) + '">Опубликовать в Клубе</button>' +
-      '<button type="button" class="outline-button" data-personal-revision="' + escapeHtml(activeItemId) + '">Вернуть в работу</button>' +
-      '<button type="button" class="personal-space-remove" data-personal-remove="' + escapeHtml(activeItemId) + '" data-personal-collection="archive">Удалить</button>';
+    const lang = getCurrentLang();
+    const labels = lang === 'fr'
+      ? ['Publier dans le chat', 'Publier dans le Club', 'Reprendre le travail', 'Supprimer']
+      : ['Publish in chat', 'Publish in Club', 'Return to work', 'Delete'];
+    actions.innerHTML = '<button type="button" class="outline-button notranslate" translate="no" data-personal-publish-chat="' + escapeHtml(activeItemId) + '">' + labels[0] + '</button>' +
+      '<button type="button" class="outline-button notranslate" translate="no" data-personal-publish-club="' + escapeHtml(activeItemId) + '">' + labels[1] + '</button>' +
+      '<button type="button" class="outline-button notranslate" translate="no" data-personal-revision="' + escapeHtml(activeItemId) + '">' + labels[2] + '</button>' +
+      '<button type="button" class="personal-space-remove notranslate" translate="no" data-personal-remove="' + escapeHtml(activeItemId) + '" data-personal-collection="archive">' + labels[3] + '</button>';
   }
   list?.addEventListener('scroll', updateActiveActions, { passive: true });
+  onLanguageChange(() => updateActiveActions());
 
   function render() {
     if (!panel || !list || !title) return;
