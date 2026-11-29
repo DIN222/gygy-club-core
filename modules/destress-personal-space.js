@@ -1,6 +1,6 @@
 /**
  * GY-GY Club — Personal Space local adapter
- * v1.2.0 — archive publication preferences: page chat / club chat + separate rights.
+ * v1.3.0 — three action placeholders: page chat / club chat / return for revision.
  * Local preparation only. No chat delivery or cross-device synchronization is claimed.
  */
 const KEYS = {
@@ -92,7 +92,7 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onSta
           '<button type="button" class="outline-button personal-space-destination' + (publication?.destination === 'club_chat' ? ' is-selected' : '') + '" data-publish-destination-choice="club_chat" aria-pressed="' + (publication?.destination === 'club_chat') + '">Опубликовать в чате клуба</button>' +
           '<button type="button" class="outline-button personal-space-destination' + (publication?.destination === 'revision' ? ' is-selected' : '') + '" data-publish-destination-choice="revision" aria-pressed="' + (publication?.destination === 'revision') + '">Вернуть на доработку</button>' +
           '</div></div>' +
-          '<label data-publish-rights-wrap="' + escapeHtml(item.id) + '">Права и разрешения автора<select data-publish-rights="' + escapeHtml(item.id) + '">' +
+          '<label data-publish-rights-wrap="' + escapeHtml(item.id) + '"' + (publication?.destination === 'revision' ? ' hidden' : '') + '>Права и разрешения автора<select data-publish-rights="' + escapeHtml(item.id) + '">' +
           '<option value="view_only"' + (!publication || publication.rights === 'view_only' ? ' selected' : '') + '>Только просмотр</option>' +
           '<option value="production"' + (publication?.rights === 'production' ? ' selected' : '') + '>Разрешить использование в производстве</option>' +
           '<option value="club_collection"' + (publication?.rights === 'club_collection' ? ' selected' : '') + '>Передать работу в коллекцию клуба</option>' +
