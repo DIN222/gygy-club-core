@@ -82,8 +82,10 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
     list.innerHTML = items.map(item => {
       const date = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : '';
       const publicationLabel = item.publication?.status === 'chat_draft_prepared'
-        ? 'Черновик передан в чат · публикация ещё не подтверждена'
-        : '';
+        ? 'Черновик подготовлен для чата · публикация ещё не подтверждена'
+        : item.publication?.status === 'prepared_local'
+          ? 'Ранее сохранён выбор публикации · фактическая отправка не подтверждена'
+          : '';
       const archiveActions = isArchive
         ? '<div class="personal-space-item-actions">' +
           '<button type="button" class="outline-button" data-personal-publish-chat="' + escapeHtml(item.id) + '">Опубликовать в чате</button>' +
@@ -132,7 +134,7 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
       return;
     }
     render();
-    showStatus('Текст передан в чат. Выбери тему и нажми «Опубликовать»; сейчас чат работает в демонстрационном режиме.');
+    showStatus('Чат открыт, текст подготовлен. Выбери тему и нажми «Опубликовать»; сейчас публикация работает только локально.');
   }
   function publishToClub(id) {
     if (!readItems(KEYS.archive).some(entry => entry.id === id)) return;
