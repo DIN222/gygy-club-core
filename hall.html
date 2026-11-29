@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   hall.html
-  v2.0.0 — 2026-09-22
+  v2.1.0 — 2026-11-29
   Полная перестройка навигации: лифт убран целиком (lift.html больше
   никуда не ведёт и может быть удалён из репозитория). Фото-фон Холла
   остаётся приглушённой атмосферной подложкой (opacity вместо полной
@@ -26,7 +26,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="stylesheet" href="core/ui-scale.css">
-<title>GY-GY Club — Hall v2.0.0</title>
+<title>GY-GY Club — Hall v2.1.0</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Montserrat:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="qrcode.min.js"></script>
 <style>
@@ -141,27 +141,46 @@
     }
 
     .hall-title {
-        font-family: 'Cinzel', serif; font-weight: 900; font-size: 22px;
-        letter-spacing: 3px; text-align: center; margin-bottom: 8px;
+        font-family: 'Cinzel', serif; font-weight: 900;
+        font-size: clamp(26px, 2.4vw, 36px);
+        letter-spacing: clamp(3px, 0.35vw, 5px);
+        line-height: 1.15; text-align: center; margin-bottom: 12px;
         text-shadow: 0 0 10px rgba(255,215,0,0.4);
     }
 
     .quote-text {
-        text-align: center; max-width: 420px;
+        text-align: center; width: min(100%, 620px);
         font-family: 'Cormorant Garamond', serif; font-style: italic;
-        font-size: 18px; color: var(--ivory);
-        margin-bottom: 32px;
+        font-size: clamp(19px, 1.8vw, 24px); line-height: 1.25;
+        color: var(--ivory); margin-bottom: clamp(24px, 3vh, 34px);
     }
 
     .menu-grid {
-        display: flex; flex-direction: column; gap: 10px;
-        width: 100%; max-width: 300px;
+        display: flex; flex-direction: column;
+        gap: clamp(10px, 1.2vh, 14px);
+        width: min(100%, 420px);
     }
     .menu-btn {
+        min-height: clamp(48px, 5.2vh, 60px);
         background: #000; color: var(--gold); border: 1px solid var(--gold-dim);
-        padding: 14px 16px; cursor: pointer; font-weight: 700; text-transform: uppercase;
-        font-family: 'Share Tech Mono', monospace; font-size: 13px; letter-spacing: 1px;
+        padding: 14px 20px; cursor: pointer; font-weight: 700; text-transform: uppercase;
+        font-family: 'Share Tech Mono', monospace;
+        font-size: clamp(14px, 1vw, 17px); line-height: 1.25;
+        letter-spacing: clamp(1px, 0.12vw, 1.5px);
         text-align: center; border-radius: 2px; transition: border-color 0.2s, color 0.2s;
+    }
+
+    @media (max-width: 600px) {
+        .page-wrap { padding: 76px 14px 28px; }
+        .menu-grid { max-width: 420px; }
+        .menu-btn { padding: 13px 14px; }
+    }
+
+    @media (max-height: 700px) and (min-width: 601px) {
+        .page-wrap { justify-content: flex-start; padding-top: 82px; }
+        .quote-text { margin-bottom: 18px; }
+        .menu-grid { gap: 8px; }
+        .menu-btn { min-height: 46px; }
     }
     .menu-btn:hover { border-color: var(--gold); filter: brightness(1.1); }
 
