@@ -2630,7 +2630,12 @@ const personalSpace = initDestressPersonalSpace({
         $('customSituationInput').focus({ preventScroll: true });
         $('customSituationForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
     },
-    onPublishChat: work => creationActions.openChatWithDraft(work.content || ''),
+    onPublishChat: work => {
+        const chatText = work.type === 'text'
+            ? work.content || ''
+            : 'СЛУЧАЙ\n' + (work.situation || '') + (work.phrase ? '\n\nКРЕПКОЕ ВЫРАЖЕНИЕ\n' + work.phrase : '');
+        return creationActions.openChatWithDraft(chatText);
+    },
     onStatus: say
 });
 $('saveAbsurdWork')?.addEventListener('click', () => {
