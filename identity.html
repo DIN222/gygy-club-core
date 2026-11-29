@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   identity.html
-  v1.5.0 — 2026-11-29
+  v1.6.0 — 2026-11-29
   Изменения: серверная регистрация Passport; отдельные шаги сохранения и входа в HALL.
   Верхние блоки с никами приведены к единому паттерну поведения
   с блоками фото/аватара (активный показывает поле/значение и скрывает метку,
@@ -20,9 +20,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
        html, body {
-        width: 100%; height: 100%;
+        width: 100%;
+        min-height: 100%;
+        height: auto;
         background: #000000; color: var(--gold);
-        overflow: hidden; position: fixed;
+        overflow-x: hidden;
+        overflow-y: auto;
+        position: relative;
         font-family: 'Share Tech Mono', monospace;
     }
 
@@ -35,6 +39,16 @@
 
     body {
         display: flex; flex-direction: column; align-items: center; justify-content: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 76px 12px 24px;
+        gap: 0;
+    }
+    /* Кнопки регистрации остаются в потоке и доступны даже на низких экранах. */
+    #btn-enter, #btn-go-hall {
+        flex: 0 0 auto;
+        position: relative;
+        z-index: 2;
     }
     /* Геометрия верхних элементов приведена к рабочему образцу HALL. */
     .header-cluster {
