@@ -1,7 +1,8 @@
 
 <!DOCTYPE html>
 <!--
-  destress-studio.html — De-Stress Studio — v5.9.7
+  destress-studio.html — De-Stress Studio — v5.9.8
+  v5.9.8: в Генераторе четырёх слов добавлена отдельная кнопка «Сохранить в архив»; текст сохраняется самостоятельной работой, возврат на доработку восстанавливает его в поле Генератора.
   v5.9.7: действие «Вернуть на доработку» открывает сохранённую работу из архива в рабочем квадрате; архивный оригинал остаётся нетронутым.
   v5.9.6: в MON ESPACE добавлены три кнопки-заглушки: публикация в чате страницы, публикация в чате клуба и возврат на доработку; выбор сохраняется локально. Права автора остаются отдельной настройкой для двух режимов публикации.
   v5.9.5: MON ESPACE перенесён с входной страницы в рабочие разделы; архив получил настройки публикации в чат страницы или чат клуба с отдельным выбором прав автора. Пока сохраняется локальная подготовка, без серверной отправки.
@@ -2004,7 +2005,7 @@ import { init as initPassport } from '././modules/passport.js';
 import { supabase } from '././core/supabase-init.js';
 import { playEffect } from '././modules/soundscape.js';
 import { initCreationActions } from './modules/creation-actions.js?v=1.1.0';
-import { initDestressPersonalSpace } from './modules/destress-personal-space.js?v=1.4.0';
+import { initDestressPersonalSpace } from './modules/destress-personal-space.js?v=1.5.0';
 
 // De-Stress Studio использует клиентский язык клуба (langCode).
 // Служебный язык OFFICE (adminLang) здесь не применяется.
