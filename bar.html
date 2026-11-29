@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  bar.html — GY-GY Club BAR — v1.85
+  bar.html — GY-GY Club BAR — v1.86
   Изменения относительно v1.71:
   1. Компьютерный Конь уменьшен на 3% относительно v1.72 (113.344 → 109.944vw/vh).
   2. Мобильный bar_horse.jpg сохранён в прежнем масштабе 94vw/78vh.
@@ -16,7 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="stylesheet" href="core/ui-scale.css">
     <meta name="google" content="notranslate">
-    <title>GY-GY Club - BAR (v1.85)</title>
+    <title>GY-GY Club - BAR (v1.86)</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -131,6 +131,15 @@
         .btn-gy:hover {
             cursor: pointer !important; background: rgba(0,0,0,0.85) !important;
             color: var(--gold) !important; border-color: var(--gold) !important;
+        }
+
+        /* Акцентная кнопка перехода в De-Stress Studio: +15% и более яркая надпись. */
+        #block-bar .bar-bottom-panel .btn-gy:nth-child(2) {
+            min-width: 161px;
+            padding: 11.5px 16.1px;
+            font-size: 115%;
+            color: #fff2bd !important;
+            text-shadow: 0 0 4px rgba(255, 226, 145, .72), 0 0 9px rgba(212, 175, 55, .42);
         }
 
         .box-final {
@@ -278,6 +287,11 @@
             }
             #block-bar .btn-gy {
                 min-width: 0; padding: 9px 10px; font-size: 11px;
+            }
+            #block-bar .bar-bottom-panel .btn-gy:nth-child(2) {
+                min-width: 0;
+                padding: 10.35px 11.5px;
+                font-size: 12.65px;
             }
             .header-right { font-size: 20px; }
             .ui-nav-arrows { left: 14px; gap: 14px; }
