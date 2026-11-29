@@ -1,8 +1,8 @@
 
 <!DOCTYPE html>
 <!--
-  destress-studio.html — De-Stress Studio — v5.9.3
-  v5.8.9: вертикальные промежутки между рядами четырёх карточек и перед рамкой личного пространства увеличены на 5 мм; горизонтальный промежуток и размеры рамок сохранены.\n  v5.8.5: аватар Чарли возле заголовка увеличен на 15%; остальная компоновка и логика сохранены.\n  v5.8.3: ЛАБОРАТОРИЯ АБСУРДА — в каждой ячейке двойной светофор активности (красный/зелёный); единая нижняя кнопка запускает перебор только в активных ячейках. Светофор не запускает перебор.\n  v5.8.2: исправлена синтаксическая ошибка после обработчика копирования комбинации в Лаборатории абсурда; восстановлена загрузка основного сценария.
+  destress-studio.html — De-Stress Studio — v5.9.4
+  v5.9.4: поле собранного выражения сохраняет четыре видимые строки, прокручивается при дальнейшем вводе; снят лимит в четыре вставки, чтобы можно было писать длинные тексты.\n  v5.8.9: вертикальные промежутки между рядами четырёх карточек и перед рамкой личного пространства увеличены на 5 мм; горизонтальный промежуток и размеры рамок сохранены.\n  v5.8.5: аватар Чарли возле заголовка увеличен на 15%; остальная компоновка и логика сохранены.\n  v5.8.3: ЛАБОРАТОРИЯ АБСУРДА — в каждой ячейке двойной светофор активности (красный/зелёный); единая нижняя кнопка запускает перебор только в активных ячейках. Светофор не запускает перебор.\n  v5.8.2: исправлена синтаксическая ошибка после обработчика копирования комбинации в Лаборатории абсурда; восстановлена загрузка основного сценария.
   v5.8.1: ЛАБОРАТОРИЯ АБСУРДА — одна переключаемая общая кнопка СТАРТ/СТОП; индивидуальные кнопки СТАРТ/СТОП у каждой ячейки; перетаскивание слов непосредственно через ячейки без стрелок.\n  v5.7.9: подключён общий GY-GY EDITOR (Fabric.js prototype) вместо прежнего визуального прототипа.
   De-Stress Studio v5.3.16
   Основа: v5.3.3; сохранены существующие функции. Passport отображается компактной кнопкой как в BAR; исправлена ширина панели управления; пять функциональных рамок вписаны в подложку и усилены по контуру; заголовки групп оформлены отдельно.
@@ -1395,8 +1395,15 @@ a:focus-visible {
 .absurd-composer textarea {
   display:block;
   width:100%;
-  min-height:116px;
+  height:170px;
+  min-height:170px;
+  max-height:170px;
   padding:10px 12px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  resize:none;
+  scrollbar-width:thin;
+  scrollbar-color:var(--dark) rgba(8,7,5,.88);
   border:1px solid rgba(216,179,106,.22);
   border-radius:6px;
   color:var(--light);
@@ -1405,6 +1412,10 @@ a:focus-visible {
   resize:vertical;
 }
 .absurd-composer textarea::placeholder { color:var(--muted); opacity:.85; }
+.absurd-composer textarea::-webkit-scrollbar { width:7px; }
+.absurd-composer textarea::-webkit-scrollbar-track { background:rgba(8,7,5,.88); border-radius:6px; }
+.absurd-composer textarea::-webkit-scrollbar-thumb { background:var(--dark); border:1px solid rgba(216,179,106,.28); border-radius:6px; }
+.absurd-composer textarea::-webkit-scrollbar-thumb:hover { background:var(--gold); }
 @media(max-width:760px) { .absurd-slots { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:420px) { .absurd-slots { gap:7px; } .absurd-slot { padding:8px; } .absurd-word { min-height:58px; font-size:17px; } }
 
@@ -1653,7 +1664,7 @@ a:focus-visible {
       <p class="absurd-status" id="absurdStatus" role="status" aria-live="polite">Светофор выбирает, участвует ли ячейка в игре. Нижняя кнопка запускает и останавливает перебор активных ячеек.</p>
       <div class="absurd-composer">
         <label class="absurd-composer-label" for="absurdComposition">СОБРАННОЕ ВЫРАЖЕНИЕ</label>
-        <textarea id="absurdComposition" rows="4" maxlength="1200" placeholder="Вставляй скопированные выражения — по одному в каждую строку…" aria-label="Четыре строки для составления выражения"></textarea>
+        <textarea id="absurdComposition" rows="4" maxlength="10000" placeholder="Вставляй скопированные выражения — по одному в каждую строку…" aria-label="Четыре строки для составления выражения"></textarea>
       </div>
     </section>
 
@@ -2859,10 +2870,6 @@ absurdComposition?.addEventListener('paste',event=>{
     const pasted=(event.clipboardData?.getData('text') || '').replace(/[\r\n]+/g,' ').trim();
     if (!pasted) return;
     const existing=absurdComposition.value.split('\n').map(line=>line.trim()).filter(Boolean);
-    if (existing.length>=4) {
-        absurdStatus('Все четыре строки уже заполнены.');
-        return;
-    }
     existing.push(pasted);
     absurdComposition.value=existing.join('\n');
     absurdComposition.setSelectionRange(absurdComposition.value.length,absurdComposition.value.length);
