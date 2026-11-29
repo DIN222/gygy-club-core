@@ -80,7 +80,7 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onSta
       const date = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : '';
       const publication = item.publication;
       const publicationLabel = publication
-        ? 'Настройки сохранены · ' + (publication.destination === 'club_chat' ? 'Чат клуба' : 'Чат страницы') + ' · ' +
+        ? 'Подготовлено локально · не отправлено · ' + (publication.destination === 'club_chat' ? 'Чат клуба' : 'Чат страницы') + ' · ' +
           ({view_only:'Только просмотр',production:'Разрешено производство',club_collection:'Передача в коллекцию клуба'}[publication.rights] || 'Права не указаны')
         : '';
       const publishForm = isArchive && publishingId === item.id
@@ -106,7 +106,7 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onSta
         '<h3>' + escapeHtml(item.situation) + '</h3>' +
         (item.phrase ? '<p>' + escapeHtml(item.phrase) + '</p>' : '') +
         (publicationLabel ? '<p class="personal-space-publication-state">' + escapeHtml(publicationLabel) + '</p>' : '') +
-        (isArchive ? '<button type="button" class="outline-button personal-space-publish-trigger" data-personal-publish-start="' + escapeHtml(item.id) + '">' + (publication ? 'Изменить публикацию' : 'Опубликовать') + '</button>' : '') +
+        (isArchive ? '<button type="button" class="outline-button personal-space-publish-trigger" data-personal-publish-start="' + escapeHtml(item.id) + '">' + (publication ? 'Изменить настройки публикации' : 'Опубликовать') + '</button>' : '') +
         publishForm +
         '<button type="button" class="personal-space-remove" data-personal-remove="' + escapeHtml(item.id) + '" data-personal-collection="' + activeCollection + '">Удалить</button>' +
         '</article>';
