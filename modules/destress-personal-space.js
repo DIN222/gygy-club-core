@@ -42,15 +42,18 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
     const key = KEYS[collection];
     if (!key) return;
     const items = readItems(key);
-    const duplicate = items.some(item => item.situation === work.situation && item.phrase === work.phrase);
+    const duplicate = items.some(item => work.type === 'text' ? item.type === 'text' && item.content === work.content : item.situation === work.situation && item.phrase === work.phrase);
     if (duplicate) {
       showStatus(collection === 'archive' ? 'Эта работа уже есть в «Моём архиве».' : 'Эта работа уже есть в «Закладках».');
       return;
     }
     items.unshift({
       id: makeId(),
-      situation: work.situation,
-      phrase: work.phrase,
+      type: work.type || 'case_phrase',
+      title: work.title || '',
+      content: work.content || '',
+      situation: work.situation || '',
+      phrase: work.phrase || '',
       createdAt: new Date().toISOString(),
       source: location.href,
       publication: null
@@ -106,8 +109,8 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
         : '';
       return '<article class="personal-space-item">' +
         '<div class="personal-space-item-date">' + escapeHtml(date) + '</div>' +
-        '<h3>' + escapeHtml(item.situation) + '</h3>' +
-        (item.phrase ? '<p>' + escapeHtml(item.phrase) + '</p>' : '') +
+        '<h3>' + escapeHtml(item.title || item.situation || 'Сохранённая работа') + '</h3>' +
+        (item.type === 'text' ? '<p class="personal-space-work-content">' + escapeHtml(item.content) + '</p>' : (item.phrase ? '<p>' + escapeHtml(item.phrase) + '</p>' : '')) +
         (publicationLabel ? '<p class="personal-space-publication-state">' + escapeHtml(publicationLabel) + '</p>' : '') +
         (isArchive ? '<button type="button" class="outline-button personal-space-publish-trigger" data-personal-publish-start="' + escapeHtml(item.id) + '">' + (publication ? 'Изменить настройки публикации' : 'Опубликовать') + '</button>' : '') +
         publishForm +
@@ -147,7 +150,9 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
       return;
     }
     if (destination === 'revision') {
-      const work = { situation: item.situation, phrase: item.phrase || '', archiveId: item.id };
+      const work = item.type === 'text'
+        ? { type: 'text', title: item.title || 'Работа из Генератора', content: item.content || '', archiveId: item.id }
+        : { situation: item.situation, phrase: item.phrase || '', archiveId: item.id };
       close();
       onRevision(work);
       showStatus('Работа возвращена в рабочий квадрат для доработки. Архивная версия сохранена.');
@@ -220,6 +225,11 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
     openBookmarks: () => open('bookmarks'),
     saveArchive: () => { const work = completeWork(); if (work) save('archive', work); },
     addBookmark: () => { const work = completeWork(); if (work) save('bookmarks', work); },
+    saveTextArchive: content => {
+      const text = String(content || '').trim();
+      if (!text) { showStatus('Сначала напиши текст в рабочем поле Генератора.'); return; }
+      save('archive', { type: 'text', title: 'Работа из Генератора', content: text });
+    },
     close,
     destroy: () => root.removeEventListener('click', onClick)
   };
