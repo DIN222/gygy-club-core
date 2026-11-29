@@ -1,8 +1,8 @@
 
 <!DOCTYPE html>
 <!--
-  destress-studio.html — De-Stress Studio — v5.8.7
-  v5.8.7: вертикальные промежутки между рядами четырёх карточек и перед рамкой личного пространства увеличены на 5 мм; горизонтальный промежуток и размеры рамок сохранены.\n  v5.8.5: аватар Чарли возле заголовка увеличен на 15%; остальная компоновка и логика сохранены.\n  v5.8.3: ЛАБОРАТОРИЯ АБСУРДА — в каждой ячейке двойной светофор активности (красный/зелёный); единая нижняя кнопка запускает перебор только в активных ячейках. Светофор не запускает перебор.\n  v5.8.2: исправлена синтаксическая ошибка после обработчика копирования комбинации в Лаборатории абсурда; восстановлена загрузка основного сценария.
+  destress-studio.html — De-Stress Studio — v5.8.8
+  v5.8.8: вертикальные промежутки между рядами четырёх карточек и перед рамкой личного пространства увеличены на 5 мм; горизонтальный промежуток и размеры рамок сохранены.\n  v5.8.5: аватар Чарли возле заголовка увеличен на 15%; остальная компоновка и логика сохранены.\n  v5.8.3: ЛАБОРАТОРИЯ АБСУРДА — в каждой ячейке двойной светофор активности (красный/зелёный); единая нижняя кнопка запускает перебор только в активных ячейках. Светофор не запускает перебор.\n  v5.8.2: исправлена синтаксическая ошибка после обработчика копирования комбинации в Лаборатории абсурда; восстановлена загрузка основного сценария.
   v5.8.1: ЛАБОРАТОРИЯ АБСУРДА — одна переключаемая общая кнопка СТАРТ/СТОП; индивидуальные кнопки СТАРТ/СТОП у каждой ячейки; перетаскивание слов непосредственно через ячейки без стрелок.\n  v5.7.9: подключён общий GY-GY EDITOR (Fabric.js prototype) вместо прежнего визуального прототипа.
   De-Stress Studio v5.3.16
   Основа: v5.3.3; сохранены существующие функции. Passport отображается компактной кнопкой как в BAR; исправлена ширина панели управления; пять функциональных рамок вписаны в подложку и усилены по контуру; заголовки групп оформлены отдельно.
@@ -1306,6 +1306,10 @@ a:focus-visible {
   background:rgba(8,7,5,.88);
   font:700 clamp(17px,2vw,25px)/1.2 'Playfair Display',Georgia,serif;
   text-align:center;
+  user-select:none;
+  -webkit-user-drag:none;
+  touch-action:none;
+  cursor:grab;
 }
 .absurd-slot.is-spinning .absurd-word { animation:absurd-roll .16s ease-in-out infinite alternate; }
 @keyframes absurd-roll {
@@ -2808,40 +2812,17 @@ $('absurdCopy')?.addEventListener('click',async()=>{
 
 absurdSlots.forEach(slot=>{
     slot.dataset.absurdActive = 'false';
-    slot.draggable=true;
+    // Обмен выполняется единым Pointer Events-механизмом.
+    // Нативный HTML drag для карточки отключён: он конфликтовал с перетаскиванием текста внутри input.
+    slot.draggable=false;
+    slot.addEventListener('dragstart',event=>event.preventDefault());
     slot.querySelector('[data-absurd-active]')?.addEventListener('click',event=>{
         event.stopPropagation();
         toggleAbsurdSlotActivity(slot);
     });
 
-    slot.addEventListener('dragstart',event=>{
-        if (event.target.closest('button') || absurdTimers.has(slot)) { event.preventDefault(); return; }
-        absurdDragSource=slot;
-        event.dataTransfer?.setData('text/plain',slot.dataset.absurdSlot);
-        if (event.dataTransfer) event.dataTransfer.effectAllowed='move';
-        slot.classList.add('is-dragging');
-    });
-    slot.addEventListener('dragover',event=>{
-        if (!absurdDragSource || absurdTimers.has(slot) || absurdTimers.has(absurdDragSource)) return;
-        event.preventDefault();
-        slot.classList.add('is-drop-target');
-    });
-    slot.addEventListener('dragleave',()=>slot.classList.remove('is-drop-target'));
-    slot.addEventListener('drop',event=>{
-        if (!absurdDragSource) return;
-        event.preventDefault();
-        swapAbsurdWords(absurdDragSource,slot);
-        absurdDragSource.classList.remove('is-dragging');
-        absurdDragSource=null;
-    });
-    slot.addEventListener('dragend',()=>{
-        slot.classList.remove('is-dragging');
-        document.querySelectorAll('.absurd-slot.is-drop-target').forEach(node=>node.classList.remove('is-drop-target'));
-        absurdDragSource=null;
-    });
-
     slot.addEventListener('pointerdown',event=>{
-        if (event.target.closest('button') || absurdTimers.has(slot) || event.button===2) return;
+        if (!event.target.closest('.absurd-word') || absurdTimers.has(slot) || event.button===2) return;
         absurdPointerDrag={source:slot,id:event.pointerId,x:event.clientX,y:event.clientY,active:false};
     });
 });
@@ -2866,7 +2847,7 @@ document.addEventListener('pointerup',event=>{
     const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-absurd-slot]');
     drag.source.classList.remove('is-dragging');
     document.querySelectorAll('.absurd-slot.is-drop-target').forEach(node=>node.classList.remove('is-drop-target'));
-    if (target) swapAbsurdWords(drag.source,target);
+    if (target && target!==drag.source) swapAbsurdWords(drag.source,target);
     absurdDragSource=null;
 });
 document.addEventListener('pointercancel',()=>{
