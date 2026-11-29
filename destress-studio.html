@@ -1,8 +1,8 @@
 
 <!DOCTYPE html>
 <!--
-  destress-studio.html — De-Stress Studio — v5.8.4
-  v5.8.4: нижняя граница основного визуального контейнера на desktop опущена на 2 см; верхняя граница и содержимое не сдвигаются.\n  v5.8.3: ЛАБОРАТОРИЯ АБСУРДА — в каждой ячейке двойной светофор активности (красный/зелёный); единая нижняя кнопка запускает перебор только в активных ячейках. Светофор не запускает перебор.\n  v5.8.2: исправлена синтаксическая ошибка после обработчика копирования комбинации в Лаборатории абсурда; восстановлена загрузка основного сценария.
+  destress-studio.html — De-Stress Studio — v5.8.5
+  v5.8.5: аватар Чарли возле заголовка увеличен на 15%; остальная компоновка и логика сохранены.\n  v5.8.3: ЛАБОРАТОРИЯ АБСУРДА — в каждой ячейке двойной светофор активности (красный/зелёный); единая нижняя кнопка запускает перебор только в активных ячейках. Светофор не запускает перебор.\n  v5.8.2: исправлена синтаксическая ошибка после обработчика копирования комбинации в Лаборатории абсурда; восстановлена загрузка основного сценария.
   v5.8.1: ЛАБОРАТОРИЯ АБСУРДА — одна переключаемая общая кнопка СТАРТ/СТОП; индивидуальные кнопки СТАРТ/СТОП у каждой ячейки; перетаскивание слов непосредственно через ячейки без стрелок.\n  v5.7.9: подключён общий GY-GY EDITOR (Fabric.js prototype) вместо прежнего визуального прототипа.
   De-Stress Studio v5.3.16
   Основа: v5.3.3; сохранены существующие функции. Passport отображается компактной кнопкой как в BAR; исправлена ширина панели управления; пять функциональных рамок вписаны в подложку и усилены по контуру; заголовки групп оформлены отдельно.
@@ -1057,7 +1057,7 @@ a:focus-visible {
 #openMyCase, #openMyWords { display:none !important; }
 .title-with-charlie { display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:clamp(14px,2.4vw,24px); }
 .title-with-charlie .studio-title { margin:0; }
-.title-charlie { width:clamp(58px,8vw,92px); height:clamp(58px,8vw,92px); flex:0 0 auto; border-radius:50%; object-fit:cover; border:1px solid var(--gold); box-shadow:0 0 18px rgba(216,179,106,.18); transform:scale(.95); transform-origin:center; }
+.title-charlie { width:clamp(67px,9.2vw,106px); height:clamp(67px,9.2vw,106px); flex:0 0 auto; border-radius:50%; object-fit:cover; border:1px solid var(--gold); box-shadow:0 0 18px rgba(216,179,106,.18); transform:scale(.95); transform-origin:center; }
 .charlie-story { max-width:900px; margin:0 auto 22px; padding:17px 21px; border:1px solid rgba(216,179,106,.25); border-radius:10px; background:rgba(8,7,5,.34); text-align:left; }
 .charlie-story p { margin:0 0 10px; }
 .charlie-story p:first-child { text-indent: 5ch; }
@@ -1072,7 +1072,7 @@ a:focus-visible {
 .creation-actions button { flex:1 1 180px; min-height:44px; }
 .creation-actions .creation-news-choice { flex-basis:100%; padding:12px; border:1px solid var(--line); border-radius:8px; background:rgba(0,0,0,.35); }
 .creation-actions select { min-height:40px; margin-right:8px; padding:6px 10px; color:var(--text); background:#17120c; border:1px solid var(--gold); border-radius:6px; }
-@media (max-width:560px) { .title-with-charlie { gap:10px; } .title-charlie { width:52px; height:52px; } .creation-actions button { flex-basis:100%; } .charlie-story { padding:13px; } }
+@media (max-width:560px) { .title-with-charlie { gap:10px; } .title-charlie { width:60px; height:60px; } .creation-actions button { flex-basis:100%; } .charlie-story { padding:13px; } }
 @media (max-width:560px) {
   .page { width: calc(100% - 12px); }
   .studio-controls { display:flex; flex-direction:column; width:100%; }
@@ -1386,8 +1386,8 @@ a:focus-visible {
   }
 
   .title-charlie {
-    width: 58px;
-    height: 58px;
+    width: 67px;
+    height: 67px;
   }
 
   .studio-title {
