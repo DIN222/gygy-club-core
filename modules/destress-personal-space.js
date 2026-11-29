@@ -1,6 +1,6 @@
 /**
  * GY-GY Club — Personal Space local adapter
- * v1.3.0 — three action placeholders: page chat / club chat / return for revision.
+ * v1.4.0 — return-to-revision restores an archived work into the De-Stress work square.
  * Local preparation only. No chat delivery or cross-device synchronization is claimed.
  */
 const KEYS = {
@@ -22,7 +22,7 @@ const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
 }[char]));
 const makeId = () => globalThis.crypto?.randomUUID?.() || ('work-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8));
 
-export function initDestressPersonalSpace({ root = document.body, getWork, onStatus = () => {} } = {}) {
+export function initDestressPersonalSpace({ root = document.body, getWork, onRevision = () => {}, onStatus = () => {} } = {}) {
   if (!root || typeof getWork !== 'function') throw new TypeError('[personal-space] root and getWork are required.');
   let activeCollection = 'archive';
   let publishingId = null;
@@ -146,9 +146,16 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onSta
       showStatus('Выбери разрешения автора.');
       return;
     }
+    if (destination === 'revision') {
+      const work = { situation: item.situation, phrase: item.phrase || '', archiveId: item.id };
+      close();
+      onRevision(work);
+      showStatus('Работа возвращена в рабочий квадрат для доработки. Архивная версия сохранена.');
+      return;
+    }
     item.publication = {
       destination,
-      rights: destination === 'revision' ? null : rights,
+      rights,
       requestedAt: new Date().toISOString(),
       status: 'prepared_local'
     };
@@ -158,7 +165,7 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onSta
     }
     publishingId = null;
     render();
-    showStatus(destination === 'revision' ? 'Запрос возврата на доработку сохранён локально. Автору пока не отправлен.' : 'Настройки публикации сохранены. Работа ещё не отправлена в чат.');
+    showStatus('Настройки публикации сохранены. Работа ещё не отправлена в чат.');
   }
 
   const onClick = event => {
