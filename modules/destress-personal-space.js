@@ -1,7 +1,7 @@
 /**
  * GY-GY Club — Personal Space local adapter
- * v1.4.0 — return-to-revision restores an archived work into the De-Stress work square.
- * Local preparation only. No chat delivery or cross-device synchronization is claimed.
+ * v1.6.0 — archive actions: prepare a draft in the page chat, keep Club publication as a placeholder, or return work to its source.
+ * Chat delivery is not server-confirmed; archive remains local to this browser.
  */
 const KEYS = {
   archive: 'gygy:destress:archive:v1',
@@ -22,10 +22,9 @@ const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
 }[char]));
 const makeId = () => globalThis.crypto?.randomUUID?.() || ('work-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8));
 
-export function initDestressPersonalSpace({ root = document.body, getWork, onRevision = () => {}, onStatus = () => {} } = {}) {
+export function initDestressPersonalSpace({ root = document.body, getWork, onRevision = () => {}, onPublishChat = () => false, onStatus = () => {} } = {}) {
   if (!root || typeof getWork !== 'function') throw new TypeError('[personal-space] root and getWork are required.');
   let activeCollection = 'archive';
-  let publishingId = null;
 
   const showStatus = message => onStatus(message);
   const completeWork = () => {
@@ -40,12 +39,12 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
   };
   const save = (collection, work) => {
     const key = KEYS[collection];
-    if (!key) return;
+    if (!key) return false;
     const items = readItems(key);
     const duplicate = items.some(item => work.type === 'text' ? item.type === 'text' && item.content === work.content : item.situation === work.situation && item.phrase === work.phrase);
     if (duplicate) {
       showStatus(collection === 'archive' ? 'Эта работа уже есть в «Моём архиве».' : 'Эта работа уже есть в «Закладках».');
-      return;
+      return false;
     }
     items.unshift({
       id: makeId(),
@@ -60,10 +59,11 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
     });
     if (!writeItems(key, items)) {
       showStatus('Браузер не разрешил локальное сохранение. Проверь настройки хранения сайта.');
-      return;
+      return false;
     }
     showStatus(collection === 'archive' ? 'Работа сохранена в «Мой архив» на этом устройстве.' : 'Работа добавлена в «Закладки» на этом устройстве.');
     if (panel && !panel.hidden && activeCollection === collection) render();
+    return true;
   };
 
   const panel = root.querySelector('#personalSpacePanel');
@@ -81,30 +81,14 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
     }
     list.innerHTML = items.map(item => {
       const date = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : '';
-      const publication = item.publication;
-      const publicationLabel = publication
-        ? 'Подготовлено локально · не отправлено · ' + ({page_chat:'Чат страницы',club_chat:'Чат клуба',revision:'Возврат на доработку'}[publication.destination] || 'Действие не выбрано') + (publication.destination === 'revision' ? '' : ' · ') +
-          (publication.destination === 'revision' ? '' : ({view_only:'Только просмотр',production:'Разрешено производство',club_collection:'Передача в коллекцию клуба'}[publication.rights] || 'Права не указаны'))
+      const publicationLabel = item.publication?.status === 'chat_draft_prepared'
+        ? 'Черновик передан в чат · публикация ещё не подтверждена'
         : '';
-      const publishForm = isArchive && publishingId === item.id
-        ? '<div class="personal-space-publish-form" data-publish-form="' + escapeHtml(item.id) + '">' +
-          '<div class="personal-space-publish-destinations">' +
-          '<span class="personal-space-publish-label">МЕСТО / ДЕЙСТВИЕ</span>' +
-          '<div class="personal-space-publish-choices">' +
-          '<button type="button" class="outline-button personal-space-destination' + (!publication || publication.destination === 'page_chat' ? ' is-selected' : '') + '" data-publish-destination-choice="page_chat" aria-pressed="' + (!publication || publication.destination === 'page_chat') + '">Опубликовать в чате страницы</button>' +
-          '<button type="button" class="outline-button personal-space-destination' + (publication?.destination === 'club_chat' ? ' is-selected' : '') + '" data-publish-destination-choice="club_chat" aria-pressed="' + (publication?.destination === 'club_chat') + '">Опубликовать в чате клуба</button>' +
-          '<button type="button" class="outline-button personal-space-destination' + (publication?.destination === 'revision' ? ' is-selected' : '') + '" data-publish-destination-choice="revision" aria-pressed="' + (publication?.destination === 'revision') + '">Вернуть на доработку</button>' +
-          '</div></div>' +
-          '<label data-publish-rights-wrap="' + escapeHtml(item.id) + '"' + (publication?.destination === 'revision' ? ' hidden' : '') + '>Права и разрешения автора<select data-publish-rights="' + escapeHtml(item.id) + '">' +
-          '<option value="view_only"' + (!publication || publication.rights === 'view_only' ? ' selected' : '') + '>Только просмотр</option>' +
-          '<option value="production"' + (publication?.rights === 'production' ? ' selected' : '') + '>Разрешить использование в производстве</option>' +
-          '<option value="club_collection"' + (publication?.rights === 'club_collection' ? ' selected' : '') + '>Передать работу в коллекцию клуба</option>' +
-          '</select></label>' +
-          '<div class="personal-space-publish-actions">' +
-          '<button type="button" class="outline-button" data-personal-publish-save="' + escapeHtml(item.id) + '">Сохранить настройки</button>' +
-          '<button type="button" class="personal-space-remove" data-personal-publish-cancel>Отмена</button>' +
-          '</div>' +
-          '<p class="personal-space-publish-note">Кнопки пока являются заглушками общего процесса. Выбор сохраняется на этом устройстве; отправка в чаты и возврат на доработку будут подключены через CHAT CORE и общий механизм работ.</p>' +
+      const archiveActions = isArchive
+        ? '<div class="personal-space-item-actions">' +
+          '<button type="button" class="outline-button" data-personal-publish-chat="' + escapeHtml(item.id) + '">Опубликовать в чате</button>' +
+          '<button type="button" class="outline-button" data-personal-publish-club="' + escapeHtml(item.id) + '">Опубликовать в Клубе</button>' +
+          '<button type="button" class="outline-button" data-personal-revision="' + escapeHtml(item.id) + '">Вернуть в работу</button>' +
           '</div>'
         : '';
       return '<article class="personal-space-item">' +
@@ -112,17 +96,14 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
         '<h3>' + escapeHtml(item.title || item.situation || 'Сохранённая работа') + '</h3>' +
         (item.type === 'text' ? '<p class="personal-space-work-content">' + escapeHtml(item.content) + '</p>' : (item.phrase ? '<p>' + escapeHtml(item.phrase) + '</p>' : '')) +
         (publicationLabel ? '<p class="personal-space-publication-state">' + escapeHtml(publicationLabel) + '</p>' : '') +
-        (isArchive ? '<button type="button" class="outline-button personal-space-publish-trigger" data-personal-publish-start="' + escapeHtml(item.id) + '">' + (publication ? 'Изменить настройки публикации' : 'Опубликовать') + '</button>' : '') +
-        publishForm +
+        archiveActions +
         '<button type="button" class="personal-space-remove" data-personal-remove="' + escapeHtml(item.id) + '" data-personal-collection="' + activeCollection + '">Удалить</button>' +
         '</article>';
     }).join('');
   }
-
   function open(collection) {
     if (!KEYS[collection]) return;
     activeCollection = collection;
-    publishingId = null;
     render();
     if (panel) {
       panel.hidden = false;
@@ -131,46 +112,41 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
   }
   function close() {
     if (panel) panel.hidden = true;
-    publishingId = null;
   }
-  function savePublication(id) {
+  function publishToChat(id) {
     const items = readItems(KEYS.archive);
     const item = items.find(entry => entry.id === id);
     if (!item) return;
-    const selectedDestination = list.querySelector('[data-publish-destination-choice].is-selected');
-    const destination = selectedDestination?.dataset.publishDestinationChoice;
-    const rightsControl = list.querySelector('[data-publish-rights="' + CSS.escape(id) + '"]');
-    const rights = rightsControl?.value || null;
-    if (!['page_chat','club_chat','revision'].includes(destination)) {
-      showStatus('Выбери действие с работой.');
-      return;
-    }
-    if (destination !== 'revision' && !['view_only','production','club_collection'].includes(rights)) {
-      showStatus('Выбери разрешения автора.');
-      return;
-    }
-    if (destination === 'revision') {
-      const work = item.type === 'text'
-        ? { type: 'text', title: item.title || 'Работа из Генератора', content: item.content || '', archiveId: item.id }
-        : { situation: item.situation, phrase: item.phrase || '', archiveId: item.id };
-      close();
-      onRevision(work);
-      showStatus('Работа возвращена в рабочий квадрат для доработки. Архивная версия сохранена.');
+    const opened = onPublishChat({ ...item });
+    if (!opened) {
+      showStatus('Не удалось открыть чат или передать в него текст. Архивная работа не изменена.');
       return;
     }
     item.publication = {
-      destination,
-      rights,
-      requestedAt: new Date().toISOString(),
-      status: 'prepared_local'
+      destination: 'page_chat',
+      status: 'chat_draft_prepared',
+      requestedAt: new Date().toISOString()
     };
     if (!writeItems(KEYS.archive, items)) {
-      showStatus('Не удалось сохранить настройки публикации на этом устройстве.');
+      showStatus('Чат открыт, но статус подготовки не удалось сохранить в архиве.');
       return;
     }
-    publishingId = null;
     render();
-    showStatus('Настройки публикации сохранены. Работа ещё не отправлена в чат.');
+    showStatus('Текст передан в чат. Выбери тему и нажми «Опубликовать»; сейчас чат работает в демонстрационном режиме.');
+  }
+  function publishToClub(id) {
+    if (!readItems(KEYS.archive).some(entry => entry.id === id)) return;
+    showStatus('Публикация в Клубе пока не подключена. Работа остаётся в архиве.');
+  }
+  function returnToWork(id) {
+    const item = readItems(KEYS.archive).find(entry => entry.id === id);
+    if (!item) return;
+    const work = item.type === 'text'
+      ? { type: 'text', title: item.title || 'Работа из Генератора', content: item.content || '', archiveId: item.id }
+      : { situation: item.situation, phrase: item.phrase || '', archiveId: item.id };
+    close();
+    onRevision(work);
+    showStatus('Работа возвращена в исходное рабочее поле. Архивная копия сохранена.');
   }
 
   const onClick = event => {
@@ -183,31 +159,12 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
     const openButton = event.target.closest('[data-personal-open]');
     if (openButton) { open(openButton.dataset.personalOpen); return; }
     if (event.target.closest('[data-personal-close]')) { close(); return; }
-    const publishStart = event.target.closest('[data-personal-publish-start]');
-    if (publishStart) {
-      publishingId = publishStart.dataset.personalPublishStart;
-      render();
-      return;
-    }
-    const destinationChoice = event.target.closest('[data-publish-destination-choice]');
-    if (destinationChoice) {
-      const form = destinationChoice.closest('.personal-space-publish-form');
-      form?.querySelectorAll('[data-publish-destination-choice]').forEach(button => {
-        const selected = button === destinationChoice;
-        button.classList.toggle('is-selected', selected);
-        button.setAttribute('aria-pressed', String(selected));
-      });
-      const rightsWrap = form?.querySelector('[data-publish-rights-wrap]');
-      if (rightsWrap) rightsWrap.hidden = destinationChoice.dataset.publishDestinationChoice === 'revision';
-      return;
-    }
-    const publishSave = event.target.closest('[data-personal-publish-save]');
-    if (publishSave) { savePublication(publishSave.dataset.personalPublishSave); return; }
-    if (event.target.closest('[data-personal-publish-cancel]')) {
-      publishingId = null;
-      render();
-      return;
-    }
+    const chatButton = event.target.closest('[data-personal-publish-chat]');
+    if (chatButton) { publishToChat(chatButton.dataset.personalPublishChat); return; }
+    const clubButton = event.target.closest('[data-personal-publish-club]');
+    if (clubButton) { publishToClub(clubButton.dataset.personalPublishClub); return; }
+    const revisionButton = event.target.closest('[data-personal-revision]');
+    if (revisionButton) { returnToWork(revisionButton.dataset.personalRevision); return; }
     const removeButton = event.target.closest('[data-personal-remove]');
     if (removeButton) {
       const collection = removeButton.dataset.personalCollection;
@@ -227,8 +184,8 @@ export function initDestressPersonalSpace({ root = document.body, getWork, onRev
     addBookmark: () => { const work = completeWork(); if (work) save('bookmarks', work); },
     saveTextArchive: content => {
       const text = String(content || '').trim();
-      if (!text) { showStatus('Сначала напиши текст в рабочем поле Генератора.'); return; }
-      save('archive', { type: 'text', title: 'Работа из Генератора', content: text });
+      if (!text) { showStatus('Сначала напиши текст в рабочем поле Генератора.'); return false; }
+      return save('archive', { type: 'text', title: 'Работа из Генератора', content: text });
     },
     close,
     destroy: () => root.removeEventListener('click', onClick)
