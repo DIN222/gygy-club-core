@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   atelier.html
-  v4.26.0 — 2026-11-30
+  v4.27.0 — 2026-12-01
   (1) Интерфейс клиента целиком English / Français: основа английская,
       подписи через словарь core/i18n/atelier.js; тексты, собираемые в JS, через t().
   (2) Мобильная страховка: ничего не шире экрана; окно заказа не шире 94% экрана.
@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="core/ui-scale.css">
 <meta name="google" content="notranslate">
-<title>GY-GY Club — Atelier v4.26.0</title>
+<title>GY-GY Club — Atelier v4.27.0</title>
 <link href="https://fonts.googleapis.com/css2?family=Fascinate&family=Cinzel:wght@700&family=Montserrat:wght@700&family=Playfair+Display:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="qrcode.min.js"></script>
 <style>
@@ -957,11 +957,13 @@
         remove.title = t('at_remove_side_print', 'Remove this side print');
         remove.addEventListener('click', e => { e.stopPropagation(); removePrintFromSide(state.activeSide); });
         frame.appendChild(remove);
-        const hint = document.createElement('div');
-        hint.className = 'drag-hint'; hint.setAttribute('translate', 'no');
-        hint.textContent = t('at_drag_hint', 'Move / drag the corner / rotate with the top dot');
-        frame.appendChild(hint);
-        setTimeout(() => hint.remove(), 3000);
+        if (state.activeSide === document.querySelector('.side-preview-card.is-active')?.dataset.side) {
+            const hint = document.createElement('div');
+            hint.className = 'drag-hint'; hint.setAttribute('translate', 'no');
+            hint.textContent = t('at_drag_hint', 'Move / drag the corner / rotate with the top dot');
+            frame.appendChild(hint);
+            setTimeout(() => hint.remove(), 3000);
+        }
         attachDragResize(img, handle, rotateHandle);
     }
 
@@ -1552,6 +1554,7 @@
                 const garmentEl = document.getElementById(side === 'front' ? 'garment-photo-front' : 'garment-photo-back');
                 if (!garmentEl.naturalWidth) return null;
                 const offsetX = index * W;
+                ctx.globalCompositeOperation = 'source-over';
                 ctx.fillStyle = state.color === 'black' ? '#8a8a8a' : '#111111';
                 ctx.fillRect(offsetX, 0, W, H);
                 const k = Math.min(W / garmentEl.naturalWidth, H / garmentEl.naturalHeight);
@@ -1571,6 +1574,7 @@
                 if (state.color === 'white') ctx.globalCompositeOperation = 'multiply';
                 ctx.drawImage(img, sx, sy, sw, sh, -b.width / 2, -b.height / 2, b.width, b.height);
                 ctx.restore();
+                ctx.globalCompositeOperation = 'source-over';
             }
             return await new Promise(res => canvas.toBlob(res, 'image/png'));
         } catch (e) {
@@ -1699,10 +1703,15 @@
                         if (!item) return null;
                         const previousSide = state.activeSide;
                         state.activeSide = side;
+                        const box = state.printBox;
+                        const ratio = pxPerCmApprox(state.type, state.size);
                         const result = {
                             source: item.source, shared: !!item.shared, category: item.category || null,
                             technique: state.technique, position: side, scalePreset: state.scale,
                             scaleCm: scaleCm(state.scale), actualSizeOnPreview: actualPrintSizeLabel(),
+                            widthCm: box ? Number((box.width / ratio).toFixed(1)) : null,
+                            heightCm: box ? Number((box.height / ratio).toFixed(1)) : null,
+                            rotationDegrees: box ? Number(box.rotation || 0) : 0,
                             printId: item.id || null, phrase: item.phrase || null, phraseId: item.phraseId || null
                         };
                         state.activeSide = previousSide;
@@ -1714,12 +1723,18 @@
                 front_design: state.sides.front.currentPrint ? {
                     source: state.sides.front.currentPrint.source, printId: state.sides.front.currentPrint.id || null,
                     designUrl: /^https:\/\//i.test(state.sides.front.currentPrint.design || '') ? state.sides.front.currentPrint.design : null,
-                    scalePreset: state.sides.front.scale, position: 'front'
+                    scalePreset: state.sides.front.scale, position: 'front',
+                    widthCm: state.sides.front.printBox ? Number((state.sides.front.printBox.width / pxPerCmApprox(state.type, state.size)).toFixed(1)) : null,
+                    heightCm: state.sides.front.printBox ? Number((state.sides.front.printBox.height / pxPerCmApprox(state.type, state.size)).toFixed(1)) : null,
+                    rotationDegrees: state.sides.front.printBox ? Number(state.sides.front.printBox.rotation || 0) : 0
                 } : null,
                 back_design: state.sides.back.currentPrint ? {
                     source: state.sides.back.currentPrint.source, printId: state.sides.back.currentPrint.id || null,
                     designUrl: /^https:\/\//i.test(state.sides.back.currentPrint.design || '') ? state.sides.back.currentPrint.design : null,
-                    scalePreset: state.sides.back.scale, position: 'back'
+                    scalePreset: state.sides.back.scale, position: 'back',
+                    widthCm: state.sides.back.printBox ? Number((state.sides.back.printBox.width / pxPerCmApprox(state.type, state.size)).toFixed(1)) : null,
+                    heightCm: state.sides.back.printBox ? Number((state.sides.back.printBox.height / pxPerCmApprox(state.type, state.size)).toFixed(1)) : null,
+                    rotationDegrees: state.sides.back.printBox ? Number(state.sides.back.printBox.rotation || 0) : 0
                 } : null,
                 unitPrice: unitPrice(), totalPrice: calculatePrice(), createdAt: Date.now(),
                 pricing: state.embProduct
