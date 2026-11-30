@@ -1,4 +1,4 @@
-/* atelier-layout.css — v1.5.0 — 2026-12-01 — двойное превью переда и спины. */
+/* atelier-layout.css — v1.5.1 — 2026-12-01 — единый размер фиксированных параметров Hoodie. */
 .page-wrap { padding-top: clamp(76px, 9vh, 104px); padding-bottom: clamp(24px, 4vh, 40px); }
 .atelier-title-badge { margin-bottom: clamp(12px, 2vh, 22px); }
 .atelier-title-badge img { width: clamp(67px, 5.98vw, 90px); height: clamp(67px, 5.98vw, 90px); }
@@ -39,6 +39,14 @@
 .at-pair.wide-left { grid-template-columns: 1.7fr 1fr; }
 .at-pair > * { margin: 0; min-width: 0; }
 .at-pair .fixed-note { font-size: 9px; padding: 8px 6px; }
+/* Fixed hoodie characteristics must occupy the same control box as adjacent selects. */
+.at-step-body .at-pair .fixed-note {
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    font-size: clamp(11px,.82vw,13px);
+    line-height: 1.2;
+}
 .at-pair > .btn-cfg { text-align: center; white-space: normal; line-height: 1.25; padding: 9px 6px; }
 
 .at-ticket { display: flex; flex-direction: column; gap: 7px; padding: 10px 12px; border: 1px solid var(--gold-dim); border-radius:8px; background: rgba(0,0,0,.82); }
