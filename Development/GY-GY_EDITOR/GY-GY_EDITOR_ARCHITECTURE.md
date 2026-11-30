@@ -1,6 +1,6 @@
 # GY-GY EDITOR — ARCHITECTURE
 
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Date:** 2026-11-30  
 **Status:** Initial profile architecture; implementation is at laboratory/prototype stage.
 
@@ -79,7 +79,7 @@ The tool panel may grow through clearly grouped tools; adding tools must not mak
 
 ## 4. File operations
 
-File handling is a separate command group in the upper command toolbar. It is not mixed into the drawing tools.
+File handling is a separate, expandable menu in the upper command toolbar. The **Файлы** tab is itself a clickable control: clicking it opens the file-operations group; clicking it again or clicking outside closes the group. The menu contains project creation/opening, image import, project saving, and PNG/SVG export. It is not mixed into the drawing tools. The menu must behave like a conventional application menu rather than leaving all file commands permanently spread across the toolbar.
 
 ### 4.1 Distinct operations
 
@@ -170,7 +170,7 @@ The repository contains two related experimental artifacts:
 The laboratory interface has now been reorganized to include:
 
 - a GY-GY-style top-panel layout with the common Passport badge module and local navigation routes;
-- a separate FILES command group;
+- a clickable **Файлы** toolbar tab that opens and closes a dedicated file-operations menu;
 - separate project opening and image import actions;
 - a grouped Shapes control with rectangle, circle, and line;
 - visible Eraser and Magic Eraser controls;
