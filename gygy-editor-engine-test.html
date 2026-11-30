@@ -100,6 +100,8 @@ input[type=color]{width:100%;height:30px;background:#171512;border:1px solid #65
     </div>
   </div>
   <div class="command-group"><span class="command-label">ПРАВКА</span>
+    <button id="selectAllBtn" type="button">Выделить всё</button>
+    <button id="cutBtn" type="button">Вырезать</button><button id="copyBtn" type="button">Копировать</button><button id="pasteBtn" type="button">Вставить</button>
     <button id="undoBtn" disabled>↶ Отмена</button><button id="redoBtn" disabled>↷ Повтор</button>
   </div>
   <button id="clearBtn">Очистить холст</button>
@@ -170,18 +172,8 @@ function leaveToEntrance() {
   });
   let activeTool = 'select';
   let history = [], historyIndex = -1, restoring = false, historyTimer = null;
-
-  // Keep the live eraser preview invisible on Fabric's temporary top canvas.
-  // The actual destination-out path is committed when the pointer is released.
-  class EraserPreviewBrush extends fabric.PencilBrush {
-    needsFullRender() { return true; }
-    _render(ctx = this.canvas.contextTop) {
-      ctx.save();
-      ctx.globalCompositeOperation = 'destination-out';
-      super._render(ctx);
-      ctx.restore();
-    }
-  }
+  let isLiveErasing = false, eraserPoints = [], liveEraserPath = null;
+  let clipboardObject = null, pasteOffset = 0;
 
   const eraserCursor = document.createElement('div');
   eraserCursor.className = 'eraser-cursor';
@@ -201,9 +193,51 @@ function leaveToEntrance() {
     eraserCursor.style.top = (e.clientY - rect.top - canvasHost.clientTop) + 'px';
     updateEraserCursorSize();
     eraserCursor.style.display = 'block';
+    if (isLiveErasing && e.buttons === 1) {
+      eraserPoints.push(canvas.getPointer(e));
+      renderLiveEraserPath();
+    }
   });
   canvas.on('mouse:out', hideEraserCursor);
-  canvas.on('mouse:down', () => { if (activeTool !== 'eraser') hideEraserCursor(); });
+  canvas.on('mouse:down', ({ e }) => {
+    if (activeTool !== 'eraser') { hideEraserCursor(); return; }
+    if (e.button !== 0) return;
+    isLiveErasing = true;
+    eraserPoints = [canvas.getPointer(e)];
+    renderLiveEraserPath();
+  });
+  canvas.on('mouse:up', () => finishLiveErasing());
+
+  function renderLiveEraserPath() {
+    if (!eraserPoints.length) return;
+    const first = eraserPoints[0];
+    const commands = [['M', first.x, first.y]];
+    for (let i = 1; i < eraserPoints.length; i++) {
+      commands.push(['L', eraserPoints[i].x, eraserPoints[i].y]);
+    }
+    if (eraserPoints.length === 1) commands.push(['L', first.x + 0.01, first.y + 0.01]);
+    const nextPath = new fabric.Path(commands, {
+      fill: null, stroke: '#000000',
+      strokeWidth: Math.max(1, Number($('brushSize').value) || 5),
+      strokeLineCap: 'round', strokeLineJoin: 'round',
+      globalCompositeOperation: 'destination-out',
+      selectable: false, evented: false, objectCaching: false
+    });
+    if (liveEraserPath) canvas.remove(liveEraserPath);
+    liveEraserPath = nextPath;
+    canvas.add(liveEraserPath);
+    canvas.requestRenderAll();
+  }
+
+  function finishLiveErasing() {
+    if (!isLiveErasing) return;
+    isLiveErasing = false;
+    eraserPoints = [];
+    liveEraserPath = null;
+    snapshot();
+    setStatus('Ластик: стирание выполняется непосредственно под курсором.');
+  }
+  document.addEventListener('mouseup', finishLiveErasing);
 
   function snapshot() {
     if (restoring) return;
@@ -262,17 +296,18 @@ function leaveToEntrance() {
   function setTool(tool) {
     activeTool = tool;
     document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('active', b.dataset.tool === tool));
-    canvas.isDrawingMode = tool === 'draw' || tool === 'eraser';
+    canvas.isDrawingMode = tool === 'draw';
     canvas.selection = tool === 'select';
+    canvas.skipTargetFind = tool === 'eraser';
     canvas.defaultCursor = tool === 'select' ? 'default' : 'crosshair';
     if (tool !== 'eraser') hideEraserCursor();
-    if (tool === 'draw' || tool === 'eraser') {
-      canvas.freeDrawingBrush = tool === 'eraser' ? new EraserPreviewBrush(canvas) : new fabric.PencilBrush(canvas);
+    if (tool === 'draw') {
+      canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
       canvas.freeDrawingBrush.color = $('brushColor').value;
       canvas.freeDrawingBrush.width = Number($('brushSize').value) || 5;
-      canvas.freeDrawingBrush.globalCompositeOperation = tool === 'eraser' ? 'destination-out' : 'source-over';
-      if (tool === 'eraser') updateEraserCursorSize();
+      canvas.freeDrawingBrush.globalCompositeOperation = 'source-over';
     }
+    if (tool === 'eraser') updateEraserCursorSize();
     setStatus('Активный инструмент: ' + tool);
   }
   const fileMenu = $('fileMenu');
@@ -320,15 +355,9 @@ function leaveToEntrance() {
     if (tool === 'circle') { add(new fabric.Circle({left:350,top:200,radius:75,fill:'#c5a15b',stroke:'#27221a',strokeWidth:2})); setTool('select'); }
     if (tool === 'line') { add(new fabric.Line([250,250,520,350],{stroke:'#27221a',strokeWidth:5,selectable:true})); setTool('select'); }
   }));
-  canvas.on('object:added', () => { refreshLayers(); snapshot(); });
+  canvas.on('object:added', () => { refreshLayers(); if (!isLiveErasing) snapshot(); });
   canvas.on('object:modified', () => { refreshLayers(); snapshot(); });
-  canvas.on('object:removed', () => { refreshLayers(); snapshot(); });
-  canvas.on('path:created', event => {
-    if (activeTool !== 'eraser' || !event.path) return;
-    event.path.set({ globalCompositeOperation: 'destination-out', selectable: false, evented: false });
-    canvas.requestRenderAll();
-    setStatus('Ластик: содержимое удалено до прозрачности.');
-  });
+  canvas.on('object:removed', () => { refreshLayers(); if (!isLiveErasing) snapshot(); });
   canvas.on('selection:created', refreshLayers);
   canvas.on('selection:updated', refreshLayers);
   canvas.on('selection:cleared', refreshLayers);
@@ -368,7 +397,7 @@ function leaveToEntrance() {
     canvas.freeDrawingBrush.color = $('brushColor').value;
     canvas.freeDrawingBrush.width = Math.max(1, Number($('brushSize').value)||5);
     updateEraserCursorSize();
-    setTool(activeTool === 'eraser' ? 'eraser' : 'draw');
+    if (activeTool === 'draw') setTool('draw');
     setStatus('Размер и цвет кисти применены.');
   });
   $('imageFile').addEventListener('change', async e => {
@@ -388,11 +417,6 @@ function leaveToEntrance() {
     canvas.discardActiveObject(); canvas.requestRenderAll(); refreshLayers(); snapshot();
   });
 
-  function getSelectionObjects() {
-    const active = canvas.getActiveObject();
-    if (!active) return [];
-    return active.type === 'activeSelection' ? active.getObjects() : [active];
-  }
   $('selectAllBtn').addEventListener('click', () => {
     const objects = canvas.getObjects().filter(obj => obj.selectable !== false);
     if (!objects.length) return setStatus('На холсте пока нечего выделять.');
@@ -428,8 +452,8 @@ function leaveToEntrance() {
     try {
       const pasted = await clipboardObject.clone();
       canvas.discardActiveObject();
-      pasted.set({ left: (pasted.left || 0) + 20, top: (pasted.top || 0) + 20 });
       pasteOffset += 20;
+      pasted.set({ left: (pasted.left || 0) + pasteOffset, top: (pasted.top || 0) + pasteOffset });
       if (pasted.type === 'activeSelection') {
         pasted.canvas = canvas;
         pasted.forEachObject(obj => canvas.add(obj));
