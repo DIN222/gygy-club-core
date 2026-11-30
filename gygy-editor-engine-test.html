@@ -52,6 +52,17 @@ input[type=color]{width:100%;height:30px;background:#171512;border:1px solid #65
 .status{padding:7px 12px;background:#100f0d;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
 .note{color:#c9b991;font-size:11px;margin-top:8px}
 @media(max-width:850px){.layout{grid-template-columns:50px minmax(250px,1fr);height:auto;min-height:calc(100vh - 112px)}.side{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);max-height:300px}.canvas-scroll{min-height:440px}}
+@media(max-width:600px){
+  header{padding:0 8px}
+  .ui-nav-arrows{left:8px;gap:9px}
+  .arrow-item{font-size:20px}
+  .header-title{font-size:11px;letter-spacing:1px}
+  .header-cluster{right:8px;gap:5px}
+  .header-right{font-size:14px;letter-spacing:2px}
+  .gy-user-badge.gy-user-badge--header{padding:2px 4px 2px 2px;gap:4px}
+  .gy-user-badge.gy-user-badge--header .badge-nickname{max-width:54px}
+  .command-group{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
