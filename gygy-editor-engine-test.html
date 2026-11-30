@@ -368,6 +368,7 @@ function leaveToEntrance() {
     canvas.freeDrawingBrush.color = $('brushColor').value;
     canvas.freeDrawingBrush.width = Math.max(1, Number($('brushSize').value)||5);
     updateEraserCursorSize();
+    setTool(activeTool === 'eraser' ? 'eraser' : 'draw');
     setStatus('Размер и цвет кисти применены.');
   });
   $('imageFile').addEventListener('change', async e => {
