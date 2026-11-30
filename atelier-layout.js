@@ -70,7 +70,7 @@ function build() {
             up('select-type', '.field-row'),
             up('select-size', '.field-row'),
             pair($('row-neckline'), $('row-fit')),
-            pair(up('select-fabric-composition', '.field-row'), up('select-fabric-density', '.field-row'), 'wide-left'),
+            pair(up('select-fabric-composition', '.field-row'), up('select-fabric-density', '.field-row'), 'at-fabric-pair'),
             $('row-drawstring'), $('row-zipper'),
             up('select-scale', '.position-row'), $('size-lock-row'),
             $('spec-panel'), document.querySelector('.care-notes')
