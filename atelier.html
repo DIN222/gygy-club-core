@@ -817,7 +817,7 @@
 
     function renderGarmentPhoto() {
         ['front', 'back'].forEach(side => {
-            const emb = state.embProduct && side === state.activeSide && /^https:\/\//i.test(state.embProduct.image_url || '') ? state.embProduct.image_url : null;
+            const emb = state.embProduct && side === state.embProduct.position && /^https:\/\//i.test(state.embProduct.image_url || '') ? state.embProduct.image_url : null;
             const src = emb || GARMENT_PHOTOS[state.type][state.color][side];
             document.getElementById(side === 'front' ? 'garment-photo-front' : 'garment-photo-back').src = src;
             document.getElementById('size-badge-' + side).textContent = state.size;
@@ -1600,6 +1600,10 @@
                 if (assets.backDesignBlob) order.backDesignUrl = await uploadOrderAsset(`orders/${order.orderNumber}-back-design.png`, assets.backDesignBlob);
                 else if (assets.backDesignUrl) order.backDesignUrl = assets.backDesignUrl;
                 if (!order.designUrl && order.backDesignUrl) order.designUrl = order.backDesignUrl;
+                if (order.front_design) order.front_design.designUrl = order.designUrl || assets.designUrl || null;
+                if (order.back_design) order.back_design.designUrl = order.backDesignUrl || assets.backDesignUrl || null;
+                if (order.decoration?.front_design) order.decoration.front_design.designUrl = order.front_design?.designUrl || null;
+                if (order.decoration?.back_design) order.decoration.back_design.designUrl = order.back_design?.designUrl || null;
                 if (assets.mockupBlob) order.mockupUrl = await uploadOrderAsset(`orders/${order.orderNumber}-mockup.png`, assets.mockupBlob);
                 else if (assets.mockupUrl) order.mockupUrl = assets.mockupUrl;
             }
@@ -1707,6 +1711,7 @@
                         const ratio = pxPerCmApprox(state.type, state.size);
                         const result = {
                             source: item.source, shared: !!item.shared, category: item.category || null,
+                            designUrl: /^https:\/\//i.test(item.design || '') ? item.design : null,
                             technique: state.technique, position: side, scalePreset: state.scale,
                             scaleCm: scaleCm(state.scale), actualSizeOnPreview: actualPrintSizeLabel(),
                             widthCm: box ? Number((box.width / ratio).toFixed(1)) : null,
