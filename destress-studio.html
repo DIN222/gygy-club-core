@@ -1,8 +1,8 @@
 
 <!DOCTYPE html>
 <!--
-  destress-studio.html — De-Stress Studio — v5.10.4
-  v5.10.4: добавлена кнопка «Вариант от ChatGPT» в тренировочном режиме: 30 авторских слов и набор шаблонов используют текущие слова четырёх окон; результат добавляется в существующее рабочее поле. Без API и без имитации живой модели.
+  destress-studio.html — De-Stress Studio — v5.10.5
+  v5.10.5: кнопка «Вариант от ChatGPT» переключает источник слов рулетки на отдельный тренировочный словарь из 30 авторских слов; общий СТАРТ/СТОП и копирование работают по прежнему сценарию. Автоматическая запись в рабочее поле удалена.
   v5.10.3: светофоры активности в Лаборатории абсурда увеличены и усилены по яркости; логика и расположение не изменены.\n  v5.10.2: четыре действия архива вынесены из прокручиваемых сообщений в постоянную боковую панель; сообщения прокручиваются отдельно. Повторное сохранение уже архивированного текста также очищает рабочее поле.\n  v5.10.0: архивные записи перестроены в две колонки — текст слева, четыре действия справа; удаление требует подтверждения.\n  v5.9.9: архив получил три прямых действия; «Опубликовать в чате» передаёт текст в композер THE CHAT ROOM, «Опубликовать в Клубе» остаётся честной заглушкой, «Вернуть в работу» восстанавливает текст; после успешного сохранения поле Генератора очищается.
   v5.9.7: действие «Вернуть на доработку» открывает сохранённую работу из архива в рабочем квадрате; архивный оригинал остаётся нетронутым.
   v5.9.6: в MON ESPACE добавлены три кнопки-заглушки: публикация в чате страницы, публикация в чате клуба и возврат на доработку; выбор сохраняется локально. Права автора остаются отдельной настройкой для двух режимов публикации.
@@ -1408,6 +1408,7 @@ a:focus-visible {
 .absurd-actions button:disabled { opacity:.42; cursor:not-allowed; }
 .absurd-actions .absurd-chatgpt-button { border-color:rgba(240,214,157,.72); color:var(--light); text-shadow:0 0 8px rgba(216,179,106,.22); }
 .absurd-actions .absurd-chatgpt-button:hover { border-color:var(--light); background:rgba(216,179,106,.10); }
+.absurd-actions .absurd-chatgpt-button.is-active { border-color:#ffe6a1; color:#fff4cf; background:rgba(216,179,106,.17); box-shadow:0 0 0 1px rgba(255,230,161,.18),0 0 16px rgba(216,179,106,.28); }
 .absurd-status { min-height:24px; color:var(--muted); font-size:13px; }
 .absurd-composer {
   max-width:1040px;
@@ -2863,8 +2864,10 @@ const absurdActive = slot => slot.dataset.absurdActive === 'true';
 let absurdDragSource = null;
 let absurdPointerDrag = null;
 
+let absurdChatGPTMode = false;
 function randomAbsurdWord() {
-    return absurdVocabulary[Math.floor(Math.random()*absurdVocabulary.length)];
+    const source = absurdChatGPTMode ? chatGptTrainingVocabulary : absurdVocabulary;
+    return source[Math.floor(Math.random()*source.length)];
 }
 function updateAbsurdControls() {
     const running = absurdTimers.size > 0;
@@ -2909,7 +2912,7 @@ function toggleAbsurdGame() {
             return;
         }
         activeSlots.forEach(startAbsurdSlot);
-        absurdStatus('Перебор запущен в активных ячейках. Красные ячейки остаются неподвижными.');
+        absurdStatus('Перебор запущен в активных ячейках. Источник: '+(absurdChatGPTMode ? 'тренировочный словарь ChatGPT (30 слов).' : 'основной словарь Лаборатории.')+' Красные ячейки остаются неподвижными.');
     }
     updateAbsurdControls();
 }
@@ -2958,8 +2961,8 @@ $('absurdCopy')?.addEventListener('click',async()=>{
     }
 });
 
-// Собственный тренировочный материал ChatGPT: 30 авторских слов.
-// Это локальный конструктор вариантов, а не подключённая генеративная модель.
+// Собственный тренировочный материал ChatGPT: отдельный источник слов для общей рулетки.
+// Это локальный тренировочный словарь, а не подключённая генеративная модель.
 const chatGptTrainingVocabulary = [
     'шурумбуль','хохотайка','бздындюль','тарарамба','кренделюга',
     'плюхопляс','мямлотрон','хрюндель','фырчалка','пельменоид',
@@ -2968,42 +2971,21 @@ const chatGptTrainingVocabulary = [
     'чудаверт','хламбургер','тарахтелло','сопелкопульт','глупоскоп',
     'жужжалюга','плюхотрон','шлёпокрут','мандражуля','фуфырка'
 ];
-const chatGptTrainingTemplates = [
-    (combination, word) => `Когда ${combination} явились на внеочередное заседание, председатель ${word} объявил здравому смыслу бессрочный отпуск.`,
-    (combination, word) => `Комиссия по чрезвычайной нелепости изучила сочетание ${combination} и присвоила ему почётное звание «${word} года».`,
-    (combination, word) => `Всё шло по плану, пока ${combination} не разбудили древний ${word}. С тех пор план ходит только строем и задом наперёд.`,
-    (combination, word) => `Согласно секретному клубному протоколу, ${combination} — это пароль. Ответственный за пароль — ${word}; пароль он, правда, уже забыл.`,
-    (combination, word) => `Очевидцы утверждают, что ${combination} были замечены возле ${word}. Следствие установило: оба выглядят подозрительно довольными.`,
-    (combination, word) => `Стоило произнести ${combination}, как из-за шкафа вышел ${word} и потребовал предоставить ему отдельный кабинет для абсурда.`,
-    (combination, word) => `На табличке было написано: «${combination}». Ниже мелким шрифтом добавили: «${word} за последствия не отвечает».`,
-    (combination, word) => `Учёные наконец объяснили феномен ${combination}: это редкая разновидность ${word}, которая питается серьёзными лицами и канцелярскими печатями.`
-];
-let chatGptTrainingVariantCounter = 0;
-function createChatGptTrainingVariant(words) {
-    const combination = words.map(word => `«${word}»`).join(', ');
-    const template = chatGptTrainingTemplates[chatGptTrainingVariantCounter % chatGptTrainingTemplates.length];
-    chatGptTrainingVariantCounter += 1;
-    const extraWord = chatGptTrainingVocabulary[Math.floor(Math.random() * chatGptTrainingVocabulary.length)];
-    return template(combination, extraWord);
-}
 $('absurdChatGPT')?.addEventListener('click', () => {
     if (absurdTimers.size) {
-        absurdStatus('Сначала останови перебор, чтобы зафиксировать слова для варианта.');
+        absurdStatus('Сначала останови перебор, затем можно переключить источник слов.');
         return;
     }
-    // Берём фактическое содержимое всех четырёх окон, включая красные.
-    // Пустые окна пропускаем; исходные слова и светофоры не меняем.
-    const words = absurdSlots.map(absurdWord).map(input => input.value.trim()).filter(Boolean);
-    if (!words.length) {
-        absurdStatus('В четырёх окнах пока нет слов для составления варианта.');
-        return;
-    }
-    const variant = createChatGptTrainingVariant(words);
-    const existing = absurdComposition.value.trim();
-    absurdComposition.value = existing ? existing + '\n\n' + variant : variant;
-    absurdComposition.focus();
-    absurdComposition.setSelectionRange(absurdComposition.value.length, absurdComposition.value.length);
-    absurdStatus('Тренировочный вариант добавлен в рабочее поле. Использованы текущие слова и авторский словарь из 30 слов; это не ответ живой модели.');
+    absurdChatGPTMode = !absurdChatGPTMode;
+    const button = $('absurdChatGPT');
+    button?.classList.toggle('is-active', absurdChatGPTMode);
+    button?.setAttribute('aria-pressed', String(absurdChatGPTMode));
+    button?.setAttribute('aria-label', absurdChatGPTMode
+        ? 'Источник ChatGPT включён: тренировочный словарь из 30 слов'
+        : 'Источник ChatGPT выключен: основной словарь Лаборатории');
+    absurdStatus(absurdChatGPTMode
+        ? 'Источник ChatGPT включён. Теперь СТАРТ будет перебирать 30 авторских тренировочных слов в зелёных ячейках.'
+        : 'Источник ChatGPT выключен. СТАРТ снова использует основной словарь Лаборатории.');
 });
 
 absurdSlots.forEach(slot=>{
