@@ -1,9 +1,11 @@
-/* atelier-layout.css — v1.2.0 — 2026-11-01 — Ателье: «сцена и шаги». Размер окна превью не меняется (от него зависит масштаб принта). */
-.page-wrap { padding-top: 54px; }
-.atelier-title-badge { margin-bottom: 12px; }
-
-.at-grid { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 22px; width: 100%; max-width: 1000px; align-items: start; }
-.at-stage { position: sticky; top: 8px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+/* atelier-layout.css — v1.3.0 — 2026-11-30 — Ателье: «сцена и шаги». Размер окна превью не меняется (от него зависит масштаб принта). */
+.page-wrap { padding-top: clamp(76px, 9vh, 104px); padding-bottom: clamp(24px, 4vh, 40px); }
+.atelier-title-badge { margin-bottom: clamp(12px, 2vh, 22px); }
+.atelier-title-badge img { width: clamp(58px, 5.2vw, 78px); height: clamp(58px, 5.2vw, 78px); }
+.atelier-title-badge .title-text { font-size: clamp(19px, 1.8vw, 26px); letter-spacing: clamp(2px, .3vw, 4px); }
+.at-grid { display:grid; grid-template-columns:minmax(340px,.92fr) minmax(430px,1.08fr); gap:clamp(16px,2vw,30px); width:min(100%,1480px); align-items:start; }
+.at-stage { position:sticky; top:12px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+.preview-frame { height:clamp(340px,54vh,640px); }
 .at-steps { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 
 .at-step { border: 1px solid var(--gold-dim); background: rgba(0,0,0,.6); }
@@ -12,7 +14,13 @@
 .at-step > summary::-webkit-details-marker { display: none; }
 .at-step > summary::after { content: '▾'; transition: transform .25s; }
 .at-step[open] > summary::after { transform: rotate(180deg); }
-.at-step-body { display: flex; flex-direction: column; gap: 8px; padding: 2px 12px 12px; }
+.at-step-body { display:flex; flex-direction:column; gap:10px; padding:4px clamp(12px,1.3vw,18px) 14px; }
+.at-step-body .field-row select, .at-step-body .position-row select, .at-step-body input[type="number"] { min-height:40px; font-size:clamp(11px,.82vw,13px); }
+.at-step-body .btn-cfg { min-height:40px; padding:10px 12px; font-size:clamp(10px,.78vw,12px); line-height:1.25; text-align:center; }
+.at-step-body .btn-cfg.small { min-height:36px; padding:8px 10px; }
+.at-step[data-step="1"] .position-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.at-step[data-step="1"] .size-lock-row { max-width:none; flex-wrap:wrap; }
+.at-step[data-step="1"] .spec-panel { margin-top:2px; }
 .at-step-body .field-row, .at-step-body .position-row { margin-bottom: 0; }
 .at-step-body .btn-cfg.small.at-next { flex: 0 0 auto; align-self: flex-end; min-width: 110px; }
 .at-more > summary { color: var(--ivory); font-weight: 400; }
@@ -38,12 +46,23 @@
 .at-ticket .price-line { flex: 1; margin: 0; text-align: center; font-size: 24px; }
 .at-ticket .btn-cfg.confirm { flex: 0 0 auto; padding: 10px 12px; }
 
-@media (max-width: 900px) {
-  .at-grid { grid-template-columns: minmax(0, 1fr); max-width: 440px; }
-  .at-stage { position: static; }
-  .page-wrap { padding-bottom: 150px; }
+@media (max-width: 1000px) {
+  .at-grid { grid-template-columns:minmax(0,1fr); width:min(100%,760px); }
+  .at-stage { position:static; }
+  .preview-frame { height:clamp(320px,48vh,540px); }
+  .page-wrap { padding-bottom:150px; }
   /* на телефоне цена и кнопка заказа закреплены внизу (слева место под кнопку звука) */
   .at-ticket { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; max-height: 55vh; overflow-y: auto; padding: 8px 12px 10px 56px; border-width: 1px 0 0; background: rgba(0,0,0,.94); }
   .at-qty-label { display: none; }
   .at-ticket .price-line { font-size: 20px; }
+}
+
+@media (max-width: 560px) {
+  .page-wrap { padding-left:10px; padding-right:10px; }
+  .atelier-title-badge { gap:8px; }
+  .atelier-title-badge .title-text { font-size:18px; letter-spacing:1px; }
+  .at-step > summary { padding:10px; }
+  .at-step-body { padding-left:10px; padding-right:10px; }
+  .at-step[data-step="1"] .position-row { grid-template-columns:1fr; }
+  .preview-frame { height:clamp(280px,42vh,420px); }
 }
