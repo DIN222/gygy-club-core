@@ -1,4 +1,4 @@
-/* atelier-layout.css — v1.5.2 — 2026-12-01 — единый размер фиксированных параметров Hoodie. */
+/* atelier-layout.css — v1.5.3 — 2026-12-01 — немного увеличен знак коня возле названия Atelier. */
 .page-wrap { padding-top: clamp(76px, 9vh, 104px); padding-bottom: clamp(24px, 4vh, 40px); }
 .atelier-title-badge { margin-bottom: clamp(12px, 2vh, 22px); }
 .atelier-title-badge img { width: clamp(74px, 6.55vw, 100px); height: clamp(74px, 6.55vw, 100px); }
