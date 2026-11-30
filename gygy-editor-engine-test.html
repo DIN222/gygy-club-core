@@ -235,6 +235,8 @@ function leaveToEntrance() {
       canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
       canvas.freeDrawingBrush.color = $('brushColor').value;
       canvas.freeDrawingBrush.width = Number($('brushSize').value) || 5;
+      // Set compositing on the live brush so the pointer-down preview
+      // uses the same erase mode as the committed path.
       canvas.freeDrawingBrush.globalCompositeOperation = tool === 'eraser' ? 'destination-out' : 'source-over';
     }
     setStatus('Активный инструмент: ' + tool);
