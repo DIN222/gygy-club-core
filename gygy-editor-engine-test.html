@@ -387,6 +387,63 @@ function leaveToEntrance() {
     if(obj.type==='activeSelection') obj.forEachObject(o=>canvas.remove(o)); else canvas.remove(obj);
     canvas.discardActiveObject(); canvas.requestRenderAll(); refreshLayers(); snapshot();
   });
+
+  function getSelectionObjects() {
+    const active = canvas.getActiveObject();
+    if (!active) return [];
+    return active.type === 'activeSelection' ? active.getObjects() : [active];
+  }
+  $('selectAllBtn').addEventListener('click', () => {
+    const objects = canvas.getObjects().filter(obj => obj.selectable !== false);
+    if (!objects.length) return setStatus('На холсте пока нечего выделять.');
+    canvas.discardActiveObject();
+    if (objects.length === 1) canvas.setActiveObject(objects[0]);
+    else canvas.setActiveObject(new fabric.ActiveSelection(objects, { canvas }));
+    canvas.requestRenderAll(); refreshLayers();
+    setStatus('Выделены все объекты холста.');
+  });
+  async function copySelection(removeAfterCopy = false) {
+    const active = canvas.getActiveObject();
+    if (!active) return setStatus('Сначала выделите объект или группу объектов.');
+    try {
+      clipboardObject = await active.clone();
+      pasteOffset = 0;
+      if (removeAfterCopy) {
+        canvas.discardActiveObject();
+        if (active.type === 'activeSelection') active.forEachObject(obj => canvas.remove(obj));
+        else canvas.remove(active);
+        canvas.requestRenderAll(); refreshLayers(); snapshot();
+        setStatus('Выделение вырезано и помещено в буфер.');
+      } else {
+        setStatus('Выделение скопировано.');
+      }
+    } catch (error) {
+      setStatus('Не удалось скопировать выделение: ' + error.message);
+    }
+  }
+  $('cutBtn').addEventListener('click', () => copySelection(true));
+  $('copyBtn').addEventListener('click', () => copySelection(false));
+  $('pasteBtn').addEventListener('click', async () => {
+    if (!clipboardObject) return setStatus('Буфер обмена пуст.');
+    try {
+      const pasted = await clipboardObject.clone();
+      canvas.discardActiveObject();
+      pasted.set({ left: (pasted.left || 0) + 20, top: (pasted.top || 0) + 20 });
+      pasteOffset += 20;
+      if (pasted.type === 'activeSelection') {
+        pasted.canvas = canvas;
+        pasted.forEachObject(obj => canvas.add(obj));
+        pasted.setCoords();
+      } else {
+        canvas.add(pasted);
+      }
+      canvas.setActiveObject(pasted);
+      canvas.requestRenderAll(); refreshLayers(); snapshot();
+      setStatus('Вставлена копия выделения.');
+    } catch (error) {
+      setStatus('Не удалось вставить выделение: ' + error.message);
+    }
+  });
   $('upBtn').addEventListener('click',()=>{const o=canvas.getActiveObject();if(o){canvas.bringObjectForward(o);canvas.requestRenderAll();snapshot();refreshLayers();}});
   $('downBtn').addEventListener('click',()=>{const o=canvas.getActiveObject();if(o){canvas.sendObjectBackwards(o);canvas.requestRenderAll();snapshot();refreshLayers();}});
   $('undoBtn').addEventListener('click',()=>restoreAt(historyIndex-1));
@@ -414,6 +471,13 @@ function leaveToEntrance() {
   document.addEventListener('keydown',e=>{
     if((e.key==='Delete'||e.key==='Backspace')&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){
       const obj=canvas.getActiveObject();if(obj){canvas.remove(obj);canvas.discardActiveObject();canvas.requestRenderAll();refreshLayers();snapshot();}
+    }
+    if((e.ctrlKey||e.metaKey)&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) {
+      const key=e.key.toLowerCase();
+      if(key==='a'){e.preventDefault();$('selectAllBtn').click();return;}
+      if(key==='x'){e.preventDefault();$('cutBtn').click();return;}
+      if(key==='c'){e.preventDefault();$('copyBtn').click();return;}
+      if(key==='v'){e.preventDefault();$('pasteBtn').click();return;}
     }
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();restoreAt(historyIndex+(e.shiftKey?1:-1));}
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();restoreAt(historyIndex+1);}
