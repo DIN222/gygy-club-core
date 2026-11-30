@@ -29,7 +29,13 @@ header{height:58px;display:flex;align-items:center;justify-content:center;positi
 .shape-menu.open{display:flex;flex-direction:column;gap:4px}
 .shape-menu button{width:100%;text-align:left;padding:8px}
 .header-nav .nav-mark{opacity:.9}
-.toolbar{display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.toolbar{position:relative;z-index:10;display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.file-menu-wrap{position:relative;display:flex;align-items:center}
+.file-menu-trigger{min-width:94px;font-weight:700;letter-spacing:.4px}
+.file-menu{display:none;position:absolute;left:0;top:calc(100% + 10px);z-index:40;min-width:230px;padding:8px;background:#171512;border:1px solid var(--gold);box-shadow:0 8px 22px #000b}
+.file-menu.open{display:flex;flex-direction:column;gap:6px}
+.file-menu button,.file-menu .file-label{display:block;width:100%;padding:9px 11px;text-align:left;white-space:nowrap}
+.file-menu .file-divider{height:1px;background:#51452f;margin:3px 0}
 button,.file-label{background:var(--panel2);border:1px solid #6b5938;color:var(--text);padding:7px 10px;border-radius:4px;cursor:pointer;font-size:12px}
 button:hover,.file-label:hover{border-color:var(--gold);color:#fff}button.active{background:#5b4827;border-color:var(--gold)}
 button:disabled{opacity:.35;cursor:not-allowed}
@@ -78,12 +84,19 @@ input[type=color]{width:100%;height:30px;background:#171512;border:1px solid #65
   </div>
 </header>
 <div class="toolbar">
-  <div class="command-group"><span class="command-label">ФАЙЛЫ</span>
-    <button id="newBtn">Новый</button>
-    <label class="file-label" for="openProject">Открыть проект</label><input id="openProject" type="file" accept=".json,application/json" hidden>
-    <label class="file-label" for="imageFile">Импортировать изображение</label><input id="imageFile" type="file" accept="image/*" hidden>
-    <button id="saveBtn">Сохранить проект</button>
-    <button id="pngBtn">Экспорт PNG</button><button id="svgBtn">Экспорт SVG</button>
+  <div class="file-menu-wrap">
+    <button id="filesBtn" class="file-menu-trigger" type="button" aria-expanded="false" aria-controls="fileMenu">Файлы ▾</button>
+    <div class="file-menu" id="fileMenu" role="group" aria-label="Операции с файлами">
+      <button id="newBtn" type="button">Новый проект</button>
+      <label class="file-label" for="openProject">Открыть проект…</label>
+      <input id="openProject" type="file" accept=".json,application/json" hidden>
+      <label class="file-label" for="imageFile">Импортировать изображение…</label>
+      <input id="imageFile" type="file" accept="image/*" hidden>
+      <div class="file-divider"></div>
+      <button id="saveBtn" type="button">Сохранить проект</button>
+      <button id="pngBtn" type="button">Экспорт PNG</button>
+      <button id="svgBtn" type="button">Экспорт SVG</button>
+    </div>
   </div>
   <div class="command-group"><span class="command-label">ПРАВКА</span>
     <button id="undoBtn" disabled>↶ Отмена</button><button id="redoBtn" disabled>↷ Повтор</button>
@@ -226,6 +239,23 @@ function leaveToEntrance() {
     }
     setStatus('Активный инструмент: ' + tool);
   }
+  const fileMenu = $('fileMenu');
+  const filesBtn = $('filesBtn');
+  function closeFileMenu() {
+    fileMenu.classList.remove('open');
+    filesBtn.setAttribute('aria-expanded', 'false');
+  }
+  filesBtn.addEventListener('click', () => {
+    const open = fileMenu.classList.toggle('open');
+    filesBtn.setAttribute('aria-expanded', String(open));
+  });
+  fileMenu.addEventListener('click', event => {
+    if (event.target.closest('button, .file-label')) closeFileMenu();
+  });
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.file-menu-wrap')) closeFileMenu();
+  });
+
   $('shapesBtn').addEventListener('click', () => {
     const open = $('shapeMenu').classList.toggle('open');
     $('shapesBtn').setAttribute('aria-expanded', String(open));
@@ -318,6 +348,7 @@ function leaveToEntrance() {
   });
   $('openProject').addEventListener('change',async e=>{
     const file=e.target.files[0];if(!file)return;
+    closeFileMenu();
     try{const parsed=JSON.parse(await file.text());const payload=parsed.canvas||parsed;restoring=true;await canvas.loadFromJSON(payload);canvas.renderAll();restoring=false;snapshot();refreshLayers();setStatus('Проект восстановлен из '+file.name);}
     catch(err){restoring=false;setStatus('Ошибка открытия проекта: '+err.message);}
     e.target.value='';
