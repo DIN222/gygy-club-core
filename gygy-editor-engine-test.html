@@ -45,7 +45,8 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .workspace{min-width:0;display:flex;flex-direction:column;background:#34312b}
 .workspace-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;color:var(--muted);font-size:12px}
 .canvas-scroll{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:22px;background-color:#39362f;background-image:linear-gradient(45deg,#403d36 25%,transparent 25%),linear-gradient(-45deg,#403d36 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#403d36 75%),linear-gradient(-45deg,transparent 75%,#403d36 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}
-.canvas-frame{box-shadow:0 8px 30px #0009;border:1px solid #aaa}
+.canvas-frame{position:relative;box-shadow:0 8px 30px #0009;border:1px solid #aaa}
+.eraser-cursor{position:absolute;display:none;pointer-events:none;z-index:20;border:1.5px solid #f4e3b5;border-radius:50%;box-shadow:0 0 0 1px #171512,0 0 5px #000;transform:translate(-50%,-50%)}
 .side{background:var(--panel);border-left:1px solid var(--line);padding:12px;overflow:auto}
 .side h3{margin:4px 0 10px;color:var(--gold);font-size:12px;letter-spacing:1px}
 .section{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #51452f}
@@ -170,6 +171,40 @@ function leaveToEntrance() {
   let activeTool = 'select';
   let history = [], historyIndex = -1, restoring = false, historyTimer = null;
 
+  // Keep the live eraser preview invisible on Fabric's temporary top canvas.
+  // The actual destination-out path is committed when the pointer is released.
+  class EraserPreviewBrush extends fabric.PencilBrush {
+    needsFullRender() { return true; }
+    _render(ctx = this.canvas.contextTop) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      super._render(ctx);
+      ctx.restore();
+    }
+  }
+
+  const eraserCursor = document.createElement('div');
+  eraserCursor.className = 'eraser-cursor';
+  const canvasHost = $('editorCanvas').parentElement;
+  canvasHost.classList.add('editor-canvas-host');
+  canvasHost.appendChild(eraserCursor);
+  function updateEraserCursorSize() {
+    const size = Math.max(1, Number($('brushSize').value) || 5) * canvas.getZoom();
+    eraserCursor.style.width = size + 'px';
+    eraserCursor.style.height = size + 'px';
+  }
+  function hideEraserCursor() { eraserCursor.style.display = 'none'; }
+  canvas.on('mouse:move', ({ e }) => {
+    if (activeTool !== 'eraser') return;
+    const rect = canvasHost.getBoundingClientRect();
+    eraserCursor.style.left = (e.clientX - rect.left - canvasHost.clientLeft) + 'px';
+    eraserCursor.style.top = (e.clientY - rect.top - canvasHost.clientTop) + 'px';
+    updateEraserCursorSize();
+    eraserCursor.style.display = 'block';
+  });
+  canvas.on('mouse:out', hideEraserCursor);
+  canvas.on('mouse:down', () => { if (activeTool !== 'eraser') hideEraserCursor(); });
+
   function snapshot() {
     if (restoring) return;
     clearTimeout(historyTimer);
@@ -231,13 +266,13 @@ function leaveToEntrance() {
     canvas.isDrawingMode = tool === 'draw' || tool === 'eraser';
     canvas.selection = tool === 'select';
     canvas.defaultCursor = tool === 'select' ? 'default' : 'crosshair';
+    if (tool !== 'eraser') hideEraserCursor();
     if (tool === 'draw' || tool === 'eraser') {
-      canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
+      canvas.freeDrawingBrush = tool === 'eraser' ? new EraserPreviewBrush(canvas) : new fabric.PencilBrush(canvas);
       canvas.freeDrawingBrush.color = $('brushColor').value;
       canvas.freeDrawingBrush.width = Number($('brushSize').value) || 5;
-      // Set compositing on the live brush so the pointer-down preview
-      // uses the same erase mode as the committed path.
       canvas.freeDrawingBrush.globalCompositeOperation = tool === 'eraser' ? 'destination-out' : 'source-over';
+      if (tool === 'eraser') updateEraserCursorSize();
     }
     setStatus('Активный инструмент: ' + tool);
   }
@@ -327,6 +362,7 @@ function leaveToEntrance() {
     if (!canvas.freeDrawingBrush) canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
     canvas.freeDrawingBrush.color = $('brushColor').value;
     canvas.freeDrawingBrush.width = Math.max(1, Number($('brushSize').value)||5);
+    updateEraserCursorSize();
     setTool(activeTool === 'eraser' ? 'eraser' : 'draw'); setStatus('Параметры кисти обновлены.');
   });
   $('imageFile').addEventListener('change', async e => {
