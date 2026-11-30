@@ -344,13 +344,11 @@
                 </select>
             </div>
 
-            <div class="at-pair at-fabric-pair">
-                <div class="field-row">
-                    <select id="select-fabric-composition"></select>
-                </div>
-                <div class="field-row">
-                    <select id="select-fabric-density" translate="no"></select>
-                </div>
+            <div class="field-row">
+                <select id="select-fabric-composition"></select>
+            </div>
+            <div class="field-row">
+                <select id="select-fabric-density" translate="no"></select>
             </div>
 
             <div class="field-row">
@@ -1845,7 +1843,7 @@
 
     // Перестраиваем интерфейс только после полной инициализации конфигуратора.
     // Это исключает гонку между основным модулем Atelier и переносом его DOM-элементов.
-    await import('./atelier-layout.js?v=1.5.0');
+    await import('./atelier-layout.js?v=1.5.1');
 </script>
 <script type="module" src="./atelier-space.js?v=1.0.0"></script>
 </body>
