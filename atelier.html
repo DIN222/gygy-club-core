@@ -251,7 +251,7 @@
         .title-atelier { font-size: 14px; letter-spacing: 2px; }
     }
 </style>
-<link rel="stylesheet" href="atelier-layout.css?v=1.4.1">
+<link rel="stylesheet" href="atelier-layout.css?v=1.5.0">
 
 <style id="gygy-shared-ui-scale-overrides">
 /* Shared visual scale. Positioning and z-index remain page-specific. */
@@ -402,9 +402,21 @@
 
         <div class="frame-col">
             <div class="preview-frame-outer">
-                <div class="preview-frame" id="preview-frame">
-                    <span class="size-badge" id="size-badge" translate="no">M</span>
-                    <img class="garment-photo" id="garment-photo" src="" alt="">
+                <div class="preview-pair" id="preview-pair">
+                    <div class="side-preview-card is-active" data-side="front">
+                        <div class="side-preview-label" data-translate="at_pos_front">FRONT</div>
+                        <div class="preview-frame" id="preview-frame">
+                            <span class="size-badge" id="size-badge-front" translate="no">M</span>
+                            <img class="garment-photo" id="garment-photo-front" src="" alt="">
+                        </div>
+                    </div>
+                    <div class="side-preview-card" data-side="back">
+                        <div class="side-preview-label" data-translate="at_pos_back">BACK</div>
+                        <div class="preview-frame" id="preview-frame-back">
+                            <span class="size-badge" id="size-badge-back" translate="no">M</span>
+                            <img class="garment-photo" id="garment-photo-back" src="" alt="">
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="size-lock-row" id="size-lock-row">
@@ -725,15 +737,70 @@
     }
 
     let state = {
-        type: 'tshirt', size: 'M', color: 'black',
-        position: 'front', scale: 'a3',
+        type: 'tshirt', size: 'M', color: 'black', activeSide: 'front',
+        sides: {
+            front: { currentPrint: null, printBox: null, scale: 'a3' },
+            back: { currentPrint: null, printBox: null, scale: 'a3' }
+        },
         fabricDensity: '160-180', fabricComposition: 'cotton100',
         drawstring: false, zipper: false, technique: 'dtf',
-        neckline: 'round', fit: 'unisex', quantity: 1,
-        currentPrint: null,
-        embProduct: null,
-        printBox: null
+        neckline: 'round', fit: 'unisex', quantity: 1, embProduct: null
     };
+    Object.defineProperties(state, {
+        currentPrint: { get() { return this.sides[this.activeSide].currentPrint; }, set(v) { this.sides[this.activeSide].currentPrint = v; } },
+        printBox: { get() { return this.sides[this.activeSide].printBox; }, set(v) { this.sides[this.activeSide].printBox = v; } },
+        scale: { get() { return this.sides[this.activeSide].scale; }, set(v) { this.sides[this.activeSide].scale = v; } },
+        position: { get() { return this.activeSide; }, set(v) { if (v === 'front' || v === 'back') this.activeSide = v; } }
+    });
+    function getPreviewFrame(side = state.activeSide) {
+        return document.getElementById(side === 'front' ? 'preview-frame' : 'preview-frame-back');
+    }
+    function setActiveSide(side) {
+        if (side !== 'front' && side !== 'back') return;
+        state.activeSide = side;
+        document.querySelectorAll('.side-preview-card').forEach(card => card.classList.toggle('is-active', card.dataset.side === side));
+        const scale = document.getElementById('select-scale');
+        if (scale) scale.value = state.scale;
+        const position = document.getElementById('select-position');
+        if (position) position.value = side;
+        updateSizeLockInputs();
+        const lockRow = document.getElementById('size-lock-row');
+        if (lockRow) lockRow.classList.toggle('visible', !!state.currentPrint && state.scale === 'custom');
+        if (typeof updateShareRowVisibility === 'function') updateShareRowVisibility();
+        if (typeof updatePhraseNote === 'function') updatePhraseNote();
+        if (typeof updateOrderInfo === 'function') updateOrderInfo();
+    }
+    function printIdentity(print) {
+        if (!print) return '';
+        return print.id ? 'id:' + print.id : print.phraseId ? 'phrase:' + print.phraseId : print.phrase ? 'phrase-text:' + print.phrase : 'design:' + (print.design || '');
+    }
+    function placePrintOnFreeSide(print) {
+        const key = printIdentity(print);
+        const front = state.sides.front.currentPrint, back = state.sides.back.currentPrint;
+        if (key && front && printIdentity(front) === key && back && printIdentity(back) === key) return false;
+        let target = null;
+        if (key && front && printIdentity(front) === key && !back) target = 'back';
+        else if (key && back && printIdentity(back) === key && !front) target = 'front';
+        else if (!state.sides[state.activeSide].currentPrint) target = state.activeSide;
+        else if (!state.sides[state.activeSide === 'front' ? 'back' : 'front'].currentPrint) target = state.activeSide === 'front' ? 'back' : 'front';
+        if (!target) {
+            document.getElementById('order-status').textContent = t('at_both_sides_full', 'Both sides already have a print. Remove one before adding another.');
+            return false;
+        }
+        state.activeSide = target;
+        state.currentPrint = { ...print };
+        state.printBox = null;
+        setActiveSide(target);
+        renderPrintOverlay(true);
+        return true;
+    }
+    function removePrintFromSide(side) {
+        state.sides[side].currentPrint = null;
+        state.sides[side].printBox = null;
+        setActiveSide(side);
+        renderPrintOverlay(false);
+    }
+    document.querySelectorAll('.side-preview-card').forEach(card => card.addEventListener('pointerdown', () => setActiveSide(card.dataset.side)));
     let currentUser = { id: 'guest', name: 'Guest' };
       // Космический режим (Ателье «Конь в скафандре» на Луне): atelier.html?theme=space
     const SPACE = new URLSearchParams(location.search).get('theme') === 'space';
@@ -749,13 +816,15 @@
     }
 
     function renderGarmentPhoto() {
-        const emb = state.embProduct && /^https:\/\//i.test(state.embProduct.image_url || '') ? state.embProduct.image_url : null;
-        const src = emb || GARMENT_PHOTOS[state.type][state.color][state.position];
-        document.getElementById('garment-photo').src = src;
-        document.getElementById('size-badge').textContent = state.size;
-        const frame = document.getElementById('preview-frame');
-        frame.classList.toggle('backdrop-for-dark-garment', state.color === 'black');
-        frame.classList.toggle('backdrop-for-light-garment', state.color === 'white');
+        ['front', 'back'].forEach(side => {
+            const emb = state.embProduct && side === state.activeSide && /^https:\/\//i.test(state.embProduct.image_url || '') ? state.embProduct.image_url : null;
+            const src = emb || GARMENT_PHOTOS[state.type][state.color][side];
+            document.getElementById(side === 'front' ? 'garment-photo-front' : 'garment-photo-back').src = src;
+            document.getElementById('size-badge-' + side).textContent = state.size;
+            const frame = getPreviewFrame(side);
+            frame.classList.toggle('backdrop-for-dark-garment', state.color === 'black');
+            frame.classList.toggle('backdrop-for-light-garment', state.color === 'white');
+        });
     }
 
     function updateTechniqueAvailability() {
@@ -764,7 +833,7 @@
     }
 
     function defaultPrintBox() {
-        const frame = document.getElementById('preview-frame');
+        const frame = getPreviewFrame();
         const dims = SCALE_DIMENSIONS_CM[state.scale];
         const ratio = pxPerCmApprox(state.type, state.size);
         const w = Math.round(dims.w * ratio);
@@ -778,7 +847,8 @@
     }
 
     function attachDragResize(img, handle, rotateHandle) {
-        const frame = document.getElementById('preview-frame');
+        const side = state.activeSide;
+        const frame = getPreviewFrame(side);
         function clampBox(box) {
             box.width = Math.max(20, box.width);
             box.height = Math.max(20, box.height);
@@ -803,6 +873,7 @@
         let dragging = null, startX, startY, startBox, centerX, centerY, startAngle;
         function onPointerDown(mode) {
             return (e) => {
+                setActiveSide(side);
                 dragging = mode; startX = e.clientX; startY = e.clientY;
                 startBox = { ...state.printBox };
                 if (mode === 'rotate') {
@@ -817,6 +888,7 @@
         }
         function onPointerMove(e) {
             if (!dragging) return;
+            state.activeSide = side;
             if (dragging === 'move') {
                 const dx = e.clientX - startX, dy = e.clientY - startY;
                 state.printBox = clampBox({ ...startBox, left: startBox.left + dx, top: startBox.top + dy, rotation: startBox.rotation });
@@ -846,43 +918,51 @@
         document.getElementById('lock-height-cm').value = (state.printBox.height / ratio).toFixed(1);
     }
 
-    function renderPrintOverlay(resetPosition = false) {
-        const frame = document.getElementById('preview-frame');
-        frame.querySelectorAll('.print-overlay-img, .print-resize-handle, .print-rotate-handle, .drag-hint').forEach(el => el.remove());
+    function renderPrintOverlay(resetPosition = false, resetAllSides = false) {
+        const previousSide = state.activeSide;
         updateTechniqueAvailability();
-        if (!state.currentPrint) {
-            document.getElementById('size-lock-row').classList.remove('visible');
-            updateOrderInfo();
-            return;
-        }
+        ['front', 'back'].forEach(side => {
+            state.activeSide = side;
+            document.getElementById('select-scale').value = state.scale;
+            renderSidePrintOverlay(resetPosition && (resetAllSides || side === previousSide));
+        });
+        state.activeSide = previousSide;
+        document.getElementById('select-scale').value = state.scale;
+        updateSizeLockInputs();
+        document.getElementById('size-lock-row').classList.toggle('visible', !!state.currentPrint && state.scale === 'custom');
+        updateShareRowVisibility();
+        updatePhraseNote();
+        updateOrderInfo();
+    }
+
+    function renderSidePrintOverlay(resetPosition = false) {
+        const frame = getPreviewFrame();
+        frame.querySelectorAll('.print-overlay-img, .print-resize-handle, .print-rotate-handle, .drag-hint, .print-remove-btn').forEach(el => el.remove());
+        if (!state.currentPrint) return;
         if (resetPosition || !state.printBox) state.printBox = defaultPrintBox();
         if (state.printBox.rotation === undefined) state.printBox.rotation = 0;
-
         const img = document.createElement('img');
         img.className = 'print-overlay-img';
         img.src = state.currentPrint.design;
         img.style.mixBlendMode = (state.color === 'white') ? 'multiply' : 'normal';
         frame.appendChild(img);
-
         const handle = document.createElement('div');
         handle.className = 'print-resize-handle';
         frame.appendChild(handle);
-
         const rotateHandle = document.createElement('div');
         rotateHandle.className = 'print-rotate-handle';
         frame.appendChild(rotateHandle);
-
+        const remove = document.createElement('button');
+        remove.type = 'button'; remove.className = 'print-remove-btn'; remove.textContent = '×';
+        remove.title = t('at_remove_side_print', 'Remove this side print');
+        remove.addEventListener('click', e => { e.stopPropagation(); removePrintFromSide(state.activeSide); });
+        frame.appendChild(remove);
         const hint = document.createElement('div');
-        hint.className = 'drag-hint';
-        hint.setAttribute('translate', 'no');
+        hint.className = 'drag-hint'; hint.setAttribute('translate', 'no');
         hint.textContent = t('at_drag_hint', 'Move / drag the corner / rotate with the top dot');
         frame.appendChild(hint);
         setTimeout(() => hint.remove(), 3000);
-
         attachDragResize(img, handle, rotateHandle);
-        updateSizeLockInputs();
-        document.getElementById('size-lock-row').classList.toggle('visible', state.scale === 'custom');
-        updateOrderInfo();
     }
 
     function scaleCm(id) {
@@ -894,9 +974,11 @@
         return `${d.w}x${d.h}cm`;
     }
     function pricingInput() {
+        const prints = ['front', 'back'].filter(side => !!state.sides[side].currentPrint)
+            .map(side => ({ scale: state.sides[side].scale }));
         return {
             type: state.type, composition: state.fabricComposition,
-            scale: state.scale, technique: state.technique, hasPrint: !!state.currentPrint,
+            scale: state.scale, technique: state.technique, hasPrint: prints.length > 0, prints,
             drawstring: state.drawstring, zipper: state.zipper
         };
     }
@@ -922,22 +1004,24 @@
             ? `<br>${esc(t('at_hood_drawstring', 'Hood drawstrings'))}: ${state.drawstring ? yes : no}` +
               `<br>${esc(t('at_zipper_short', 'Zipper'))}: ${state.zipper ? yes : no}` : '';
         const techLabel = state.technique === 'embroidery' ? t('at_tech_emb', 'EMBROIDERY') : t('at_tech_dtf', 'DTF PRINT');
-        let printLine;
+        let printLines = '';
         if (state.embProduct) {
-            printLine = t('at_emb_line', 'EMBROIDERY · {title}', { title: esc(state.embProduct.title) });
-        } else if (state.currentPrint) {
-            printLine = t('at_print_line', '[image] · {tech} · order format: {scale} · on preview: {actual}',
-                { tech: techLabel, scale: scaleCm(state.scale), actual: actualPrintSizeLabel() });
+            printLines = t('at_emb_line', 'EMBROIDERY · {title}', { title: esc(state.embProduct.title) });
         } else {
-            printLine = t('at_none', '— none —');
+            const previousSide = state.activeSide;
+            printLines = ['front', 'back'].filter(side => !!state.sides[side].currentPrint).map(side => {
+                state.activeSide = side;
+                return `${esc(t('at_pos_' + side, side.toUpperCase()))} · ${techLabel} · ${scaleCm(state.scale)} · ${actualPrintSizeLabel()}`;
+            }).join('<br>');
+            state.activeSide = previousSide;
+            if (!printLines) printLines = t('at_none', '— none —');
         }
-        const pos = t('at_pos_' + state.position, state.position.toUpperCase());
         document.getElementById('order-info').innerHTML =
             `${esc(garment)} / ${state.size} / ${esc(color)}<br>` +
             `${esc(t('at_fabric_label', 'Fabric'))}: ${state.fabricDensity} g/m², ${esc(compLabel)}${hoodieExtras}<br>` +
-            `${esc(t('at_print_label', 'Print'))}: ${printLine} | ${esc(pos)}<br>` +
+            `${esc(t('at_print_label', 'Print'))}: ${printLines}<br>` +
             `${esc(t('at_qty_short', 'Qty'))}: ${state.quantity} ${esc(t('at_pcs', 'pcs'))}`;
-                document.getElementById('order-price').textContent = `€${calculatePrice().toFixed(2)}`;
+        document.getElementById('order-price').textContent = `€${calculatePrice().toFixed(2)}`;
         updatePhraseNote();
     }
 
@@ -995,13 +1079,16 @@
     }
 
     async function refreshPhrasePrint() {
-        const cp = state.currentPrint;
-        if (!cp || cp.source !== 'phrase') return;
-        const made = await renderPhraseBlob(cp.phrase, state.color);
-        if (!made) return;
-        cp.blob = made.blob;
-        cp.aspect = made.aspect;
-        cp.design = URL.createObjectURL(made.blob);
+        const previousSide = state.activeSide;
+        for (const side of ['front', 'back']) {
+            state.activeSide = side;
+            const cp = state.currentPrint;
+            if (!cp || cp.source !== 'phrase') continue;
+            const made = await renderPhraseBlob(cp.phrase, state.color);
+            if (!made) continue;
+            cp.blob = made.blob; cp.aspect = made.aspect; cp.design = URL.createObjectURL(made.blob);
+        }
+        state.activeSide = previousSide;
         renderPrintOverlay(false);
     }
 
@@ -1045,11 +1132,12 @@
         // Путь «текст сразу на изделие»
         const made = await renderPhraseBlob(phrase, state.color);
         if (!made) return;
-        state.currentPrint = {
+        state.activeSide = 'front';
+        placePrintOnFreeSide({
             source: 'phrase', design: URL.createObjectURL(made.blob), blob: made.blob,
             aspect: made.aspect, shared: false, phrase, phraseId
-        };
-        renderPrintOverlay(true);
+        });
+        renderPrintOverlay(false);
         updateShareRowVisibility();
         renderPrintStrip();
         if (phraseId) bumpPhrase(phraseId, 'atelier');
@@ -1069,11 +1157,11 @@
             const img = await loadImage(box.dataUrl);
             state.technique = 'dtf';
             document.getElementById('select-technique').value = 'dtf';
-            state.currentPrint = {
+            placePrintOnFreeSide({
                 source: 'own', design: URL.createObjectURL(blob), blob, shared: false,
                 aspect: img.height / img.width
-            };
-            renderPrintOverlay(true);
+            });
+            renderPrintOverlay(false);
             updateShareRowVisibility();
             renderPrintStrip();
         } catch (e) {
@@ -1118,7 +1206,9 @@
 
     function selectEmbProduct(p) {
         state.embProduct = p;
-        state.currentPrint = null;
+        state.sides.front.currentPrint = null; state.sides.front.printBox = null;
+        state.sides.back.currentPrint = null; state.sides.back.printBox = null;
+        state.activeSide = p.position === 'back' ? 'back' : 'front';
         state.technique = 'embroidery';
         document.getElementById('select-technique').value = 'embroidery';
 
@@ -1209,10 +1299,9 @@
                 else if (item.bg === 'dark') cell.style.background = '#151515';
                 cell.innerHTML = `<img src="${item.image_url}" loading="lazy" alt="" onerror="this.closest('.print-icon-wrap').remove()">`;
                 cell.addEventListener('click', () => {
-                    state.currentPrint = { source: 'club', id: item.id, design: item.image_url, category: item.category, shared: true };
-                    renderPrintOverlay(true);
-                    updateShareRowVisibility();
-                    trackEvent('print', item.id, 'pick');
+                    if (placePrintOnFreeSide({ source: 'club', id: item.id, design: item.image_url, category: item.category, shared: true })) {
+                        trackEvent('print', item.id, 'pick');
+                    }
                 });
                 const author = document.createElement('div');
                 author.className = 'print-author';
@@ -1243,7 +1332,7 @@
         const ratio = pxPerCmApprox(state.type, state.size);
         const wCm = parseFloat(document.getElementById('lock-width-cm').value) || 1;
         const hCm = parseFloat(document.getElementById('lock-height-cm').value) || 1;
-        const frame = document.getElementById('preview-frame');
+        const frame = getPreviewFrame();
         let newW = Math.max(20, Math.min(wCm * ratio, frame.clientWidth));
         let newH = Math.max(20, Math.min(hCm * ratio, frame.clientHeight));
         state.printBox.width = newW;
@@ -1301,15 +1390,13 @@
         const file = e.target.files[0];
         if (!file) return;
         const { blob, url } = await resizeImageToBlobAndUrl(file);
-        state.currentPrint = { source: 'own', design: url, blob, shared: false };
-        renderPrintOverlay(true);
+        placePrintOnFreeSide({ source: 'own', design: url, blob, shared: false });
+        renderPrintOverlay(false);
         updateShareRowVisibility();
     });
 
     document.getElementById('btn-delete-own').addEventListener('click', () => {
-        state.currentPrint = null;
-        renderPrintOverlay();
-        updateShareRowVisibility();
+        removePrintFromSide(state.activeSide);
         document.getElementById('order-status').textContent = t('at_own_removed', 'Your image was removed (it was not sent to the base).');
     });
 
@@ -1363,7 +1450,7 @@
         document.getElementById('row-zipper').style.display = (state.type === 'hoodie') ? 'flex' : 'none';
         renderNecklineFitFields();
         renderGarmentPhoto();
-        renderPrintOverlay(true);
+        renderPrintOverlay(true, true);
         renderSpecPanel();
     });
     document.getElementById('check-drawstring').addEventListener('change', (e) => {
@@ -1377,7 +1464,8 @@
     document.getElementById('select-technique').addEventListener('change', (e) => {
         state.technique = e.target.value;
         if (state.technique === 'embroidery') {
-            state.currentPrint = null;     // принт DTF в режиме вышивки не нужен
+            state.sides.front.currentPrint = null; state.sides.front.printBox = null;
+            state.sides.back.currentPrint = null; state.sides.back.printBox = null;
         } else {
             clearEmbProduct();             // вернуть обычный конфигуратор
         }
@@ -1389,18 +1477,16 @@
     document.getElementById('select-size').addEventListener('change', (e) => {
         state.size = e.target.value;
         renderGarmentPhoto();
-        renderPrintOverlay(true);
+        renderPrintOverlay(true, true);
         renderSpecPanel();
     });
     document.getElementById('select-position').addEventListener('change', (e) => {
-        state.position = e.target.value;
-        renderGarmentPhoto();
-        renderPrintOverlay(true);
+        setActiveSide(e.target.value);
     });
        document.getElementById('select-color').addEventListener('change', (e) => {
         state.color = e.target.value;
         renderGarmentPhoto();
-        if (state.currentPrint && state.currentPrint.source === 'phrase') { refreshPhrasePrint(); return; }
+        if (state.sides.front.currentPrint?.source === 'phrase' || state.sides.back.currentPrint?.source === 'phrase') { refreshPhrasePrint(); return; }
         renderPrintOverlay();
     });
     document.getElementById('select-scale').addEventListener('change', (e) => {
@@ -1456,33 +1542,36 @@
     // Не получилось — заказ всё равно оформится, просто без картинки.
     async function renderMockupBlob() {
         try {
-            if (!state.currentPrint || !state.printBox) return null;
-            const frame = document.getElementById('preview-frame');
-            const W = frame.clientWidth, H = frame.clientHeight;
-            const garmentEl = document.getElementById('garment-photo');
-            if (!garmentEl.naturalWidth) return null;
+            const first = getPreviewFrame('front');
+            const W = first.clientWidth, H = first.clientHeight;
             const canvas = document.createElement('canvas');
-            canvas.width = W * 2; canvas.height = H * 2;
+            canvas.width = W * 4; canvas.height = H * 2;
             const ctx = canvas.getContext('2d');
             ctx.scale(2, 2);
-            ctx.fillStyle = state.color === 'black' ? '#8a8a8a' : '#111111';
-            ctx.fillRect(0, 0, W, H);
-            const k = Math.min(W / garmentEl.naturalWidth, H / garmentEl.naturalHeight);
-            const gw = garmentEl.naturalWidth * k, gh = garmentEl.naturalHeight * k;
-            ctx.drawImage(garmentEl, (W - gw) / 2, (H - gh) / 2, gw, gh);
-
-            const img = await loadImage(state.currentPrint.design);
-            const b = state.printBox;
-            const ir = img.width / img.height, br = b.width / b.height;
-            let sx = 0, sy = 0, sw = img.width, sh = img.height;
-            if (ir > br) { sw = img.height * br; sx = (img.width - sw) / 2; }
-            else { sh = img.width / br; sy = (img.height - sh) / 2; }
-            ctx.save();
-            ctx.translate(b.left + b.width / 2, b.top + b.height / 2);
-            ctx.rotate((b.rotation || 0) * Math.PI / 180);
-            if (state.color === 'white') ctx.globalCompositeOperation = 'multiply';
-            ctx.drawImage(img, sx, sy, sw, sh, -b.width / 2, -b.height / 2, b.width, b.height);
-            ctx.restore();
+            for (const [index, side] of ['front', 'back'].entries()) {
+                const garmentEl = document.getElementById(side === 'front' ? 'garment-photo-front' : 'garment-photo-back');
+                if (!garmentEl.naturalWidth) return null;
+                const offsetX = index * W;
+                ctx.fillStyle = state.color === 'black' ? '#8a8a8a' : '#111111';
+                ctx.fillRect(offsetX, 0, W, H);
+                const k = Math.min(W / garmentEl.naturalWidth, H / garmentEl.naturalHeight);
+                const gw = garmentEl.naturalWidth * k, gh = garmentEl.naturalHeight * k;
+                ctx.drawImage(garmentEl, offsetX + (W - gw) / 2, (H - gh) / 2, gw, gh);
+                const design = state.sides[side];
+                if (!design.currentPrint || !design.printBox) continue;
+                const img = await loadImage(design.currentPrint.design);
+                const b = design.printBox;
+                const ir = img.width / img.height, br = b.width / b.height;
+                let sx = 0, sy = 0, sw = img.width, sh = img.height;
+                if (ir > br) { sw = img.height * br; sx = (img.width - sw) / 2; }
+                else { sh = img.width / br; sy = (img.height - sh) / 2; }
+                ctx.save();
+                ctx.translate(offsetX + b.left + b.width / 2, b.top + b.height / 2);
+                ctx.rotate((b.rotation || 0) * Math.PI / 180);
+                if (state.color === 'white') ctx.globalCompositeOperation = 'multiply';
+                ctx.drawImage(img, sx, sy, sw, sh, -b.width / 2, -b.height / 2, b.width, b.height);
+                ctx.restore();
+            }
             return await new Promise(res => canvas.toBlob(res, 'image/png'));
         } catch (e) {
             console.warn('[Atelier] Снимок для бухгалтерии не получился', e);
@@ -1502,8 +1591,11 @@
         // Картинки для бухгалтерии — по возможности, заказ от них не зависит
         try {
             if (order.decoration) {
-                if (assets.designBlob) order.designUrl = await uploadOrderAsset(`orders/${order.orderNumber}-design.png`, assets.designBlob);
+                if (assets.designBlob) order.designUrl = await uploadOrderAsset(`orders/${order.orderNumber}-front-design.png`, assets.designBlob);
                 else if (assets.designUrl) order.designUrl = assets.designUrl;
+                if (assets.backDesignBlob) order.backDesignUrl = await uploadOrderAsset(`orders/${order.orderNumber}-back-design.png`, assets.backDesignBlob);
+                else if (assets.backDesignUrl) order.backDesignUrl = assets.backDesignUrl;
+                if (!order.designUrl && order.backDesignUrl) order.designUrl = order.backDesignUrl;
                 if (assets.mockupBlob) order.mockupUrl = await uploadOrderAsset(`orders/${order.orderNumber}-mockup.png`, assets.mockupBlob);
                 else if (assets.mockupUrl) order.mockupUrl = assets.mockupUrl;
             }
@@ -1601,17 +1693,34 @@
                     source: 'club', shared: true, category: 'embroidery', technique: 'embroidery',
                     position: state.embProduct.position, scalePreset: null, scaleCm: null,
                     actualSizeOnPreview: '', productId: state.embProduct.id, productTitle: state.embProduct.title
-                } : (state.currentPrint ? {
-                    source: state.currentPrint.source,
-                    shared: !!state.currentPrint.shared,
-                    category: state.currentPrint.category || null,
-                    technique: state.technique,
-                    position: state.position, scalePreset: state.scale, scaleCm: scaleCm(state.scale),
-                    actualSizeOnPreview: actualPrintSizeLabel(),
-                    printId: state.currentPrint.id || null,
-                    phrase: state.currentPrint.phrase || null,
-                    phraseId: state.currentPrint.phraseId || null
-                } : null),
+                } : (state.sides.front.currentPrint || state.sides.back.currentPrint ? (() => {
+                    const serialize = (side) => {
+                        const item = state.sides[side].currentPrint;
+                        if (!item) return null;
+                        const previousSide = state.activeSide;
+                        state.activeSide = side;
+                        const result = {
+                            source: item.source, shared: !!item.shared, category: item.category || null,
+                            technique: state.technique, position: side, scalePreset: state.scale,
+                            scaleCm: scaleCm(state.scale), actualSizeOnPreview: actualPrintSizeLabel(),
+                            printId: item.id || null, phrase: item.phrase || null, phraseId: item.phraseId || null
+                        };
+                        state.activeSide = previousSide;
+                        return result;
+                    };
+                    const front_design = serialize('front'), back_design = serialize('back');
+                    return { ...(front_design || back_design), front_design, back_design };
+                })() : null),
+                front_design: state.sides.front.currentPrint ? {
+                    source: state.sides.front.currentPrint.source, printId: state.sides.front.currentPrint.id || null,
+                    designUrl: /^https:\/\//i.test(state.sides.front.currentPrint.design || '') ? state.sides.front.currentPrint.design : null,
+                    scalePreset: state.sides.front.scale, position: 'front'
+                } : null,
+                back_design: state.sides.back.currentPrint ? {
+                    source: state.sides.back.currentPrint.source, printId: state.sides.back.currentPrint.id || null,
+                    designUrl: /^https:\/\//i.test(state.sides.back.currentPrint.design || '') ? state.sides.back.currentPrint.design : null,
+                    scalePreset: state.sides.back.scale, position: 'back'
+                } : null,
                 unitPrice: unitPrice(), totalPrice: calculatePrice(), createdAt: Date.now(),
                 pricing: state.embProduct
                     ? { lines: [{ key: 'emb.product', label: 'Изделие с вышивкой (цена из галереи)', group: 'Изделие', amount: unitPrice() }],
@@ -1622,8 +1731,10 @@
                 designUrl: state.embProduct.image_url, designBlob: null,
                 mockupUrl: state.embProduct.image_url, mockupBlob: null
             } : {
-                designUrl: (state.currentPrint && /^https:\/\//i.test(state.currentPrint.design)) ? state.currentPrint.design : null,
-                designBlob: (state.currentPrint && state.currentPrint.blob) || null,
+                designUrl: state.sides.front.currentPrint && /^https:\/\//i.test(state.sides.front.currentPrint.design) ? state.sides.front.currentPrint.design : null,
+                designBlob: state.sides.front.currentPrint?.blob || null,
+                backDesignUrl: state.sides.back.currentPrint && /^https:\/\//i.test(state.sides.back.currentPrint.design) ? state.sides.back.currentPrint.design : null,
+                backDesignBlob: state.sides.back.currentPrint?.blob || null,
                 mockupBlob: await renderMockupBlob()
             };
 
@@ -1685,8 +1796,8 @@
         getContext: () => ({
             garment: state.type,
             technique: state.technique,
-            printCategory: (state.currentPrint && state.currentPrint.category) || null,
-            printUrl: (state.currentPrint && /^https:\/\//i.test(state.currentPrint.design)) ? state.currentPrint.design : null
+            printCategory: (state.sides.front.currentPrint || state.sides.back.currentPrint || {}).category || null,
+            printUrls: ['front', 'back'].map(side => state.sides[side].currentPrint?.design || null)
         })
     });
 
@@ -1712,7 +1823,7 @@
 
     // Перестраиваем интерфейс только после полной инициализации конфигуратора.
     // Это исключает гонку между основным модулем Atelier и переносом его DOM-элементов.
-    await import('./atelier-layout.js?v=1.4.1');
+    await import('./atelier-layout.js?v=1.5.0');
 </script>
 <script type="module" src="./atelier-space.js?v=1.0.0"></script>
 </body>
