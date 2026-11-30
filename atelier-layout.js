@@ -1,5 +1,5 @@
 // atelier-layout.js
-// v1.2.0 — 2026-11-01
+// v1.3.0 — 2026-11-30
 // Ателье: «сцена и шаги». Перестраивает страницу из её же элементов (id и обработчики сохраняются).
 // Если страница уже перестроена — ничего не делает. Если что-то не так, страница остаётся прежней,
 // а причина пишется в консоль; при открытии atelier.html?debug=1 она показана красной полосой сверху.
@@ -8,11 +8,11 @@ import { t, onLanguageChange, registerDictionary } from './core/localization.js'
 
 registerDictionary({
     en: {
-        at_step_garment: '1 · GARMENT', at_step_design: '2 · DESIGN', at_step_place: '3 · PLACEMENT',
+        at_step_garment: '1 · GARMENT', at_step_design: '2 · DESIGN',
         at_step_help: 'HELP AND REVIEWS', at_summary: 'ORDER SUMMARY', at_next: 'NEXT →'
     },
     fr: {
-        at_step_garment: '1 · VÊTEMENT', at_step_design: '2 · MOTIF', at_step_place: '3 · EMPLACEMENT',
+        at_step_garment: '1 · VÊTEMENT', at_step_design: '2 · MOTIF',
         at_step_help: 'AIDE ET AVIS', at_summary: 'RÉCAPITULATIF', at_next: 'SUITE →'
     }
 });
@@ -72,6 +72,7 @@ function build() {
             pair($('row-neckline'), $('row-fit')),
             pair(up('select-fabric-composition', '.field-row'), up('select-fabric-density', '.field-row'), 'wide-left'),
             $('row-drawstring'), $('row-zipper'),
+            up('select-position', '.position-row'), $('size-lock-row'),
             $('spec-panel'), document.querySelector('.care-notes')
         ], 2),
         makeStep(2, 'at_step_design', '2 · DESIGN', [
@@ -80,11 +81,8 @@ function build() {
             $('phrase-note'),
             pair($('btn-upload-own'), $('btn-open-prompt')),
             $('share-row'), $('category-picker'), $('prompt-builder')
-        ], 3),
-        makeStep(3, 'at_step_place', '3 · PLACEMENT', [
-            up('select-position', '.position-row'), $('size-lock-row')
         ], null),
-        makeStep(4, 'at_step_help', 'HELP AND REVIEWS', [
+        makeStep(3, 'at_step_help', 'HELP AND REVIEWS', [
             $('link-help'), $('review-box')
         ], null, 'at-more')
     );
@@ -122,15 +120,15 @@ function build() {
     // ---------- поведение ----------
     // пришли из Студии или космоса с фразой или картинкой — сразу «Дизайн»
     if (/[?&](phrase|inbox)=/.test(location.search)) openStep(2);
-    // выбрали принт или загрузили файл — «Размещение» (для вышивки размещение задано изделием)
+    // после выбора принта возвращаем участника к настройкам изделия и размещения в шаге 1
     const tech = $('select-technique');
     const strip = $('print-strip');
     if (strip) strip.addEventListener('click', (e) => {
-        if (e.target.closest('.print-icon') && tech && tech.value !== 'embroidery') setTimeout(() => openStep(3), 250);
+        if (e.target.closest('.print-icon') && tech && tech.value !== 'embroidery') setTimeout(() => openStep(1), 250);
     });
     const file = $('file-input');
     if (file) file.addEventListener('change', () => {
-        if (tech && tech.value !== 'embroidery') setTimeout(() => openStep(3), 700);
+        if (tech && tech.value !== 'embroidery') setTimeout(() => openStep(1), 700);
     });
     // итог заказа раскрыт на большом экране; на маленьком и невысоком свёрнут
     if (window.matchMedia('(min-width: 901px) and (min-height: 760px)').matches) sum.open = true;
