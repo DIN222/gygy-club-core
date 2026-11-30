@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   atelier.html
-  v4.25.0 — 2026-10-25
+  v4.26.0 — 2026-11-30
   (1) Интерфейс клиента целиком English / Français: основа английская,
       подписи через словарь core/i18n/atelier.js; тексты, собираемые в JS, через t().
   (2) Мобильная страховка: ничего не шире экрана; окно заказа не шире 94% экрана.
@@ -14,8 +14,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="core/ui-scale.css">
 <meta name="google" content="notranslate">
-<title>GY-GY Club — Atelier v4.25.0</title>
-<link href="https://fonts.googleapis.com/css2?family=Fascinate&family=Cinzel:wght@700&family=Playfair+Display:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<title>GY-GY Club — Atelier v4.26.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Fascinate&family=Cinzel:wght@700&family=Montserrat:wght@700&family=Playfair+Display:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="qrcode.min.js"></script>
 <style>
     :root {
@@ -33,7 +33,13 @@
         background: url('Atelier94.png') center/cover no-repeat;
         opacity: 0.3;
     }
-    .header-right { position: absolute; top: 18px; right: 25px; z-index: 1000; font-size: 24px; letter-spacing: 5px; font-weight: bold; font-family: 'Cinzel', serif; pointer-events: none; }
+    .header-cluster { position:absolute; top:max(12px,env(safe-area-inset-top)); right:clamp(12px,2.2vw,25px); z-index:1000; display:flex; align-items:center; gap:clamp(9px,1.4vw,18px); max-width:calc(100vw - 24px); min-width:0; }
+    .header-right { position:static; flex:0 0 auto; font-size:clamp(18px,2vw,24px); letter-spacing:clamp(2px,.4vw,5px); font-weight:bold; font-family:'Cinzel',serif; white-space:nowrap; pointer-events:none; }
+    #passport-badge-container { display:flex; align-items:center; }
+    .gy-user-badge.gy-user-badge--header { position:relative; top:auto; right:auto; left:auto; transform:none; width:auto; height:38px; min-width:38px; padding:3px 8px 3px 3px; display:none; align-items:center; gap:7px; border:1px solid var(--gold); border-radius:22px; background:#111; color:var(--gold); z-index:1000; cursor:pointer; }
+    .gy-user-badge.gy-user-badge--header .badge-img { display:block; width:30px; height:30px; min-width:30px; border-radius:50%; object-fit:cover; flex:0 0 30px; background:#111; }
+    .gy-user-badge.gy-user-badge--header .badge-nickname { display:block; flex:0 1 auto; min-width:0; max-width:clamp(48px,10vw,110px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--gold); font:700 11px 'Montserrat',sans-serif; }
+    .gy-user-badge.gy-user-badge--header .badge-flag { position:absolute; bottom:1px; left:25px; right:auto; width:13px; min-width:13px; height:9px; object-fit:cover; border:1px solid var(--gold); }
     .ui-nav-arrows { position: absolute; top: 18px; left: 20px; z-index: 1000; display: flex; gap: 15px; font-size: 24px; font-weight: 900; }
     .back-arrow { color: var(--gold); cursor: pointer; transition: opacity 0.2s, transform 0.2s; pointer-events: auto; }
     .back-arrow:hover { opacity: 0.8; transform: scale(1.1); }
@@ -45,7 +51,7 @@
     .page-wrap {
         position: relative; z-index: 1; min-height: 100vh;
         display: flex; flex-direction: column; align-items: center;
-        padding: 60px 16px 40px;
+        padding: clamp(76px, 9vh, 104px) var(--gy-ui-page-gutter) 32px;
     }
 
     .atelier-title-badge {
@@ -281,20 +287,21 @@
 
 <style id="gygy-shared-ui-scale-135">
 /* Shared header scale approved from Entrance v1.4.0: 135%. */
-.header-right { transform: scale(1.35); transform-origin: top right; }
-#passport-badge-container { transform: scale(1.35); transform-origin: top center; }
+#header-cluster { transform: scale(1.35); transform-origin: top right; }
 .ui-nav-arrows { transform: scale(1.35); transform-origin: top left; }
 </style>
 </head>
 <body>
 
 <div id="atelier-bg"></div>
-<div class="header-right">GY-GY</div>
+<div class="header-cluster" id="header-cluster">
+    <div class="header-right">GY-GY</div>
+    <div id="passport-badge-container"></div>
+</div>
 <div class="ui-nav-arrows">
     <a class="back-arrow" id="btn-back" title="Back" data-translate-title="nav_back">&lt;</a>
     <a class="back-arrow" id="btn-hall" title="Home" data-translate-title="nav_home">&lt;&lt;</a>
 </div>
-<div id="passport-badge-container"></div>
 
 <div class="page-wrap">
 
@@ -490,7 +497,10 @@
 
     registerDictionary(ATELIER_DICT);
     initLocalization(document.body);
-    initPassport(document.getElementById('passport-badge-container'));
+    initPassport(document.getElementById('passport-badge-container'), {
+        placement: 'header',
+        showNickname: true
+    });
 
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
