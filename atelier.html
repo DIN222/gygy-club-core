@@ -251,7 +251,7 @@
         .title-atelier { font-size: 14px; letter-spacing: 2px; }
     }
 </style>
-<link rel="stylesheet" href="atelier-layout.css">
+<link rel="stylesheet" href="atelier-layout.css?v=1.4.1">
 
 <style id="gygy-shared-ui-scale-overrides">
 /* Shared visual scale. Positioning and z-index remain page-specific. */
@@ -1709,8 +1709,11 @@
     renderPrintStrip();
     await initIncomingPhrase();
      await initIncomingInbox();
+
+    // Перестраиваем интерфейс только после полной инициализации конфигуратора.
+    // Это исключает гонку между основным модулем Atelier и переносом его DOM-элементов.
+    await import('./atelier-layout.js?v=1.4.1');
 </script>
-<script type="module" src="./atelier-layout.js"></script>
-  <script type="module" src="./atelier-space.js"></script>
+<script type="module" src="./atelier-space.js?v=1.0.0"></script>
 </body>
 </html>
