@@ -1,6 +1,6 @@
 # GY-GY EDITOR — ARCHITECTURE
 
-**Version:** 0.1.1  
+**Version:** 0.1.2  
 **Date:** 2026-11-30  
 **Status:** Initial profile architecture; implementation is at laboratory/prototype stage.
 
@@ -71,7 +71,7 @@ The initial common tool grouping is:
 
 The Shapes group is a single expandable control. Rectangle, circle, and line are its child commands; they are not separate top-level tools.
 
-**Eraser** is a manual destructive/transparency operation. Its behavior must be tested on transparent and non-transparent backgrounds and across imported images and vector objects before it is considered production-ready.
+**Eraser** is a manual destructive/transparency operation. The working canvas is transparent by default; the checkerboard belongs to the interface and is not part of the artwork. An eraser stroke uses `destination-out` compositing so it removes existing artwork—including imported images and vector objects—down to alpha transparency. New projects and projects reopened in the current prototype retain a transparent canvas. PNG export must preserve the alpha channel. This behavior still requires browser acceptance across imported assets and export.
 
 **Magic Eraser** is a planned intelligent tool for removing selected objects or image backgrounds. A visible control alone does not mean the algorithm exists. It requires a separately selected implementation (local or external), defined input/output behavior, undo support, privacy and cost review, and explicit status when unavailable. It must not silently pretend to erase content in the current laboratory build.
 
@@ -174,14 +174,14 @@ The laboratory interface has now been reorganized to include:
 - separate project opening and image import actions;
 - a grouped Shapes control with rectangle, circle, and line;
 - visible Eraser and Magic Eraser controls;
-- an ordinary eraser implementation using a transparency drawing operation;
+- an ordinary eraser implementation using `destination-out` compositing, with the canvas background set to transparent;
 - the project format label `GYGY-EDITOR-PROJECT`.
 
 The following remain incomplete or unverified:
 
 - extraction/reuse of a shared header/navigation runtime instead of page-local header markup and route handlers;
 - the Magic Eraser algorithm;
-- reliable browser verification of the ordinary eraser on different backgrounds and imported assets;
+- browser acceptance of erasing across imported images and vector objects, undo/redo of eraser strokes, and transparent PNG export;
 - complete project-format validation and migration tests;
 - PDF export;
 - autosave, recovery, cloud storage, and Personal Space integration;
@@ -197,7 +197,7 @@ Before the editor is treated as functionally ready, test at least:
 1. Create a project, add text, rectangle, circle, line, and an imported image.
 2. Select, move, resize, reorder, and delete objects.
 3. Draw with the brush and verify undo/redo.
-4. Use the ordinary eraser on a transparent canvas and over an imported image; verify that its behavior is understandable and reversible.
+4. Confirm the canvas is transparent (the checkerboard is interface-only); use the ordinary eraser over freehand strokes, vector objects, text, and imported images; verify that removed pixels become transparent, undo/redo restores the result, and PNG export preserves alpha.
 5. Confirm that Magic Eraser clearly reports its unavailable state until a real implementation exists.
 6. Save a project, reload it, and compare objects, layers, and editable properties.
 7. Import an image into an existing project without replacing the project.
