@@ -1,7 +1,7 @@
 /* atelier-layout.css — v1.5.2 — 2026-12-01 — единый размер фиксированных параметров Hoodie. */
 .page-wrap { padding-top: clamp(76px, 9vh, 104px); padding-bottom: clamp(24px, 4vh, 40px); }
 .atelier-title-badge { margin-bottom: clamp(12px, 2vh, 22px); }
-.atelier-title-badge img { width: clamp(67px, 5.98vw, 90px); height: clamp(67px, 5.98vw, 90px); }
+.atelier-title-badge img { width: clamp(74px, 6.55vw, 100px); height: clamp(74px, 6.55vw, 100px); }
 .atelier-title-badge .title-text { font-size: clamp(19px, 1.8vw, 26px); letter-spacing: clamp(2px, .3vw, 4px); }
 .at-grid { display:grid; grid-template-columns:minmax(320px,.8fr) minmax(480px,1.2fr); gap:clamp(18px,2vw,30px); width:min(100%,1480px); align-items:start; }
 .at-stage { position:sticky; top:12px; display:flex; flex-direction:column; gap:10px; min-width:0; }
@@ -87,6 +87,6 @@
   .at-step > summary { padding:10px; }
   .at-step-body { padding-left:10px; padding-right:10px; }
   .at-step[data-step="1"] .position-row { grid-template-columns:1fr; }
-  .atelier-title-badge img { width:69px; height:69px; }
+  .atelier-title-badge img { width:76px; height:76px; }
   .preview-frame { height:clamp(280px,42vh,420px); }
 }
