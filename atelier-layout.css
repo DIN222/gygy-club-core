@@ -1,4 +1,4 @@
-/* atelier-layout.css — v1.5.1 — 2026-12-01 — единый размер фиксированных параметров Hoodie. */
+/* atelier-layout.css — v1.5.2 — 2026-12-01 — единый размер фиксированных параметров Hoodie. */
 .page-wrap { padding-top: clamp(76px, 9vh, 104px); padding-bottom: clamp(24px, 4vh, 40px); }
 .atelier-title-badge { margin-bottom: clamp(12px, 2vh, 22px); }
 .atelier-title-badge img { width: clamp(67px, 5.98vw, 90px); height: clamp(67px, 5.98vw, 90px); }
@@ -37,6 +37,11 @@
 /* пары: две колонки в одной строке */
 .at-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .at-pair.wide-left { grid-template-columns: 1.7fr 1fr; }
+/* Материал и плотность: одинаковые по ширине и высоте поля на всех типах изделий. */
+.at-fabric-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); width:100%; }
+.at-fabric-pair .field-row { min-width:0; width:100%; }
+.at-fabric-pair select { width:100%; min-width:0; min-height:40px; box-sizing:border-box; }
+
 .at-pair > * { margin: 0; min-width: 0; }
 .at-pair .fixed-note { font-size: 9px; padding: 8px 6px; }
 /* Fixed hoodie characteristics must occupy the same control box as adjacent selects. */
