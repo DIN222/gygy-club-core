@@ -130,7 +130,7 @@ export function garmentParamDefs(type) {
     }).map(d => ({ key: d[0], storeKey: type + '|' + d[0], label: d[1], group: d[2], def: d[3] }));
 }
 
-// o: { type, composition, scale, technique, hasPrint, drawstring, zipper }
+// o: { type, composition, scale, technique, hasPrint, prints?: [{scale}], drawstring, zipper }
 // Возвращает { lines:[{key,label,group,amount}], cost, marginPercent, margin, retail } — на ОДНУ единицу.
 export function computeBreakdown(params, o) {
     const g = (k) => effectiveValue(params, o.type, k);
@@ -148,7 +148,11 @@ export function computeBreakdown(params, o) {
 
     take('fab.' + o.composition);
     ['material.thread', 'material.fittings', 'material.facing', 'material.tape', 'labor.sewing'].forEach(take);
-    if (o.hasPrint) { take('scale.' + o.scale); take('tech.' + o.technique); }
+    const prints = Array.isArray(o.prints) ? o.prints : (o.hasPrint ? [{ scale: o.scale }] : []);
+    prints.forEach(print => {
+        take('scale.' + (print.scale || o.scale));
+        take('tech.' + o.technique);
+    });
     take('extra.label_permanent');
     take('extra.label_removable');
     if (o.type === 'hoodie') {
