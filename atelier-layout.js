@@ -72,7 +72,7 @@ function build() {
             pair($('row-neckline'), $('row-fit')),
             pair(up('select-fabric-composition', '.field-row'), up('select-fabric-density', '.field-row'), 'wide-left'),
             $('row-drawstring'), $('row-zipper'),
-            up('select-position', '.position-row'), $('size-lock-row'),
+            up('select-scale', '.position-row'), $('size-lock-row'),
             $('spec-panel'), document.querySelector('.care-notes')
         ], 2),
         makeStep(2, 'at_step_design', '2 · DESIGN', [
