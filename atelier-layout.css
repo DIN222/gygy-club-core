@@ -1,4 +1,4 @@
-/* atelier-layout.css — v1.4.0 — 2026-11-30 — GARMENT v2: настройки слева, сцена справа. */
+/* atelier-layout.css — v1.5.0 — 2026-12-01 — двойное превью переда и спины. */
 .page-wrap { padding-top: clamp(76px, 9vh, 104px); padding-bottom: clamp(24px, 4vh, 40px); }
 .atelier-title-badge { margin-bottom: clamp(12px, 2vh, 22px); }
 .atelier-title-badge img { width: clamp(67px, 5.98vw, 90px); height: clamp(67px, 5.98vw, 90px); }
