@@ -42,7 +42,7 @@ The editor uses the standard GY-GY header structure:
 - center: current workspace identity, GY-GY EDITOR;
 - right: GY-GY club identity and the common participant/Passport presentation.
 
-The current laboratory page contains a visual header arrangement only. The arrows and identity area are not yet wired to the common navigation and Passport runtime modules. They must not be treated as a completed shared-header integration.
+The laboratory page now uses the standard visual arrangement. Its Passport badge is initialized through the common `modules/passport.js` module, and the navigation arrows use local routes to `hall.html` and `index.html`. The header wrapper and route handlers are still page-local; they are not yet an extracted shared header/navigation runtime. Browser acceptance of this integration remains pending.
 
 The technical engine name, version, test labels, and laboratory diagnostics belong in developer documentation or a diagnostic view, not in the participant-facing header.
 
@@ -169,7 +169,7 @@ The repository contains two related experimental artifacts:
 
 The laboratory interface has now been reorganized to include:
 
-- a GY-GY-style visual top-panel layout;
+- a GY-GY-style top-panel layout with the common Passport badge module and local navigation routes;
 - a separate FILES command group;
 - separate project opening and image import actions;
 - a grouped Shapes control with rectangle, circle, and line;
@@ -179,7 +179,7 @@ The laboratory interface has now been reorganized to include:
 
 The following remain incomplete or unverified:
 
-- actual wiring to the common GY-GY navigation, common header, and Passport;
+- extraction/reuse of a shared header/navigation runtime instead of page-local header markup and route handlers;
 - the Magic Eraser algorithm;
 - reliable browser verification of the ordinary eraser on different backgrounds and imported assets;
 - complete project-format validation and migration tests;
