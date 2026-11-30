@@ -1,15 +1,16 @@
-/* atelier-layout.css — v1.3.0 — 2026-11-30 — Ателье: «сцена и шаги». Размер окна превью не меняется (от него зависит масштаб принта). */
+/* atelier-layout.css — v1.4.0 — 2026-11-30 — GARMENT v2: настройки слева, сцена справа. */
 .page-wrap { padding-top: clamp(76px, 9vh, 104px); padding-bottom: clamp(24px, 4vh, 40px); }
 .atelier-title-badge { margin-bottom: clamp(12px, 2vh, 22px); }
 .atelier-title-badge img { width: clamp(58px, 5.2vw, 78px); height: clamp(58px, 5.2vw, 78px); }
 .atelier-title-badge .title-text { font-size: clamp(19px, 1.8vw, 26px); letter-spacing: clamp(2px, .3vw, 4px); }
-.at-grid { display:grid; grid-template-columns:minmax(340px,.92fr) minmax(430px,1.08fr); gap:clamp(16px,2vw,30px); width:min(100%,1480px); align-items:start; }
+.at-grid { display:grid; grid-template-columns:minmax(320px,.8fr) minmax(480px,1.2fr); gap:clamp(18px,2vw,30px); width:min(100%,1480px); align-items:start; }
 .at-stage { position:sticky; top:12px; display:flex; flex-direction:column; gap:10px; min-width:0; }
 .preview-frame { height:clamp(340px,54vh,640px); }
 .at-steps { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 
-.at-step { border: 1px solid var(--gold-dim); background: rgba(0,0,0,.6); }
-.at-step[open] { border-color: var(--gold); }
+.at-step { border: 1px solid var(--gold-dim); border-radius:8px; overflow:hidden; background: rgba(0,0,0,.58); transition:border-color .2s, background .2s; }
+.at-step[open] { border-color: var(--gold); background:rgba(0,0,0,.72); }
+.at-step[open] > summary { background:rgba(190,150,75,.07); }
 .at-step > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 11px 12px; font-weight: 700; letter-spacing: 1px; color: var(--gold); }
 .at-step > summary::-webkit-details-marker { display: none; }
 .at-step > summary::after { content: '▾'; transition: transform .25s; }
@@ -32,7 +33,7 @@
 .at-pair .fixed-note { font-size: 9px; padding: 8px 6px; }
 .at-pair > .btn-cfg { text-align: center; white-space: normal; line-height: 1.25; padding: 9px 6px; }
 
-.at-ticket { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border: 1px solid var(--gold); background: rgba(0,0,0,.78); }
+.at-ticket { display: flex; flex-direction: column; gap: 7px; padding: 10px 12px; border: 1px solid var(--gold-dim); border-radius:8px; background: rgba(0,0,0,.82); }
 .at-sum > summary { cursor: pointer; list-style: none; font-size: 10px; letter-spacing: 1px; color: var(--ivory); opacity: .85; }
 .at-sum > summary::-webkit-details-marker { display: none; }
 .at-sum > summary::after { content: ' ▾'; }
@@ -48,7 +49,8 @@
 
 @media (max-width: 1000px) {
   .at-grid { grid-template-columns:minmax(0,1fr); width:min(100%,760px); }
-  .at-stage { position:static; }
+  /* На узком экране сначала показываем изделие, затем настройки. */
+  .at-stage { position:static; order:-1; }
   .preview-frame { height:clamp(320px,48vh,540px); }
   .page-wrap { padding-bottom:150px; }
   /* на телефоне цена и кнопка заказа закреплены внизу (слева место под кнопку звука) */
