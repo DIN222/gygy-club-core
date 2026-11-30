@@ -163,7 +163,7 @@ function leaveToEntrance() {
     return;
   }
   const canvas = new fabric.Canvas('editorCanvas', {
-    backgroundColor: '#ffffff',
+    backgroundColor: null,
     preserveObjectStacking: true,
     selection: true
   });
@@ -287,6 +287,13 @@ function leaveToEntrance() {
   canvas.on('object:added', () => { refreshLayers(); snapshot(); });
   canvas.on('object:modified', () => { refreshLayers(); snapshot(); });
   canvas.on('object:removed', () => { refreshLayers(); snapshot(); });
+  canvas.on('path:created', event => {
+    if (activeTool !== 'eraser' || !event.path) return;
+    event.path.set({ globalCompositeOperation: 'destination-out', selectable: false, evented: false });
+    canvas.requestRenderAll();
+    snapshot();
+    setStatus('Ластик: содержимое удалено до прозрачности.');
+  });
   canvas.on('selection:created', refreshLayers);
   canvas.on('selection:updated', refreshLayers);
   canvas.on('selection:cleared', refreshLayers);
@@ -340,7 +347,7 @@ function leaveToEntrance() {
   $('downBtn').addEventListener('click',()=>{const o=canvas.getActiveObject();if(o){canvas.sendObjectBackwards(o);canvas.requestRenderAll();snapshot();refreshLayers();}});
   $('undoBtn').addEventListener('click',()=>restoreAt(historyIndex-1));
   $('redoBtn').addEventListener('click',()=>restoreAt(historyIndex+1));
-  $('newBtn').addEventListener('click',()=>{if(!confirm('Создать новый проект? Несохранённые изменения будут потеряны.'))return;canvas.clear();canvas.backgroundColor='#ffffff';canvas.requestRenderAll();history=[];historyIndex=-1;snapshot();setStatus('Создан новый проект.');});
+  $('newBtn').addEventListener('click',()=>{if(!confirm('Создать новый проект? Несохранённые изменения будут потеряны.'))return;canvas.clear();canvas.backgroundColor=null;canvas.requestRenderAll();history=[];historyIndex=-1;snapshot();setStatus('Создан новый проект с прозрачным холстом.');});
   $('clearBtn').addEventListener('click',()=>{canvas.getObjects().slice().forEach(o=>canvas.remove(o));canvas.discardActiveObject();canvas.requestRenderAll();refreshLayers();snapshot();});
   $('saveBtn').addEventListener('click',()=>{
     const data=JSON.stringify({format:'GYGY-EDITOR-PROJECT',version:1,engine:{name:'Fabric.js',version:fabric.version},canvas:canvas.toJSON()},null,2);
@@ -349,7 +356,7 @@ function leaveToEntrance() {
   $('openProject').addEventListener('change',async e=>{
     const file=e.target.files[0];if(!file)return;
     closeFileMenu();
-    try{const parsed=JSON.parse(await file.text());const payload=parsed.canvas||parsed;restoring=true;await canvas.loadFromJSON(payload);canvas.renderAll();restoring=false;snapshot();refreshLayers();setStatus('Проект восстановлен из '+file.name);}
+    try{const parsed=JSON.parse(await file.text());const payload=parsed.canvas||parsed;restoring=true;await canvas.loadFromJSON(payload);canvas.backgroundColor=null;canvas.renderAll();restoring=false;snapshot();refreshLayers();setStatus('Проект восстановлен из '+file.name+'; холст сохранён прозрачным.');}
     catch(err){restoring=false;setStatus('Ошибка открытия проекта: '+err.message);}
     e.target.value='';
   });
