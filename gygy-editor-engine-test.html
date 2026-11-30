@@ -258,7 +258,6 @@ function leaveToEntrance() {
     canvas.setActiveObject(obj);
     canvas.requestRenderAll();
     refreshLayers();
-    snapshot();
   }
   function setTool(tool) {
     activeTool = tool;
@@ -328,13 +327,12 @@ function leaveToEntrance() {
     if (activeTool !== 'eraser' || !event.path) return;
     event.path.set({ globalCompositeOperation: 'destination-out', selectable: false, evented: false });
     canvas.requestRenderAll();
-    snapshot();
     setStatus('Ластик: содержимое удалено до прозрачности.');
   });
   canvas.on('selection:created', refreshLayers);
   canvas.on('selection:updated', refreshLayers);
   canvas.on('selection:cleared', refreshLayers);
-  canvas.on('path:created', () => { refreshLayers(); snapshot(); });
+  canvas.on('path:created', refreshLayers);
 
   $('applyProps').addEventListener('click', () => {
     const obj = canvas.getActiveObject();
@@ -358,12 +356,19 @@ function leaveToEntrance() {
     if (obj.fontSize) $('fontSize').value = obj.fontSize;
     if (obj.text != null) $('objectText').value = obj.text;
   }
+  $('brushSize').addEventListener('input', () => {
+    const size = Math.max(1, Number($('brushSize').value) || 5);
+    if (canvas.freeDrawingBrush && (activeTool === 'draw' || activeTool === 'eraser')) {
+      canvas.freeDrawingBrush.width = size;
+    }
+    updateEraserCursorSize();
+  });
   $('applyBrush').addEventListener('click', () => {
     if (!canvas.freeDrawingBrush) canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
     canvas.freeDrawingBrush.color = $('brushColor').value;
     canvas.freeDrawingBrush.width = Math.max(1, Number($('brushSize').value)||5);
     updateEraserCursorSize();
-    setTool(activeTool === 'eraser' ? 'eraser' : 'draw'); setStatus('Параметры кисти обновлены.');
+    setStatus('Размер и цвет кисти применены.');
   });
   $('imageFile').addEventListener('change', async e => {
     const file = e.target.files[0]; if (!file) return;
