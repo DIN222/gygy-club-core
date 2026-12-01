@@ -95,3 +95,32 @@
 /* Hide the legacy three-column markup until the final Atelier layout is assembled. */
 .atelier-layout-pending .config-body { visibility: hidden; }
 
+
+
+/* Right panel: independent front/back print setup and a separate order stage. */
+.side-setup { display:flex; flex-direction:column; gap:10px; width:100%; }
+.side-setup-heading, .order-stage-heading {
+    color:var(--gold); font-family:'Cinzel',serif; font-weight:700;
+    font-size:14px; letter-spacing:1.2px; text-align:center; margin:2px 0 4px;
+}
+.side-setup-card {
+    border:1px solid var(--gold-dim); background:rgba(0,0,0,.42);
+    padding:10px; display:flex; flex-direction:column; gap:7px; min-width:0;
+}
+.side-setup-card.is-active { border-color:var(--gold); box-shadow:inset 0 0 0 1px rgba(212,175,55,.24); }
+.side-setup-name { color:var(--gold); font-weight:700; font-size:12px; letter-spacing:1px; }
+.side-setup-print { color:var(--ivory); font-size:11px; overflow-wrap:anywhere; min-height:15px; }
+.side-setup-controls { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:6px; }
+.side-setup-controls button, .side-setup-controls select {
+    min-width:0; width:100%; min-height:34px; padding:6px;
+    font-size:10px; line-height:1.2;
+}
+.side-setup-controls select { border:1px solid var(--gold); background:var(--ivory); color:#1a1408; }
+.side-setup-controls select:disabled { opacity:.45; }
+.side-setup-hint { color:rgba(245,239,220,.76); font-size:10px; line-height:1.4; }
+#btn-confirm-selection { width:100%; margin-top:2px; }
+.legacy-side-controls { display:none !important; }
+.order-stage { width:100%; }
+.order-stage-heading { margin-bottom:8px; }
+.side-back-btn { width:100%; margin-bottom:8px; }
+@media (max-width: 900px) { .side-setup-controls { grid-template-columns:1fr; } }
