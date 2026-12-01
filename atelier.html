@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   atelier.html
-  v4.27.0 — 2026-12-01
+  v4.27.2 — 2026-12-01
   (1) Интерфейс клиента целиком English / Français: основа английская,
       подписи через словарь core/i18n/atelier.js; тексты, собираемые в JS, через t().
   (2) Мобильная страховка: ничего не шире экрана; окно заказа не шире 94% экрана.
@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="core/ui-scale.css">
 <meta name="google" content="notranslate">
-<title>GY-GY Club — Atelier v4.27.1</title>
+<title>GY-GY Club — Atelier v4.27.2</title>
 <link href="https://fonts.googleapis.com/css2?family=Fascinate&family=Cinzel:wght@700&family=Montserrat:wght@700&family=Playfair+Display:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="qrcode.min.js"></script>
 <style>
@@ -1452,12 +1452,28 @@
     document.getElementById('btn-open-prompt').addEventListener('click', () => {
         document.getElementById('prompt-builder').classList.toggle('open');
     });
-    // Запрос для ИИ-генераторов остаётся английским: так они работают лучше
+    // Prompt Builder остаётся без API: распознаёт несколько типов замысла
+    // и в остальных случаях требует точно следовать описанному пользователем объекту.
     document.getElementById('btn-build-prompt').addEventListener('click', () => {
-               const idea = document.getElementById('pb-idea').value.trim() || (SPACE ? 'a rocket flying to the Moon' : 'an abstract emblem');
-                  const prompt = SPACE
-            ? `A t-shirt print design with a space theme: ${idea}. Retro-futuristic cosmic illustration with stars, planets, rockets and the Moon, dramatic lighting, vivid layered colors, dynamic composition, subject isolated on a plain solid white background, high resolution.`
-            : `A t-shirt print design featuring ${idea}. Create an original, richly detailed standalone artwork with strong depth and dimension, dramatic lighting, soft realistic shading, expressive painterly textures, vivid layered colors, and a dynamic, well-balanced composition. Keep the design as the main focus, with clean, clearly defined edges and carefully crafted details. Isolate the artwork on a fully transparent background. No background elements, no scenery, no gradients behind the design, no mockup, no T-shirt, no fabric texture, no frame, no border, no watermark, and no additional text. Professional apparel graphic design, high visual quality, crisp details, high resolution, suitable for DTF printing. Output as a PNG with a transparent background.`;     const out = document.getElementById('prompt-output');
+        const idea = document.getElementById('pb-idea').value.trim() || (SPACE ? 'a rocket flying to the Moon' : 'an abstract emblem');
+        const normalizedIdea = idea.toLocaleLowerCase().replace(/ё/g, 'е');
+
+        const isAbstract = /абстракт|abstract|геометр|geometric|орнамент|pattern/.test(normalizedIdea);
+        const isAbsurd = /абсурд|absurd|нелеп|сюрреал|surreal/.test(normalizedIdea);
+
+        let creativeDirection;
+        if (isAbstract) {
+            creativeDirection = 'Treat the idea as a genuinely abstract, non-representational artwork. Build the composition from expressive shapes, geometry, rhythm, color relationships, layered forms and visual texture. Do not depict recognizable animals, people, characters, products or literal scenes. The result must read clearly as abstract art, not as a conventional illustration.';
+        } else if (isAbsurd) {
+            creativeDirection = 'Create an intentionally absurd and surreal visual concept based on the user’s idea. Use an unexpected, witty and visually striking combination or transformation of recognizable elements. Make the absurdity immediately visible in the image, with a coherent central composition and a distinctive sense of humor. Do not turn the idea into an ordinary realistic animal portrait or generic illustration.';
+        } else {
+            creativeDirection = 'Depict the exact subject or concept named by the user as the unmistakable main subject. Interpret the wording faithfully and literally where appropriate. Preserve its defining features and requested action or attributes. Do not replace it with an unrelated animal, person, character, object or scene, and do not invent a different subject.';
+        }
+
+        const prompt = SPACE
+            ? `Create a t-shirt print design based on this idea: ${idea}. ${creativeDirection} Use a retro-futuristic cosmic visual language with carefully selected space details only when they support the idea. Rich layered colors, strong composition, clean defined edges. Isolate the artwork on a fully transparent background. No background scenery, no mockup, no T-shirt, no fabric texture, no frame, no border, no watermark, and no additional text. High-quality apparel graphic, suitable for DTF printing. Output as a transparent PNG.`
+            : `Create an original t-shirt print design based on this exact idea: “${idea}”. ${creativeDirection} Create a richly crafted standalone artwork with strong visual depth, considered dramatic lighting, soft realistic shading where appropriate, expressive textures, vivid but controlled colors, and a dynamic, well-balanced composition. Keep the intended subject or abstract concept as the main focus, with clean, clearly defined edges and carefully crafted details. Isolate the artwork on a fully transparent background. No background elements, no scenery, no gradients behind the design, no mockup, no T-shirt, no fabric texture, no frame, no border, no watermark, and no additional text. Professional apparel graphic design, high visual quality, crisp details, high resolution, suitable for DTF printing. Output as a PNG with a transparent background.`;
+        const out = document.getElementById('prompt-output');
         out.textContent = prompt;
         out.style.display = 'block';
         document.getElementById('prompt-ai-links').classList.add('visible');
