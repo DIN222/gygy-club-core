@@ -1,6 +1,6 @@
 // atelier-layout.js
-// v1.7.0 — 2026-12-01
-// Ателье: «сцена и шаги». Перестраивает страницу из её же элементов (id и обработчики сохраняются).
+// v1.7.1 — 2026-12-01
+// Ателье: «сцена и шаги». Добавлен прямой вход в GY-GY EDITOR рядом с форматом изображения.
 // Если страница уже перестроена — ничего не делает. Если что-то не так, страница остаётся прежней,
 // а причина пишется в консоль; при открытии atelier.html?debug=1 она показана красной полосой сверху.
 
@@ -37,6 +37,22 @@ function build() {
         w.append(a, b);
         return w;
     };
+
+    // Формат изображения сохраняет прежнюю функцию; рядом открывается единый GY-GY EDITOR.
+    const scaleRow = up('select-scale', '.position-row');
+    if (scaleRow && !$('btn-gygy-editor')) {
+        const editorButton = mk('button', 'btn-cfg at-editor-entry');
+        editorButton.id = 'btn-gygy-editor';
+        editorButton.type = 'button';
+        editorButton.textContent = 'GY-GY EDITOR';
+        editorButton.setAttribute('aria-label', 'Открыть GY-GY EDITOR');
+        editorButton.addEventListener('click', () => {
+            const target = new URL('./gygy-editor-engine-test.html', window.location.href);
+            target.searchParams.set('returnTo', 'atelier');
+            window.location.href = target.href;
+        });
+        scaleRow.appendChild(editorButton);
+    }
 
     // ---------- шаги ----------
     const stepEls = [];
