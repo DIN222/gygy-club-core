@@ -1,16 +1,16 @@
-/* atelier-layout.css — v1.5.4 — 2026-12-01 — немного увеличен знак коня возле названия Atelier. */
+/* atelier-layout.css — v1.6.0 — 2026-12-01 — трёхзонная компоновка ATELIER. */
 .page-wrap { padding-top: clamp(76px, 9vh, 104px); padding-bottom: clamp(24px, 4vh, 40px); }
 .atelier-title-badge { margin-bottom: clamp(12px, 2vh, 22px); }
 .atelier-title-badge img { width: clamp(74px, 6.55vw, 100px); height: clamp(74px, 6.55vw, 100px); }
 .atelier-title-badge .title-text { font-size: clamp(19px, 1.8vw, 26px); letter-spacing: clamp(2px, .3vw, 4px); }
-.at-grid { display:grid; grid-template-columns:minmax(320px,.8fr) minmax(480px,1.2fr); gap:clamp(18px,2vw,30px); width:min(100%,1480px); align-items:start; }
+.at-grid { display:grid; grid-template-columns:minmax(300px,.92fr) minmax(340px,1.08fr) minmax(270px,.82fr); gap:clamp(14px,1.5vw,24px); width:min(100%,1600px); align-items:start; }
 .at-stage { position:sticky; top:12px; display:flex; flex-direction:column; gap:10px; min-width:0; }
-.preview-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(6px,1vw,12px); width:100%; }
-.side-preview-card { min-width:0; padding:4px; border:1px solid var(--gold-dim); border-radius:6px; background:rgba(0,0,0,.28); cursor:pointer; }
-.side-preview-card.is-active { border-color:var(--gold); box-shadow:0 0 0 1px rgba(255,215,0,.25); }
-.side-preview-label { padding:2px 4px 5px; text-align:center; font-size:clamp(8px,.72vw,10px); letter-spacing:1.2px; color:var(--ivory); opacity:.72; }
-.side-preview-card.is-active .side-preview-label { color:var(--gold); opacity:1; }
-.preview-frame { height:clamp(340px,54vh,640px); }
+.at-order { position:sticky; top:12px; min-width:0; }
+.preview-pair { display:block; width:100%; }
+.side-preview-card { display:none; min-width:0; padding:4px; border:1px solid var(--gold-dim); border-radius:6px; background:rgba(0,0,0,.28); cursor:pointer; }
+.side-preview-card.is-active { display:block; border-color:var(--gold); box-shadow:0 0 0 1px rgba(255,215,0,.25); }
+.side-preview-label { padding:4px 4px 7px; text-align:center; font-size:clamp(9px,.78vw,11px); letter-spacing:1.5px; color:var(--gold); }
+.preview-frame { height:clamp(360px,58vh,680px); }
 .preview-frame-outer { padding:clamp(3px,.5vw,6px); }
 .print-remove-btn { position:absolute; top:7px; left:7px; z-index:8; width:24px; height:24px; border:1px solid var(--gold); border-radius:50%; background:rgba(0,0,0,.82); color:var(--gold); font:700 18px/20px sans-serif; cursor:pointer; }
 #select-position { display:none !important; }
@@ -61,17 +61,18 @@
 .at-sum[open] > summary::after { content: ' ▴'; }
 .at-sum .order-info { margin-top: 4px; padding: 4px 0 0; }
 .at-ticket .status-line { margin: 0; min-height: 0; text-align: left; }
-.at-ticket-row { display: flex; align-items: center; gap: 10px; }
-.at-qty { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
-.at-qty-label { font-size: 9px; line-height: 1.15; max-width: 54px; color: var(--ivory); }
-.at-qty input { width: 54px; padding: 7px 6px; border: 1px solid var(--gold-dim); background: var(--ivory); color: #1a1408; font-family: inherit; font-size: 12px; }
-.at-ticket .price-line { flex: 1; margin: 0; text-align: center; font-size: 24px; }
-.at-ticket .btn-cfg.confirm { flex: 0 0 auto; padding: 10px 12px; }
+.at-ticket-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:9px; }
+.at-qty { display:flex; align-items:center; gap:6px; min-width:0; }
+.at-qty-label { font-size:9px; line-height:1.15; max-width:54px; color:var(--ivory); }
+.at-qty input { width:58px; min-width:0; padding:7px 6px; border:1px solid var(--gold-dim); background:var(--ivory); color:#1a1408; font-family:inherit; font-size:12px; }
+.at-ticket .price-line { margin:0; text-align:right; font-size:clamp(20px,1.8vw,25px); white-space:nowrap; }
+.at-ticket .btn-cfg.confirm { grid-column:1 / -1; width:100%; padding:11px 12px; }
 
 @media (max-width: 1000px) {
   .at-grid { grid-template-columns:minmax(0,1fr); width:min(100%,760px); }
-  /* На узком экране сначала показываем изделие, затем настройки. */
+  /* На узком экране сначала показываем изделие, затем подготовку; заказ остаётся доступен снизу. */
   .at-stage { position:static; order:-1; }
+  .at-order { position:static; }
   .preview-frame { height:clamp(320px,48vh,540px); }
   .page-wrap { padding-bottom:150px; }
   /* на телефоне цена и кнопка заказа закреплены внизу (слева место под кнопку звука) */
