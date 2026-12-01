@@ -8,7 +8,7 @@
   (3) Запрещён встроенный автоперевод браузера (свой перевод важнее).
   Остальное — как в v4.24.0: вышивка из Галереи, цена, статистика, заказ, отзывы.
 -->
-<html lang="en">
+<html lang="en" class="atelier-layout-pending">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -514,6 +514,9 @@
         showNickname: true
     });
 
+    // Сразу собираем окончательную компоновку, не дожидаясь сетевых запросов.
+    await import('./atelier-layout.js?v=1.6.0');
+
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     let clubBase = {
@@ -526,8 +529,26 @@
     } catch (e) {
         console.warn('[Atelier] core/clubBase.js не загружен — проверьте, что файл (и core/supabase-init.js) реально залиты в репозиторий.', e);
     }
+    // Запрос общего каталога стартует параллельно с подготовкой конфигуратора.
+    const clubBaseInitPromise = Promise.resolve().then(() => clubBase.init(eventBus));
 
-    let pricingParams = { ...DEFAULTS, ...(await loadPricing()) };
+    let pricingParams = { ...DEFAULTS };
+    let pricingReady = false;
+    const pricingPromise = loadPricing().then(params => {
+        pricingParams = { ...DEFAULTS, ...params };
+        pricingReady = true;
+        const confirm = document.getElementById('btn-confirm');
+        if (confirm) confirm.disabled = false;
+        if (typeof updateOrderInfo === 'function') updateOrderInfo();
+    }).catch(error => {
+        console.warn('[Atelier] Параметры цены не загрузились, остаются значения по умолчанию.', error);
+        pricingReady = true;
+        const confirm = document.getElementById('btn-confirm');
+        if (confirm) confirm.disabled = false;
+        if (typeof updateOrderInfo === 'function') updateOrderInfo();
+    });
+    const confirmAtBoot = document.getElementById('btn-confirm');
+    if (confirmAtBoot) confirmAtBoot.disabled = true;
 
     const TELEGRAM_HELP_URL = 'https://t.me/PLACEHOLDER_USERNAME'; // TODO
 
@@ -696,24 +717,24 @@
     // Название и плотность ткани можно менять из Бухгалтерии (таблица storefront_config).
     // Плотностей может быть несколько — через запятую. Нет настроек или база
     // недоступна — остаются значения по умолчанию выше.
-    try {
-        const { data: cfgRows } = await supabase.from('storefront_config').select('key, value')
-            .in('key', ['fabric.tshirt', 'fabric.hoodie', 'fabric.longsleeve']);
-        const clean = (s) => String(s ?? '').replace(/[<>&"]/g, '').trim();
-        (cfgRows || []).forEach(row => {
-            const g = row.key.replace('fabric.', '');
-            const cfg = row.value || {};
-            if (!FABRIC_OPTIONS[g]) return;
-            const ds = String(cfg.density || '').split(',').map(x => clean(x)).filter(Boolean);
-            if (ds.length) FABRIC_OPTIONS[g].density = ds.map(v => ({ value: v, label: v.replace('-', '–') + ' g/m²' }));
-            FABRIC_OPTIONS[g].composition.forEach(c => {
-                const l = cfg.labels && clean(cfg.labels[c.value]);
-                if (l) { c.label = l; c.custom = true; }
+    const storefrontConfigPromise = supabase.from('storefront_config').select('key, value')
+        .in('key', ['fabric.tshirt', 'fabric.hoodie', 'fabric.longsleeve'])
+        .then(({ data: cfgRows, error }) => {
+            if (error) throw error;
+            const clean = (s) => String(s ?? '').replace(/[<>&"]/g, '').trim();
+            (cfgRows || []).forEach(row => {
+                const g = row.key.replace('fabric.', '');
+                const cfg = row.value || {};
+                if (!FABRIC_OPTIONS[g]) return;
+                const ds = String(cfg.density || '').split(',').map(x => clean(x)).filter(Boolean);
+                if (ds.length) FABRIC_OPTIONS[g].density = ds.map(v => ({ value: v, label: v.replace('-', '–') + ' g/m²' }));
+                FABRIC_OPTIONS[g].composition.forEach(c => {
+                    const l = cfg.labels && clean(cfg.labels[c.value]);
+                    if (l) { c.label = l; c.custom = true; }
+                });
             });
-        });
-    } catch (e) {
-        console.warn('[Atelier] Настройки витрины недоступны — значения по умолчанию.', e);
-    }
+        })
+        .catch(e => console.warn('[Atelier] Настройки витрины недоступны — значения по умолчанию.', e));
 
     function fabricLabel(type, o) {
         return o.custom ? o.label : t(`at_fab_${type}_${o.value}`, o.label);
@@ -1186,6 +1207,11 @@
             embProducts = [];
         }
     }
+    let embProductsPromise = null;
+    function ensureEmbProducts() {
+        if (!embProductsPromise) embProductsPromise = loadEmbProducts();
+        return embProductsPromise;
+    }
 
     function trackEvent(type, id, event) {
         if (!id) return;
@@ -1465,6 +1491,7 @@
     });
     document.getElementById('select-technique').addEventListener('change', (e) => {
         state.technique = e.target.value;
+        if (state.technique === 'embroidery') ensureEmbProducts().then(renderPrintStrip);
         if (state.technique === 'embroidery') {
             state.sides.front.currentPrint = null; state.sides.front.printBox = null;
             state.sides.back.currentPrint = null; state.sides.back.printBox = null;
@@ -1526,6 +1553,7 @@
             summary + `<br><br>${esc(t('at_total', 'Total:'))} <b>€${calculatePrice().toFixed(2)}</b>`;
     }
     document.getElementById('btn-confirm').addEventListener('click', () => {
+        if (!pricingReady) return;
         updateConfirmSummary();
         openModal('modal-confirm-order');
     });
@@ -1805,7 +1833,7 @@
         console.warn('[Atelier] Не удалось подключиться к eventBus для паспорта.', e);
     }
 
-    clubBase.init(eventBus).then(() => renderPrintStrip()).catch(() => renderPrintStrip());
+    clubBaseInitPromise.then(() => renderPrintStrip()).catch(() => renderPrintStrip());
     try {
         const onFn = eventBus.on || eventBus.subscribe || (eventBus.default && eventBus.default.on);
         if (typeof onFn === 'function') onFn('CLUBBASE_UPDATED', renderPrintStrip);
@@ -1835,15 +1863,32 @@
     renderGarmentPhoto();
     renderPrintOverlay();
     renderSpecPanel();
-        await loadEmbProducts();
-    await loadSpacePrints();
+    populateFabricOptions(state.type);
+    renderNecklineFitFields();
+    renderGarmentPhoto();
+    renderPrintOverlay();
+    renderSpecPanel();
     renderPrintStrip();
-    await initIncomingPhrase();
-     await initIncomingInbox();
 
-    // Перестраиваем интерфейс только после полной инициализации конфигуратора.
-    // Это исключает гонку между основным модулем Atelier и переносом его DOM-элементов.
-    await import('./atelier-layout.js?v=1.5.1');
+    // Поздние настройки ткани обновляют поля после загрузки, не блокируя открытие страницы.
+    storefrontConfigPromise.then(() => {
+        const composition = state.fabricComposition;
+        const density = state.fabricDensity;
+        populateFabricOptions(state.type);
+        const comp = document.getElementById('select-fabric-composition');
+        const dens = document.getElementById('select-fabric-density');
+        if ([...comp.options].some(o => o.value === composition)) comp.value = composition;
+        if ([...dens.options].some(o => o.value === density)) dens.value = density;
+        state.fabricComposition = comp.value;
+        state.fabricDensity = dens.value;
+        updateOrderInfo();
+    });
+
+    // Каталоги, не нужные для обычного DTF-сценария, не блокируют интерфейс.
+    if (SPACE) loadSpacePrints().then(renderPrintStrip);
+    if (state.technique === 'embroidery') ensureEmbProducts().then(renderPrintStrip);
+    await initIncomingPhrase();
+    await initIncomingInbox();
 </script>
 <script type="module" src="./atelier-space.js?v=1.0.0"></script>
 </body>
