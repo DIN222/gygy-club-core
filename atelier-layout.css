@@ -90,3 +90,6 @@
   .atelier-title-badge img { width:76px; height:76px; }
   .preview-frame { height:clamp(280px,42vh,420px); }
 }
+
+/* Hide the legacy three-column markup until the final Atelier layout is assembled. */
+.atelier-layout-pending .config-body { visibility: hidden; }
