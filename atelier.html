@@ -251,7 +251,7 @@
         .title-atelier { font-size: 14px; letter-spacing: 2px; }
     }
 </style>
-<link rel="stylesheet" href="atelier-layout.css?v=1.5.3">
+<link rel="stylesheet" href="atelier-layout.css?v=1.5.4">
 
 <style id="gygy-shared-ui-scale-overrides">
 /* Shared visual scale. Positioning and z-index remain page-specific. */
@@ -1858,11 +1858,6 @@
         if (document.getElementById('modal-confirm-order').style.display === 'flex') updateConfirmSummary();
     });
 
-    populateFabricOptions(state.type);
-    renderNecklineFitFields();
-    renderGarmentPhoto();
-    renderPrintOverlay();
-    renderSpecPanel();
     populateFabricOptions(state.type);
     renderNecklineFitFields();
     renderGarmentPhoto();
