@@ -1,4 +1,4 @@
-/* atelier-layout.css — v1.6.0 — 2026-12-01 — трёхзонная компоновка ATELIER. */
+/* atelier-layout.css — v1.6.1 — 2026-12-01 — вход в GY-GY EDITOR рядом с форматом изображения. */
 .page-wrap { padding-top: clamp(76px, 9vh, 104px); padding-bottom: clamp(24px, 4vh, 40px); }
 .atelier-title-badge { margin-bottom: clamp(12px, 2vh, 22px); }
 .atelier-title-badge img { width: clamp(74px, 6.55vw, 100px); height: clamp(74px, 6.55vw, 100px); }
@@ -94,3 +94,18 @@
 
 /* Hide the legacy three-column markup until the final Atelier layout is assembled. */
 .atelier-layout-pending .config-body { visibility: hidden; }
+
+/* Формат изображения и вход в GY-GY EDITOR — два равноправных соседних элемента. */
+.at-step[data-step="1"] .position-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+}
+.at-editor-entry {
+    min-width: 0;
+    min-height: 40px;
+    text-align: center;
+    white-space: normal;
+    border-color: var(--gold);
+    letter-spacing: .35px;
+}
