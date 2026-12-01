@@ -1,5 +1,5 @@
 // atelier-layout.js
-// v1.5.0 — 2026-12-01
+// v1.6.0 — 2026-12-01
 // Ателье: «сцена и шаги». Перестраивает страницу из её же элементов (id и обработчики сохраняются).
 // Если страница уже перестроена — ничего не делает. Если что-то не так, страница остаётся прежней,
 // а причина пишется в консоль; при открытии atelier.html?debug=1 она показана красной полосой сверху.
@@ -118,6 +118,7 @@ function build() {
     old.parentNode.insertBefore(grid, old);
     old.remove();
     stepEls[0].open = true;
+    document.documentElement.classList.remove('atelier-layout-pending');
 
     // ---------- поведение ----------
     // пришли из Студии или космоса с фразой или картинкой — сразу «Дизайн»
@@ -143,6 +144,7 @@ function build() {
 try {
     build();
 } catch (e) {
+    document.documentElement.classList.remove('atelier-layout-pending');
     console.error('[atelier-layout] Не удалось перестроить страницу, остаётся прежний вид:', e);
     if (/[?&]debug=1/.test(location.search) && document.body) {
         const bar = document.createElement('div');
