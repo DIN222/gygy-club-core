@@ -1,5 +1,5 @@
 // atelier-layout.js
-// v1.5.2 — 2026-12-01
+// v1.5.3 — 2026-12-01
 // Восстановлена полная рабочая сборка интерфейса после неполного отката.
 // Ателье: «сцена и шаги». Перестраивает страницу из её же элементов (id и обработчики сохраняются).
 // Если страница уже перестроена — ничего не делает. Если что-то не так, страница остаётся прежней,
@@ -28,6 +28,11 @@ function build() {
                   'input-quantity', 'order-info', 'order-price', 'btn-confirm', 'print-prev'];
     const missing = need.filter(id => !$(id));
     if (missing.length) throw new Error('на странице нет элементов: ' + missing.join(', '));
+
+    const rightColumnSource = old.querySelectorAll(':scope > .buttons-col')[1];
+    if (!rightColumnSource || !rightColumnSource.querySelector('.position-row')) {
+        throw new Error('не найдена исходная правая колонка или блок размещения');
+    }
 
     const up = (id, sel) => { const el = $(id); return el ? el.closest(sel) : null; };
     const mk = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
@@ -112,10 +117,16 @@ function build() {
     const frameOuter = up('preview-frame', '.preview-frame-outer');
     stage.append(frameOuter || $('preview-frame'), ticket);
 
+    // ---------- правая колонка: размещение и оформление заказа ----------
+    // Берём существующий блок размещения из третьей исходной колонки.
+    // Остальные элементы заказа уже перенесены в ticket, поэтому не создаём копий.
+    const order = mk('div', 'at-order');
+    order.append(rightColumnSource.querySelector('.position-row'), ticket);
+
     const grid = mk('div', 'at-grid');
-    // На широком экране настройки стоят слева, сцена с превью и заказом — справа.
-    // На узком экране CSS возвращает сцену наверх, чтобы сначала видеть изделие.
-    grid.append(steps, stage);
+    // Три самостоятельные зоны: настройки, превью, размещение/заказ.
+    // На узком экране CSS складывает их в одну колонку.
+    grid.append(steps, stage, order);
     old.parentNode.insertBefore(grid, old);
     old.remove();
     stepEls[0].open = true;
