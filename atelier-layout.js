@@ -1,5 +1,6 @@
 // atelier-layout.js
-// v1.7.0 — 2026-12-01
+// v1.5.2 — 2026-12-01
+// Восстановлена полная рабочая сборка интерфейса после неполного отката.
 // Ателье: «сцена и шаги». Перестраивает страницу из её же элементов (id и обработчики сохраняются).
 // Если страница уже перестроена — ничего не делает. Если что-то не так, страница остаётся прежней,
 // а причина пишется в консоль; при открытии atelier.html?debug=1 она показана красной полосой сверху.
@@ -37,6 +38,88 @@ function build() {
         w.append(a, b);
         return w;
     };
+
+    // ---------- шаги ----------
+    const stepEls = [];
+    function openStep(n) {
+        stepEls.forEach(d => { d.open = (d.dataset.step === String(n)); });
+        const el = stepEls.find(d => d.dataset.step === String(n));
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+    }
+    function makeStep(n, key, fb, nodes, next, extra) {
+        const d = mk('details', 'at-step' + (extra ? ' ' + extra : ''));
+        d.dataset.step = String(n);
+        const s = label(mk('summary'), key, fb);
+        const b = mk('div', 'at-step-body');
+        nodes.forEach(x => { if (x) b.appendChild(x); });
+        if (next) {
+            const nb = label(mk('button', 'btn-cfg small at-next'), 'at_next', 'NEXT →');
+            nb.type = 'button';
+            nb.addEventListener('click', () => openStep(next));
+            b.appendChild(nb);
+        }
+        d.append(s, b);
+        d.addEventListener('toggle', () => { if (d.open) stepEls.forEach(o => { if (o !== d) o.open = false; }); });
+        stepEls.push(d);
+        return d;
+    }
+
+    const steps = mk('div', 'at-steps');
+    steps.id = 'at-steps';
+    steps.append(
+        makeStep(1, 'at_step_garment', '1 · GARMENT', [
+            up('select-type', '.field-row'),
+            up('select-size', '.field-row'),
+            pair($('row-neckline'), $('row-fit')),
+            pair(up('select-fabric-composition', '.field-row'), up('select-fabric-density', '.field-row'), 'at-fabric-pair'),
+            $('row-drawstring'), $('row-zipper'),
+            up('select-scale', '.position-row'), $('size-lock-row'),
+            $('spec-panel'), document.querySelector('.care-notes')
+        ], 2),
+        makeStep(2, 'at_step_design', '2 · DESIGN', [
+            up('select-technique', '.field-row'),
+            up('print-prev', '.print-strip-row'),
+            $('phrase-note'),
+            pair($('btn-upload-own'), $('btn-open-prompt')),
+            $('share-row'), $('category-picker'), $('prompt-builder')
+        ], null),
+        makeStep(3, 'at_step_help', 'HELP AND REVIEWS', [
+            $('link-help'), $('review-box')
+        ], null, 'at-more')
+    );
+
+    // ---------- сцена: превью и заказ всегда на виду ----------
+    const sum = mk('details', 'at-sum');
+    sum.id = 'at-sum';
+    sum.appendChild(label(mk('summary'), 'at_summary', 'ORDER SUMMARY'));
+    sum.appendChild($('order-info'));
+
+    const qty = mk('div', 'at-qty');
+    const qtyLabel = label(mk('label', 'at-qty-label'), 'at_qty_label', 'QUANTITY, PCS');
+    qtyLabel.htmlFor = 'input-quantity';
+    qty.append(qtyLabel, $('input-quantity'));
+
+    const row = mk('div', 'at-ticket-row');
+    row.append(qty, $('order-price'), $('btn-confirm'));
+
+    const ticket = mk('div', 'at-ticket');
+    ticket.id = 'at-ticket';
+    ticket.appendChild(sum);
+    if ($('order-status')) ticket.appendChild($('order-status'));
+    ticket.appendChild(row);
+
+    const stage = mk('div', 'at-stage');
+    const frameOuter = up('preview-frame', '.preview-frame-outer');
+    stage.append(frameOuter || $('preview-frame'), ticket);
+
+    const grid = mk('div', 'at-grid');
+    // На широком экране настройки стоят слева, сцена с превью и заказом — справа.
+    // На узком экране CSS возвращает сцену наверх, чтобы сначала видеть изделие.
+    grid.append(steps, stage);
+    old.parentNode.insertBefore(grid, old);
+    old.remove();
+    stepEls[0].open = true;
+
     // ---------- поведение ----------
     // пришли из Студии или космоса с фразой или картинкой — сразу «Дизайн»
     if (/[?&](phrase|inbox)=/.test(location.search)) openStep(2);
@@ -61,7 +144,6 @@ function build() {
 try {
     build();
 } catch (e) {
-    document.documentElement.classList.remove('atelier-layout-pending');
     console.error('[atelier-layout] Не удалось перестроить страницу, остаётся прежний вид:', e);
     if (/[?&]debug=1/.test(location.search) && document.body) {
         const bar = document.createElement('div');
