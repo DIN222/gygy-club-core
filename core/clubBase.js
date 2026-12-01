@@ -1,7 +1,7 @@
 // core/clubBase.js
-// v2.0.0 — 2026-10-14
-// Две ленты: dtf (единая лента принтов, без категорий отклика) и embroidery
-// (эскизы вышивки). Любая старая категория отклика считается dtf.
+// v2.1.0 — 2026-12-01
+// Общая лента ATELIER исключает тематические категории space и destress.
+// Категория исходной записи сохраняется; embroidery остаётся отдельной лентой.
 // Принты с согласием автора на публичность попадают в «Это круто»;
 // лайки ограничены паспортом (таблица print_likes).
 
@@ -21,8 +21,9 @@ let eventBus = null;
 async function refreshCache() {
     const { data, error } = await supabase
         .from(TABLE)
-                .select('*')
+                .select('id, image_url, bg, category, from_user_name, public_likes_allowed, added_at')
         .eq('published', true)
+        .or('category.is.null,category.not.in.(space,destress)')
         .order('added_at', { ascending: false });
     if (error) {
         console.error('[clubBase] Ошибка чтения таблицы — проверьте RLS-политики.', error);
@@ -31,7 +32,8 @@ async function refreshCache() {
     const next = emptyCache();
     (data || []).forEach(row => {
         const key = row.category === 'embroidery' ? 'embroidery' : 'dtf';
-        next[key].push({ ...row, category: key });
+        // Сохраняем исходную category: она нужна для происхождения и дальнейшей маршрутизации.
+        next[key].push({ ...row });
     });
     cache = next;
     if (eventBus && eventBus.emit) eventBus.emit('CLUBBASE_UPDATED', cache);
