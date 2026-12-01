@@ -1,5 +1,5 @@
 // atelier-layout.js
-// v1.6.0 — 2026-12-01
+// v1.7.0 — 2026-12-01
 // Ателье: «сцена и шаги». Перестраивает страницу из её же элементов (id и обработчики сохраняются).
 // Если страница уже перестроена — ничего не делает. Если что-то не так, страница остаётся прежней,
 // а причина пишется в консоль; при открытии atelier.html?debug=1 она показана красной полосой сверху.
@@ -109,12 +109,16 @@ function build() {
 
     const stage = mk('div', 'at-stage');
     const frameOuter = up('preview-frame', '.preview-frame-outer');
-    stage.append(frameOuter || $('preview-frame'), ticket);
+    stage.append(frameOuter || $('preview-frame'));
+
+    const orderPanel = mk('div', 'at-order');
+    orderPanel.id = 'at-order';
+    orderPanel.appendChild(ticket);
 
     const grid = mk('div', 'at-grid');
-    // На широком экране настройки стоят слева, сцена с превью и заказом — справа.
-    // На узком экране CSS возвращает сцену наверх, чтобы сначала видеть изделие.
-    grid.append(steps, stage);
+    // На широком экране: подготовка слева, единое превью по центру, оформление заказа справа.
+    // На узком экране CSS перестраивает эти зоны в вертикальный поток.
+    grid.append(steps, stage, orderPanel);
     old.parentNode.insertBefore(grid, old);
     old.remove();
     stepEls[0].open = true;
