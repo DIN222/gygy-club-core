@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- login.html — v1.0.0 — 2026-10-02 -->
+<!-- login.html — v1.1.0 — 2026-12-01 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -24,7 +24,12 @@
         font-weight: 900; text-transform: uppercase; cursor: pointer; font-family: inherit; font-size: 11px;
     }
     button:hover { filter: brightness(1.08); }
-    .status { font-size: 11px; color: #e74c3c; text-align: center; margin-top: 8px; min-height: 14px; }
+    button.secondary {
+        margin-top: 9px; background: transparent; color: var(--gold);
+        border: 1px solid var(--gold-dim); font-weight: 400;
+    }
+    .status { font-size: 11px; color: #e74c3c; text-align: center; margin-top: 8px; min-height: 28px; line-height: 1.45; }
+    .status.success { color: #b7a56a; }
 </style>
 </head>
 <body>
@@ -33,16 +38,26 @@
     <input type="email" id="email" placeholder="Email" autocomplete="username">
     <input type="password" id="password" placeholder="Password" autocomplete="current-password">
     <button id="btn-login">ВОЙТИ</button>
-    <div class="status" id="status"></div>
+    <button class="secondary" id="btn-reset" type="button">ЗАБЫЛИ ПАРОЛЬ?</button>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
 </div>
 <script type="module">
     import { signIn } from './core/auth.js';
+    import { supabase } from './core/supabase-init.js';
+
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const status = document.getElementById('status');
 
     async function attemptLogin() {
-        const email = document.getElementById('email').value.trim();
-        const password = document.getElementById('password').value;
-        const status = document.getElementById('status');
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        status.classList.remove('success');
         status.textContent = '';
+        if (!email || !password) {
+            status.textContent = 'Введите email и пароль.';
+            return;
+        }
         try {
             await signIn(email, password);
             window.location.href = 'office.html';
@@ -50,8 +65,33 @@
             status.textContent = 'Неверный email или пароль.';
         }
     }
+
+    async function requestPasswordReset() {
+        const email = emailInput.value.trim();
+        status.classList.remove('success');
+        status.textContent = '';
+        if (!email) {
+            status.textContent = 'Сначала введите email.';
+            emailInput.focus();
+            return;
+        }
+        try {
+            const redirectTo = new URL('./password-reset.html', window.location.href).href;
+            const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+            if (error) throw error;
+            status.classList.add('success');
+            status.textContent = 'Письмо отправлено. Проверьте почту и откройте ссылку для восстановления.';
+        } catch (e) {
+            status.textContent = 'Не удалось отправить письмо. Попробуйте позже.';
+            console.error('Password reset request failed:', e);
+        }
+    }
+
     document.getElementById('btn-login').addEventListener('click', attemptLogin);
-    document.getElementById('password').addEventListener('keydown', (e) => { if (e.key === 'Enter') attemptLogin(); });
+    document.getElementById('btn-reset').addEventListener('click', requestPasswordReset);
+    passwordInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') attemptLogin();
+    });
 </script>
 </body>
 </html>
