@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   atelier.html
-  v4.27.4 — 2026-12-01
+  v4.27.3 — 2026-12-01
   (1) Интерфейс клиента целиком English / Français: основа английская,
       подписи через словарь core/i18n/atelier.js; тексты, собираемые в JS, через t().
   (2) Мобильная страховка: ничего не шире экрана; окно заказа не шире 94% экрана.
@@ -251,7 +251,7 @@
         .title-atelier { font-size: 14px; letter-spacing: 2px; }
     }
 </style>
-<link rel="stylesheet" href="atelier-layout.css?v=1.6.1">
+<link rel="stylesheet" href="atelier-layout.css?v=1.6.0">
 
 <style id="gygy-shared-ui-scale-overrides">
 /* Shared visual scale. Positioning and z-index remain page-specific. */
@@ -515,7 +515,7 @@
     });
 
     // Сразу собираем окончательную компоновку, не дожидаясь сетевых запросов.
-    await import('./atelier-layout.js?v=1.7.1');
+    await import('./atelier-layout.js?v=1.7.0');
 
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
