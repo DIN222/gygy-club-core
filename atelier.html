@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   atelier.html
-  v4.27.2 — 2026-12-01
+  v4.27.3 — 2026-12-01
   (1) Интерфейс клиента целиком English / Français: основа английская,
       подписи через словарь core/i18n/atelier.js; тексты, собираемые в JS, через t().
   (2) Мобильная страховка: ничего не шире экрана; окно заказа не шире 94% экрана.
@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="core/ui-scale.css">
 <meta name="google" content="notranslate">
-<title>GY-GY Club — Atelier v4.27.2</title>
+<title>GY-GY Club — Atelier v4.27.3</title>
 <link href="https://fonts.googleapis.com/css2?family=Fascinate&family=Cinzel:wght@700&family=Montserrat:wght@700&family=Playfair+Display:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="qrcode.min.js"></script>
 <style>
@@ -251,7 +251,7 @@
         .title-atelier { font-size: 14px; letter-spacing: 2px; }
     }
 </style>
-<link rel="stylesheet" href="atelier-layout.css?v=1.5.4">
+<link rel="stylesheet" href="atelier-layout.css?v=1.6.0">
 
 <style id="gygy-shared-ui-scale-overrides">
 /* Shared visual scale. Positioning and z-index remain page-specific. */
@@ -515,7 +515,7 @@
     });
 
     // Сразу собираем окончательную компоновку, не дожидаясь сетевых запросов.
-    await import('./atelier-layout.js?v=1.6.0');
+    await import('./atelier-layout.js?v=1.7.0');
 
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -821,7 +821,13 @@
         setActiveSide(side);
         renderPrintOverlay(false);
     }
-    document.querySelectorAll('.side-preview-card').forEach(card => card.addEventListener('pointerdown', () => setActiveSide(card.dataset.side)));
+    document.querySelectorAll('.side-preview-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+            // Клик по принту и его маркерам относится к редактированию, а не к смене стороны.
+            if (e.target.closest('.print-overlay-img, .print-resize-handle, .print-rotate-handle, .print-remove-btn')) return;
+            setActiveSide(state.activeSide === 'front' ? 'back' : 'front');
+        });
+    });
     let currentUser = { id: 'guest', name: 'Guest' };
       // Космический режим (Ателье «Конь в скафандре» на Луне): atelier.html?theme=space
     const SPACE = new URLSearchParams(location.search).get('theme') === 'space';
