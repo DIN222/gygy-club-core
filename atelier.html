@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   atelier.html
-  v4.27.3 — 2026-12-01
+  v4.27.4 — 2026-12-01
   (1) Интерфейс клиента целиком English / Français: основа английская,
       подписи через словарь core/i18n/atelier.js; тексты, собираемые в JS, через t().
   (2) Мобильная страховка: ничего не шире экрана; окно заказа не шире 94% экрана.
@@ -251,7 +251,7 @@
         .title-atelier { font-size: 14px; letter-spacing: 2px; }
     }
 </style>
-<link rel="stylesheet" href="atelier-layout.css?v=1.6.0">
+<link rel="stylesheet" href="atelier-layout.css?v=1.6.1">
 
 <style id="gygy-shared-ui-scale-overrides">
 /* Shared visual scale. Positioning and z-index remain page-specific. */
@@ -432,7 +432,38 @@
         </div>
 
         <div class="buttons-col">
-            <div class="position-row">
+            <div class="side-setup" id="side-setup">
+                <div class="side-setup-heading" data-translate="at_side_setup">PRINT PLACEMENT</div>
+                <section class="side-setup-card" data-side-card="front">
+                    <div class="side-setup-name" data-translate="at_pos_front">FRONT</div>
+                    <div class="side-setup-print" id="side-print-front">— none —</div>
+                    <div class="side-setup-controls">
+                        <button type="button" class="btn-cfg side-select-btn" data-side-select="front" data-translate="at_side_select">SELECT SIDE</button>
+                        <select class="side-scale-select" data-side-scale="front" aria-label="Front print format">
+                            <option value="a3">A3 (30x40cm)</option><option value="a4">A4 (21x30cm)</option>
+                            <option value="logo-chest" data-translate="at_scale_logo_chest">LOGO CHEST (10x10cm)</option>
+                            <option value="logo-sleeve" data-translate="at_scale_logo_sleeve">LOGO SLEEVE (7x7cm)</option>
+                            <option value="custom" data-translate="at_scale_custom">ACTUAL SIZE (enter W×H)</option>
+                        </select>
+                    </div>
+                </section>
+                <section class="side-setup-card" data-side-card="back">
+                    <div class="side-setup-name" data-translate="at_pos_back">BACK</div>
+                    <div class="side-setup-print" id="side-print-back">— none —</div>
+                    <div class="side-setup-controls">
+                        <button type="button" class="btn-cfg side-select-btn" data-side-select="back" data-translate="at_side_select">SELECT SIDE</button>
+                        <select class="side-scale-select" data-side-scale="back" aria-label="Back print format">
+                            <option value="a3">A3 (30x40cm)</option><option value="a4">A4 (21x30cm)</option>
+                            <option value="logo-chest" data-translate="at_scale_logo_chest">LOGO CHEST (10x10cm)</option>
+                            <option value="logo-sleeve" data-translate="at_scale_logo_sleeve">LOGO SLEEVE (7x7cm)</option>
+                            <option value="custom" data-translate="at_scale_custom">ACTUAL SIZE (enter W×H)</option>
+                        </select>
+                    </div>
+                </section>
+                <div class="side-setup-hint" data-translate="at_side_hint">Choose a side, then move and resize its print on the preview.</div>
+                <button type="button" class="btn-cfg confirm" id="btn-confirm-selection" data-translate="at_confirm_selection">CONFIRM SELECTION</button>
+            </div>
+            <div class="position-row legacy-side-controls" aria-hidden="true">
                 <select id="select-position">
                     <option value="front" data-translate="at_pos_front">FRONT</option>
                     <option value="back" data-translate="at_pos_back">BACK</option>
@@ -445,7 +476,10 @@
                     <option value="custom" data-translate="at_scale_custom">ACTUAL SIZE (enter W×H)</option>
                 </select>
             </div>
-            <div class="field-row">
+            <div class="order-stage" id="order-stage" style="display:none;">
+                <div class="order-stage-heading" data-translate="at_order_stage">ORDER</div>
+                <button type="button" class="btn-cfg side-back-btn" id="btn-back-to-selection" data-translate="at_back_selection">BACK TO DESIGN</button>
+                <div class="field-row">
                 <label class="fixed-note" style="flex:0 0 auto; padding:8px 10px;" data-translate="at_qty_label">QUANTITY, PCS</label>
                 <input type="number" id="input-quantity" min="1" value="1" step="1">
             </div>
@@ -465,6 +499,7 @@
             <button class="btn-cfg wide" id="link-help" style="margin-top:8px;" data-translate="at_talk">TALK TO FRIENDS (TELEGRAM)</button>
             <button class="btn-cfg confirm" id="btn-confirm" style="margin-top:6px;" data-translate="at_confirm">CONFIRM ORDER</button>
             <div id="review-box" style="margin-top:10px;"></div>
+            </div>
         </div>
     </div>
 
@@ -1023,6 +1058,25 @@
         const hCm = (state.printBox.height / ratio).toFixed(0);
         return t('at_actual', '~{w}x{h}cm, rotation {r}°', { w: wCm, h: hCm, r: state.printBox.rotation || 0 });
     }
+    function renderSideSetup() {
+        ['front', 'back'].forEach(side => {
+            const sideState = state.sides[side];
+            const print = sideState.currentPrint;
+            const label = print
+                ? (print.title || print.name || print.phrase || (print.source === 'own' ? t('at_side_your_design', 'YOUR DESIGN') : t('at_side_club_print', 'CLUB PRINT')))
+                : t('at_none', '— none —');
+            const printNode = document.getElementById('side-print-' + side);
+            const scaleNode = document.querySelector('[data-side-scale="' + side + '"]');
+            const card = document.querySelector('[data-side-card="' + side + '"]');
+            if (printNode) printNode.textContent = label;
+            if (scaleNode) {
+                scaleNode.value = sideState.scale;
+                scaleNode.disabled = !print || state.technique === 'embroidery';
+            }
+            if (card) card.classList.toggle('is-active', state.activeSide === side);
+        });
+    }
+
     function updateOrderInfo() {
         const garment = t('at_type_' + state.type, state.type.toUpperCase());
         const color = t('at_color_' + state.color, state.color.toUpperCase());
@@ -1052,6 +1106,7 @@
             `${esc(t('at_qty_short', 'Qty'))}: ${state.quantity} ${esc(t('at_pcs', 'pcs'))}`;
         document.getElementById('order-price').textContent = `€${calculatePrice().toFixed(2)}`;
         updatePhraseNote();
+        renderSideSetup();
     }
 
     function updateShareRowVisibility() {
@@ -1574,6 +1629,28 @@
         document.getElementById('confirm-order-summary').innerHTML =
             summary + `<br><br>${esc(t('at_total', 'Total:'))} <b>€${calculatePrice().toFixed(2)}</b>`;
     }
+    document.querySelectorAll('[data-side-select]').forEach(button => {
+        button.addEventListener('click', () => setActiveSide(button.dataset.sideSelect));
+    });
+    document.querySelectorAll('[data-side-scale]').forEach(select => {
+        select.addEventListener('change', () => {
+            const side = select.dataset.sideScale;
+            state.sides[side].scale = select.value;
+            setActiveSide(side);
+            renderPrintOverlay(true);
+            updateOrderInfo();
+        });
+    });
+    document.getElementById('btn-confirm-selection').addEventListener('click', () => {
+        updateOrderInfo();
+        document.getElementById('side-setup').style.display = 'none';
+        document.getElementById('order-stage').style.display = 'block';
+    });
+    document.getElementById('btn-back-to-selection').addEventListener('click', () => {
+        document.getElementById('order-stage').style.display = 'none';
+        document.getElementById('side-setup').style.display = 'flex';
+        renderSideSetup();
+    });
     document.getElementById('btn-confirm').addEventListener('click', () => {
         if (!pricingReady) return;
         updateConfirmSummary();
@@ -1886,6 +1963,7 @@
     renderPrintOverlay();
     renderSpecPanel();
     renderPrintStrip();
+    renderSideSetup();
 
     // Поздние настройки ткани обновляют поля после загрузки, не блокируя открытие страницы.
     storefrontConfigPromise.then(() => {
