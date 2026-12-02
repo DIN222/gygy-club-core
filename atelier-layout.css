@@ -1,4 +1,4 @@
-/* atelier-layout.css — v1.6.0 — 2026-12-01 — трёхзонная компоновка ATELIER. */
+/* atelier-layout.css — v1.6.1 — 2026-12-02 — размерная схема под превью; заказ постоянно открыт. */
 .page-wrap { padding-top: clamp(76px, 9vh, 104px); padding-bottom: clamp(24px, 4vh, 40px); }
 .atelier-title-badge { margin-bottom: clamp(12px, 2vh, 22px); }
 .atelier-title-badge img { width: clamp(74px, 6.55vw, 100px); height: clamp(74px, 6.55vw, 100px); }
@@ -95,3 +95,53 @@
 /* Hide the legacy three-column markup until the final Atelier layout is assembled. */
 .atelier-layout-pending .config-body { visibility: hidden; }
 
+
+
+/* Размерная схема изделия и информация об усадке находятся под центральным превью. */
+.at-stage > .size-lock-row {
+  display:none;
+  width:100%;
+  max-width:420px;
+  margin:2px auto 0;
+  justify-content:center;
+  flex-wrap:wrap;
+  padding:6px 8px;
+  border:1px solid var(--gold-dim);
+  border-radius:6px;
+  background:rgba(0,0,0,.42);
+}
+.at-stage > .size-lock-row.visible { display:flex; }
+.at-stage > .size-lock-row label { font-size:9px; }
+.at-stage > .size-lock-row input { width:54px; padding:5px; }
+.at-stage > .size-lock-row .btn-cfg { min-height:28px; padding:5px 10px; }
+.at-stage > .spec-panel {
+  width:100%;
+  max-width:420px;
+  margin:0 auto;
+  padding:5px 8px;
+  border:1px solid var(--gold-dim);
+  border-radius:6px;
+  background:rgba(0,0,0,.38);
+}
+.at-stage > .spec-panel .spec-diagram-row { gap:8px; }
+.at-stage > .spec-panel .spec-diagram-img { width:54px; max-height:58px; object-fit:contain; }
+.at-stage > .spec-panel .spec-ab-line { margin:0; font-size:11px; }
+.at-stage > .care-notes {
+  width:100%;
+  max-width:420px;
+  margin:0 auto;
+  padding:0 4px 3px;
+  font-size:8px;
+  line-height:1.3;
+  text-align:center;
+}
+.at-summary-title {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1px;
+  padding-bottom:3px;
+  border-bottom:1px solid var(--gold-dim);
+}
+.at-sum .order-info { margin-top:4px; padding:2px 0 0; }
+.at-order > .at-ticket { width:100%; }
