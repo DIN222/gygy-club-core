@@ -48,9 +48,10 @@ function build() {
     const stepEls = [];
     function openStep(n) {
         const el = stepEls.find(d => d.dataset.step === String(n));
-        if (el) el.open = true;
-        const el = stepEls.find(d => d.dataset.step === String(n));
-        if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+        if (el) {
+            el.open = true;
+            setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+        }
     }
     function makeStep(n, key, fb, nodes, next, extra) {
         const d = mk('details', 'at-step' + (extra ? ' ' + extra : ''));
