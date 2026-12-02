@@ -252,7 +252,7 @@
         .title-atelier { font-size: 14px; letter-spacing: 2px; }
     }
 </style>
-<link rel="stylesheet" href="atelier-layout.css?v=1.6.0">
+<link rel="stylesheet" href="atelier-layout.css?v=1.6.1">
 
 <style id="gygy-shared-ui-scale-overrides">
 /* Shared visual scale. Positioning and z-index remain page-specific. */
@@ -516,7 +516,7 @@
     });
 
     // Сразу собираем окончательную компоновку, не дожидаясь сетевых запросов.
-    await import('./atelier-layout.js?v=1.5.4');
+    await import('./atelier-layout.js?v=1.5.5');
 
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
