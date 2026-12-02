@@ -1,7 +1,7 @@
 // atelier-layout.js
-// v1.5.4 — 2026-12-02
+// v1.5.5 — 2026-12-02
 // Восстановлена полная рабочая сборка интерфейса после неполного отката.
-// Ателье: независимые разделы GARMENT и DESIGN; оба могут быть открыты одновременно.
+// Ателье: независимые GARMENT/DESIGN; размерная схема перенесена под центральное превью, заказ всегда раскрыт.
 // Если страница уже перестроена — ничего не делает. Если что-то не так, страница остаётся прежней,
 // а причина пишется в консоль; при открытии atelier.html?debug=1 она показана красной полосой сверху.
 
@@ -80,8 +80,7 @@ function build() {
             pair($('row-neckline'), $('row-fit')),
             pair(up('select-fabric-composition', '.field-row'), up('select-fabric-density', '.field-row'), 'at-fabric-pair'),
             $('row-drawstring'), $('row-zipper'),
-            up('select-scale', '.position-row'), $('size-lock-row'),
-            $('spec-panel'), document.querySelector('.care-notes')
+            up('select-scale', '.position-row')
         ], 2),
         makeStep(2, 'at_step_design', '2 · DESIGN', [
             up('select-technique', '.field-row'),
@@ -96,9 +95,9 @@ function build() {
     );
 
     // ---------- сцена: превью и заказ всегда на виду ----------
-    const sum = mk('details', 'at-sum');
+    const sum = mk('div', 'at-sum');
     sum.id = 'at-sum';
-    sum.appendChild(label(mk('summary'), 'at_summary', 'ORDER SUMMARY'));
+    sum.appendChild(label(mk('div', 'at-summary-title'), 'at_summary', 'ORDER SUMMARY'));
     sum.appendChild($('order-info'));
 
     const qty = mk('div', 'at-qty');
@@ -117,13 +116,18 @@ function build() {
 
     const stage = mk('div', 'at-stage');
     const frameOuter = up('preview-frame', '.preview-frame-outer');
-    stage.append(frameOuter || $('preview-frame'), ticket);
+    stage.append(
+        frameOuter || $('preview-frame'),
+        $('size-lock-row'),
+        $('spec-panel'),
+        document.querySelector('.care-notes')
+    );
 
-    // ---------- правая колонка: размещение и оформление заказа ----------
-    // Берём существующий блок размещения из третьей исходной колонки.
-    // Остальные элементы заказа уже перенесены в ticket, поэтому не создаём копий.
+    // ---------- правая колонка: постоянно видимые параметры заказа ----------
+    // Масштаб нанесения уже находится в GARMENT; скрытый выбор стороны и пустая
+    // строка больше не нужны в правой колонке.
     const order = mk('div', 'at-order');
-    order.append(rightColumnSource.querySelector('.position-row'), ticket);
+    order.append(ticket);
 
     const grid = mk('div', 'at-grid');
     // Три самостоятельные зоны: настройки, превью, размещение/заказ.
@@ -141,7 +145,7 @@ function build() {
     // Выбор принта или загрузка файла не закрывают DESIGN и не переключают пользователя
     // обратно в GARMENT: оба раздела остаются доступны для совместной настройки.
     // итог заказа раскрыт на большом экране; на маленьком и невысоком свёрнут
-    if (window.matchMedia('(min-width: 901px) and (min-height: 760px)').matches) sum.open = true;
+    // Сводка заказа — обычный постоянно раскрытый блок на всех размерах экрана.
 
     onLanguageChange(() => {
         document.querySelectorAll('[data-k]').forEach(el => { el.textContent = t(el.dataset.k, el.dataset.fb); });
