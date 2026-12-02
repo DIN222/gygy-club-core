@@ -1,7 +1,7 @@
 // atelier-layout.js
-// v1.5.3 — 2026-12-01
+// v1.5.4 — 2026-12-02
 // Восстановлена полная рабочая сборка интерфейса после неполного отката.
-// Ателье: «сцена и шаги». Перестраивает страницу из её же элементов (id и обработчики сохраняются).
+// Ателье: независимые разделы GARMENT и DESIGN; оба могут быть открыты одновременно.
 // Если страница уже перестроена — ничего не делает. Если что-то не так, страница остаётся прежней,
 // а причина пишется в консоль; при открытии atelier.html?debug=1 она показана красной полосой сверху.
 
@@ -47,7 +47,8 @@ function build() {
     // ---------- шаги ----------
     const stepEls = [];
     function openStep(n) {
-        stepEls.forEach(d => { d.open = (d.dataset.step === String(n)); });
+        const el = stepEls.find(d => d.dataset.step === String(n));
+        if (el) el.open = true;
         const el = stepEls.find(d => d.dataset.step === String(n));
         if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
     }
@@ -64,7 +65,7 @@ function build() {
             b.appendChild(nb);
         }
         d.append(s, b);
-        d.addEventListener('toggle', () => { if (d.open) stepEls.forEach(o => { if (o !== d) o.open = false; }); });
+        // Разделы независимы: GARMENT и DESIGN могут оставаться открытыми одновременно.
         stepEls.push(d);
         return d;
     }
@@ -129,21 +130,15 @@ function build() {
     grid.append(steps, stage, order);
     old.parentNode.insertBefore(grid, old);
     old.remove();
+    // Одежда и дизайн доступны одновременно с самого начала.
     stepEls[0].open = true;
+    stepEls[1].open = true;
 
     // ---------- поведение ----------
     // пришли из Студии или космоса с фразой или картинкой — сразу «Дизайн»
     if (/[?&](phrase|inbox)=/.test(location.search)) openStep(2);
-    // после выбора принта возвращаем участника к настройкам изделия и размещения в шаге 1
-    const tech = $('select-technique');
-    const strip = $('print-strip');
-    if (strip) strip.addEventListener('click', (e) => {
-        if (e.target.closest('.print-icon') && tech && tech.value !== 'embroidery') setTimeout(() => openStep(1), 250);
-    });
-    const file = $('file-input');
-    if (file) file.addEventListener('change', () => {
-        if (tech && tech.value !== 'embroidery') setTimeout(() => openStep(1), 700);
-    });
+    // Выбор принта или загрузка файла не закрывают DESIGN и не переключают пользователя
+    // обратно в GARMENT: оба раздела остаются доступны для совместной настройки.
     // итог заказа раскрыт на большом экране; на маленьком и невысоком свёрнут
     if (window.matchMedia('(min-width: 901px) and (min-height: 760px)').matches) sum.open = true;
 
