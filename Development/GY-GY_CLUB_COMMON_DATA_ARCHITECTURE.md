@@ -4795,6 +4795,93 @@ When an issue is resolved, its authoritative decision should be incorporated int
 - **Responsible person or decision-making role:** GY-GY Club architecture owner and the designated human decision-making authority.
 - **Resolution document:** Proposed future specialist architecture, working title: GY-GY INTELLIGENCE INFRASTRUCTURE, coordinated with GY-GY INTELLIGENCE CORE & BIDIRECTIONAL FEEDBACK ARCHITECTURE.
 
+
+#### Current Investigation — Three-Block Functional Model
+
+The current investigation has identified a preliminary three-block functional model for the provider-independent GY-GY intelligence infrastructure.
+
+The model is conceptual and remains subject to further investigation and approval.
+
+**1. AI Block — External Intelligence Environment**
+
+The AI Block provides interaction with one or more external AI environments and intelligent resources.
+
+Potential functions:
+
+- Discovery of new available AI environments and intelligent services, not limited to previously registered providers.
+- Scanning specified search areas or capability domains according to defined requirements.
+- Obtaining information about discovered services, their capabilities, supported operations, access methods and limitations.
+- Establishing and maintaining communication with selected external AI resources.
+- Assessing incoming signals for completeness, clarity and relevance to the assigned task.
+- Requesting additional information, context or clarification when necessary.
+- Performing or coordinating intellectual operations, including analysis, image and object recognition, generation of ideas and alternatives, and preparation of recommendations.
+- Returning results, intermediate information, explanations, limitations and error signals to the Logical Block.
+
+**2. Logical Block — Coordination, Processing and Control**
+
+The Logical Block coordinates the interaction between external intelligence resources and GY-GY Club systems.
+
+Potential functions:
+
+- Receiving and classifying signals from both the AI Block and the Club Block.
+- Determining task requirements, necessary context and expected results.
+- Defining search parameters and required capabilities for external AI resources.
+- Comparing available channels by functionality, quality, speed, reliability, availability, restrictions and cost.
+- Evaluating the actual or estimated cost of completing a task, including subscriptions, individual operations and additional infrastructure expenses.
+- Applying cost-effectiveness analysis, including Pareto-based comparison, to identify rational combinations of quality, capability and expenditure.
+- Selecting appropriate AI resources and coordinating their use.
+- Orchestrating sequential or parallel operations involving multiple intelligent resources.
+- Checking intermediate and final results against task requirements.
+- Managing retries, alternative channels, errors and incomplete results.
+- Coordinating data formats, context, permissions and communication protocols.
+- Maintaining task history, performance statistics and feedback for subsequent evaluation.
+- Enforcing access restrictions and identifying operations that require human approval.
+
+**3. Club Block — GY-GY Internal Environment**
+
+The Club Block provides controlled interaction with GY-GY Club systems and functional domains.
+
+Potential functions:
+
+- Discovering and connecting to available Club systems through defined interfaces or adapters.
+- Receiving tasks, signals, project data, materials and operational information from Club systems.
+- Preparing and transmitting relevant information to the Logical Block.
+- Delivering approved commands and data to the appropriate Club systems.
+- Receiving execution results, status information and error signals.
+- Returning feedback to the Logical Block.
+- Maintaining system boundaries, permissions and the authority of each connected Club system.
+- Supporting the connection of additional Club systems without requiring reconstruction of the entire intelligence infrastructure.
+
+**Potential OFFICE Integration**
+
+The Club Block is expected to interact with OFFICE as one possible major point of integration with Club-wide administrative and management processes.
+
+The exact integration point, scope of connected processes, interfaces and authority boundaries remain open. OFFICE is not designated as the exclusive connection point for all Club systems.
+
+**Bidirectional Signal Exchange**
+
+All three blocks participate in bidirectional information exchange. The model is not limited to a single sequential chain: signals, intermediate results, clarifications, status information and feedback may move in either direction as required by the task.
+
+**Infrastructure and Deployment**
+
+VPS or other cloud infrastructure may provide an initial hosting environment for the software implementation. Deployment infrastructure is not a separate functional block and must remain replaceable.
+
+Orchestration tools, storage services, monitoring systems and external connectors may be used as technical means supporting the blocks. They do not replace the Logical Block or define the overall architecture.
+
+**Open Issues for Further Investigation**
+
+- Discovery methods and technical limits for identifying new external AI environments.
+- Capability description and comparison standards.
+- Reliable measurement of channel quality and task-specific costs.
+- Budget limits and authorization for paid operations.
+- Criteria for selecting and combining multiple AI resources.
+- Logical Block algorithms and orchestration mechanisms.
+- Club Block integration contracts and the relationship with OFFICE.
+- Data protection, access control, traceability and human approval.
+- Hosting, scalability and portability of the software implementation.
+
+This investigation begins with AI-assisted print workflows but is not limited to PRINT CORE, ATELIER or any single Club location. The intended scope is universal and includes future task types and functional domains not yet identified.
+
 ### 19.15. Architectural Maintenance
 
 This document is intended to evolve with GY-GY Club.
