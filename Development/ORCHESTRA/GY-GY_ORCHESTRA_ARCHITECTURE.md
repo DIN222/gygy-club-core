@@ -1,0 +1,316 @@
+# GY-GY ORCHESTRA — ARCHITECTURE
+
+**Document:** `GY-GY_ORCHESTRA_ARCHITECTURE.md`  
+**Version:** 0.1.0  
+**Date:** 2026-12-04  
+**Status:** Initial design draft — for review  
+**Location:** `Development/ORCHESTRA/`  
+**Related architecture:** `Development/GY-GY_CLUB_COMMON_DATA_ARCHITECTURE.md` (§19.14); `Development/GY-GY_EDITOR/GY-GY_EDITOR_ARCHITECTURE.md`; `Development/PRINT_CORE/PRINT_CORE_ARCHITECTURE.md`
+
+---
+
+## 1. Purpose
+
+GY-GY ORCHESTRA is the provider-independent intelligence infrastructure of GY-GY Club.
+
+Its purpose is to receive a task from a Club system, understand what must be achieved, select and coordinate the appropriate execution capabilities, verify the result, and return it to the requesting Club system.
+
+The first practical implementation scenario is AI-assisted print creation in ATELIER, with delivery of a verified result to GY-GY EDITOR.
+
+ORCHESTRA is not a wrapper around one external AI provider. It is the coordinating system responsible for the complete task lifecycle.
+
+## 2. Architectural baseline
+
+The common data architecture (§19.14) establishes a preliminary three-block model:
+
+1. **AI Block** — interaction with external AI environments and intelligent resources.
+2. **Logical Block** — task analysis, planning, selection and coordination of execution resources, result verification, recovery and control.
+3. **Club Block** — controlled interaction with GY-GY Club systems and functional domains.
+
+This document develops that common model into a dedicated system architecture. It does not replace the common architecture and does not imply that the proposed mechanisms have already been implemented.
+
+## 3. Core operating principle — Self-first
+
+When ORCHESTRA receives a task, it must first assess whether the task can be completed using capabilities available within its own execution environment.
+
+The assessment is an operational capability check, not an assumption that ORCHESTRA can perform every task itself.
+
+The decision sequence is:
+
+1. Understand the task and its acceptance criteria.
+2. Identify the capabilities, tools and resources required.
+3. Check which of those capabilities are actually available to ORCHESTRA internally.
+4. If the internal capabilities are sufficient, execute the task internally.
+5. If they are insufficient, unavailable, unsuitable or materially less effective, identify and select an appropriate external AI resource or combination of resources.
+6. Coordinate execution and verify the returned result.
+7. If the selected route fails or produces an unsuitable result, assess whether a safe retry or an alternative route is justified.
+
+External AI is therefore an available execution resource, not the automatic first destination for every prompt.
+
+ORCHESTRA must not claim that it can execute a task unless the required capability is actually available. It must not simulate successful execution or present an unverified output as a completed result.
+
+## 4. Functional blocks
+
+### 4.1. Logical Block
+
+The Logical Block coordinates the task lifecycle. Its responsibilities include:
+
+- receiving and registering a task;
+- interpreting the request, prompt, context and expected output;
+- defining task requirements and acceptance criteria;
+- assessing internal execution capability;
+- deciding whether external resources are required;
+- selecting and coordinating execution routes;
+- managing sequential or parallel operations where justified;
+- monitoring progress and handling timeouts, failures and retries;
+- checking the result against the task requirements;
+- preparing the result for delivery to the requesting Club system;
+- preserving task status and sufficient history for recovery and traceability.
+
+The Logical Block is the decision-making and orchestration core of ORCHESTRA. It does not acquire unrestricted authority over Club systems.
+
+### 4.2. AI Block
+
+The AI Block provides access to intelligent execution capabilities.
+
+It may include:
+
+- capabilities available within ORCHESTRA's own runtime;
+- connected external AI models and services;
+- image-generation and image-processing services;
+- other specialist intelligent resources required by future approved tasks.
+
+The AI Block exposes capabilities through controlled interfaces. Individual providers must remain replaceable; the architecture must not depend on one provider's proprietary workflow.
+
+The AI Block executes assigned operations and returns outputs, metadata, status and error information. It does not independently decide Club permissions or publish content.
+
+### 4.3. Club Block
+
+The Club Block connects ORCHESTRA to internal Club systems through explicit, permission-controlled interfaces.
+
+For the first ATELIER scenario, it must support:
+
+- receiving the prepared task and prompt from ATELIER;
+- receiving only the context required for that task;
+- returning task status to the user interface;
+- delivering a verified result to GY-GY EDITOR;
+- receiving confirmation that the editor has successfully opened the result.
+
+The Club Block must not bypass the responsibilities, permissions or ownership boundaries of connected systems.
+
+## 5. First practical workflow — ATELIER print creation
+
+### 5.1. Preparation
+
+1. The participant describes the intended print in ATELIER.
+2. The assistant helps formulate and refine the prompt.
+3. The prepared prompt is shown to the participant.
+4. When the prompt is ready, the interface activates **«Загрузить в ИИ ORCHESTRA»**.
+
+The button submits the prepared task to ORCHESTRA as a whole. It does not address one provider or one functional block directly.
+
+### 5.2. Task execution
+
+After the participant activates the button:
+
+1. ORCHESTRA accepts and registers the task.
+2. The Logical Block analyzes the prompt and expected result.
+3. ORCHESTRA checks its own available execution capabilities first.
+4. It executes internally if those capabilities are sufficient.
+5. Otherwise, it selects and coordinates suitable external resources.
+6. It receives the output and checks its technical integrity and suitability for the next stage.
+7. It prepares the result for transfer to GY-GY EDITOR.
+
+The participant should not have to manually choose an external provider, copy the prompt into another service, download an intermediate file or upload the generated result into the editor.
+
+### 5.3. Successful completion
+
+A task is not considered successfully completed merely because an AI provider reports that generation has finished.
+
+For this workflow, success requires that:
+
+- a result has been received;
+- the result passes the defined checks for the task;
+- the result has been delivered to GY-GY EDITOR;
+- the editor confirms that the result is available and can be opened.
+
+After confirmed delivery:
+
+- **«Загрузить в ИИ ORCHESTRA»** becomes inactive for that completed task;
+- **«Графический редактор»** becomes available;
+- the editor opens with the received result.
+
+The exact UI state model and the handling of multiple attempts will be specified in the implementation contract.
+
+## 6. Result ownership, delivery and storage boundaries
+
+The following distinctions are mandatory.
+
+### 6.1. Technical result delivery
+
+ORCHESTRA must deliver the generated result to GY-GY EDITOR so that the author can continue working.
+
+This delivery does not, by itself, mean that the result has been:
+
+- saved to the participant's Personal Space or My Archive;
+- published;
+- transferred to a Club collection;
+- accepted as Club property;
+- licensed to the Club for production or other use.
+
+### 6.2. No mandatory Club repository stage
+
+The Club repository or Club collection is **not** a mandatory intermediate stage between ORCHESTRA and GY-GY EDITOR.
+
+The basic logical flow is:
+
+**ATELIER → ORCHESTRA → GY-GY EDITOR**
+
+No automatic publication or transfer to a Club collection is permitted by this workflow.
+
+### 6.3. Personal saving
+
+Saving the author's work to Personal Space / My Archive is a separate operation governed by the relevant Personal Space and Editor mechanisms.
+
+The technical delivery of a result to the editor must not be represented as proof that personal saving has occurred.
+
+### 6.4. Voluntary transfer to a Club collection
+
+A result may be offered for transfer to a Club collection only through a separate, explicit author decision and the applicable rights and permissions workflow.
+
+The author's consent must identify the permitted scope of use. Using ORCHESTRA or GY-GY EDITOR does not itself transfer copyright or grant the Club usage rights.
+
+### 6.5. Temporary technical representation — open design item
+
+The transfer from ORCHESTRA to GY-GY EDITOR may require a temporary technical representation of the result, such as a session-bound object, transfer payload or short-lived file reference.
+
+If such a mechanism is required, it must be distinguished from the Club repository and Club collection. Its location, lifetime, access rules, cleanup and recovery behavior are not yet specified and must be designed before implementation.
+
+No particular storage technology or permanent storage location is approved by this draft.
+
+## 7. Task lifecycle and status model
+
+The implementation must expose clear task states. The initial logical lifecycle is:
+
+1. **PREPARED** — prompt and task are ready in ATELIER.
+2. **SUBMITTED** — ORCHESTRA has accepted the task.
+3. **ANALYZING** — requirements and execution capabilities are being assessed.
+4. **EXECUTING_INTERNAL** — task is being executed using internal capabilities.
+5. **SELECTING_EXTERNAL** — an external resource is being selected because internal capabilities are insufficient or unsuitable.
+6. **EXECUTING_EXTERNAL** — task is being executed by one or more external resources.
+7. **VERIFYING** — output is being checked.
+8. **DELIVERING** — verified output is being transferred to GY-GY EDITOR.
+9. **READY_IN_EDITOR** — editor confirms that the result is available.
+10. **RECOVERY** — a retry or alternative execution route is being evaluated or performed.
+11. **FAILED_RECOVERABLE** — execution could not be completed, but the task information is retained for a possible later attempt.
+12. **FAILED_FINAL** — available permitted recovery routes have been exhausted.
+
+The implementation may refine these states, but it must preserve the distinctions between task acceptance, execution, verification, delivery and confirmed editor availability.
+
+## 8. Failure handling and user communication
+
+ORCHESTRA must retain the original task and prompt for as long as needed to support safe recovery. A failed attempt must not silently erase the task.
+
+Depending on the error, ORCHESTRA may:
+
+- retry an operation when safe and justified;
+- restore a connection;
+- check whether a usable partial result exists;
+- select another suitable execution resource;
+- repeat verification or delivery where appropriate.
+
+Retries must not create uncontrolled duplicate outputs or uncontrolled paid operations.
+
+If the task cannot be completed, the participant receives a short, clear and non-technical message. The interface must offer a practical alternative: choose a print from the Club Feed or from **«Мой архив»**.
+
+The exact fallback phrase and retry controls will be specified in the user-interface contract.
+
+## 9. Control, permissions and costs
+
+ORCHESTRA may automate the operations explicitly allowed by its configuration and task policy.
+
+The architecture must provide explicit controls for:
+
+- which internal and external capabilities may be used;
+- which data and files may be sent to an external provider;
+- spending limits and paid operations;
+- provider credentials and secrets;
+- retries and maximum execution limits;
+- operations requiring human confirmation;
+- logging and auditability.
+
+External AI resources must not receive unrestricted access to Club systems. They receive only the task data and context required for the authorized operation.
+
+ORCHESTRA coordinates execution; it does not independently make final decisions about authorship, rights, Club membership, sanctions or administrative authority.
+
+## 10. Observability and feedback
+
+For each task, the system should retain sufficient operational information to understand:
+
+- what task was submitted;
+- which execution route was selected and why;
+- which internal or external capabilities were used;
+- the sequence and status of operations;
+- whether retries or alternatives were used;
+- whether the result passed verification;
+- whether delivery to the editor was confirmed;
+- what failure occurred, if any;
+- relevant performance and cost information.
+
+Sensitive prompt content, user files, provider credentials and personal data must be handled under the applicable Club security and privacy rules. Operational traceability does not justify unrestricted retention of user content.
+
+## 11. Implementation boundaries
+
+This document defines the system architecture and initial workflow. It does not claim that any of the following are already implemented:
+
+- internal image-generation capability;
+- external provider adapters;
+- provider discovery and selection;
+- orchestration runtime;
+- task queue and persistent task state;
+- temporary result-transfer mechanism;
+- secure secret management;
+- editor handoff API;
+- automated result verification;
+- cost controls and monitoring.
+
+These capabilities must be investigated, designed, implemented and tested in stages.
+
+The existing GY-GY EDITOR architecture remains the authority for editor responsibilities. PRINT CORE remains the common print workflow mechanism. ORCHESTRA must integrate with them rather than duplicate their functions.
+
+## 12. Open design questions
+
+The following questions remain open and must be resolved before the corresponding implementation:
+
+1. What exact internal execution capabilities will be available to ORCHESTRA at runtime, and how will their availability be tested?
+2. Which task requirements and quality criteria determine whether internal execution is sufficient?
+3. How will external providers be registered, evaluated, authorized and replaced?
+4. What is the approved temporary handoff mechanism from ORCHESTRA to GY-GY EDITOR, without making Club repository storage a mandatory stage?
+5. How will a task and its result remain associated with the participant's active session?
+6. What result formats, dimensions, transparency and metadata must be supported by the first print workflow?
+7. Which checks are mandatory before a result is considered suitable for opening in the editor?
+8. What are the retry, time, cost and escalation limits?
+9. How are task cancellation, interrupted sessions and later recovery handled?
+10. Which exact user-facing statuses and fallback wording will be used?
+
+## 13. Development sequence
+
+The proposed development sequence is:
+
+1. Approve the logical architecture and boundaries.
+2. Define the ATELIER ↔ ORCHESTRA task submission contract.
+3. Define the internal capability assessment and Self-first decision policy.
+4. Define the execution adapter contract for internal and external resources.
+5. Define task states, recovery rules, limits and observability.
+6. Define the ORCHESTRA ↔ GY-GY EDITOR delivery contract, including temporary transfer and confirmation.
+7. Define the result verification requirements for print work.
+8. Implement and test the first end-to-end ATELIER scenario.
+9. Review the implementation against the common Club architecture and update the project state.
+
+No database schema, storage migration or production integration should be introduced solely on the basis of this initial draft.
+
+---
+
+## Change history
+
+- **0.1.0 — 2026-12-04:** Initial specialist architecture draft. Formalizes the Self-first operating principle, the three-block model, the first ATELIER workflow, result delivery to GY-GY EDITOR, separation of technical delivery from personal saving and voluntary Club collection transfer, and initial open design questions.
