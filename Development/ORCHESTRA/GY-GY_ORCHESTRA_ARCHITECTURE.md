@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — ARCHITECTURE
 
 **Document:** `GY-GY_ORCHESTRA_ARCHITECTURE.md`  
-**Version:** 0.2.0  
+**Version:** 0.3.0  
 **Date:** 2026-12-04  
 **Status:** Initial design draft — for review  
 **Location:** `Development/ORCHESTRA/`  
@@ -146,6 +146,88 @@ If ORCHESTRA can prepare and analyze the prompt but has no integrated image-gene
 A hybrid route is also possible. For example, ORCHESTRA may perform prompt analysis, preparation, task decomposition and result verification internally while delegating image generation to an external resource.
 
 This example defines the decision logic, not a claim that any image-generation tool is already connected to the deployed ORCHESTRA system.
+
+
+## 3.6. Source Discovery & Selection
+
+ORCHESTRA must be able to discover and select sources of information required to understand or execute a task. Source discovery is distinct from selecting an execution capability: an execution resource performs an operation, while an information source provides evidence, data, documentation or other content used by that operation.
+
+A source may be, for example:
+
+- an official website, public document or technical specification;
+- a search engine or specialized information index;
+- a connected Club document, database or catalog;
+- an external API or structured data service;
+- a language model or specialist knowledge service;
+- a user-provided file, link or other explicitly supplied material.
+
+The Logical Block must not assume that the first discovered source is the best source. It must identify candidate sources, check whether they are accessible and permitted for the task, evaluate their suitability, and retain the origin of information used in the result.
+
+Source discovery must be provider-independent. The architecture must allow search engines, databases, APIs, models and other source types to be added, replaced or disabled without redesigning the task lifecycle.
+
+## 3.7. Source Registry
+
+The Source Registry describes information sources known to ORCHESTRA. A source record should include:
+
+- source identifier, name and source type;
+- the information domains and content types it can provide;
+- access method and connection status;
+- authority or provenance characteristics, where known;
+- update frequency or freshness indicators, where relevant;
+- geographic, language, date or other coverage limits;
+- access permissions and data-handling restrictions;
+- known limitations, reliability concerns and possible conflicts of interest;
+- usage limits, latency and cost, where applicable;
+- retrieval and verification methods.
+
+The registry must distinguish a source that is merely known from one that is connected, currently accessible and operationally tested. It must also distinguish the source itself from the search or connector mechanism used to reach it.
+
+## 3.8. Source Discovery Workflow
+
+For an information-retrieval task, the Logical Block should:
+
+1. Define the information need, scope, required level of certainty and freshness.
+2. Determine whether the answer can be grounded in already available task context or requires additional sources.
+3. Identify relevant source categories and discover candidate sources.
+4. Check access, permissions, availability, coverage and applicable data restrictions.
+5. Evaluate candidates for relevance, authority, recency, directness, completeness and independence.
+6. Select one or more sources, using multiple sources when corroboration or broader coverage is necessary.
+7. Retrieve the relevant material and preserve source identity, retrieval time and location within the source where available.
+8. Compare evidence, identify gaps or contradictions, and avoid presenting unsupported conclusions as established facts.
+9. Return the answer with traceable references and an explicit indication of unresolved uncertainty.
+
+The selection policy must be task-sensitive. An official specification may be preferable for a technical requirement; current primary records may be preferable for a time-sensitive fact; independent sources may be needed to assess a disputed claim. Popularity or search ranking alone is not sufficient evidence of source quality.
+
+## 3.9. Source Evaluation and Evidence
+
+The initial evaluation dimensions are:
+
+- **Relevance:** does the source directly address the information need?
+- **Authority:** is the source responsible for, or demonstrably qualified to describe, the subject?
+- **Directness:** does it provide primary evidence or repeat another source?
+- **Freshness:** is it current enough for the task?
+- **Coverage:** does it contain the required scope, detail and context?
+- **Independence:** does it provide genuinely separate corroboration?
+- **Traceability:** can the retrieved information be linked to an identifiable source and location?
+- **Permission and safety:** may the source be accessed and its content used for this task?
+
+These dimensions must not be collapsed into an unexplained single confidence score. If a score is introduced later, its components, weighting and limitations must be documented.
+
+ORCHESTRA must distinguish retrieved facts, source interpretations, model-generated synthesis and unresolved inference. Conflicting evidence must be reported or investigated rather than silently averaged away.
+
+## 3.10. Initial Test Arrangement — ChatGPT as an External Resource
+
+The first practical test may use ChatGPT as an external intellectual resource, not as ORCHESTRA itself.
+
+The test must distinguish at least three roles:
+
+1. **Language and reasoning resource:** interprets the task, structures questions, compares evidence and prepares a synthesis.
+2. **Information-retrieval capability:** searches for and retrieves external sources when the task requires current or source-grounded information.
+3. **Evidence sources:** the actual documents, websites, datasets or other materials retrieved and cited.
+
+ChatGPT's ability to reason or formulate a search request does not make ChatGPT itself the primary evidence for an external factual claim. Where external evidence is required, the test must identify the underlying sources and evaluate them.
+
+For each test task, record the information need, discovered source candidates, selection rationale, access result, evidence retrieved, source references, conflicts or gaps, and final assessment. The test demonstrates a workflow in this assistant environment; it does not prove that the same connectors or capabilities have been integrated into the deployed ORCHESTRA runtime.
 
 ## 4. Functional blocks
 
@@ -413,3 +495,4 @@ No database schema, storage migration or production integration should be introd
 
 - **0.1.0 — 2026-12-04:** Initial specialist architecture draft. Formalizes the Self-first operating principle, the three-block model, the first ATELIER workflow, result delivery to GY-GY EDITOR, separation of technical delivery from personal saving and voluntary Club collection transfer, and initial open design questions.
 - **0.2.0 — 2026-12-04:** Adds the internal capability assessment model: capability registry, runtime availability checks, INTERNAL / EXTERNAL / HYBRID / UNAVAILABLE route outcomes, and the first print-generation assessment example.
+- **0.3.0 — 2026-12-04:** Adds Source Discovery & Selection, the Source Registry, the source evaluation and evidence model, and a test arrangement using ChatGPT as an external resource rather than identifying it with ORCHESTRA.
