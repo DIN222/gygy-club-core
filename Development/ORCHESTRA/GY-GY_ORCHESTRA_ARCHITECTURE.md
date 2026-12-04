@@ -1,498 +1,1239 @@
-# GY-GY ORCHESTRA — ARCHITECTURE
+# GY-GY ORCHESTRA
+## ОБЩЕКЛУБНАЯ ИНТЕЛЛЕКТУАЛЬНАЯ ИНФРАСТРУКТУРА GY-GY CLUB
 
-**Document:** `GY-GY_ORCHESTRA_ARCHITECTURE.md`  
-**Version:** 0.3.0  
-**Date:** 2026-12-04  
-**Status:** Initial design draft — for review  
-**Location:** `Development/ORCHESTRA/`  
-**Related architecture:** `Development/GY-GY_CLUB_COMMON_DATA_ARCHITECTURE.md` (§19.14); `Development/GY-GY_EDITOR/GY-GY_EDITOR_ARCHITECTURE.md`; `Development/PRINT_CORE/PRINT_CORE_ARCHITECTURE.md`
+**Документ:** `GY-GY_ORCHESTRA_ARCHITECTURE.md`  
+**Версия:** 0.4.0  
+**Дата:** 2026-12-04  
+**Статус:** Полная консолидированная архитектурная редакция — для рассмотрения и согласования  
+**Расположение:** `Development/ORCHESTRA/`
+
+**Связанные архитектурные документы:**
+- `Development/INTELLIGENCE_CORE/GY-GY_INTELLIGENCE_CORE_ARCHITECTURE.md`
+- `Development/GY-GY_CLUB_COMMON_ARCHITECTURE.md`
+- `Development/GY-GY_CLUB_COMMON_DATA_ARCHITECTURE.md`
+- `Development/PRINT_CORE/PRINT_CORE_ARCHITECTURE.md`
+- `Development/GY-GY_EDITOR/GY-GY_EDITOR_ARCHITECTURE.md`
+- профильные архитектуры ATELIER, De-Stress Studio, Lunar Base, GY-GY CHAT CORE и OFFICE.
 
 ---
 
-## 1. Purpose
+# 1. НАЗНАЧЕНИЕ И МЕСТО ORCHESTRA В GY-GY CLUB
 
-GY-GY ORCHESTRA is the provider-independent intelligence infrastructure of GY-GY Club.
+## 1.1. Основное назначение
 
-Its purpose is to receive a task from a Club system, understand what must be achieved, select and coordinate the appropriate execution capabilities, verify the result, and return it to the requesting Club system.
+**GY-GY ORCHESTRA — общеклубная, независимая от конкретного поставщика интеллектуальная инфраструктура GY-GY Club.**
 
-The first practical implementation scenario is AI-assisted print creation in ATELIER, with delivery of a verified result to GY-GY EDITOR.
+ORCHESTRA предназначена для организации интеллектуальной работы всего клуба: от приёма пользовательских запросов и решения локальных задач до анализа межсистемной информации, поддержки производственных и административных процессов, накопления опыта и формирования общеклубных рекомендаций.
 
-ORCHESTRA is not a wrapper around one external AI provider. It is the coordinating system responsible for the complete task lifecycle.
+ORCHESTRA принимает задачи от функциональных систем клуба, определяет, что необходимо для их выполнения, подбирает доступные интеллектуальные инструменты и источники информации, организует выполнение, проверяет результаты и возвращает их в соответствующие процессы.
 
-## 2. Architectural baseline
+Она также принимает существенную обратную связь от различных частей клуба, анализирует её и формирует знания, которые могут использоваться другими подразделениями.
 
-The common data architecture (§19.14) establishes a preliminary three-block model:
+## 1.2. ORCHESTRA — не генератор изображений и не отдельный чат-бот
 
-1. **AI Block** — interaction with external AI environments and intelligent resources.
-2. **Logical Block** — task analysis, planning, selection and coordination of execution resources, result verification, recovery and control.
-3. **Club Block** — controlled interaction with GY-GY Club systems and functional domains.
+Генерация изображений и создание принтов — первый практический сценарий применения ORCHESTRA, но не предел её назначения.
 
-This document develops that common model into a dedicated system architecture. It does not replace the common architecture and does not imply that the proposed mechanisms have already been implemented.
+ORCHESTRA должна быть способна обслуживать различные задачи:
+- творческие;
+- информационно-поисковые;
+- аналитические;
+- производственные;
+- коммерческие;
+- логистические;
+- административные;
+- организационные;
+- технические;
+- межсистемные.
 
-## 3. Core operating principle — Self-first
+Новые задачи могут подключаться по мере развития клуба без необходимости создавать отдельную интеллектуальную инфраструктуру для каждой локации.
 
-When ORCHESTRA receives a task, it must first assess whether the task can be completed using capabilities available within its own execution environment.
+## 1.3. Самостоятельность системы
 
-The assessment is an operational capability check, not an assumption that ORCHESTRA can perform every task itself.
+ORCHESTRA является самостоятельной системой со своей логикой:
+- приёма и регистрации задач;
+- анализа требований;
+- оценки возможностей;
+- выбора маршрута выполнения;
+- координации интеллектуальных ресурсов;
+- проверки результатов;
+- управления состояниями и восстановлением;
+- взаимодействия с клубными системами;
+- накопления опыта и обратной связи.
 
-The decision sequence is:
+Она не является интерфейсной оболочкой одного внешнего ИИ.
 
-1. Understand the task and its acceptance criteria.
-2. Identify the capabilities, tools and resources required.
-3. Check which of those capabilities are actually available to ORCHESTRA internally.
-4. If the internal capabilities are sufficient, execute the task internally.
-5. If they are insufficient, unavailable, unsuitable or materially less effective, identify and select an appropriate external AI resource or combination of resources.
-6. Coordinate execution and verify the returned result.
-7. If the selected route fails or produces an unsuitable result, assess whether a safe retry or an alternative route is justified.
+## 1.4. Отношение к INTELLIGENCE CORE
 
-External AI is therefore an available execution resource, not the automatic first destination for every prompt.
+GY-GY INTELLIGENCE CORE & BIDIRECTIONAL FEEDBACK ARCHITECTURE задаёт общеклубные интеллектуальные принципы, направления обмена знаниями и правила обратной связи.
 
-ORCHESTRA must not claim that it can execute a task unless the required capability is actually available. It must not simulate successful execution or present an unverified output as a completed result.
+GY-GY ORCHESTRA представляет собой самостоятельную инфраструктуру, обеспечивающую практическую интеллектуальную обработку задач и взаимодействие с различными инструментами и системами клуба.
 
+INTELLIGENCE CORE не поглощается ORCHESTRA, а ORCHESTRA не подменяет общую архитектуру INTELLIGENCE CORE.
 
+Обе архитектуры должны развиваться согласованно.
 
-## 3.1. Capability Assessment — Purpose
+## 1.5. Первый практический пользователь
 
-Before choosing an execution route, the Logical Block must determine which capabilities the task requires and whether those capabilities are actually available to ORCHESTRA at runtime.
+Первым практическим направлением подключения становится ATELIER.
 
-The assessment must distinguish:
+Первый сквозной сценарий:
 
-- understanding a task and preparing instructions;
-- planning and coordinating operations;
-- generating or transforming an image;
-- inspecting and validating an output;
-- converting or packaging a file;
-- delivering a result to a Club system.
+**ATELIER → ИИ ORCHESTRA → GY-GY EDITOR.**
 
-Possessing one capability does not imply possession of another. In particular, the ability to formulate a prompt does not establish the ability to generate an image from that prompt.
-
-The assessment must be based on verifiable system capabilities and current availability, not on an unsupported statement by a language model that it can perform the task.
-
-## 3.2. Capability Registry
-
-ORCHESTRA must use a capability registry describing the internal and external execution resources available to it.
-
-For each capability or connected resource, the registry should describe at least:
-
-- capability identifier and functional description;
-- execution location: internal runtime or external resource;
-- supported task types and operations;
-- accepted input types and required parameters;
-- output types and relevant output characteristics;
-- operational availability and health;
-- access requirements and permission scope;
-- known limitations and quality constraints;
-- usage limits, expected latency and cost information where applicable;
-- data handling restrictions;
-- verification method or evidence of successful execution.
-
-The registry is an operational description, not a marketing catalogue. A capability must not be treated as available merely because it has been proposed, discussed or listed as a future possibility.
-
-The registry must distinguish configured resources from resources that have passed operational verification.
-
-## 3.3. Runtime Availability Check
-
-Before selecting an internal execution route, ORCHESTRA must check the current operational conditions relevant to the task.
-
-Depending on the capability, checks may include:
-
-- whether the required tool or service is connected;
-- whether the required credentials and permissions are valid;
-- whether the service is responding;
-- whether usage limits or quotas permit the operation;
-- whether the requested input and output formats are supported;
-- whether the task can be completed within configured time and cost limits;
-- whether the required user data may be processed by that resource.
-
-A resource may be registered but temporarily unavailable. A resource may be available but unsuitable for a particular task. These are separate conditions and must be represented separately.
-
-The existence of an image-generation capability in a ChatGPT conversation or another assistant interface does not, by itself, prove that the same capability is integrated into the deployed GY-GY ORCHESTRA runtime. Such integration must be implemented and tested explicitly.
-
-## 3.4. Self-first Route Decision
-
-The Logical Block must compare the task's mandatory requirements with the capabilities that have passed the runtime availability check.
-
-The initial route outcomes are:
-
-**INTERNAL** — the available internal capabilities cover all mandatory requirements at an acceptable level, and the task can proceed within configured limits.
-
-**EXTERNAL** — one or more mandatory requirements cannot be met internally, or an available external resource is materially more suitable under the task's quality, reliability, time, permission and cost criteria.
-
-**HYBRID** — internal and external capabilities are combined because different parts of the task are best handled by different resources.
-
-**UNAVAILABLE** — no permitted and currently available route can meet the mandatory requirements. ORCHESTRA must not pretend to execute the task.
-
-The Self-first principle establishes the order of assessment; it does not require internal execution when the internal route is demonstrably inadequate.
-
-The decision must account for mandatory requirements first. Optional preferences may be balanced against quality, reliability, time and cost. A lower price or internal location must not justify a route that fails a mandatory requirement.
-
-Where two or more routes are suitable, the Logical Block should select the most rational route under the configured priorities and limits. It should retain a concise operational reason for the selected route.
-
-## 3.5. First Assessment Example — Print Generation
-
-For the initial ATELIER print workflow, the Logical Block may identify the following requirements:
-
-- interpret the author's task and prepared prompt;
-- generate an image, not merely describe one;
-- satisfy the required visual subject and composition;
-- respect specified style and text requirements;
-- produce an output in a format suitable for the next processing stage;
-- provide a result that can be technically checked and delivered to GY-GY EDITOR.
-
-The internal route is suitable only if ORCHESTRA has an integrated, currently available image-generation capability that can meet the mandatory requirements and return an output accessible to the Club workflow.
-
-If ORCHESTRA can prepare and analyze the prompt but has no integrated image-generation capability, it must not classify the entire task as internally executable. It should select an appropriate external image-generation resource and continue through the controlled execution interface.
-
-A hybrid route is also possible. For example, ORCHESTRA may perform prompt analysis, preparation, task decomposition and result verification internally while delegating image generation to an external resource.
-
-This example defines the decision logic, not a claim that any image-generation tool is already connected to the deployed ORCHESTRA system.
-
-
-## 3.6. Source Discovery & Selection
-
-ORCHESTRA must be able to discover and select sources of information required to understand or execute a task. Source discovery is distinct from selecting an execution capability: an execution resource performs an operation, while an information source provides evidence, data, documentation or other content used by that operation.
-
-A source may be, for example:
-
-- an official website, public document or technical specification;
-- a search engine or specialized information index;
-- a connected Club document, database or catalog;
-- an external API or structured data service;
-- a language model or specialist knowledge service;
-- a user-provided file, link or other explicitly supplied material.
-
-The Logical Block must not assume that the first discovered source is the best source. It must identify candidate sources, check whether they are accessible and permitted for the task, evaluate their suitability, and retain the origin of information used in the result.
-
-Source discovery must be provider-independent. The architecture must allow search engines, databases, APIs, models and other source types to be added, replaced or disabled without redesigning the task lifecycle.
-
-## 3.7. Source Registry
-
-The Source Registry describes information sources known to ORCHESTRA. A source record should include:
-
-- source identifier, name and source type;
-- the information domains and content types it can provide;
-- access method and connection status;
-- authority or provenance characteristics, where known;
-- update frequency or freshness indicators, where relevant;
-- geographic, language, date or other coverage limits;
-- access permissions and data-handling restrictions;
-- known limitations, reliability concerns and possible conflicts of interest;
-- usage limits, latency and cost, where applicable;
-- retrieval and verification methods.
-
-The registry must distinguish a source that is merely known from one that is connected, currently accessible and operationally tested. It must also distinguish the source itself from the search or connector mechanism used to reach it.
-
-## 3.8. Source Discovery Workflow
-
-For an information-retrieval task, the Logical Block should:
-
-1. Define the information need, scope, required level of certainty and freshness.
-2. Determine whether the answer can be grounded in already available task context or requires additional sources.
-3. Identify relevant source categories and discover candidate sources.
-4. Check access, permissions, availability, coverage and applicable data restrictions.
-5. Evaluate candidates for relevance, authority, recency, directness, completeness and independence.
-6. Select one or more sources, using multiple sources when corroboration or broader coverage is necessary.
-7. Retrieve the relevant material and preserve source identity, retrieval time and location within the source where available.
-8. Compare evidence, identify gaps or contradictions, and avoid presenting unsupported conclusions as established facts.
-9. Return the answer with traceable references and an explicit indication of unresolved uncertainty.
-
-The selection policy must be task-sensitive. An official specification may be preferable for a technical requirement; current primary records may be preferable for a time-sensitive fact; independent sources may be needed to assess a disputed claim. Popularity or search ranking alone is not sufficient evidence of source quality.
-
-## 3.9. Source Evaluation and Evidence
-
-The initial evaluation dimensions are:
-
-- **Relevance:** does the source directly address the information need?
-- **Authority:** is the source responsible for, or demonstrably qualified to describe, the subject?
-- **Directness:** does it provide primary evidence or repeat another source?
-- **Freshness:** is it current enough for the task?
-- **Coverage:** does it contain the required scope, detail and context?
-- **Independence:** does it provide genuinely separate corroboration?
-- **Traceability:** can the retrieved information be linked to an identifiable source and location?
-- **Permission and safety:** may the source be accessed and its content used for this task?
-
-These dimensions must not be collapsed into an unexplained single confidence score. If a score is introduced later, its components, weighting and limitations must be documented.
-
-ORCHESTRA must distinguish retrieved facts, source interpretations, model-generated synthesis and unresolved inference. Conflicting evidence must be reported or investigated rather than silently averaged away.
-
-## 3.10. Initial Test Arrangement — ChatGPT as an External Resource
-
-The first practical test may use ChatGPT as an external intellectual resource, not as ORCHESTRA itself.
-
-The test must distinguish at least three roles:
-
-1. **Language and reasoning resource:** interprets the task, structures questions, compares evidence and prepares a synthesis.
-2. **Information-retrieval capability:** searches for and retrieves external sources when the task requires current or source-grounded information.
-3. **Evidence sources:** the actual documents, websites, datasets or other materials retrieved and cited.
-
-ChatGPT's ability to reason or formulate a search request does not make ChatGPT itself the primary evidence for an external factual claim. Where external evidence is required, the test must identify the underlying sources and evaluate them.
-
-For each test task, record the information need, discovered source candidates, selection rationale, access result, evidence retrieved, source references, conflicts or gaps, and final assessment. The test demonstrates a workflow in this assistant environment; it does not prove that the same connectors or capabilities have been integrated into the deployed ORCHESTRA runtime.
-
-## 4. Functional blocks
-
-### 4.1. Logical Block
-
-The Logical Block coordinates the task lifecycle. Its responsibilities include:
-
-- receiving and registering a task;
-- interpreting the request, prompt, context and expected output;
-- defining task requirements and acceptance criteria;
-- assessing internal execution capability;
-- deciding whether external resources are required;
-- selecting and coordinating execution routes;
-- managing sequential or parallel operations where justified;
-- monitoring progress and handling timeouts, failures and retries;
-- checking the result against the task requirements;
-- preparing the result for delivery to the requesting Club system;
-- preserving task status and sufficient history for recovery and traceability.
-
-The Logical Block is the decision-making and orchestration core of ORCHESTRA. It does not acquire unrestricted authority over Club systems.
-
-### 4.2. AI Block
-
-The AI Block provides access to intelligent execution capabilities.
-
-It may include:
-
-- capabilities available within ORCHESTRA's own runtime;
-- connected external AI models and services;
-- image-generation and image-processing services;
-- other specialist intelligent resources required by future approved tasks.
-
-The AI Block exposes capabilities through controlled interfaces. Individual providers must remain replaceable; the architecture must not depend on one provider's proprietary workflow.
-
-The AI Block executes assigned operations and returns outputs, metadata, status and error information. It does not independently decide Club permissions or publish content.
-
-### 4.3. Club Block
-
-The Club Block connects ORCHESTRA to internal Club systems through explicit, permission-controlled interfaces.
-
-For the first ATELIER scenario, it must support:
-
-- receiving the prepared task and prompt from ATELIER;
-- receiving only the context required for that task;
-- returning task status to the user interface;
-- delivering a verified result to GY-GY EDITOR;
-- receiving confirmation that the editor has successfully opened the result.
-
-The Club Block must not bypass the responsibilities, permissions or ownership boundaries of connected systems.
-
-## 5. First practical workflow — ATELIER print creation
-
-### 5.1. Preparation
-
-1. The participant describes the intended print in ATELIER.
-2. The assistant helps formulate and refine the prompt.
-3. The prepared prompt is shown to the participant.
-4. When the prompt is ready, the interface activates **«Загрузить в ИИ ORCHESTRA»**.
-
-The button submits the prepared task to ORCHESTRA as a whole. It does not address one provider or one functional block directly.
-
-### 5.2. Task execution
-
-After the participant activates the button:
-
-1. ORCHESTRA accepts and registers the task.
-2. The Logical Block analyzes the prompt and expected result.
-3. ORCHESTRA checks its own available execution capabilities first.
-4. It executes internally if those capabilities are sufficient.
-5. Otherwise, it selects and coordinates suitable external resources.
-6. It receives the output and checks its technical integrity and suitability for the next stage.
-7. It prepares the result for transfer to GY-GY EDITOR.
-
-The participant should not have to manually choose an external provider, copy the prompt into another service, download an intermediate file or upload the generated result into the editor.
-
-### 5.3. Successful completion
-
-A task is not considered successfully completed merely because an AI provider reports that generation has finished.
-
-For this workflow, success requires that:
-
-- a result has been received;
-- the result passes the defined checks for the task;
-- the result has been delivered to GY-GY EDITOR;
-- the editor confirms that the result is available and can be opened.
-
-After confirmed delivery:
-
-- **«Загрузить в ИИ ORCHESTRA»** becomes inactive for that completed task;
-- **«Графический редактор»** becomes available;
-- the editor opens with the received result.
-
-The exact UI state model and the handling of multiple attempts will be specified in the implementation contract.
-
-## 6. Result ownership, delivery and storage boundaries
-
-The following distinctions are mandatory.
-
-### 6.1. Technical result delivery
-
-ORCHESTRA must deliver the generated result to GY-GY EDITOR so that the author can continue working.
-
-This delivery does not, by itself, mean that the result has been:
-
-- saved to the participant's Personal Space or My Archive;
-- published;
-- transferred to a Club collection;
-- accepted as Club property;
-- licensed to the Club for production or other use.
-
-### 6.2. No mandatory Club repository stage
-
-The Club repository or Club collection is **not** a mandatory intermediate stage between ORCHESTRA and GY-GY EDITOR.
-
-The basic logical flow is:
-
-**ATELIER → ORCHESTRA → GY-GY EDITOR**
-
-No automatic publication or transfer to a Club collection is permitted by this workflow.
-
-### 6.3. Personal saving
-
-Saving the author's work to Personal Space / My Archive is a separate operation governed by the relevant Personal Space and Editor mechanisms.
-
-The technical delivery of a result to the editor must not be represented as proof that personal saving has occurred.
-
-### 6.4. Voluntary transfer to a Club collection
-
-A result may be offered for transfer to a Club collection only through a separate, explicit author decision and the applicable rights and permissions workflow.
-
-The author's consent must identify the permitted scope of use. Using ORCHESTRA or GY-GY EDITOR does not itself transfer copyright or grant the Club usage rights.
-
-### 6.5. Temporary technical representation — open design item
-
-The transfer from ORCHESTRA to GY-GY EDITOR may require a temporary technical representation of the result, such as a session-bound object, transfer payload or short-lived file reference.
-
-If such a mechanism is required, it must be distinguished from the Club repository and Club collection. Its location, lifetime, access rules, cleanup and recovery behavior are not yet specified and must be designed before implementation.
-
-No particular storage technology or permanent storage location is approved by this draft.
-
-## 7. Task lifecycle and status model
-
-The implementation must expose clear task states. The initial logical lifecycle is:
-
-1. **PREPARED** — prompt and task are ready in ATELIER.
-2. **SUBMITTED** — ORCHESTRA has accepted the task.
-3. **ANALYZING** — requirements and execution capabilities are being assessed.
-4. **EXECUTING_INTERNAL** — task is being executed using internal capabilities.
-5. **SELECTING_EXTERNAL** — an external resource is being selected because internal capabilities are insufficient or unsuitable.
-6. **EXECUTING_EXTERNAL** — task is being executed by one or more external resources.
-7. **VERIFYING** — output is being checked.
-8. **DELIVERING** — verified output is being transferred to GY-GY EDITOR.
-9. **READY_IN_EDITOR** — editor confirms that the result is available.
-10. **RECOVERY** — a retry or alternative execution route is being evaluated or performed.
-11. **FAILED_RECOVERABLE** — execution could not be completed, but the task information is retained for a possible later attempt.
-12. **FAILED_FINAL** — available permitted recovery routes have been exhausted.
-
-The implementation may refine these states, but it must preserve the distinctions between task acceptance, execution, verification, delivery and confirmed editor availability.
-
-## 8. Failure handling and user communication
-
-ORCHESTRA must retain the original task and prompt for as long as needed to support safe recovery. A failed attempt must not silently erase the task.
-
-Depending on the error, ORCHESTRA may:
-
-- retry an operation when safe and justified;
-- restore a connection;
-- check whether a usable partial result exists;
-- select another suitable execution resource;
-- repeat verification or delivery where appropriate.
-
-Retries must not create uncontrolled duplicate outputs or uncontrolled paid operations.
-
-If the task cannot be completed, the participant receives a short, clear and non-technical message. The interface must offer a practical alternative: choose a print from the Club Feed or from **«Мой архив»**.
-
-The exact fallback phrase and retry controls will be specified in the user-interface contract.
-
-## 9. Control, permissions and costs
-
-ORCHESTRA may automate the operations explicitly allowed by its configuration and task policy.
-
-The architecture must provide explicit controls for:
-
-- which internal and external capabilities may be used;
-- which data and files may be sent to an external provider;
-- spending limits and paid operations;
-- provider credentials and secrets;
-- retries and maximum execution limits;
-- operations requiring human confirmation;
-- logging and auditability.
-
-External AI resources must not receive unrestricted access to Club systems. They receive only the task data and context required for the authorized operation.
-
-ORCHESTRA coordinates execution; it does not independently make final decisions about authorship, rights, Club membership, sanctions or administrative authority.
-
-## 10. Observability and feedback
-
-For each task, the system should retain sufficient operational information to understand:
-
-- what task was submitted;
-- which execution route was selected and why;
-- which internal or external capabilities were used;
-- the sequence and status of operations;
-- whether retries or alternatives were used;
-- whether the result passed verification;
-- whether delivery to the editor was confirmed;
-- what failure occurred, if any;
-- relevant performance and cost information.
-
-Sensitive prompt content, user files, provider credentials and personal data must be handled under the applicable Club security and privacy rules. Operational traceability does not justify unrestricted retention of user content.
-
-## 11. Implementation boundaries
-
-This document defines the system architecture and initial workflow. It does not claim that any of the following are already implemented:
-
-- internal image-generation capability;
-- external provider adapters;
-- provider discovery and selection;
-- orchestration runtime;
-- task queue and persistent task state;
-- temporary result-transfer mechanism;
-- secure secret management;
-- editor handoff API;
-- automated result verification;
-- cost controls and monitoring.
-
-These capabilities must be investigated, designed, implemented and tested in stages.
-
-The existing GY-GY EDITOR architecture remains the authority for editor responsibilities. PRINT CORE remains the common print workflow mechanism. ORCHESTRA must integrate with them rather than duplicate their functions.
-
-## 12. Open design questions
-
-The following questions remain open and must be resolved before the corresponding implementation:
-
-1. What exact internal execution capabilities will be available to ORCHESTRA at runtime, and how will their availability be tested?
-2. Which task requirements and quality criteria determine whether internal execution is sufficient?
-3. How will external providers be registered, evaluated, authorized and replaced?
-4. What is the approved temporary handoff mechanism from ORCHESTRA to GY-GY EDITOR, without making Club repository storage a mandatory stage?
-5. How will a task and its result remain associated with the participant's active session?
-6. What result formats, dimensions, transparency and metadata must be supported by the first print workflow?
-7. Which checks are mandatory before a result is considered suitable for opening in the editor?
-8. What are the retry, time, cost and escalation limits?
-9. How are task cancellation, interrupted sessions and later recovery handled?
-10. Which exact user-facing statuses and fallback wording will be used?
-
-## 13. Development sequence
-
-The proposed development sequence is:
-
-1. Approve the logical architecture and boundaries.
-2. Define the ATELIER ↔ ORCHESTRA task submission contract.
-3. Define the internal capability assessment and Self-first decision policy.
-4. Define the execution adapter contract for internal and external resources.
-5. Define task states, recovery rules, limits and observability.
-6. Define the ORCHESTRA ↔ GY-GY EDITOR delivery contract, including temporary transfer and confirmation.
-7. Define the result verification requirements for print work.
-8. Implement and test the first end-to-end ATELIER scenario.
-9. Review the implementation against the common Club architecture and update the project state.
-
-No database schema, storage migration or production integration should be introduced solely on the basis of this initial draft.
+В дальнейшем к ORCHESTRA подключаются другие функциональные направления клуба.
 
 ---
 
-## Change history
+# 2. БАЗОВЫЕ АРХИТЕКТУРНЫЕ ПРИНЦИПЫ
 
-- **0.1.0 — 2026-12-04:** Initial specialist architecture draft. Formalizes the Self-first operating principle, the three-block model, the first ATELIER workflow, result delivery to GY-GY EDITOR, separation of technical delivery from personal saving and voluntary Club collection transfer, and initial open design questions.
-- **0.2.0 — 2026-12-04:** Adds the internal capability assessment model: capability registry, runtime availability checks, INTERNAL / EXTERNAL / HYBRID / UNAVAILABLE route outcomes, and the first print-generation assessment example.
-- **0.3.0 — 2026-12-04:** Adds Source Discovery & Selection, the Source Registry, the source evaluation and evidence model, and a test arrangement using ChatGPT as an external resource rather than identifying it with ORCHESTRA.
+## 2.1. Независимость от поставщика
+
+ORCHESTRA не должна зависеть от конкретной модели, компании, платформы или внешнего сервиса.
+
+Внешние интеллектуальные ресурсы рассматриваются как заменяемые исполнители отдельных операций.
+
+Подключение нового поставщика, замена существующего или временное отключение сервиса не должны требовать перестройки всей архитектуры ORCHESTRA.
+
+## 2.2. Максимум в минимуме
+
+Пользователь получает доступ к широким интеллектуальным возможностям через максимально простой и понятный интерфейс.
+
+Внутренняя сложность инфраструктуры не должна перекладываться на участника клуба.
+
+ORCHESTRA самостоятельно организует необходимую последовательность операций в пределах разрешённых полномочий.
+
+## 2.3. Self-first
+
+Перед обращением к внешнему ИИ ORCHESTRA проверяет, может ли выполнить задачу собственными доступными средствами.
+
+Это не означает, что ORCHESTRA обязана выполнять всё самостоятельно.
+
+Если внутренние возможности недостаточны, не подключены, временно недоступны или существенно уступают подходящему внешнему ресурсу, ORCHESTRA выбирает внешний маршрут.
+
+## 2.4. От частного к общему
+
+Информация, возникающая в отдельных локациях, подразделениях и процессах, может становиться источником общеклубного знания.
+
+Источниками могут быть:
+- запросы участников;
+- результаты работы ИИ;
+- замечания и оценки;
+- ошибки и технические проблемы;
+- производственные показатели;
+- сведения о материалах и оборудовании;
+- коммерческие и логистические результаты;
+- повторяющиеся затруднения;
+- предложения по улучшению;
+- результаты принятых решений.
+
+Локальный опыт не должен автоматически теряться внутри отдельного направления.
+
+## 2.5. От общего к частному
+
+Общие знания, накопленный опыт, подтверждённые решения и рекомендации должны возвращаться в конкретные подразделения и процессы.
+
+Общеклубная аналитика помогает локальным направлениям, но не отменяет их самостоятельную функциональную ответственность.
+
+## 2.6. Двустороннее движение
+
+Основной цикл:
+
+**Частное → общее → частное.**
+
+Информация поднимается с локального уровня, анализируется в общем контуре и возвращается в конкретные процессы в виде знаний, рекомендаций, предупреждений или подготовленных решений.
+
+## 2.7. Сохранение авторитетных источников данных
+
+ORCHESTRA не становится владельцем всех данных клуба и не заменяет профильные системы.
+
+Авторитетным источником остаётся соответствующая функциональная система:
+- бухгалтерские сведения — в бухгалтерском контуре;
+- заказы — в системе заказов;
+- производственные данные — в производственном контуре;
+- идентификационные сведения — в Passport;
+- права и разрешения — в соответствующих механизмах клуба.
+
+ORCHESTRA получает разрешённый доступ, анализирует сведения и возвращает результат. Она не должна создавать параллельные версии истины.
+
+## 2.8. Разделение интеллектуальной и человеческой власти
+
+**ИИ анализирует и рекомендует. Люди принимают решения.**
+
+ORCHESTRA может выявлять проблемы, сравнивать варианты, прогнозировать последствия и готовить рекомендации.
+
+Она не получает автоматически права:
+- устанавливать правила клуба;
+- назначать санкции;
+- менять статусы участников;
+- распоряжаться финансами;
+- утверждать административные решения;
+- изменять права доступа;
+- принимать решения о публикации и передаче авторских работ;
+- отменять решения уполномоченных людей.
+
+---
+
+# 3. ВНУТРЕННЯЯ СТРУКТУРА ORCHESTRA
+
+Архитектура строится на трёх основных функциональных блоках.
+
+## 3.1. Логический блок — LOGICAL BLOCK
+
+Центральный координирующий механизм ORCHESTRA.
+
+Его функции:
+
+1. Принимать и регистрировать задачи.
+2. Определять смысл запроса и требуемый результат.
+3. Разбирать сложную задачу на отдельные операции.
+4. Определять обязательные требования и критерии приёмки.
+5. Определять необходимые данные, источники и инструменты.
+6. Проверять доступные внутренние возможности.
+7. Выбирать маршрут выполнения.
+8. Подбирать интеллектуальные ресурсы.
+9. Координировать последовательные и параллельные операции.
+10. Контролировать выполнение.
+11. Проверять полученные результаты.
+12. Обнаруживать ошибки и противоречия.
+13. Организовывать допустимые повторные попытки.
+14. Возвращать результат в исходный процесс.
+15. Сохранять историю задачи и необходимые сведения для восстановления.
+
+Логический блок отвечает за координацию задачи, но не получает неограниченного доступа к системам клуба.
+
+## 3.2. Блок ИИ — AI BLOCK
+
+Обеспечивает интеллектуальные возможности ORCHESTRA.
+
+Может включать:
+- языковые модели;
+- модели рассуждения;
+- генераторы изображений;
+- инструменты обработки изображений;
+- распознавание текста и изображений;
+- специализированные аналитические инструменты;
+- инструменты классификации;
+- инструменты обработки аудио;
+- другие интеллектуальные сервисы.
+
+Блок ИИ предоставляет ресурсы для выполнения конкретных операций.
+
+Внешние модели не получают самостоятельного доступа к внутренним системам клуба и не определяют клубные полномочия.
+
+## 3.3. Блок Клуба — CLUB BLOCK
+
+Обеспечивает контролируемое взаимодействие ORCHESTRA с функциональными системами GY-GY Club.
+
+Его функции:
+- получение задач;
+- получение необходимого контекста;
+- проверка разрешений;
+- передача задач в логический блок;
+- получение промежуточных статусов;
+- возвращение результатов;
+- передача подтверждённых действий в соответствующие системы;
+- приём обратной связи;
+- регистрация межсистемных событий.
+
+Блок Клуба не должен дублировать внутренние функции подключённых механизмов.
+
+## 3.4. Взаимодействие блоков
+
+Типовой маршрут:
+
+1. Блок Клуба получает задачу.
+2. Логический блок анализирует её.
+3. Логический блок определяет требуемые возможности.
+4. При необходимости подключается Блок ИИ.
+5. Результат возвращается логическому блоку.
+6. Логический блок проверяет результат.
+7. Блок Клуба передаёт результат в исходную систему.
+8. Подтверждение выполнения и значимая обратная связь сохраняются.
+
+---
+
+# 4. SELF-FIRST: ОПРЕДЕЛЕНИЕ МАРШРУТА ВЫПОЛНЕНИЯ
+
+## 4.1. Принцип
+
+ORCHESTRA сначала оценивает собственные реально доступные возможности.
+
+Она не должна считать наличие обсуждённой или запланированной функции доказательством того, что функция уже работает.
+
+## 4.2. Реестр возможностей
+
+Для каждого доступного инструмента или ресурса необходимо учитывать:
+- идентификатор и назначение;
+- место выполнения;
+- поддерживаемые операции;
+- допустимые типы входных данных;
+- типы выходных данных;
+- требования к параметрам;
+- текущее состояние подключения;
+- фактическую доступность;
+- необходимые разрешения;
+- ограничения;
+- качество и надёжность;
+- стоимость и лимиты использования;
+- время выполнения;
+- ограничения обработки данных;
+- способ проверки результата.
+
+Необходимо различать ресурс, который только описан в архитектуре, ресурс, который подключён, и ресурс, работоспособность которого подтверждена.
+
+## 4.3. Варианты маршрута
+
+**INTERNAL** — выполнение собственными доступными средствами.
+
+**EXTERNAL** — выполнение с использованием внешнего интеллектуального ресурса.
+
+**HYBRID** — комбинированное выполнение, когда разные операции поручаются разным ресурсам.
+
+**UNAVAILABLE** — ни один разрешённый и доступный маршрут не способен выполнить обязательные требования.
+
+В последнем случае ORCHESTRA сообщает о невозможности выполнения, а не имитирует успешный результат.
+
+## 4.4. Критерии выбора
+
+Маршрут выбирается с учётом:
+- соответствия обязательным требованиям;
+- качества;
+- надёжности;
+- доступности;
+- безопасности;
+- разрешений;
+- стоимости;
+- времени;
+- ограничений входных и выходных форматов.
+
+Экономия не может оправдывать маршрут, который не удовлетворяет обязательным требованиям задачи.
+
+---
+
+# 5. ПОИСК И РАБОТА С ИНФОРМАЦИЕЙ
+
+ORCHESTRA должна уметь не только выполнять операции, но и самостоятельно организовывать поиск информации, необходимой для задачи.
+
+## 5.1. Источники
+
+Возможные источники:
+- документы клуба;
+- внутренние каталоги и базы данных;
+- публичные сайты;
+- официальная документация;
+- поисковые системы;
+- внешние API;
+- технические спецификации;
+- пользовательские файлы и ссылки;
+- специализированные информационные сервисы;
+- интеллектуальные инструменты.
+
+## 5.2. Поисковый механизм
+
+Для информационной задачи ORCHESTRA должна:
+
+1. Определить, что именно требуется узнать.
+2. Определить область поиска и необходимую актуальность.
+3. Выбрать подходящие категории источников.
+4. Сформировать поисковые запросы.
+5. Получить кандидатов.
+6. Проверить доступность и допустимость использования.
+7. Оценить качество источников.
+8. Отобрать релевантные материалы.
+9. Сопоставить найденную информацию.
+10. Выявить противоречия и пробелы.
+11. Сформировать ответ с указанием источников и степени определённости.
+
+## 5.3. Оценка источников
+
+Учитываются:
+- релевантность;
+- авторитетность;
+- непосредственность источника;
+- актуальность;
+- полнота;
+- независимость;
+- прослеживаемость;
+- разрешённость использования.
+
+Популярность результата в поисковой выдаче сама по себе не означает достоверность.
+
+ORCHESTRA должна различать подтверждённый факт, интерпретацию источника, вывод модели и предположение.
+
+## 5.4. Реестр источников
+
+Необходимо вести описание известных информационных источников, способов доступа, ограничений, актуальности, стоимости и результатов проверки работоспособности.
+
+Источник информации и механизм доступа к нему — разные сущности.
+
+---
+
+# 6. ОБЩЕКЛУБНЫЙ ФУНКЦИОНАЛЬНЫЙ КОНТУР ORCHESTRA
+
+ORCHESTRA должна поддерживать следующие основные классы задач.
+
+## 6.1. Создание и развитие материалов
+
+Возможности:
+- анализ творческого запроса;
+- подготовка и улучшение промптов;
+- генерация текстов и изображений;
+- развитие пользовательских идей;
+- создание вариантов;
+- изменение существующих материалов;
+- подбор референсов;
+- сравнение результатов;
+- проверка соответствия заданию;
+- подготовка материалов к дальнейшей обработке.
+
+Результаты не становятся автоматически собственностью клуба и не публикуются без предусмотренного согласия.
+
+## 6.2. Информационный поиск
+
+Возможности:
+- поиск документов и сведений;
+- поиск внешних материалов;
+- подбор поставщиков и производителей;
+- сравнение характеристик;
+- проверка актуальности;
+- поиск технических инструкций;
+- анализ документации;
+- извлечение данных;
+- формирование сводок;
+- сохранение источников и истории поиска.
+
+## 6.3. Аналитика
+
+Возможности:
+- анализ числовых и текстовых данных;
+- выявление закономерностей;
+- поиск отклонений;
+- сравнение периодов;
+- анализ качества;
+- анализ повторяющихся ошибок;
+- оценка эффективности;
+- прогнозирование;
+- подготовка отчётов;
+- формирование рекомендаций.
+
+## 6.4. Координация процессов
+
+Возможности:
+- приём и классификация задач;
+- разбиение сложных процессов на этапы;
+- подготовка последовательности действий;
+- контроль состояний;
+- выявление задержек;
+- обнаружение незавершённых операций;
+- подготовка вариантов восстановления;
+- передача результата ответственному подразделению;
+- контроль обратного подтверждения.
+
+## 6.5. Обратная связь и накопление опыта
+
+Возможности:
+- сбор замечаний;
+- обработка предложений;
+- анализ оценок качества;
+- классификация ошибок;
+- поиск повторяющихся проблем;
+- объединение связанных сигналов;
+- определение межсистемного характера проблемы;
+- формирование предложений по улучшению;
+- отслеживание результата после принятия решения.
+
+## 6.6. Управленческая поддержка
+
+Возможности:
+- подготовка аналитических материалов;
+- выявление рисков;
+- сравнение вариантов решений;
+- анализ последствий;
+- обнаружение повторяющихся организационных проблем;
+- подготовка рекомендаций;
+- формирование сигналов для OFFICE и других ответственных лиц.
+
+ORCHESTRA не утверждает решения вместо руководителей.
+
+---
+
+# 7. ФУНКЦИОНАЛЬНОЕ ПРИМЕНЕНИЕ В ЛОКАЦИЯХ
+
+## 7.1. ATELIER
+
+**Первое практическое направление ORCHESTRA.**
+
+Возможности:
+
+- анализ идеи и подготовленного промпта;
+- определение типа изображения;
+- выявление недостающих требований;
+- улучшение промпта;
+- подбор источника генерации;
+- поиск визуальных референсов;
+- выбор подходящего генератора;
+- организация генерации;
+- получение результата;
+- проверка соответствия запросу;
+- проверка технических характеристик изображения;
+- выявление ошибок;
+- организация повторной генерации;
+- передача результата в GY-GY EDITOR;
+- сбор обратной связи по качеству;
+- накопление опыта работы с различными генераторами.
+
+Важное ограничение: Prompt Builder, работающий без API и использующий локальную классификацию формулировок, не является полноценной интеллектуальной системой. Подключение ORCHESTRA должно обеспечить отдельный уровень анализа и обработки задачи.
+
+### Результат
+
+Пользователь готовит промпт и нажимает:
+
+**«Загрузить в ИИ ORCHESTRA».**
+
+Пользователь не должен самостоятельно выбирать поставщика ИИ, копировать промпт во внешнюю систему, скачивать промежуточный результат и вручную загружать его в редактор.
+
+После успешной проверки и подтверждённой передачи результата в редактор кнопка загрузки становится неактивной для завершённой задачи, а **«Графический редактор»** становится доступным.
+
+## 7.2. De-Stress Studio
+
+Возможные задачи:
+
+- развитие идей и текстов;
+- создание юмористических формулировок;
+- обработка пользовательских творческих запросов;
+- помощь в подготовке публикаций;
+- анализ обратной связи;
+- выявление повторяющихся пожеланий;
+- подготовка рекомендаций по развитию функций Studio.
+
+Локальные словари, генераторы и игровые механизмы Studio не следует автоматически считать интегрированными интеллектуальными сервисами.
+
+ORCHESTRA должна дополнять их, а не без необходимости заменять.
+
+De-Stress Studio остаётся пространством эмоционального освобождения и юмора, а не диагностическим или терапевтическим инструментом.
+
+## 7.3. Lunar Base
+
+Возможные задачи:
+
+- разработка тематических миссий;
+- создание названий, девизов и сценариев;
+- развитие сюжетных и визуальных материалов;
+- помощь в проектировании тематических объектов;
+- анализ предложений участников;
+- обработка информации о модулях и поставках;
+- помощь в организации тематических событий;
+- накопление тематического опыта.
+
+ORCHESTRA может поддерживать эти процессы, не подменяя игровые и функциональные механизмы Lunar Base.
+
+## 7.4. GY-GY EDITOR и PRINT CORE
+
+ORCHESTRA взаимодействует с PRINT CORE и GY-GY EDITOR, но не заменяет их.
+
+Разделение ответственности:
+
+- ORCHESTRA — интеллектуальная обработка и координация задач;
+- PRINT CORE — общий жизненный цикл печатных материалов и соответствующие процессы;
+- GY-GY EDITOR — графическое редактирование и работа с проектом;
+- ATELIER — производственная конфигурация и заказ.
+
+Возможности ORCHESTRA:
+- классификация материалов;
+- извлечение метаданных;
+- поиск похожих работ;
+- обнаружение возможных дубликатов;
+- анализ происхождения;
+- проверка наличия сведений об авторстве;
+- анализ производственной пригодности;
+- выявление технических проблем;
+- рекомендации по улучшению;
+- подготовка материалов к передаче в соответствующий механизм.
+
+ORCHESTRA не принимает за автора решения о передаче работы в клубную коллекцию.
+
+## 7.5. OFFICE
+
+OFFICE является важным пользователем ORCHESTRA, но не её владельцем и не центральным архитектурным контролёром.
+
+Возможности интеллектуальной поддержки OFFICE:
+
+- структурирование поступающих предложений и замечаний;
+- анализ повторяющихся проблем;
+- подготовка сводок;
+- поиск несоответствий;
+- анализ процессов;
+- сравнение показателей;
+- подготовка управленческих отчётов;
+- анализ рисков;
+- выявление аномалий;
+- помощь в работе с документацией;
+- анализ закупок и предложений поставщиков;
+- поддержка складского и производственного анализа;
+- подготовка рекомендаций руководителям;
+- отслеживание исполнения принятых решений при наличии разрешённого источника данных.
+
+### Финансовый контур
+
+ORCHESTRA может анализировать разрешённые финансовые данные, помогать находить расхождения и готовить отчёты.
+
+Однако:
+- не распоряжается денежными средствами;
+- не проводит платежи самостоятельно;
+- не изменяет бухгалтерские записи без специально определённого разрешённого процесса;
+- не заменяет бухгалтерскую систему;
+- не получает автоматически полный доступ ко всем финансовым сведениям.
+
+Финансовая информация относится к отдельной защищённой зоне.
+
+## 7.6. GY-GY CHAT CORE
+
+Возможные задачи:
+
+- обнаружение спама;
+- выявление фишинга;
+- обнаружение признаков мошенничества;
+- выявление подозрительных повторяющихся паттернов;
+- анализ жалоб;
+- классификация обращений;
+- подготовка материалов для рассмотрения;
+- выявление систематических проблем общения;
+- подготовка рекомендаций по безопасности.
+
+AI & Moderation может выявлять и сигнализировать о проблемах.
+
+Решения о санкциях, ограничениях, статусах и правах участников принимаются уполномоченными людьми.
+
+Содержимое приватных сообщений не должно использоваться для анализа без соответствующего основания и разрешённого режима доступа.
+
+## 7.7. Passport и идентификация
+
+Возможные задачи:
+- технический анализ ошибок регистрации;
+- выявление несоответствий в разрешённых идентификационных событиях;
+- подготовка аналитики по сбоям;
+- выявление повторяющихся проблем процесса;
+- помощь в диагностике технических ошибок.
+
+ORCHESTRA не выдаёт и не аннулирует паспортные ID, не изменяет идентификационные статусы и не подменяет Passport.
+
+## 7.8. Производство, склад и закупки
+
+Возможности:
+- анализ производственных показателей;
+- классификация неисправностей;
+- анализ расхода материалов;
+- выявление отклонений;
+- анализ повторяющихся ошибок;
+- сравнение поставщиков;
+- подготовка запросов и сравнительных таблиц;
+- анализ сроков поставки;
+- выявление риска дефицита;
+- прогнозирование потребности;
+- подготовка рекомендаций по закупкам.
+
+Фактические записи, заказы и операции остаются в профильных системах.
+
+---
+
+# 8. ОБЩЕКЛУБНЫЙ МЕХАНИЗМ РАСЧЁТА ПОЛНОЙ СТОИМОСТИ ЗАКАЗА И ЛОГИСТИКИ
+
+## 8.1. Статус архитектурного решения
+
+**Утверждено: механизм является общеклубным.**
+
+Он не создаётся как локальная функция ATELIER.
+
+ATELIER становится первым практическим пользователем. Все существующие и будущие направления GY-GY Club, в которых предусматриваются изготовление, продажа, передача или доставка товаров, должны иметь возможность использовать единый механизм.
+
+Иной архитектурный вариант не предусматривается.
+
+## 8.2. Назначение
+
+Механизм предназначен для формирования прозрачной полной стоимости заказа до получения согласия клиента.
+
+Клиент должен понимать:
+- сколько стоит сам товар;
+- сколько стоит изготовление;
+- сколько стоит упаковка;
+- сколько стоит доставка;
+- какие дополнительные расходы предусмотрены;
+- какова общая сумма;
+- какую долю составляет логистика;
+- какие альтернативные варианты доступны, если они существуют.
+
+## 8.3. Состав расчёта
+
+В зависимости от конкретного заказа механизм может учитывать:
+
+- стоимость товара;
+- стоимость изготовления;
+- стоимость материалов;
+- стоимость упаковки;
+- подготовку к отправке;
+- доставку;
+- страхование;
+- дополнительные сборы;
+- налоги и иные обязательные платежи, если применимы;
+- другие документально обоснованные расходы.
+
+Не все составляющие обязательны для каждого заказа.
+
+## 8.4. Расчёт логистики
+
+Для расчёта используются доступные сведения:
+
+- тип и количество товаров;
+- вес;
+- габариты;
+- особенности упаковки;
+- адрес отправления;
+- адрес доставки;
+- доступные способы перевозки;
+- тарифы перевозчиков;
+- ограничения перевозки;
+- сроки;
+- дополнительные расходы.
+
+Если для точного расчёта недостаточно данных, ORCHESTRA должна запросить недостающую информацию или явно указать, что стоимость предварительная.
+
+Нельзя представлять приблизительный расчёт как подтверждённую окончательную цену.
+
+## 8.5. Определение доли логистики
+
+ORCHESTRA должна показывать абсолютную стоимость логистики и её долю в общей стоимости заказа.
+
+Например:
+
+| Состав стоимости | Сумма |
+|---|---:|
+| Товар | 80 € |
+| Изготовление | 25 € |
+| Упаковка | 5 € |
+| Доставка | 18 € |
+| **Итого** | **128 €** |
+
+Доля доставки в итоговой стоимости: около 14,1%.
+
+## 8.6. Оценка экономической целесообразности
+
+ORCHESTRA может обратить внимание на несоразмерно высокую логистическую составляющую.
+
+Например, если доставка значительно дороже товара, система должна показать это клиенту и, если имеются реальные альтернативы, предложить их для рассмотрения.
+
+Возможные варианты:
+- другой способ доставки;
+- объединение заказов;
+- изменение объёма заказа;
+- иной срок доставки;
+- отказ от заказа.
+
+ORCHESTRA не должна скрывать или искусственно уменьшать логистические расходы ради получения согласия клиента.
+
+## 8.7. Осознанное согласие клиента
+
+До подтверждения заказа клиенту предъявляется полная структура расходов.
+
+Клиент должен иметь возможность:
+- согласиться с предложенной полной стоимостью;
+- отказаться;
+- выбрать другой доступный вариант;
+- запросить пересчёт, если изменились исходные параметры.
+
+Заказ не считается согласованным, пока клиент явно не подтвердил предложенные условия.
+
+## 8.8. Фиксация согласия
+
+Необходимо сохранять:
+- состав заказа;
+- расчёт каждой составляющей;
+- итоговую сумму;
+- расчётную долю логистики;
+- выбранный способ доставки;
+- использованные тарифные сведения;
+- дату и время предъявления предложения;
+- версию предложения;
+- решение клиента;
+- дату и время согласия или отказа.
+
+Если стоимость изменяется после согласования, требуется новое согласие клиента.
+
+## 8.9. Разделение ответственности
+
+- Профильная система заказа предоставляет параметры товара и заказа.
+- Производственный механизм предоставляет сведения об изготовлении.
+- Логистический механизм получает тарифы и условия перевозки.
+- ORCHESTRA организует расчёт, сравнение, анализ и объяснение.
+- Клиент принимает решение.
+- Ответственные сотрудники клуба рассматривают исключения и управленческие вопросы.
+
+ORCHESTRA не должна самовольно менять цену, скрывать расходы или оформлять заказ вопреки отказу клиента.
+
+## 8.10. Общеклубное применение
+
+Механизм должен проектироваться как самостоятельный общий сервис, пригодный для подключения различных локаций.
+
+ATELIER — первый сценарий практической проверки, а не место архитектурного размещения механизма.
+
+---
+
+# 9. ДВУСТОРОННЯЯ ОБРАТНАЯ СВЯЗЬ
+
+## 9.1. Назначение
+
+Обратная связь является обязательной частью ORCHESTRA.
+
+Система должна не только выполнять запросы, но и учиться на разрешённой информации о результатах работы клуба.
+
+## 9.2. Источники сигналов
+
+- участники;
+- локации;
+- производственные процессы;
+- склад;
+- закупки;
+- OFFICE;
+- техническая инфраструктура;
+- результаты интеллектуальных операций;
+- ошибки и сбои;
+- жалобы и предложения;
+- результаты принятых решений.
+
+## 9.3. Жизненный цикл сигнала
+
+Необходимо различать:
+
+1. Исходное сообщение или событие.
+2. Зарегистрированный сигнал.
+3. Структурированную информацию.
+4. Аналитический вывод.
+5. Рекомендацию.
+6. Решение уполномоченного человека.
+7. Исполнение решения.
+8. Проверку результата.
+
+Эти сущности нельзя смешивать.
+
+Рекомендация ORCHESTRA не является принятым решением.
+
+## 9.4. От локального к общеклубному
+
+ORCHESTRA должна выявлять проблемы, которые повторяются в разных подразделениях, и определять, могут ли они иметь общую причину.
+
+При этом необходимо сохранять источник, контекст и границы использования исходной информации.
+
+## 9.5. От общеклубного к локальному
+
+Подтверждённые общие знания и рекомендации должны возвращаться в те подразделения, которым они могут быть полезны.
+
+ORCHESTRA должна объяснять, на чём основана рекомендация, а не выдавать её как безусловное распоряжение.
+
+---
+
+# 10. УПРАВЛЕНИЕ ЗАДАЧАМИ И ИХ ЖИЗНЕННЫЙ ЦИКЛ
+
+## 10.1. Регистрация задачи
+
+Каждая задача получает собственную запись, позволяющую определить её происхождение, назначение и текущее состояние.
+
+Минимально необходимая информация:
+- идентификатор;
+- источник;
+- инициатор или система-инициатор;
+- тип задачи;
+- необходимые входные данные;
+- критерии результата;
+- разрешения;
+- выбранный маршрут;
+- состояние;
+- результат;
+- ошибки и история выполнения.
+
+## 10.2. Основные состояния
+
+Начальная модель:
+
+1. PREPARED — задача подготовлена.
+2. SUBMITTED — задача принята.
+3. ANALYZING — выполняется анализ.
+4. SELECTING_ROUTE — выбирается маршрут.
+5. EXECUTING_INTERNAL — внутреннее выполнение.
+6. SELECTING_EXTERNAL — подбор внешнего ресурса.
+7. EXECUTING_EXTERNAL — внешнее выполнение.
+8. VERIFYING — проверка результата.
+9. DELIVERING — передача результата.
+10. COMPLETED — задача завершена.
+11. RECOVERY — восстановление или повторная попытка.
+12. FAILED_RECOVERABLE — временная невозможность выполнения.
+13. FAILED_FINAL — выполнение невозможно завершить доступными маршрутами.
+14. CANCELLED — задача отменена.
+
+Конкретные процессы могут использовать дополнительные состояния.
+
+## 10.3. Ошибки и восстановление
+
+ORCHESTRA должна:
+- сохранять необходимый контекст задачи;
+- различать временную и окончательную ошибку;
+- не создавать неконтролируемые дубликаты;
+- учитывать стоимость повторных операций;
+- проверять наличие пригодного частичного результата;
+- выбирать допустимый альтернативный маршрут;
+- информировать пользователя о невозможности выполнения.
+
+Повторные операции не должны приводить к неконтролируемым платным запросам.
+
+## 10.4. Подтверждение результата
+
+Завершение операции внешним сервисом не означает завершения задачи ORCHESTRA.
+
+Успех определяется выполнением критериев приёмки и подтверждением передачи результата в систему-получатель, если такая передача предусмотрена сценарием.
+
+---
+
+# 11. ИНТЕГРАЦИИ И ГРАНИЦЫ ОТВЕТСТВЕННОСТИ
+
+ORCHESTRA взаимодействует с функциональными системами через явно определённые интерфейсы и контракты.
+
+Для каждого подключения необходимо определить:
+- источник задачи;
+- допустимые входные данные;
+- формат запроса;
+- разрешения;
+- ожидаемый результат;
+- формат ответа;
+- статусы;
+- обработку ошибок;
+- подтверждение выполнения;
+- правила хранения;
+- ограничения использования.
+
+Подключение ORCHESTRA не должно требовать передачи ей полного содержимого базы или неограниченных прав.
+
+Каждая интеграция должна использовать принцип минимально необходимого доступа.
+
+---
+
+# 12. ПРАВА, АВТОРСТВО И ПРОИСХОЖДЕНИЕ МАТЕРИАЛОВ
+
+ORCHESTRA должна учитывать:
+- автора;
+- источник;
+- исходный материал;
+- историю изменений;
+- использованные интеллектуальные инструменты;
+- разрешённые способы использования;
+- ограничения на передачу;
+- статус публикации;
+- согласие на производство или передачу в клубную коллекцию.
+
+Передача материала внешнему ИИ не означает передачу авторских прав клубу.
+
+Генерация результата не означает автоматического разрешения на публикацию.
+
+Техническая передача результата в редактор не означает сохранения в личном архиве.
+
+Личное сохранение, публикация, передача в клубную коллекцию и разрешение на производство — самостоятельные действия, регулируемые соответствующими механизмами клуба.
+
+---
+
+# 13. БЕЗОПАСНОСТЬ И ЗАЩИТА ДАННЫХ
+
+## 13.1. Минимально необходимый контекст
+
+Внешнему интеллектуальному ресурсу передаются только данные, необходимые для конкретной операции.
+
+## 13.2. Разделение доступа
+
+Разные категории информации должны иметь разные режимы доступа.
+
+Особенно выделяются:
+- персональные данные;
+- паспортные и идентификационные сведения;
+- финансовые данные;
+- сведения OFFICE;
+- приватная переписка;
+- авторские материалы;
+- служебная информация.
+
+## 13.3. Секреты и учётные данные
+
+Ключи API, пароли и другие секреты должны храниться в защищённом контуре.
+
+Они не должны передаваться в пользовательский интерфейс, обычные журналы или внешние модели без предусмотренного механизма.
+
+## 13.4. Аудит
+
+Значимые операции должны быть прослеживаемыми.
+
+При этом аудит не является основанием для неограниченного хранения пользовательских материалов и персональной информации.
+
+## 13.5. Ограничения автоматизации
+
+Действия, способные повлечь финансовые, административные, правовые или репутационные последствия, требуют специально определённых полномочий и, где необходимо, подтверждения человека.
+
+---
+
+# 14. КАЧЕСТВО И ПРОВЕРКА РЕЗУЛЬТАТОВ
+
+ORCHESTRA должна проверять результат в зависимости от типа задачи.
+
+Возможные виды проверки:
+- соответствие исходному запросу;
+- полнота;
+- непротиворечивость;
+- техническая корректность;
+- качество изображения;
+- пригодность файла;
+- достоверность источников;
+- соответствие производственным требованиям;
+- соответствие согласованным условиям заказа;
+- успешность передачи результата.
+
+Нельзя использовать один универсальный критерий качества для всех типов задач.
+
+Для каждого функционального направления определяются собственные критерии приёмки.
+
+ORCHESTRA должна сообщать о недостаточной определённости, конфликтующих данных и ограничениях результата.
+
+---
+# 15. МОНИТОРИНГ, СТОИМОСТЬ И ЭФФЕКТИВНОСТЬ
+
+ORCHESTRA должна учитывать собственные эксплуатационные характеристики.
+
+В частности:
+- количество задач;
+- типы задач;
+- выбранные маршруты;
+- использование внутренних и внешних ресурсов;
+- время выполнения;
+- ошибки;
+- повторные попытки;
+- качество результатов;
+- стоимость интеллектуальных операций;
+- эффективность выбранных маршрутов;
+- частоту использования отдельных инструментов.
+
+Это необходимо для рационального выбора ресурсов и контроля затрат.
+
+При этом стоимость внутреннего и внешнего выполнения должна оцениваться на сопоставимой основе, когда это возможно.
+
+---
+
+# 16. ИНТЕРФЕЙС ВЗАИМОДЕЙСТВИЯ
+
+## 16.1. Общий принцип
+
+ORCHESTRA должна быть доступна через функциональные процессы клуба, а не требовать от каждого участника самостоятельного управления сложной инфраструктурой.
+
+Пользователь взаимодействует с ORCHESTRA в контексте своей задачи.
+
+## 16.2. Первый интерфейс — ATELIER
+
+В ATELIER используется кнопка:
+
+**«Загрузить в ИИ ORCHESTRA».**
+
+Она активируется после подготовки промпта.
+
+После отправки задачи интерфейс отображает её состояние.
+
+После успешного выполнения и подтверждённой передачи результата в GY-GY EDITOR открывается возможность перейти в редактор.
+
+## 16.3. Другие направления
+
+По мере подключения новых функциональных направлений предусматриваются соответствующие точки входа.
+
+Они могут иметь разные названия и пользовательские сценарии, но обращаются к одной ORCHESTRA, а не к отдельным локальным копиям интеллектуальной инфраструктуры.
+
+## 16.4. Сообщения пользователю
+
+Сообщения должны быть понятными и не перегруженными техническими подробностями.
+
+Пользователь должен понимать:
+- принята ли задача;
+- выполняется ли она;
+- завершена ли;
+- требуется ли его действие;
+- почему выполнение невозможно;
+- что можно сделать дальше.
+
+---
+
+# 17. РЕЕСТР ФУНКЦИОНАЛЬНЫХ ВОЗМОЖНОСТЕЙ
+
+Функции ORCHESTRA должны описываться и учитываться в едином реестре.
+
+Для каждой функции предусматриваются:
+
+1. Идентификатор.
+2. Название.
+3. Назначение.
+4. Источник потребности — локация, документ или процесс.
+5. Входные данные.
+6. Действия ORCHESTRA.
+7. Требуемые внутренние или внешние ресурсы.
+8. Выходной результат.
+9. Система-получатель.
+10. Необходимые разрешения.
+11. Ограничения.
+12. Текущий статус архитектурной проработки.
+13. Статус программной реализации.
+14. Статус интеграции и тестирования.
+15. Возможность повторного использования в других направлениях.
+
+Реестр должен различать:
+- функцию, подтверждённую действующим кодом;
+- функцию, описанную архитектурой;
+- функцию, согласованную концептуально;
+- функцию, предложенную для будущего развития.
+
+Наличие функции в реестре не означает её реализацию.
+
+---
+
+# 18. ПРЕДЛАГАЕМАЯ ПОСЛЕДОВАТЕЛЬНОСТЬ РАЗВИТИЯ
+
+Развитие ORCHESTRA должно идти поэтапно.
+
+## Этап 1. Архитектурная основа
+
+- согласование настоящего документа;
+- определение границ ORCHESTRA;
+- согласование трёх функциональных блоков;
+- согласование Self-first;
+- определение принципов безопасности;
+- согласование взаимодействия с INTELLIGENCE CORE.
+
+## Этап 2. Базовая инфраструктура
+
+- реестр возможностей;
+- реестр интеллектуальных ресурсов;
+- реестр источников;
+- механизм регистрации задач;
+- модель состояний;
+- базовый мониторинг;
+- контракты взаимодействия с системами клуба.
+
+## Этап 3. Первый практический сценарий ATELIER
+
+- контракт ATELIER ↔ ORCHESTRA;
+- подготовка промпта;
+- проверка возможностей;
+- подключение подходящего генератора;
+- получение результата;
+- проверка результата;
+- передача в GY-GY EDITOR;
+- подтверждение открытия результата;
+- обработка ошибок и восстановление.
+
+## Этап 4. Общеклубные функции
+
+- поиск и обработка информации;
+- аналитика;
+- обратная связь;
+- межсистемные рекомендации;
+- подключение других локаций.
+
+## Этап 5. Коммерческие и логистические процессы
+
+- общий механизм расчёта полной стоимости заказа;
+- получение тарифов и условий перевозки;
+- определение доли логистики;
+- отображение полной стоимости;
+- фиксация согласия или отказа клиента;
+- повторное согласование при изменении условий.
+
+ATELIER используется как первый практический сценарий, но архитектура механизма остаётся общеклубной.
+
+## Этап 6. OFFICE и управленческая аналитика
+
+- подключение разрешённых данных;
+- аналитические отчёты;
+- поиск аномалий;
+- выявление повторяющихся проблем;
+- подготовка рекомендаций;
+- контроль результатов решений.
+
+## Этап 7. Расширение
+
+Подключение новых функций и локаций по мере готовности их процессов и появления подтверждённой потребности.
+
+---
+
+# 19. ЧТО НЕ СЛЕДУЕТ СЧИТАТЬ РЕАЛИЗОВАННЫМ
+
+Настоящий документ описывает архитектуру и целевые возможности.
+
+Он не подтверждает наличие работающей программной инфраструктуры ORCHESTRA.
+
+На момент подготовки документа необходимо отдельно проектировать, реализовывать и проверять:
+
+- ORCHESTRA runtime;
+- реестр возможностей;
+- реестр источников;
+- адаптеры внешних ИИ;
+- выбор и переключение поставщиков;
+- механизм маршрутизации;
+- очередь задач;
+- постоянное состояние задач;
+- защищённое хранение секретов;
+- интерфейсы интеграции;
+- передачу результатов в редактор;
+- автоматическую проверку результатов;
+- контроль стоимости;
+- общеклубный контур обратной связи;
+- общий механизм расчёта полной стоимости заказа и логистики;
+- механизм фиксации согласия клиента.
+
+Наличие отдельных страниц, локальных функций, прототипов и архитектурных описаний не означает, что соответствующая интеграция уже существует.
+
+Для каждой функции требуется отдельная проверка кода, интерфейса, серверной части, разрешений и реального рабочего сценария.
+
+---
+
+# 20. ОТКРЫТЫЕ ВОПРОСЫ И ДАЛЬНЕЙШАЯ ТЕХНИЧЕСКАЯ ПРОРАБОТКА
+
+Настоящая архитектура задаёт общую модель. Следующие вопросы должны уточняться в специализированных технических документах:
+
+1. Какова конкретная внутренняя среда выполнения ORCHESTRA?
+2. Как будет организован реестр возможностей?
+3. Как будут подключаться и заменяться внешние интеллектуальные ресурсы?
+4. Каковы контракты передачи задач между функциональными системами и ORCHESTRA?
+5. Как будет устроено хранение состояния и восстановление задач?
+6. Как будет организована временная передача результата в GY-GY EDITOR без обязательного промежуточного помещения в клубную коллекцию?
+7. Какие критерии проверки применяются к разным типам результатов?
+8. Как устанавливаются лимиты стоимости, времени и повторных попыток?
+9. Как будет устроена работа с источниками информации и подтверждением фактов?
+10. Какие данные и в каком объёме могут передаваться внешним ресурсам?
+11. Как будет организован общий контур обратной связи?
+12. Какие тарифные и логистические источники будут использоваться для расчёта заказов?
+13. Как будут фиксироваться версии расчётов и согласие клиента?
+14. Как будут подключаться новые локации без создания параллельных интеллектуальных систем?
+
+Открытые вопросы не отменяют уже согласованные архитектурные принципы.
+
+---
+
+# 21. ЗАКЛЮЧИТЕЛЬНОЕ ПОЛОЖЕНИЕ
+
+GY-GY ORCHESTRA создаётся как единая общеклубная интеллектуальная инфраструктура, способная обслуживать разные процессы клуба, использовать собственные и внешние интеллектуальные возможности, работать с информацией, анализировать результаты, координировать задачи и обеспечивать двустороннее движение знаний.
+
+Она не должна быть привязана к одному поставщику ИИ, одной локации или одному виду задач.
+
+ORCHESTRA помогает клубу использовать интеллектуальные возможности системно, сохранять накопленный опыт и повышать качество процессов.
+
+При этом она не подменяет специализированные механизмы клуба и не присваивает себе человеческие управленческие полномочия.
+
+**ИИ анализирует, координирует, проверяет и рекомендует. Люди принимают решения.**
+
+**GY-GY ORCHESTRA — единая интеллектуальная инфраструктура всего GY-GY Club.**
+
+---
+
+## ИСТОРИЯ РЕДАКЦИЙ
+
+- **0.1.0 — 2026-12-04:** первоначальная архитектурная редакция. Три функциональных блока, Self-first, первый сценарий ATELIER, передача результата в GY-GY EDITOR, разграничение технической передачи, личного сохранения и добровольной передачи в клубную коллекцию.
+- **0.2.0 — 2026-12-04:** добавлена модель оценки внутренних возможностей, реестр возможностей, проверка доступности ресурсов и варианты INTERNAL / EXTERNAL / HYBRID / UNAVAILABLE.
+- **0.3.0 — 2026-12-04:** добавлены поиск источников, реестр источников, оценка доказательств и порядок тестирования с использованием ChatGPT как внешнего интеллектуального ресурса.
+- **0.4.0 — 2026-12-04:** подготовлена полная консолидированная архитектурная редакция. Расширены общеклубные функциональные направления, применение в локациях и OFFICE, обратная связь, безопасность, интеграции и жизненный цикл задач. Включён утверждённый общеклубный механизм расчёта полной стоимости заказа и логистики с обязательным осознанным согласием или отказом клиента.
