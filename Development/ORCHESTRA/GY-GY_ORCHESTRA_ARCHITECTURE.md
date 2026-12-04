@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — ARCHITECTURE
 
 **Document:** `GY-GY_ORCHESTRA_ARCHITECTURE.md`  
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Date:** 2026-12-04  
 **Status:** Initial design draft — for review  
 **Location:** `Development/ORCHESTRA/`  
@@ -48,6 +48,104 @@ The decision sequence is:
 External AI is therefore an available execution resource, not the automatic first destination for every prompt.
 
 ORCHESTRA must not claim that it can execute a task unless the required capability is actually available. It must not simulate successful execution or present an unverified output as a completed result.
+
+
+
+## 3.1. Capability Assessment — Purpose
+
+Before choosing an execution route, the Logical Block must determine which capabilities the task requires and whether those capabilities are actually available to ORCHESTRA at runtime.
+
+The assessment must distinguish:
+
+- understanding a task and preparing instructions;
+- planning and coordinating operations;
+- generating or transforming an image;
+- inspecting and validating an output;
+- converting or packaging a file;
+- delivering a result to a Club system.
+
+Possessing one capability does not imply possession of another. In particular, the ability to formulate a prompt does not establish the ability to generate an image from that prompt.
+
+The assessment must be based on verifiable system capabilities and current availability, not on an unsupported statement by a language model that it can perform the task.
+
+## 3.2. Capability Registry
+
+ORCHESTRA must use a capability registry describing the internal and external execution resources available to it.
+
+For each capability or connected resource, the registry should describe at least:
+
+- capability identifier and functional description;
+- execution location: internal runtime or external resource;
+- supported task types and operations;
+- accepted input types and required parameters;
+- output types and relevant output characteristics;
+- operational availability and health;
+- access requirements and permission scope;
+- known limitations and quality constraints;
+- usage limits, expected latency and cost information where applicable;
+- data handling restrictions;
+- verification method or evidence of successful execution.
+
+The registry is an operational description, not a marketing catalogue. A capability must not be treated as available merely because it has been proposed, discussed or listed as a future possibility.
+
+The registry must distinguish configured resources from resources that have passed operational verification.
+
+## 3.3. Runtime Availability Check
+
+Before selecting an internal execution route, ORCHESTRA must check the current operational conditions relevant to the task.
+
+Depending on the capability, checks may include:
+
+- whether the required tool or service is connected;
+- whether the required credentials and permissions are valid;
+- whether the service is responding;
+- whether usage limits or quotas permit the operation;
+- whether the requested input and output formats are supported;
+- whether the task can be completed within configured time and cost limits;
+- whether the required user data may be processed by that resource.
+
+A resource may be registered but temporarily unavailable. A resource may be available but unsuitable for a particular task. These are separate conditions and must be represented separately.
+
+The existence of an image-generation capability in a ChatGPT conversation or another assistant interface does not, by itself, prove that the same capability is integrated into the deployed GY-GY ORCHESTRA runtime. Such integration must be implemented and tested explicitly.
+
+## 3.4. Self-first Route Decision
+
+The Logical Block must compare the task's mandatory requirements with the capabilities that have passed the runtime availability check.
+
+The initial route outcomes are:
+
+**INTERNAL** — the available internal capabilities cover all mandatory requirements at an acceptable level, and the task can proceed within configured limits.
+
+**EXTERNAL** — one or more mandatory requirements cannot be met internally, or an available external resource is materially more suitable under the task's quality, reliability, time, permission and cost criteria.
+
+**HYBRID** — internal and external capabilities are combined because different parts of the task are best handled by different resources.
+
+**UNAVAILABLE** — no permitted and currently available route can meet the mandatory requirements. ORCHESTRA must not pretend to execute the task.
+
+The Self-first principle establishes the order of assessment; it does not require internal execution when the internal route is demonstrably inadequate.
+
+The decision must account for mandatory requirements first. Optional preferences may be balanced against quality, reliability, time and cost. A lower price or internal location must not justify a route that fails a mandatory requirement.
+
+Where two or more routes are suitable, the Logical Block should select the most rational route under the configured priorities and limits. It should retain a concise operational reason for the selected route.
+
+## 3.5. First Assessment Example — Print Generation
+
+For the initial ATELIER print workflow, the Logical Block may identify the following requirements:
+
+- interpret the author's task and prepared prompt;
+- generate an image, not merely describe one;
+- satisfy the required visual subject and composition;
+- respect specified style and text requirements;
+- produce an output in a format suitable for the next processing stage;
+- provide a result that can be technically checked and delivered to GY-GY EDITOR.
+
+The internal route is suitable only if ORCHESTRA has an integrated, currently available image-generation capability that can meet the mandatory requirements and return an output accessible to the Club workflow.
+
+If ORCHESTRA can prepare and analyze the prompt but has no integrated image-generation capability, it must not classify the entire task as internally executable. It should select an appropriate external image-generation resource and continue through the controlled execution interface.
+
+A hybrid route is also possible. For example, ORCHESTRA may perform prompt analysis, preparation, task decomposition and result verification internally while delegating image generation to an external resource.
+
+This example defines the decision logic, not a claim that any image-generation tool is already connected to the deployed ORCHESTRA system.
 
 ## 4. Functional blocks
 
@@ -314,3 +412,4 @@ No database schema, storage migration or production integration should be introd
 ## Change history
 
 - **0.1.0 — 2026-12-04:** Initial specialist architecture draft. Formalizes the Self-first operating principle, the three-block model, the first ATELIER workflow, result delivery to GY-GY EDITOR, separation of technical delivery from personal saving and voluntary Club collection transfer, and initial open design questions.
+- **0.2.0 — 2026-12-04:** Adds the internal capability assessment model: capability registry, runtime availability checks, INTERNAL / EXTERNAL / HYBRID / UNAVAILABLE route outcomes, and the first print-generation assessment example.
