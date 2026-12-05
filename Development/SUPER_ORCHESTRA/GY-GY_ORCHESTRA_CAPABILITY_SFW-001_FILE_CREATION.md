@@ -5,7 +5,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `1.7.0`  
+**Version:** `1.8.0`  
 **Date:** `2026-12-05`  
 **Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT, ERROR TAXONOMY, AUTHORITY SEPARATION AND RISK ASSESSMENT DIMENSIONS CONFIRMED`
 
@@ -364,3 +364,20 @@ The reassessment may be limited to affected dimensions where there is a reasoned
 Before an irreversible or externally consequential action, ORCHESTRA must confirm that the latest assessment remains applicable and that the action is authorized and technically safe. A material change after that check requires reassessment before proceeding.
 
 The detailed event schema, thresholds for materiality, monitoring cadence for long-running operations, and TASK/ATTEMPT event mapping remain open. This principle does not define a fixed time-based review interval. SFW-001 remains DRAFT; no implementation is authorized.
+
+
+## 26. Authorized initiators of an unscheduled risk reassessment
+
+An unscheduled risk reassessment may be initiated by any of the following source classes:
+1. **ORCHESTRA** — when it detects a material change, new evidence, an error or another risk-relevant condition;
+2. **the operation executor** — when it reports an error, changed execution state, partial effect or potential danger;
+3. **OFFICE** — when it initiates a review within its administrative and governance responsibilities;
+4. **an external system signal** — when another system or technical monitoring mechanism reports a potentially risk-relevant event.
+
+Initiating a reassessment is not the same as determining its result or authorizing an exception. The origin of a signal does not, by itself, establish that the signal is true, grant administrative authority, or authorize continuation of the operation.
+
+ORCHESTRA must assess the relevance of the received information under the event-triggered reassessment principle and preserve the source of the trigger in the operation history. External signals are inputs to assessment, not instructions that automatically override policy or safety controls.
+
+The existing division of authority remains unchanged: OFFICE retains administrative and policy authority within its competence; ORCHESTRA performs technical assessment and coordination; the executor reports and performs operational work within authorization. Protective STOP / CONTAIN and HOLD rules remain applicable regardless of who initiated the reassessment.
+
+Detailed source authentication, signal validation, trust levels, duplicate/conflicting signal handling and event-schema mapping remain open. SFW-001 remains DRAFT; this decision does not authorize implementation.
