@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.1.4  
+**Version:** 0.1.5  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -43,13 +43,13 @@ Each row is checked for:
 | Measure | Current result |
 |---|---:|
 | Active catalogue records in approved baseline | 111 |
-| Active records examined at source-row level | 50 |
+| Active records examined at source-row level | 62 |
 | Records with full standalone-specification review | 10 |
-| Additional records with preliminary source-row review only | 40 |
+| Additional records with preliminary source-row review only | 52 |
 | Records with standalone specifications among examined | 10 |
 | Records with ARCHITECTURALLY APPROVED standalone specifications among examined | 4 |
 | Records with reconstructed DRAFT specifications among examined | 6 |
-| Active records not yet examined at source-row level | 61 |
+| Active records not yet examined at source-row level | 49 |
 
 The first ten records are the SOFTWARE group SFW-001 through SFW-010. This is a partial audit, not completion of the 111-record review.
 
@@ -205,7 +205,37 @@ The complete INTELLIGENCE catalogue group contains 18 active rows. The repositor
 5. INT-014 and INT-018 must not confer decision authority. HUM-010 remains the human governance decision capability.
 6. INT-017 MULTIMODAL_ANALYSIS requires a qualification test: if it only coordinates multiple atomic analysis capabilities, it may be a composite capability; if it is only a task route, it may not belong as a distinct capability.
 
-## 8. Audit status vocabulary
+
+## 8. Source-row review — INFORMATION INF-001 to INF-012
+
+The INFORMATION category contains 12 active catalogue rows. No standalone INF capability specifications were found in the inspected repository directory. Findings below are preliminary source-row and boundary checks; they do not establish ATOMIC/COMPOSITE qualification or record-level approval.
+
+| ID | Catalogue name | Catalogue purpose | Preliminary boundary / overlap finding | Specification / qualification status |
+|---|---|---|---|---|
+| INF-001 | WEB_SEARCH | Поиск информации в интернете | Locates potentially relevant external information. Distinguish from source identification (INF-003), source verification (INF-004), fact checking (INF-005) and information monitoring (INF-012). Search results are not automatically verified facts. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INF-002 | INTERNAL_SEARCH | Поиск во внутренних материалах клуба | Searches club-controlled documents/materials. Distinguish from INF-011 KNOWLEDGE_RETRIEVAL, which retrieves from structured knowledge, and from file storage (SFW-004), which stores objects rather than finding semantic content. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INF-003 | SOURCE_IDENTIFICATION | Определение источников информации | Identifies/locates the sources relevant to a question or claim. Distinguish from INF-001/002 search mechanisms and INF-004 evaluation of source authenticity/credibility. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INF-004 | SOURCE_VERIFICATION | Проверка достоверности и подлинности источников | Evaluates whether a source is authentic, credible and fit for use. Distinguish from INF-005, which checks factual claims, and INF-010, which tracks provenance/lineage. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INF-005 | FACT_CHECKING | Проверка фактических утверждений | Tests factual claims against available evidence. Distinguish from source-level verification (INF-004) and source comparison (INF-006); a credible source can still contain an incorrect claim. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INF-006 | CROSS_SOURCE_COMPARISON | Сопоставление разных источников | Compares statements/data across sources, identifying agreement, disagreement and divergence. Distinguish from INF-005 claim verification and INF-004 source credibility assessment. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INF-007 | INFORMATION_EXTRACTION | Извлечение информации | Extracts relevant information from source materials. Distinguish from INT-011 DOCUMENT_ANALYSIS (document-level interpretation) and INF-008 structuring of already extracted information. Exact document boundary needs coordination with INT-011. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INF-008 | INFORMATION_STRUCTURING | Структурирование информации | Organizes extracted information into a defined structure. Distinguish from INT-006 summarization (content reduction), SFW-005 DATA_TRANSFORMATION (technical data structure transformation) and SFW-009 document composition. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INF-009 | INFORMATION_UPDATE | Получение и регистрация актуальных сведений | Obtains/registers current information. Approved Registry Architecture §20.2 explicitly states this is not editing the primary source. Distinguish from source monitoring (INF-012) and provenance tracking (INF-010). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INF-010 | PROVENANCE_TRACKING | Отслеживание происхождения сведений | Tracks origin, lineage and transformations of information. Distinguish from source identification/verification and from execution history (SFW-027); provenance is about information origin, not task lifecycle. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INF-011 | KNOWLEDGE_RETRIEVAL | Поиск в структурированных знаниях | Retrieves information from structured knowledge representations. Distinguish from broad internal search (INF-002) and external web search (INF-001). Must define what qualifies as a structured knowledge source. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INF-012 | INFORMATION_MONITORING | Мониторинг изменений информации | Detects changes in information sources or knowledge. Distinguish from SFW-016 TECHNICAL_MONITORING (system health) and SFW-023 EXECUTION_MONITORING (task/execution progress). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+
+### 8.1. Findings requiring architectural discipline
+
+1. Search, source identification, source verification and fact checking are separate stages; a search result must not be presented as verified evidence by default.
+2. INF-004 verifies source quality/authenticity; INF-005 verifies claims; INF-006 compares source statements. Their outputs and evidence requirements should be specified separately.
+3. INF-007 INFORMATION_EXTRACTION overlaps with INT-011 DOCUMENT_ANALYSIS and requires a clear rule for which capability owns extraction versus semantic interpretation.
+4. INF-008 INFORMATION_STRUCTURING must not absorb content summarization, technical data transformation or document composition.
+5. INF-009 is acquisition/registration of current information, not modification of the original source.
+6. INF-010 concerns information provenance; it is not a substitute for SFW-027 execution history.
+7. INF-011 requires a precise definition of structured knowledge stores and its relationship with INF-002 internal search.
+
+## 9. Audit status vocabulary
 
 - **CONFIRMED — APPROVED SPEC:** specification exists and its scope is consistent with the catalogue and approved architecture.
 - **SCOPE COHERENT — DRAFT:** scope is sufficiently clear for the present comparison, but record-level approval is not evidenced.
@@ -214,6 +244,11 @@ The complete INTELLIGENCE catalogue group contains 18 active rows. The repositor
 - **NOT REVIEWED:** no row-level semantic audit has yet been performed.
 
 ## 8. Change history
+
+**v0.1.5 — 2026-12-05**
+- Added source-row review of all 12 INFORMATION records (INF-001–INF-012).
+- Identified boundaries between search, source identification, source verification, fact checking, extraction, structuring, provenance and monitoring.
+- Updated progress to 62 of 111 active records examined at source-row level.
 
 **v0.1.4 — 2026-12-05**
 - Added source-row review of all 18 INTELLIGENCE records (INT-001–INT-018).
