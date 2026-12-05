@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.2.5  
+**Version:** 1.2.6  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -26,10 +26,10 @@ This inventory is not evidence that any described mechanism has been implemented
 | ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.1.0; DRAFT | Parent specification restored as a draft; field-level schemas remain open |
 | SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Separate source responsibility formalized as a draft |
 | RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Responsibility separation drafted; must be reconciled with Resource chapters in Capability Registry to prevent duplicate sources of truth |
-| SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v1.9.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, boundaries, artifact/result/error contracts, resolver principles, authorization lifecycle, risk dimensions and outcomes, evidence/review/history, disagreement handling, event-triggered reassessment, authorized initiators, and evidence-based treatment of conflicting risk signals confirmed by user; concrete resolver protocol and conflict-review mechanics remain open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
-| Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v2.2.0; WORKING RECORD — DRAFT | Records approved baselines and user-confirmed capability decisions, including SFW-001 risk governance and evidence-based handling of conflicting risk signals |
+| SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v2.0.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, boundaries, artifact/result/error contracts, resolver principles, authorization lifecycle, risk dimensions and outcomes, evidence/review/history, disagreement handling, event-triggered reassessment, authorized initiators, and evidence-based treatment of conflicting risk signals and evidence requirements for reassessment/release of protective restrictions confirmed by user; concrete resolver protocol and detailed release workflow remain open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
+| Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v2.3.0; WORKING RECORD — DRAFT | Records approved baselines and user-confirmed capability decisions, including SFW-001 risk governance and evidence-based handling of conflicting risk signals |
 
-| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v1.0.0; IN PROGRESS — source-row pass complete; SFW-001–010 detailed review recorded | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 101 still require detailed qualification/specification review; SFW-001's latest confirmed principles, including evidence-based conflict handling, are recorded |
+| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v1.1.0; IN PROGRESS — source-row pass complete; SFW-001–010 detailed review recorded | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 101 still require detailed qualification/specification review; SFW-001's latest confirmed principles, including evidence-based conflict handling, are recorded |
 | Capability Catalog Source v0.1.0 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md` | RECOVERED SOURCE; NOT A NEW BASELINE | Full row-by-row catalogue recovered from the user-supplied original v0.1.0; reconciliation required against approved v0.1.3 |
 | SFW-007 COMPUTATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-007_COMPUTATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-008 IMAGE_PROCESSING | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-008_IMAGE_PROCESSING.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
@@ -40,7 +40,7 @@ This inventory is not evidence that any described mechanism has been implemented
 
 | Required document | Current finding | Required treatment |
 |---|---|---|
-| SFW-001 FILE_CREATION | Standalone DRAFT v1.9.0; ATOMIC, boundaries, result/error and resolver principles, authorization lifecycle, risk governance, reassessment and conflicting-signal handling confirmed | Close concrete resolver request/response, validity and renewal rules, authorization integration, serialization and detailed conflict-review mechanics; complete-spec approval not implied |
+| SFW-001 FILE_CREATION | Standalone DRAFT v2.0.0; ATOMIC, boundaries, result/error and resolver principles, authorization lifecycle, risk governance, reassessment and conflicting-signal handling confirmed | Close concrete resolver request/response, validity and renewal rules, authorization integration, serialization and detailed conflict-review mechanics; complete-spec approval not implied |
 | SFW-002 FILE_CONVERSION | Standalone DRAFT created | Complete detailed review and verify final acceptance/qualification |
 | SFW-003 FILE_VALIDATION | Standalone DRAFT created | Complete detailed review and verify final acceptance/qualification |
 | SFW-004 FILE_STORAGE | Standalone DRAFT created | Confirm COMPOSITE qualification and functional decomposition |
@@ -288,3 +288,6 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 
 
 **v1.2.5 change:** recorded the user's confirmation that conflicting risk signals must be assessed through evidence comparison and independent risk dimensions, without averaging or automatic status-based preference. Material unresolved uncertainty requires HOLD; immediate danger requires STOP / CONTAIN. Updated SFW-001 to v1.9.0, CAPABILITY AUDIT to v1.0.0 and Decision Log to v2.2.0. Detailed conflict workflow and implementation remain open. Documentation-only; no code or Supabase changes.
+
+
+**v1.2.6 change:** recorded the user's confirmation that contradictory evidence does not automatically resolve danger or release HOLD / STOP / CONTAIN. Protective restrictions may be released only through documented reassessment of the affected risk, sufficient evidence and confirmation of required authority/approval conditions; critical cases require authorized human review. Updated SFW-001 to v2.0.0, CAPABILITY AUDIT to v1.1.0 and Decision Log to v2.3.0. Detailed thresholds, release workflow and implementation remain open. Documentation-only; no code or Supabase changes.
