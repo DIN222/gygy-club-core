@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.1.4  
+**Version:** 1.1.5  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -26,10 +26,10 @@ This inventory is not evidence that any described mechanism has been implemented
 | ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.1.0; DRAFT | Parent specification restored as a draft; field-level schemas remain open |
 | SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Separate source responsibility formalized as a draft |
 | RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Responsibility separation drafted; must be reconciled with Resource chapters in Capability Registry to prevent duplicate sources of truth |
-| SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v0.8.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, neighboring boundaries, success-result contract, error taxonomy, opaque artifact_ref, abstract resolver access and separation of logical-reference validity from temporary access lifetime confirmed by user; concrete resolver/serialization rules remain open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
-| Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v1.1.0; WORKING RECORD — DRAFT | Records approved baselines and user-confirmed capability decisions, including the SFW-001 logical-reference/access-lifetime distinction |
+| SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v0.9.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, neighboring boundaries, success-result contract, error taxonomy, opaque artifact_ref, abstract resolver access, independent reference/access lifetimes and three Resolver state dimensions confirmed by user; concrete resolver protocol remains open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
+| Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v1.2.0; WORKING RECORD — DRAFT | Records approved baselines and user-confirmed capability decisions, including SFW-001 Resolver state dimensions |
 
-| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v0.2.6; IN PROGRESS — source-row pass complete; SFW-001–010 detailed review recorded | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 101 still require detailed qualification/specification review; SFW-001 latest confirmed principles recorded |
+| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v0.2.7; IN PROGRESS — source-row pass complete; SFW-001–010 detailed review recorded | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 101 still require detailed qualification/specification review; SFW-001 latest confirmed principles recorded |
 | Capability Catalog Source v0.1.0 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md` | RECOVERED SOURCE; NOT A NEW BASELINE | Full row-by-row catalogue recovered from the user-supplied original v0.1.0; reconciliation required against approved v0.1.3 |
 | SFW-007 COMPUTATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-007_COMPUTATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-008 IMAGE_PROCESSING | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-008_IMAGE_PROCESSING.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
@@ -214,7 +214,7 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 
 - 111 of 111 active records examined at source-row level across all six categories.
 - 10 standalone specifications found for SFW-001–SFW-010; no standalone specifications were found for SFW-011 or SFW-013–SFW-033.
-- SFW-001 v0.8.0 remains DRAFT with qualification, boundaries, success-result fields, error taxonomy, opaque artifact_ref, abstract resolver access and the distinction between logical-reference validity and temporary access lifetime confirmed; concrete resolver/serialization and full specification approval remain open. SFW-002–SFW-006 remain reconstructed DRAFT specifications; their record-level approval evidence and/or qualification confirmation remains open as noted in the audit.
+- SFW-001 v0.9.0 remains DRAFT with qualification, boundaries, success-result fields, error taxonomy, opaque artifact_ref, abstract resolver access, independent reference/access lifetimes and three independent Resolver state dimensions confirmed; concrete resolver protocol and full specification approval remain open. SFW-002–SFW-006 remain reconstructed DRAFT specifications; their record-level approval evidence and/or qualification confirmation remains open as noted in the audit.
 - SFW-007–SFW-010 have ARCHITECTURALLY APPROVED standalone specifications.
 - 0 active records remain NOT REVIEWED at source-row level.
 - The audit is documentation-only; no application code or Supabase changes were made.
@@ -255,3 +255,6 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 
 
 **v1.1.4 change:** recorded the user's confirmation that logical artifact_ref validity and temporary access-mechanism lifetime are independent. Expiry of a temporary descriptor does not by itself imply object deletion, retention expiry or invalidity of artifact_ref; a fresh access mechanism may be requested from the resolver. Updated the SFW-001 index to v0.8.0, audit to v0.2.6 and Decision Log to v1.1.0. Documentation-only update; no code or Supabase changes.
+
+
+**v1.1.5 change:** recorded the user's confirmation of three independent Resolver result dimensions: object state (`object_status`), authorization result (`access_status`) and access-mechanism state (`access_mechanism_status`), including their agreed conceptual values and the non-disclosure rule for object existence. Updated SFW-001 to v0.9.0, audit to v0.2.7 and Decision Log to v1.2.0. Exact protocol and implementation remain open; documentation-only update, no code or Supabase changes.
