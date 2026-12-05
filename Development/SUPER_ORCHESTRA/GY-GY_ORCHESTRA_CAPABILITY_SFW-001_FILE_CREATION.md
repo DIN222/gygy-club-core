@@ -5,7 +5,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `0.5.0`  
+**Version:** `0.6.0`  
 **Date:** `2026-12-05`  
 **Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT AND ERROR TAXONOMY CONFIRMED`
 
@@ -123,3 +123,14 @@ The user confirmed the following error codes for failures within the responsibil
 Errors in subsequent conversion, validation, transfer, storage, reading, updating or deletion are not reclassified as SFW-001 creation failures. They belong to the capability/operation responsible for that subsequent action. If SFW-001 reports successful creation, a later downstream failure does not retroactively change that creation result to `CREATION_FAILED`; the later operation must have its own result and history record.
 
 This taxonomy and responsibility boundary are user-confirmed. Exact error payload serialization, retryability metadata and mapping of provider-specific errors remain open for later contract design.
+
+
+## 14. Artifact reference opacity and resolution boundary — confirmed principle
+
+**User decision:** The user confirmed that `artifact_ref` is an opaque logical identifier/reference to a file object. ORCHESTRA does not parse or interpret the reference's internal structure and passes it to a dedicated reference-resolution mechanism (`resolver`) without independently interpreting it.
+
+The reference is an abstraction, not a physical path or a declaration of where the object is stored. Its internal representation must not create a dependency in ORCHESTRA on local paths, temporary-object details, cloud-provider identifiers or stream implementation details.
+
+**Authorization boundary:** Possession of an `artifact_ref` does not itself grant permission to access the referenced object. Access authorization is a separate check and must not be inferred from the reference.
+
+**Still open:** The resolver's interface and result contract, reference validity/expiry semantics, access-check integration, and exact serialization. These details require separate decisions. This principle does not approve an implementation or assign downstream retention responsibility to SFW-001.
