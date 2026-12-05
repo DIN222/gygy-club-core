@@ -5,7 +5,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `2.0.0`  
+**Version:** `2.1.0`  
 **Date:** `2026-12-05`  
 **Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT, ERROR TAXONOMY, AUTHORITY SEPARATION AND RISK ASSESSMENT DIMENSIONS CONFIRMED`
 
@@ -418,3 +418,21 @@ The reassessment must identify which risk dimension is affected and preserve the
 Release of a protective restriction is a separate, reasoned decision. It requires a documented reassessment of the relevant risk, sufficient supporting evidence and confirmation that the required authority/approval conditions are met. Critical cases require review by an authorized human. A new signal alone, an administrative status alone, or the mere passage of time is not sufficient.
 
 This principle does not define exhaustive evidence thresholds, a complete release workflow, exact critical-case reviewer roles, deadlines, escalation or TASK/ATTEMPT event mapping. SFW-001 remains DRAFT; no implementation is authorized.
+
+
+## 29. Unresolved disagreement between authorized risk assessors — confirmed principle
+
+**User decision (2026-12-05):** If ORCHESTRA and authorized specialists, or authorized specialists among themselves, remain in material disagreement after evidence review, the disagreement must not be resolved by averaging ratings, majority vote, organizational rank alone, or silently selecting one assessment.
+
+The system must:
+1. preserve every assessment, its author/source, role and authority basis, evidence, assumptions, rationale and timestamp;
+2. identify the precise points of disagreement, affected risk dimensions and evidence gaps;
+3. record any administrative referral or decision by OFFICE, including the scope of the decision-maker's authority and the policy basis;
+4. maintain **HOLD** while a material risk uncertainty remains unresolved;
+5. maintain or apply **STOP / CONTAIN** where immediate danger is present or cannot be sufficiently excluded under the protective criteria.
+
+OFFICE may designate or refer the administrative resolution to a person authorized under applicable policy. This does not allow an administrative decision to convert unresolved technical uncertainty into a finding of safety, erase a technical assessment, or authorize continuation contrary to protective requirements.
+
+Resumption requires both: (a) sufficient evidence-based resolution of the material safety uncertainty, and (b) confirmation of all required authorization and approval conditions. If either condition is absent, the protective state remains. The person resolving an administrative issue cannot exceed their assigned authority.
+
+Detailed escalation routes, role/competence matrix, deadlines, evidence sufficiency criteria, tie-break procedure where policy permits one, and TASK/ATTEMPT event mapping remain open. SFW-001 remains DRAFT; no implementation is authorized.
