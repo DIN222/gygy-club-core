@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.5.0  
+**Version:** 0.6.0  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -577,3 +577,20 @@ The individual dimension ratings and supporting reasons/evidence must be retaine
 Numeric thresholds, domain-specific definitions, evidence confidence, simultaneous-risk handling and exact severity-to-authority mapping remain open. OFFICE retains administrative authority; risk ratings do not grant ORCHESTRA administrative powers. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Audit change v0.5.0:** Recorded the user's confirmation of a non-compensatory risk model and five qualitative severity states. Documentation-only; no code or Supabase changes.
+
+
+**Risk-assessment responsibility decision — evidence, preliminary rating and review**
+
+**Date:** 2026-12-05  
+**Decision:** The user confirmed the responsibility model for risk ratings:
+- ORCHESTRA gathers available facts, technical state, policy inputs and evidence for each applicable dimension.
+- ORCHESTRA assigns a preliminary rating per dimension and records its reasons/evidence.
+- Insufficient evidence must result in **UNKNOWN**, not a guess or silent LOW default.
+- Critical, disputed and policy-designated cases are reviewed by an authorized person or under an applicable OFFICE-defined rule.
+- Ratings, evidence, reasons, assessment source, review outcomes, overrides/adjustments and subsequent changes are recorded in operation history; earlier assessments remain traceable.
+
+ORCHESTRA's assessment is technical, not an administrative exception decision. Any adjustment/override must identify its authorized source and rationale. OFFICE retains the administrative authority already confirmed.
+
+Exact evidence schema, confidence/provenance, reviewer roles, review triggers/deadlines, disagreement handling and TASK/ATTEMPT event mapping remain open. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Audit change v0.6.0:** Recorded the user's confirmation of risk-assessment responsibility, evidence, UNKNOWN handling, review and history requirements. Documentation-only; no code or Supabase changes.
