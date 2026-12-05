@@ -138,7 +138,7 @@ This segment uses the recovered catalogue rows and the approved v0.1.3 architect
 2. Confirm COMPOSITE qualification and decomposition for SFW-004 FILE_STORAGE.
 3. Confirm COMPOSITE qualification and decomposition for SFW-005 DATA_TRANSFORMATION.
 4. Verify the full detailed scope of SFW-004 against SFW-031 DATABASE_READ, SFW-032 DATABASE_WRITE and SFW-033 DATABASE_TRANSACTION. File storage must not silently absorb database operations.
-5. Continue semantic reconciliation of the remaining 79 active records; no conclusion is made about them in this version.
+5. The source-row review is complete for all 111 active records. Continue detailed specification-level review and qualification confirmation for the 101 records that do not yet have a reviewed standalone specification. The preliminary source-row findings for those records must not be mistaken for final approval.
 
 
 ## 6. Additional source-row review — SOFTWARE SFW-021 to SFW-033
