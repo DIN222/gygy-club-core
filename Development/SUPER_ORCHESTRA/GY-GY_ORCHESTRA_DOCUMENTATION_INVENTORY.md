@@ -1,0 +1,137 @@
+# GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
+
+**Version:** 0.1.0  
+**Date:** 2026-12-05  
+**Status:** WORKING INVENTORY — DRAFT  
+**Repository:** `DIN222/gygy-club-core`  
+**Branch inspected:** `main`  
+**Target documentation folder:** `Development/SUPER_ORCHESTRA/`
+
+---
+
+## 1. Purpose
+
+This document records the repository state found during the ORCHESTRA documentation inventory. It distinguishes existing files, architectural decisions, missing standalone specifications, unresolved decisions and implementation status.
+
+This inventory is not evidence that any described mechanism has been implemented in application code, infrastructure or Supabase.
+
+## 2. Confirmed documents in the repository
+
+| Document | Current path | Observed version/status | Inventory result |
+|---|---|---|---|
+| ORCHESTRA Architecture | `Development/ORCHESTRA/GY-GY_ORCHESTRA_ARCHITECTURE.md` | v0.4.0; consolidated draft for review | Exists; needs final approval-status reconciliation and relocation to target folder |
+| Capability Registry Architecture | `Development/ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` | v0.1.3; DRAFT | Exists; substantial architecture; open points remain; status must not be silently changed |
+| Transition Contract | `Development/ORCHESTRA/GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` | v0.2.0; APPROVED | Exists; approved transition rules for TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT; references a parent specification not found in the repository |
+| SUPER ORCHESTRA Architecture | `Development/SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE.md` | v0.1.0; initial architecture fixation | Exists; intentionally limited in scope |
+| SFW-007 COMPUTATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-007_COMPUTATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
+| SFW-008 IMAGE_PROCESSING | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-008_IMAGE_PROCESSING.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
+| SFW-009 DOCUMENT_GENERATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-009_DOCUMENT_GENERATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
+| SFW-010 API_INTEGRATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-010_API_INTEGRATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
+
+## 3. Missing standalone documents identified
+
+| Required document | Current finding | Required treatment |
+|---|---|---|
+| SFW-001 FILE_CREATION | No standalone specification found | Reconstruct from prior discussion; mark DRAFT until approval evidence is verified |
+| SFW-002 FILE_CONVERSION | No standalone specification found | Reconstruct from prior discussion; mark DRAFT until approval evidence is verified |
+| SFW-003 FILE_VALIDATION | No standalone specification found | Reconstruct from prior discussion; mark DRAFT until approval evidence is verified |
+| SFW-004 FILE_STORAGE | No standalone specification found | Reconstruct from prior discussion; qualification and functional decomposition require explicit confirmation |
+| SFW-005 DATA_TRANSFORMATION | No standalone specification found | Reconstruct from prior discussion; qualification and functional decomposition require explicit confirmation |
+| SFW-006 DATA_VALIDATION | No standalone specification found | Reconstruct from prior discussion; mark DRAFT until approval evidence is verified |
+| ORC-001 TASK MANAGEMENT SPECIFICATION | Referenced as the parent specification by Transition Contract v0.2.0, but no standalone file was found | Prepare a DRAFT parent specification based on the agreed entity model and the approved Transition Contract; do not imply that all task-management design choices are approved |
+| RESOURCE REGISTRY specification | Resource concepts are described inside Capability Registry Architecture; no separate standalone specification was found | Decide whether to retain it as an integrated chapter or create a separate specification; avoid duplicating the source of truth |
+| SOURCE REGISTRY specification | Source Registry is referenced in ORCHESTRA architecture and Capability Registry Architecture; no standalone specification was found | Prepare a separate scope and responsibility specification; detailed lifecycle and evidence model remain to be designed |
+| Complete CAPABILITY catalogue | Registry Architecture records 111 active records by category but explicitly says the full row-by-row catalogue is to be restored and checked | Recover the authoritative 111-record source before claiming a complete catalogue or cross-catalogue audit |
+| CAPABILITY_BINDING / BINDING_INSTANCE | Their model is described in Registry Architecture; no standalone data contract was found | Preserve the two-entity model; formal field-level schema and lifecycle contract remain open |
+| RESOURCE / RESOURCE_INSTANCE | Their model is described in Registry Architecture; no standalone data contract was found | Preserve the distinction; formal field-level schema and lifecycle contract remain open |
+
+## 4. Capability catalogue facts already recorded
+
+The current Capability Registry Architecture v0.1.3 records the following active catalogue counts:
+
+| Category | Active records |
+|---|---:|
+| INTELLIGENCE | 18 |
+| SOFTWARE | 32 |
+| INFORMATION | 12 |
+| PRODUCTION | 12 |
+| HUMAN | 9 |
+| CLUB_OPERATIONAL | 28 |
+| **Total** | **111** |
+
+The same document explicitly states that a full row-by-row list of all 111 records still requires restoration and verification. Therefore, the count is recorded, but a complete catalogue audit is not claimed.
+
+The registry also records that `SFW-012 DATABASE_OPERATIONS` is deprecated and replaced by `SFW-031 DATABASE_READ`, `SFW-032 DATABASE_WRITE` and `SFW-033 DATABASE_TRANSACTION`.
+
+## 5. SFW-001–SFW-006 reconstruction notes
+
+The following is a recovery summary, not a substitute for the complete individual specifications:
+
+| ID | Name | Recovered responsibility | Qualification evidence |
+|---|---|---|---|
+| SFW-001 | FILE_CREATION | Create a file object; does not own intellectual/document content generation | ATOMIC was proposed and accepted in the sequential review, but final record-level acceptance needs verification |
+| SFW-002 | FILE_CONVERSION | Convert an existing file between formats or technical representations while preserving intended content | ATOMIC was proposed and accepted in the sequential review, but final record-level acceptance needs verification |
+| SFW-003 | FILE_VALIDATION | Check technical correctness, structure, format and integrity of a file | ATOMIC was proposed and accepted in the sequential review, but final record-level acceptance needs verification |
+| SFW-004 | FILE_STORAGE | File-object lifecycle operations including write, read, update, delete and storage-location management; excludes database operations | COMPOSITE appears in a later reconstruction; explicit final approval of this qualification must be verified |
+| SFW-005 | DATA_TRANSFORMATION | Mapping, normalization, aggregation, filtering, enrichment and restructuring of data; excludes semantic rewriting, summarization and autonomous information organization | COMPOSITE appears in a later reconstruction; explicit final approval of this qualification must be verified |
+| SFW-006 | DATA_VALIDATION | Check data values, types, schemas, constraints and logical rules; distinct from technical file validation | ATOMIC was proposed and accepted in the sequential review, but final record-level acceptance needs verification |
+
+Known boundary rules:
+- File creation is not file storage.
+- File-format conversion is not data transformation.
+- Technical file validation is not data validation.
+- Technical software capabilities do not absorb semantic generation, rewriting, summarization or interpretation.
+- Database read/write/transaction responsibilities remain separate from file storage.
+
+## 6. Important architecture dependencies and consistency issues
+
+1. Transition Contract v0.2.0 names `GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` as its parent, but that file was not found. The reference must be resolved by creating the missing parent specification or correcting the relationship after architectural review.
+2. ORCHESTRA Architecture v0.4.0 and Capability Registry Architecture v0.1.3 currently reside in `Development/ORCHESTRA/`, while the newer working destination for the unified ORCHESTRA documentation set is `Development/SUPER_ORCHESTRA/`. Consolidation must preserve history and avoid leaving conflicting duplicate sources.
+3. SFW-007–SFW-010 refer to the Capability Registry Architecture at its current `Development/ORCHESTRA/` path. Any relocation must update these references and then verify all links.
+4. Capability Registry v0.1.3 remains marked DRAFT in the repository. A prior conversation summary records approval of v0.1.3 as the baseline, but the repository metadata does not reflect that. This discrepancy requires explicit reconciliation against the approval record; no silent status change is made here.
+5. The ORCHESTRA Architecture v0.4.0 is labelled as a consolidated edition for review, not as an approved specification. Its approval state must be verified separately.
+6. SUPER ORCHESTRA v0.1.0 is intentionally an initial high-level fixation, not a complete platform architecture.
+
+## 7. Documentation completion worklist
+
+### 7.1 Recover and formalize
+- Prepare standalone SFW-001–SFW-006 specifications from the recoverable decisions.
+- Mark any uncertain classification or approval status explicitly; do not promote a proposal to APPROVED without evidence.
+- Prepare the missing ORC-001 parent task-management specification as a DRAFT consistent with Transition Contract v0.2.0.
+- Define the scope and document boundary for RESOURCE REGISTRY and SOURCE REGISTRY without duplicating Capability Registry.
+
+### 7.2 Restore the catalogue
+- Recover the authoritative list of all 111 active CAPABILITY records.
+- Verify IDs, names, categories, domains, qualifications and lifecycle status.
+- Check deprecated, deferred and replaced records separately.
+- Perform a full cross-record duplicate and boundary audit only after the authoritative source list is available.
+
+### 7.3 Consolidate documentation
+- Establish `Development/SUPER_ORCHESTRA/` as the single target folder for ORCHESTRA and SUPER ORCHESTRA documentation.
+- Relocate existing documents only after all inbound references have been identified and updated.
+- Preserve Git history through commits and keep one authoritative current copy per document.
+- Verify every internal repository path and document reference after relocation.
+
+### 7.4 Close the documentation set
+- Add a document index with version, status, date, path and approval evidence.
+- Add a decision/change log for significant architectural decisions.
+- Distinguish architecture approval, document publication and software implementation.
+- Re-run consistency checks across architecture, task lifecycle, registries, capabilities and integration boundaries.
+
+## 8. Explicit non-claims
+
+This inventory does not claim:
+- that all 111 CAPABILITY records have been individually checked;
+- that all ORCHESTRA mechanisms are implemented;
+- that a RESOURCE, SOURCE, TASK or BINDING database schema is finalized;
+- that Supabase or application code has been changed;
+- that every historical discussion has been recovered in full;
+- that DRAFT documents are approved.
+
+---
+
+## 9. Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1.0 | 2026-12-05 | Initial repository inventory; confirmed existing files, missing standalone specifications, catalogue gaps and documentation consolidation worklist |
