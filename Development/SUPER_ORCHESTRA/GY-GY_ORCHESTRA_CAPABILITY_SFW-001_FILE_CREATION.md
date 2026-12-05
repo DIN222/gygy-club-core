@@ -5,9 +5,9 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `1.2.0`  
+**Version:** `1.3.0`  
 **Date:** `2026-12-05`  
-**Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT, ERROR TAXONOMY AND AUTHORITY SEPARATION CONFIRMED`
+**Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT, ERROR TAXONOMY, AUTHORITY SEPARATION AND RISK ASSESSMENT DIMENSIONS CONFIRMED`
 
 > The user has explicitly confirmed the ATOMIC qualification and the functional boundaries recorded in this version. This confirms the qualification and boundary decision for SFW-001; it does not by itself approve every specification detail or authorize implementation. The document remains DRAFT pending closure of the concrete artifact-reference resolution contract, detailed serialization and remaining specification checks.
 
@@ -251,3 +251,40 @@ Where an immediate safety threat or unacceptable technical danger is present, OR
 **Confirmed principle:** OFFICE holds administrative authority for exceptional decisions; ORCHESTRA holds technical authority to prevent dangerous continuation, maintain a controlled hold and coordinate execution of permitted decisions; the executor performs authorized actions and reports their actual effects.
 
 This section establishes an authority boundary, not a complete exception workflow. Detailed policy, role mapping, escalation, decision records, risk thresholds, stop/rollback mechanics and TASK/ATTEMPT mapping remain to be specified. SFW-001 remains DRAFT. No implementation is authorized by this decision.
+
+
+## 21. Risk-assessment dimensions for in-flight operations after authorization revocation
+
+The user confirmed that ORCHESTRA's assessment of an in-flight operation affected by authorization revocation must consider the following seven dimensions:
+
+1. **Safety:** whether continuation may harm a person, the environment or a system.
+2. **Reversibility:** whether completed or ongoing effects can be undone, compensated for or safely contained.
+3. **External consequences:** whether the operation affects external services, people, organizations or systems.
+4. **Data integrity:** risk of data loss, corruption, inconsistency or partial writes.
+5. **Confidentiality:** risk of unauthorized disclosure, exposure or onward transfer of information.
+6. **Financial consequences:** costs, payments, commitments, liabilities or other economic effects.
+7. **Execution state:** current progress, active sub-operations, completed steps and whether a safe interruption point exists.
+
+These are mandatory assessment dimensions, not a single aggregate score. Additional criteria may be introduced for particular operation types or domains.
+
+### Decision outcomes
+
+The assessment supports three technical outcomes:
+- **CONTINUE:** permit safe completion only when continuation is assessed as safe and allowed by applicable policy and authorization.
+- **STOP / CONTAIN:** interrupt, cancel or contain work when continuation presents unacceptable risk; handle partial effects and consistency safely.
+- **HOLD:** when information is insufficient or no safe course can be reliably determined, maintain a controlled hold. Uncertainty is not permission to continue; automatic continuation or restart is prohibited.
+
+### Treatment of completed and partial work
+
+The assessment must distinguish completed work from work still in progress and identify:
+- completed steps and effects;
+- active or pending work;
+- changes already made and partial effects;
+- results that can safely be retained;
+- effects requiring compensation, reversal, isolation or other containment.
+
+Revocation does not automatically erase or invalidate results that were validly produced before revocation. Their retention, use or transfer remains subject to applicable policy and authorization. This principle does not authorize onward disclosure or new use.
+
+### Scope and remaining specification
+
+The seven dimensions are mandatory baseline dimensions. They do not define numeric weights, a universal risk score, fixed thresholds or a universal priority order. Domain-specific additions, evaluation method, evidence requirements, decision thresholds, escalation and the detailed mapping to TASK/ATTEMPT remain open. SFW-001 remains DRAFT; this decision does not authorize implementation.
