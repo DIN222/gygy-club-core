@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.2.8  
+**Version:** 0.2.9  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -502,3 +502,20 @@ A descriptor is a technical access mechanism, not an unlimited authorization. Th
 **Still open:** Policy authority and attributes, recheck points, revocation propagation/latency, in-flight operation handling, audit evidence, denial/error mapping and coordination with the executor. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Audit change v0.2.8:** Recorded the user's confirmation of authorization-check timing and operation scope; indexed SFW-001 v1.0.0. No code or Supabase changes.
+
+
+## 19. User decision — risk-sensitive handling of in-flight operations after authorization revocation
+
+**Date:** 2026-12-05  
+**Decision:** The user selected the third option: treatment of an operation already in progress when authorization is revoked depends on operation type, current state and potential harm.
+
+Agreed principles:
+- prevent initiation of new operations that are no longer authorized;
+- assess the in-flight operation, its reversibility, current state, and the consequences/risks of continuation and interruption;
+- allow safe completion only where policy permits and continuation is assessed as safe;
+- interrupt, cancel or contain work whose continuation presents unacceptable risk, while handling partial effects safely;
+- where a safe course cannot be determined reliably, hold the operation in a controlled uncertain state; do not automatically continue or restart it.
+
+**Still open:** Operation classes/risk tiers, decision thresholds and authority, safe-stop/rollback/compensation behavior, escalation, mapping to TASK/ATTEMPT states, event/audit requirements and irreversible external actions. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Audit change v0.2.9:** Recorded the user's decision on risk-sensitive handling of in-flight operations after authorization revocation. No code or Supabase changes.
