@@ -61,7 +61,15 @@ The SFW-001–006 drafts are intentionally not marked approved. Earlier review s
 - SFW-001–SFW-006, ORC-001 Task Management, Resource Registry and Source Registry standalone drafts were created in the unified folder.
 - The Resource Registry draft must be reconciled with the resource chapters already in Capability Registry Architecture. A single authoritative source of truth must be chosen before approval.
 
-## 5. Recovered source and discrepancy record\n\n- The user supplied the complete Capability Registry Architecture v0.1.0 text, including all row-by-row capability tables. The catalogue was extracted and preserved in GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md (commit e1e277af335fc3635d4188ec7068326216e93fd8).\n- The source v0.1.0 §4.5 groups HUM-005, HUM-008 and HUM-012 as deferred, while §4.7 says only two HUMAN entries are deferred. This is an internal source inconsistency.\n- The later user-approved v0.1.3 resolves the adopted treatment: HUM-005 is excluded as a duplicate; HUM-008 and HUM-012 are deferred.\n- SFW-012 remains historical DEPRECATED and is replaced by SFW-031, SFW-032 and SFW-033.\n- Active category arithmetic is consistent: 18 + 32 + 12 + 12 + 9 + 28 = 111. The semantic cross-catalogue audit remains open.\n\n## 6. Open decisions and unresolved design work
+## 5. Recovered source and discrepancy record
+
+- The user supplied the complete Capability Registry Architecture v0.1.0 text, including all row-by-row capability tables. The catalogue was extracted and preserved in GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md (commit e1e277af335fc3635d4188ec7068326216e93fd8).
+- The source v0.1.0 §4.5 groups HUM-005, HUM-008 and HUM-012 as deferred, while §4.7 says only two HUMAN entries are deferred. This is an internal source inconsistency.
+- The later user-approved v0.1.3 resolves the adopted treatment: HUM-005 is excluded as a duplicate; HUM-008 and HUM-012 are deferred.
+- SFW-012 remains historical DEPRECATED and is replaced by SFW-031, SFW-032 and SFW-033.
+- Active category arithmetic is consistent: 18 + 32 + 12 + 12 + 9 + 28 = 111. The semantic cross-catalogue audit remains open.
+
+## 6. Open decisions and unresolved design work
 
 1. Recover and audit the complete authoritative 111-record capability catalogue.
 2. Finalize SFW-001–SFW-006 scope, qualification and approval evidence.
@@ -83,4 +91,5 @@ The SFW-001–006 drafts are intentionally not marked approved. Earlier review s
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1.0 | 2026-12-05 | Initial decision log reconstructed from approved repository documents and prior user decisions |\n| 0.2.0 | 2026-12-05 | Recorded recovery of the complete row-by-row v0.1.0 catalogue, source inconsistency and reconciliation with the approved v0.1.3 baseline |
+| 0.1.0 | 2026-12-05 | Initial decision log reconstructed from approved repository documents and prior user decisions |
+| 0.2.0 | 2026-12-05 | Recorded recovery of the complete row-by-row v0.1.0 catalogue, source inconsistency and reconciliation with the approved v0.1.3 baseline |
