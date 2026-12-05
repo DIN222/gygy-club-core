@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.1.8  
+**Version:** 0.1.9  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -51,7 +51,7 @@ Each row is checked for:
 | Records with reconstructed DRAFT specifications among examined | 6 |
 | Active records not yet examined at source-row level | 0 |
 
-The first ten records are the SOFTWARE group SFW-001 through SFW-010. This is a partial audit, not completion of the 111-record review.
+The first ten records with standalone specifications are SFW-001 through SFW-010. All 111 active records have received a preliminary source-row review; detailed specification review is a separate, ongoing layer.
 
 ## 4. Row-by-row findings — SOFTWARE SFW-001 to SFW-010
 
@@ -348,6 +348,11 @@ The CLUB_OPERATIONAL category contains 28 active catalogue rows. No standalone O
 - **NOT REVIEWED:** no row-level semantic audit has yet been performed.
 
 ## 8. Change history
+
+**v0.1.9 — 2026-12-05**
+- Added detailed specification-level review of SFW-001–SFW-006, including scope, boundary, qualification recommendations and remaining approval points.
+- Confirmed proposed classifications: SFW-001/002/003/006 ATOMIC; SFW-004/005 COMPOSITE, subject to user confirmation.
+- Kept all six records DRAFT; no approval inferred.
 
 **v0.1.8 — 2026-12-05**
 - Completed source-row review of all 28 CLUB_OPERATIONAL records (OPS-001–OPS-028).
