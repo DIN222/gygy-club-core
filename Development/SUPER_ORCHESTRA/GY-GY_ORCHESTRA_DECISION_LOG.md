@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -99,6 +99,9 @@ SFW-002–SFW-006 remain DRAFT and their qualification/approval decisions remain
 | 0.6.0 | 2026-12-05 | Recorded the user's confirmation of the unified SFW-001 `artifact_ref` result principle and the separation from downstream retention/availability responsibility |
 | 0.7.0 | 2026-12-05 | Recorded the user's confirmation of mandatory and conditional fields for the SFW-001 successful-result contract |
 | 0.8.0 | 2026-12-05 | Recorded the user's confirmation of the SFW-001 five-code error taxonomy and the rule separating creation outcome from downstream operation failures |
+| 0.9.0 | 2026-12-05 | Recorded the user's confirmation of opaque artifact_ref and separate authorization principles |
+| 1.0.0 | 2026-12-05 | Recorded the user's confirmation of the resolver's abstract access mechanism, without exposing physical paths to ORCHESTRA |
+| 1.1.0 | 2026-12-05 | Recorded the user's confirmation that logical artifact_ref validity and temporary access-mechanism lifetime are independent concepts; temporary access expiry does not imply object deletion or artifact_ref invalidity |
 
 
 ## Detailed CAPABILITY specification review — SFW-001–SFW-006
@@ -144,6 +147,15 @@ On 2026-12-05 the user confirmed that `artifact_ref` is an opaque logical refere
 
 On 2026-12-05 the user confirmed that the resolver must provide an abstract access mechanism rather than expose the object's physical path to ORCHESTRA. Depending on the object type and requested operation, this may be a temporary descriptor or a read/transfer interface. ORCHESTRA must not depend on local filesystem paths, cloud-provider-specific storage identifiers or transport details. Authorization remains separate from possession of `artifact_ref`.
 
-The concrete request/response schema, descriptor/interface types, supported operations, lifetime/cleanup semantics, error model and authorization integration remain open. SFW-001 remains DRAFT; no implementation approval is implied.
+The concrete request/response schema, descriptor/interface types, supported operations, exact descriptor lifetime/revocation/cleanup behavior, error model and authorization integration remain open. The logical-reference validity period is conceptually distinct from the lifetime of a temporary access mechanism, as recorded in §14. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Decision Log v1.0.0:** Recorded the resolver access abstraction decision.
+
+
+## 14. User-confirmed logical reference validity and temporary access lifetime
+
+On 2026-12-05 the user confirmed that the logical artifact_ref and the temporary access mechanism supplied by the resolver are separate concepts with potentially independent validity periods. The logical reference identifies/references the file object; a temporary descriptor or access session may expire earlier and may need to be reacquired from the resolver. Expiry of that temporary mechanism does not, by itself, mean the object was deleted, its retention period ended, or the logical artifact_ref became invalid.
+
+Object existence, retention/deletion, logical-reference validity, authorization and temporary access-mechanism validity must be treated as distinct conditions. This closes the conceptual distinction only. Exact reference-validity rules, object-existence/retention reporting, resolver renewal/revocation/cleanup behavior and request/response serialization remain open. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Decision Log v1.1.0:** Recorded this decision. Documentation-only; no code or Supabase changes.
