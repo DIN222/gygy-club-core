@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 1.4.0  
+**Version:** 1.5.0  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -716,3 +716,29 @@ A handoff is complete only after the successor explicitly confirms receipt of th
 Exact substitution schema, risk-sensitive deadlines, event mapping and TASK/ATTEMPT integration remain open. SFW-001 remains DRAFT. Documentation-only; no code or Supabase changes.
 
 **Audit change v1.4.0:** Recorded the confirmed reviewer substitution, no-response, continuity and explicit handoff-acceptance principles. Documentation-only; no code or Supabase changes.
+
+
+## Additional user decisions — separate evidence impact, uncertainty and freshness dimensions
+
+**Date:** 2026-12-05  
+**Decision:** The user confirmed that evidence assessment must distinguish three independent dimensions rather than collapse them into one composite score.
+
+### Evidence impact (IMPACT)
+
+IMPACT describes the potential consequences and reach of relying on or changing an evidence item. Assessment considers the number and scope of dependent decisions, critical consequences, propagation of an unsupported conclusion, independent alternatives and potential harm. A single item can have high impact if it affects one decision with serious consequences. Impact does not establish evidence reliability.
+
+### Evidence uncertainty (UNCERTAINTY)
+
+UNCERTAINTY describes unresolved questions about source reliability, provenance, independent corroboration, completeness, contradictions and verification. It is separate from the consequences of relying on the evidence. A highly influential source can be well supported; a low-impact source can remain uncertain.
+
+### Evidence freshness (FRESHNESS)
+
+FRESHNESS describes whether information remains temporally relevant to the particular decision and the time at which it is made. A reliable and corroborated source may nevertheless be outdated; recent information is not automatically reliable. Contextual assessment should consider when the underlying fact/event occurred, when information was obtained or updated, how quickly the relevant condition can change, and whether newer information supersedes or qualifies it. Actual event time must not be silently replaced by record time.
+
+### Common rules
+
+IMPACT, UNCERTAINTY and FRESHNESS are recorded separately, each with its own evidence, rationale and limitations. They are not averaged or used to compensate for one another. Unknown values remain unknown, not low or presumed current. The dimensions inform review priorities and reassessment but do not independently prove truth or falsity, and do not transfer OFFICE's administrative authority to ORCHESTRA.
+
+Exact freshness statuses, domain-specific validity periods, thresholds, timestamp requirements, refresh/revalidation triggers and evidence/event schema remain open. No numerical score, automatic rejection rule or implementation is approved. Documentation-only; no code or Supabase changes.
+
+**Audit change v1.5.0:** Recorded the user's confirmation of separate evidence IMPACT and UNCERTAINTY dimensions and FRESHNESS as a third independent dimension.
