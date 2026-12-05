@@ -85,9 +85,9 @@ Known boundary rules:
 
 ## 6. Important architecture dependencies and consistency issues
 
-1. Transition Contract v0.2.0 names `GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` as its parent, but that file was not found. The reference must be resolved by creating the missing parent specification or correcting the relationship after architectural review.
-2. ORCHESTRA Architecture v0.4.0 and Capability Registry Architecture v0.1.3 currently reside in `Development/ORCHESTRA/`, while the newer working destination for the unified ORCHESTRA documentation set is `Development/SUPER_ORCHESTRA/`. Consolidation must preserve history and avoid leaving conflicting duplicate sources.
-3. SFW-007–SFW-010 refer to the Capability Registry Architecture at its current `Development/ORCHESTRA/` path. Any relocation must update these references and then verify all links.
+1. Transition Contract v0.2.0 names `GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` as its parent. The missing parent file has now been restored as ORC-001 v0.1.0 DRAFT; the parent-child relationship is present, but the draft still requires architectural review.
+2. ORCHESTRA Architecture v0.4.0, Capability Registry Architecture v0.1.3 and Transition Contract v0.2.0 have been consolidated into `Development/SUPER_ORCHESTRA/`. The superseded copies were removed after the target copies were fetched and verified.
+3. SFW-010's explicit registry path reference was updated to `Development/SUPER_ORCHESTRA/`; SFW-007–SFW-009 did not contain that old full path. A final repository-wide reference check remains required.
 4. Capability Registry v0.1.3 was approved by the user as the baseline. Repository metadata has been aligned to APPROVED BASELINE — OPEN POINTS REMAIN; the open points in §20.3 are not treated as closed.
 5. ORCHESTRA Architecture v0.4.0 was accepted by the user as the current baseline. Repository metadata and revision history have been aligned to APPROVED.
 6. SUPER ORCHESTRA v0.1.0 is intentionally an initial high-level fixation, not a complete platform architecture.
@@ -101,10 +101,11 @@ Known boundary rules:
 - Reconcile the RESOURCE REGISTRY DRAFT with the resource chapters already in Capability Registry and choose one authoritative model.
 
 ### 7.2 Restore the catalogue
-- Recover the authoritative list of all 111 active CAPABILITY records.
-- Verify IDs, names, categories, domains, qualifications and lifecycle status.
+- Recover the authoritative list of all 111 active CAPABILITY records. The full row-by-row source was not found in GitHub or the recovered Library files; category totals alone are insufficient to reconstruct it.
+- Verify IDs, names, categories, domains, qualifications and lifecycle status against the authoritative source when recovered.
 - Check deprecated, deferred and replaced records separately.
 - Perform a full cross-record duplicate and boundary audit only after the authoritative source list is available.
+- Do not invent missing IDs or names and do not claim a completed 111-record audit.
 
 ### 7.3 Consolidate documentation
 - `Development/SUPER_ORCHESTRA/` is now the unified folder for ORCHESTRA and SUPER ORCHESTRA documentation.
@@ -113,10 +114,30 @@ Known boundary rules:
 - Remaining references and links must be checked during the final consistency pass.
 
 ### 7.4 Close the documentation set
-- Add a document index with version, status, date, path and approval evidence.
-- Add a decision/change log for significant architectural decisions.
+- This inventory is the initial document index; continue extending it with version, status, date, path, approval evidence and commit references.
+- Add a separate decision/change log for significant architectural decisions.
 - Distinguish architecture approval, document publication and software implementation.
 - Re-run consistency checks across architecture, task lifecycle, registries, capabilities and integration boundaries.
+
+### 7.5 Additional contracts listed as open in Capability Registry v0.1.3 §20.3
+
+| Open contract | Current documentation state | Required completion |
+|---|---|---|
+| RESOURCE and RESOURCE_INSTANCE lifecycle | Concepts described in Registry Architecture and Resource Registry draft | Define formal states, transitions and lifecycle events |
+| CAPABILITY_BINDING and BINDING_INSTANCE lifecycle | Concepts described in Registry Architecture | Define formal states, transitions, validity and revocation behavior |
+| QUALIFICATION lifecycle | Conceptual rules exist; formal lifecycle remains open | Define status transitions, evidence, expiry and re-verification |
+| AVAILABILITY lifecycle | Conceptual rules exist; formal lifecycle remains open | Define status transitions, degradation, monitoring and blocking behavior |
+| TASK_ATTEMPT execution snapshot | Required and described conceptually | Define field-level immutable snapshot contract and consistency with Transition Contract |
+| EVIDENCE / EXECUTION_EVIDENCE | Conceptual separation exists | Define evidence object, provenance, attachment and retention contract |
+| RESULT_ASSESSMENT | Conceptual separation from evidence exists | Define assessment record, criteria, authority and revision history |
+| RESOURCE_ASSIGNMENT | Entity identified; details open | Define assignment schema, lifecycle and relation to TASK hierarchy |
+| HYBRID execution | Rule recorded: one primary executor per TASK_ATTEMPT; combined work represented by linked operations/attempts | Formalize dependency and correlation contract |
+| HUMAN subject identity | Identity principles recorded | Define controlled identity links, external specialist registration and privacy rules with Club identity architecture |
+| INTERNAL / EXTERNAL execution classification | Criteria substantially described in Registry Architecture | Validate against concrete execution contracts and data-flow cases |
+| CONSTRAINT conflict resolution | Priority principles recorded | Define scope, precedence, exceptions and authorized override contract |
+| Functional-system integrations | High-level boundaries exist in ORCHESTRA Architecture | Define system-specific request, result, event, authorization and delivery contracts |
+
+These items are documentation/design gaps, not evidence of implementation. They should be closed in dependency order and cross-checked against the approved Transition Contract.
 
 ## 8. Explicit non-claims
 
@@ -134,4 +155,4 @@ This inventory does not claim:
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1.0 | 2026-12-05 | Initial repository inventory; confirmed existing files, missing standalone specifications, catalogue gaps and documentation consolidation worklist |\n| 0.2.0 | 2026-12-05 | Recorded creation of SFW-001–006 drafts, ORC-001 and Source Registry drafts; recorded consolidation of core ORCHESTRA documents into the unified folder |\n| 0.3.0 | 2026-12-05 | Added Resource Registry draft; aligned ORCHESTRA v0.4.0 and Capability Registry v0.1.3 metadata with their approved baseline status; documented that the full 111-record catalogue remains unrecoverable from available sources |
+| 0.1.0 | 2026-12-05 | Initial repository inventory; confirmed existing files, missing standalone specifications, catalogue gaps and documentation consolidation worklist |\n| 0.2.0 | 2026-12-05 | Recorded creation of SFW-001–006 drafts, ORC-001 and Source Registry drafts; recorded consolidation of core ORCHESTRA documents into the unified folder |\n| 0.3.0 | 2026-12-05 | Added Resource Registry draft; aligned ORCHESTRA v0.4.0 and Capability Registry v0.1.3 metadata with their approved baseline status; documented that the full 111-record catalogue remains unrecoverable from available sources |\n| 0.4.0 | 2026-12-05 | Corrected parent-specification and relocation status; expanded the remaining design/documentation gaps from Capability Registry §20.3, including snapshots, evidence, assessment, qualification, availability, assignments and integration contracts |
