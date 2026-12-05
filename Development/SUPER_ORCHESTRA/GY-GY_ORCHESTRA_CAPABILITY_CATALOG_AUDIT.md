@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.2.5  
+**Version:** 0.2.6  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -57,7 +57,7 @@ The first ten records with standalone specifications are SFW-001 through SFW-010
 
 | ID | Catalogue name | Category / domain | Qualification in specification | Standalone specification | Audit result |
 |---|---|---|---|---|---|
-| SFW-001 | FILE_CREATION | SOFTWARE / FILE | ATOMIC — CONFIRMED BY USER | Exists; v0.5.0 DRAFT — qualification, boundaries, success result and error taxonomy confirmed | User explicitly confirmed ATOMIC and the stated boundaries with SFW-002, SFW-003, SFW-004 and SFW-009 on 2026-12-05. Artifact-reference resolution/serialization and complete specification approval remain open; implementation is not implied. |
+| SFW-001 | FILE_CREATION | SOFTWARE / FILE | ATOMIC — CONFIRMED BY USER | Exists; v0.8.0 DRAFT — qualification, boundaries, success result, error taxonomy and core artifact-reference/resolver principles confirmed | User confirmed ATOMIC; neighboring boundaries; unified opaque artifact_ref; minimum success result; error taxonomy; resolver-provided abstract access; and the distinction between logical-reference validity and temporary access-mechanism lifetime. Concrete resolver/serialization rules and complete specification approval remain open; implementation is not implied. |
 | SFW-002 | FILE_CONVERSION | SOFTWARE / FILE | ATOMIC | Exists; DRAFT reconstructed | Scope coherent. Converts an existing file's format/technical representation. Distinct from data transformation, image editing, document composition and new-file creation. Record-level approval evidence still required. |
 | SFW-003 | FILE_VALIDATION | SOFTWARE / FILE | ATOMIC | Exists; DRAFT reconstructed | Scope coherent. Checks technical file structure, format, readability and integrity. Must remain distinct from SFW-006 DATA_VALIDATION, which checks data/schema/value rules. Record-level approval evidence still required. |
 | SFW-004 | FILE_STORAGE | SOFTWARE / STORAGE | COMPOSITE (provisional) | Exists; DRAFT reconstructed | Functional scope combines write, read, update, delete and storage-location management. COMPOSITE is plausible but still explicitly provisional; confirm decomposition and boundaries against database capabilities SFW-031–033. |
@@ -459,3 +459,13 @@ The CLUB_OPERATIONAL category contains 28 active catalogue rows. No standalone O
 **Still open:** Resolver request/response schema, concrete descriptor/interface types, supported operations, lifetime/cleanup, error model and authorization integration. No implementation approval is implied.
 
 **Audit change v0.2.5:** Recorded the user's confirmation of the abstract resolver-access principle. SFW-001 remains DRAFT pending concrete resolver and serialization contracts.
+
+
+## 16. User decision — logical reference validity versus temporary access lifetime
+
+**Date:** 2026-12-05  
+**Decision:** Confirmed that the logical artifact_ref and a temporary access descriptor/mechanism returned by the resolver are separate concepts and may have independent validity periods.  
+**Consequences:** Expiry of a temporary access mechanism may require reacquiring access from the resolver. That expiry alone does not establish object deletion, retention expiry or invalidity of the logical artifact_ref. Object existence, retention/deletion, logical-reference validity, authorization and temporary access validity must be treated as distinct conditions.  
+**Still open:** Exact rules and reporting for reference validity and object existence/retention; resolver renewal, revocation and cleanup behavior; detailed request/response schema and serialization. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Audit change v0.2.6:** Recorded the user's confirmation of the logical-reference versus temporary-access-lifetime distinction and indexed SFW-001 v0.8.0. No implementation or Supabase changes.
