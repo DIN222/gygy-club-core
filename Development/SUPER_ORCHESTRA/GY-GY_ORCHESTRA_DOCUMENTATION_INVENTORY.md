@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.3.0  
+**Version:** 1.4.0  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -26,10 +26,10 @@ This inventory is not evidence that any described mechanism has been implemented
 | ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.1.0; DRAFT | Parent specification restored as a draft; field-level schemas remain open |
 | SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Separate source responsibility formalized as a draft |
 | RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Responsibility separation drafted; must be reconciled with Resource chapters in Capability Registry to prevent duplicate sources of truth |
-| SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v2.4.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, boundaries, artifact/result/error contracts, resolver and authorization principles, risk governance, OFFICE-approved reviewer selection/conflict screening, substitution chain, NO_RESPONSE handling, review continuity, explicit handoff acceptance, and separate evidence IMPACT, UNCERTAINTY and FRESHNESS principles confirmed; concrete resolver protocol, substitution schema, freshness criteria, risk-sensitive deadlines and TASK/ATTEMPT mapping remain open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
-| Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v2.7.0; WORKING RECORD — DRAFT | Records approved baselines and user-confirmed decisions, including reviewer handoff and independent evidence IMPACT, UNCERTAINTY and FRESHNESS principles |
+| SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v2.5.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, boundaries, artifact/result/error contracts, resolver and authorization principles, risk governance, reviewer selection/handoff, evidence IMPACT/UNCERTAINTY/FRESHNESS and OFFICE-governed freshness-policy impact/coverage/detection-latency principles confirmed; detailed schemas, thresholds, resolver protocol and TASK/ATTEMPT mapping remain open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
+| Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v2.8.0; WORKING RECORD — DRAFT | Records approved baselines and user-confirmed decisions, including evidence assessment and OFFICE-governed freshness policy, impact map, continuous coverage and detection-latency principles |
 
-| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v1.5.0; IN PROGRESS — source-row pass complete; SFW-001–010 detailed review recorded | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 101 still require detailed qualification/specification review; SFW-001's confirmed risk governance, reviewer handoff and evidence assessment principles are recorded |
+| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v1.6.0; IN PROGRESS — source-row pass complete; SFW-001–010 detailed review recorded | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 101 still require detailed qualification/specification review; SFW-001's confirmed risk governance, reviewer handoff, evidence assessment and freshness-policy impact/coverage principles are recorded |
 | Capability Catalog Source v0.1.0 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md` | RECOVERED SOURCE; NOT A NEW BASELINE | Full row-by-row catalogue recovered from the user-supplied original v0.1.0; reconciliation required against approved v0.1.3 |
 | SFW-007 COMPUTATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-007_COMPUTATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-008 IMAGE_PROCESSING | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-008_IMAGE_PROCESSING.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
@@ -40,7 +40,7 @@ This inventory is not evidence that any described mechanism has been implemented
 
 | Required document | Current finding | Required treatment |
 |---|---|---|
-| SFW-001 FILE_CREATION | Standalone DRAFT v2.3.0; ATOMIC, boundaries, result/error and resolver principles, authorization lifecycle, risk governance, reviewer selection/conflict screening, substitution and handoff principles confirmed | Close concrete resolver request/response, validity and renewal rules, authorization integration, serialization, substitution schema, risk-sensitive deadlines and TASK/ATTEMPT mapping; complete-spec approval not implied |
+| SFW-001 FILE_CREATION | Standalone DRAFT v2.5.0; ATOMIC, boundaries, result/error and resolver principles, authorization lifecycle, risk governance, reviewer handoff, evidence assessment and freshness-policy impact/coverage principles confirmed | Close concrete resolver request/response, validity and renewal rules, authorization integration, serialization, policy/map/coverage schemas, freshness thresholds, latency targets, substitution schema, risk-sensitive deadlines and TASK/ATTEMPT mapping; complete-spec approval not implied |
 | SFW-002 FILE_CONVERSION | Standalone DRAFT created | Complete detailed review and verify final acceptance/qualification |
 | SFW-003 FILE_VALIDATION | Standalone DRAFT created | Complete detailed review and verify final acceptance/qualification |
 | SFW-004 FILE_STORAGE | Standalone DRAFT created | Confirm COMPOSITE qualification and functional decomposition |
@@ -301,3 +301,6 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 
 
 **v1.2.9 change:** recorded the user's confirmation of reviewer substitution and continuity rules: OFFICE-approved primary/reserve sequence and response deadlines; `NO_RESPONSE` is not consent or permission; preservation and transfer of work when a reviewer becomes unavailable; and explicit successor acknowledgement before handoff completion. Indexed SFW-001 v2.3.0, CAPABILITY CATALOG AUDIT v1.4.0 and Decision Log v2.6.0. Exact schemas, risk-sensitive deadlines and TASK/ATTEMPT mapping remain open. Documentation-only; no code or Supabase changes.
+
+
+**v1.4.0 change:** recorded the user's confirmation of OFFICE-governed, versioned FRESHNESS POLICY rules; preservation and reassessment of affected open cases; POLICY IMPACT MAP; IMPACT COVERAGE CHECK with continuous event-triggered rechecking; and DETECTION LATENCY measurement. Indexed SFW-001 v2.5.0, CAPABILITY CATALOG AUDIT v1.6.0 and Decision Log v2.8.0. The proposed three-stage latency decomposition remains undecided. Documentation-only; no code or Supabase changes.
