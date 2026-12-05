@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.1.0  
+**Version:** 0.1.3  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -43,13 +43,13 @@ Each row is checked for:
 | Measure | Current result |
 |---|---:|
 | Active catalogue records in approved baseline | 111 |
-| Active records examined at source-row level | 19 |
+| Active records examined at source-row level | 32 |
 | Records with full standalone-specification review | 10 |
-| Additional records with preliminary source-row review only | 9 |
+| Additional records with preliminary source-row review only | 22 |
 | Records with standalone specifications among examined | 10 |
 | Records with ARCHITECTURALLY APPROVED standalone specifications among examined | 4 |
 | Records with reconstructed DRAFT specifications among examined | 6 |
-| Active records not yet examined at source-row level | 92 |
+| Active records not yet examined at source-row level | 79 |
 
 The first ten records are the SOFTWARE group SFW-001 through SFW-010. This is a partial audit, not completion of the 111-record review.
 
@@ -138,7 +138,7 @@ This segment uses the recovered catalogue rows and the approved v0.1.3 architect
 2. Confirm COMPOSITE qualification and decomposition for SFW-004 FILE_STORAGE.
 3. Confirm COMPOSITE qualification and decomposition for SFW-005 DATA_TRANSFORMATION.
 4. Verify the full detailed scope of SFW-004 against SFW-031 DATABASE_READ, SFW-032 DATABASE_WRITE and SFW-033 DATABASE_TRANSACTION. File storage must not silently absorb database operations.
-5. Continue semantic reconciliation of the remaining 101 active records; no conclusion is made about them in this version.
+5. Continue semantic reconciliation of the remaining 79 active records; no conclusion is made about them in this version.
 
 
 ## 6. Additional source-row review — SOFTWARE SFW-021 to SFW-033
@@ -179,6 +179,10 @@ As in the previous segment, these findings are based on the recovered catalogue 
 - **NOT REVIEWED:** no row-level semantic audit has yet been performed.
 
 ## 8. Change history
+
+**v0.1.3 — 2026-12-05**
+- Corrected the progress counters after the complete SOFTWARE category review: 32 active records examined, 79 remain.
+- Clarified that 10 records received standalone-specification review and 22 additional records received preliminary source-row review only.
 
 **v0.1.2 — 2026-12-05**
 - Added preliminary source-row review for SFW-021–SFW-033.
