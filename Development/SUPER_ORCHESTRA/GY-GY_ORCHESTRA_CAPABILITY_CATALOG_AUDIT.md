@@ -140,6 +140,36 @@ This segment uses the recovered catalogue rows and the approved v0.1.3 architect
 4. Verify the full detailed scope of SFW-004 against SFW-031 DATABASE_READ, SFW-032 DATABASE_WRITE and SFW-033 DATABASE_TRANSACTION. File storage must not silently absorb database operations.
 5. Continue semantic reconciliation of the remaining 101 active records; no conclusion is made about them in this version.
 
+
+## 6. Additional source-row review — SOFTWARE SFW-021 to SFW-033
+
+As in the previous segment, these findings are based on the recovered catalogue rows and the approved Registry Architecture v0.1.3. No standalone specifications for SFW-021–SFW-033 were found in the repository directory. The classifications below are therefore not asserted as approved; detailed specifications and qualification evidence remain outstanding.
+
+| ID | Catalogue name | Catalogue purpose | Preliminary boundary / overlap finding | Specification / qualification status |
+|---|---|---|---|---|
+| SFW-021 | EXECUTION_ROUTING | Выбор маршрута исполнения | Selects the execution route/path after task and resource constraints are understood. Distinguish from SFW-019 planning (order/dependencies) and SFW-020 resource selection (specific eligible resource). Route classification must follow v0.1.3 control-based INTERNAL/EXTERNAL criteria, not physical hosting alone. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-022 | TASK_STATE_MANAGEMENT | Управление состояниями через State Manager | Coordinates task state through the State Manager, but must be implemented strictly under Transition Contract v0.2.0. It must not introduce competing state transitions or independent lifecycle rules in Capability Registry. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-023 | EXECUTION_MONITORING | Мониторинг исполнения | Monitors progress and status of a specific execution/TASK_ATTEMPT. Distinguish from SFW-016 TECHNICAL_MONITORING (system/resource health) and SFW-027 EXECUTION_HISTORY_MANAGEMENT (durable history). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-024 | RETRY_AND_RECOVERY_COORDINATION | Координация повторов и восстановления | Coordinates retry/recovery decisions, but cannot independently create a repeat attempt or override Transition Contract restrictions, especially OUTCOME_UNKNOWN and unresolved external outcomes. Distinguish technical/system recovery SFW-014 from execution retry coordination. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-025 | CANCELLATION_COORDINATION | Координация отмены | Coordinates cancellation requests and observation of cancellation outcomes. Must preserve CANCEL_REQUESTED before CANCELLED and must not equate request acceptance with confirmed cancellation. Transition Contract remains authoritative. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-026 | RESULT_VALIDATION_COORDINATION | Организация проверки результата | Coordinates the validation/assessment of a produced result; it is not itself every domain-specific validation capability. Distinguish coordination from SFW-003 FILE_VALIDATION, SFW-006 DATA_VALIDATION and INT-015 QUALITY_ASSESSMENT. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-027 | EXECUTION_HISTORY_MANAGEMENT | Управление историей исполнения | Manages/coordinates durable execution history and significant events. Must preserve immutable historical facts and not overwrite prior attempts/events. Distinguish live monitoring (SFW-023) and task state ownership (SFW-022). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-028 | FEEDBACK_COLLECTION | Сбор обратной связи | Collects feedback signals from users/systems. Distinguish from INT-015 QUALITY_ASSESSMENT (interpreting/evaluating quality) and from OPS-018 MEMBER_SUPPORT (support interaction). Feedback storage, consent and provenance need explicit boundaries. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-029 | EVENT_DELIVERY_MANAGEMENT | Доставка и подтверждение межсистемных событий | Covers technical delivery/acknowledgement of inter-system events. Explicitly distinct from OPS-012 NOTIFICATION_DELIVERY, which delivers notifications to participants. Must define retries, ordering, idempotency and acknowledgement semantics consistently with task lifecycle. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-030 | RESOURCE_MAINTENANCE_TRACKING | Учёт технического обслуживания и неисправностей | Tracks maintenance, service state and faults; does not itself perform physical maintenance. Distinguish from SFW-016 technical monitoring (detecting conditions) and OPS-024 inventory/materials accounting. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-031 | DATABASE_READ | Чтение и получение данных | Database read/query capability. Successor to the read portion of deprecated SFW-012. Distinguish from SFW-004 FILE_STORAGE and INF-011 KNOWLEDGE_RETRIEVAL; database access remains subject to access/permission constraints. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-032 | DATABASE_WRITE | Создание и изменение данных | Database insert/update/delete or other authorized write operations. Successor to the write portion of deprecated SFW-012. Must not absorb file storage or business workflow ownership; authorization and audit requirements are essential. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-033 | DATABASE_TRANSACTION | Управление транзакциями и согласованностью операций | Coordinates database transaction boundaries and consistency/atomicity across database operations. Distinct from SFW-032 data mutation itself and SFW-024 execution retry/recovery. Must define transaction scope, commit/rollback and failure handling. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+
+### 6.1. Findings requiring architectural discipline
+
+1. SFW-022, SFW-024 and SFW-025 are constrained by Transition Contract v0.2.0. Capability descriptions cannot create alternative state, retry or cancellation semantics.
+2. SFW-023 (live execution monitoring), SFW-027 (history management) and SFW-016 (technical monitoring) have different monitoring targets and retention responsibilities.
+3. SFW-026 coordinates result validation; it must not duplicate the actual validation/assessment capabilities that perform domain-specific checks.
+4. SFW-029 must remain inter-system event transport, not participant notification delivery (OPS-012).
+5. SFW-030 records maintenance/fault information; it does not imply authority or capability to repair equipment.
+6. SFW-031–SFW-033 provide the specialized database responsibilities replacing deprecated SFW-012. They must remain distinct from file-object lifecycle SFW-004.
+
 ## 7. Audit status vocabulary
 
 - **CONFIRMED — APPROVED SPEC:** specification exists and its scope is consistent with the catalogue and approved architecture.
@@ -149,6 +179,10 @@ This segment uses the recovered catalogue rows and the approved v0.1.3 architect
 - **NOT REVIEWED:** no row-level semantic audit has yet been performed.
 
 ## 8. Change history
+
+**v0.1.2 — 2026-12-05**
+- Added preliminary source-row review for SFW-021–SFW-033.
+- Recorded key lifecycle boundaries with Transition Contract, event delivery/notifications, maintenance tracking, file storage and database operations.
 
 **v0.1.1 — 2026-12-05**
 - Added preliminary source-row review for SFW-011 and SFW-013–SFW-020.
