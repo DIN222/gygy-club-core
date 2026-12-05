@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 1.1.0  
+**Version:** 1.2.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -159,3 +159,20 @@ On 2026-12-05 the user confirmed that the logical artifact_ref and the temporary
 Object existence, retention/deletion, logical-reference validity, authorization and temporary access-mechanism validity must be treated as distinct conditions. This closes the conceptual distinction only. Exact reference-validity rules, object-existence/retention reporting, resolver renewal/revocation/cleanup behavior and request/response serialization remain open. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Decision Log v1.1.0:** Recorded this decision. Documentation-only; no code or Supabase changes.
+
+
+## 15. User-confirmed independent Resolver state dimensions
+
+On 2026-12-05 the user confirmed that Resolver must conceptually report three independent dimensions:
+
+- `object_status`: `EXISTS`, `NOT_FOUND`, `UNKNOWN` — whether the logical object is known to exist.
+- `access_status`: `GRANTED`, `DENIED`, `NOT_CHECKED`, `UNAVAILABLE` — the result/state of the authorization check for the requested operation.
+- `access_mechanism_status`: `AVAILABLE`, `EXPIRED`, `REVOKED`, `NOT_ISSUED` — the state of the mechanism used to perform access.
+
+These dimensions must not be collapsed into one status or inferred from one another. Possession of `artifact_ref` does not grant authorization; expiration or revocation of an access mechanism does not prove object deletion or logical-reference invalidity.
+
+Where security policy prohibits disclosure of object existence, Resolver must not expose `EXISTS` or `NOT_FOUND` to the requesting party. At the conceptual level it reports `object_status = UNKNOWN` and the applicable access result. Exact non-disclosing/anti-enumeration response behavior remains open.
+
+This decision approves the conceptual dimensions and vocabulary only. Exact request/response serialization, authorization-check scope, status freshness/caching, error mapping, and access-mechanism issuance/renewal/revocation remain open. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Decision Log v1.2.0:** Recorded the independent Resolver state dimensions. Documentation-only; no code or Supabase changes.
