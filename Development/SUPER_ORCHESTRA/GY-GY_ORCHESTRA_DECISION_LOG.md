@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 1.9.0  
+**Version:** 2.0.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -311,3 +311,27 @@ An authorized decision does not, by itself, erase a technical risk finding or re
 Detailed dispute workflow, authority verification, record schema, deadlines, escalation and TASK/ATTEMPT mapping remain open. This decision is documentation-only and does not authorize implementation.
 
 **Decision Log v1.9.0:** Recorded the user's confirmation of non-destructive disagreement handling. No code or Supabase changes.
+
+
+## Decision — event-triggered reassessment of operational risk
+
+**Date:** 2026-12-05  
+**Status:** CONFIRMED ARCHITECTURAL PRINCIPLE
+
+Risk assessment is not permanently valid for the full lifetime of an operation. ORCHESTRA must reassess when a material event may change the risk profile.
+
+Mandatory triggers:
+1. relevant authorization, permission or policy changes;
+2. new facts/evidence may affect risk;
+3. material change in execution state;
+4. transition to a new operational stage;
+5. error, unexpected result, partial effect or other unplanned event;
+6. immediately before an irreversible or externally consequential action.
+
+Record the trigger and context/time, dimensions reviewed, updated ratings/evidence, reasons for changes and resulting decision/action. Earlier assessments remain traceable and are not silently overwritten. Reassessment may focus on affected dimensions only when justified, while covering all dimensions reasonably affected. Material uncertainty remains UNKNOWN and is handled under HOLD / STOP / CONTAIN rules.
+
+Before an irreversible or externally consequential action, verify that the latest assessment remains applicable and that the action is authorized and technically safe. A material change after that check requires reassessment.
+
+Detailed event schema, materiality thresholds, monitoring cadence for long-running operations and TASK/ATTEMPT mapping remain open. No fixed time-based review interval was approved. This is a documentation decision only; no code or Supabase changes are authorized.
+
+**Decision Log v2.0.0:** Recorded the user's confirmation of mandatory event-triggered risk reassessment.
