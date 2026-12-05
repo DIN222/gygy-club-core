@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.2.9  
+**Version:** 0.3.0  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -519,3 +519,19 @@ Agreed principles:
 **Still open:** Operation classes/risk tiers, decision thresholds and authority, safe-stop/rollback/compensation behavior, escalation, mapping to TASK/ATTEMPT states, event/audit requirements and irreversible external actions. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Audit change v0.2.9:** Recorded the user's decision on risk-sensitive handling of in-flight operations after authorization revocation. No code or Supabase changes.
+
+
+**Authority decision — in-flight operation after authorization revocation**
+
+**Date:** 2026-12-05  
+**Decision:** The user confirmed the separation of administrative authority, technical protective authority and execution responsibility.
+
+Agreed boundary:
+- **OFFICE** defines exception policy and makes administrative exception decisions within its competence; it may authorize or prohibit exceptions only where policy permits.
+- **ORCHESTRA** detects revocation/change, assesses technical state and risk, blocks new unauthorized operations, and recommends/coordinates safe completion, interruption, containment or controlled hold. It records the decision source, rationale, action and outcome, but cannot override OFFICE or grant itself administrative exception authority.
+- **Executor** performs authorized actions and reports actual state, results and partial effects; it does not make administrative exception decisions or infer such authorization from technical access.
+- In an immediate safety threat, ORCHESTRA may technically pause or contain dangerous work without waiting for OFFICE. This protective action does not authorize resumption.
+
+The detailed exception workflow, role mapping, escalation, risk thresholds, stop/rollback mechanics and TASK/ATTEMPT mapping remain open. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Audit change v0.3.0:** Recorded the user's confirmation of authority separation for authorization-revocation exceptions. Documentation-only; no code or Supabase changes.
