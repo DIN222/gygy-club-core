@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.7.0  
+**Version:** 0.8.0  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -610,3 +610,23 @@ ORCHESTRA may coordinate an action permitted by an authorized decision only wher
 Detailed dispute workflow, authority verification, record schema, deadlines, escalation and TASK/ATTEMPT mapping remain open. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Audit change v0.7.0:** Recorded the user's confirmation of non-destructive disagreement handling and preservation of both assessments. Documentation-only; no code or Supabase changes.
+
+
+**Event-triggered risk reassessment — confirmed**
+
+**Date:** 2026-12-05  
+**Decision:** The user confirmed mandatory reassessment when a material event may change the operation's risk profile. Triggers:
+- change in relevant authorization, permission or policy;
+- new facts/evidence affecting risk;
+- material change in execution state;
+- transition to a new operational stage;
+- error, unexpected result, partial effect or other unplanned event;
+- immediately before an irreversible or externally consequential action.
+
+The record must preserve the trigger, context/time, dimensions reviewed, updated ratings/evidence, rationale for changes and resulting decision/action. Earlier assessments remain immutable/traceable; reassessment supplements rather than silently overwrites. Review may focus on affected dimensions only where justified, but must include all reasonably affected dimensions. Material unresolved uncertainty remains UNKNOWN and follows HOLD / STOP / CONTAIN rules.
+
+Before an irreversible or externally consequential action, ORCHESTRA confirms that the latest assessment remains applicable and that the action is authorized and technically safe. A material change after the check requires reassessment.
+
+Detailed event schema, materiality thresholds, monitoring cadence for long-running operations and TASK/ATTEMPT mapping remain open. No fixed time-based interval was approved. SFW-001 remains DRAFT; documentation-only, no implementation authorization.
+
+**Audit change v0.8.0:** Added the confirmed event-triggered reassessment principle.
