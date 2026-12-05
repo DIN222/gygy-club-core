@@ -5,7 +5,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `0.6.0`  
+**Version:** `0.7.0`  
 **Date:** `2026-12-05`  
 **Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT AND ERROR TAXONOMY CONFIRMED`
 
@@ -134,3 +134,12 @@ The reference is an abstraction, not a physical path or a declaration of where t
 **Authorization boundary:** Possession of an `artifact_ref` does not itself grant permission to access the referenced object. Access authorization is a separate check and must not be inferred from the reference.
 
 **Still open:** The resolver's interface and result contract, reference validity/expiry semantics, access-check integration, and exact serialization. These details require separate decisions. This principle does not approve an implementation or assign downstream retention responsibility to SFW-001.
+
+
+## 15. Resolver access interface — confirmed principle
+
+**User decision:** The resolver provides an abstract access mechanism for the referenced file object; it does not expose the object's physical path to ORCHESTRA. Depending on the object type and requested operation, this mechanism may be a temporary descriptor or an interface for reading/transferring the object.
+
+ORCHESTRA must use the abstract access mechanism without depending on local filesystem paths, cloud-provider-specific storage identifiers or transport implementation details.
+
+**Still open:** The concrete resolver request/response schema, descriptor/interface types, supported operations, lifetime and cleanup semantics, error model, and integration of authorization checks. This principle does not define a storage/retention policy and does not authorize implementation.
