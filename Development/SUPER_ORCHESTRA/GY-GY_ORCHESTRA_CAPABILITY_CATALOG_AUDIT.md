@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.4.0  
+**Version:** 0.5.0  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -558,3 +558,22 @@ The assessment must distinguish completed work, active work and partial effects,
 Numeric weights, universal scores/thresholds, priority order, domain-specific criteria, evidence requirements, escalation and TASK/ATTEMPT mapping remain open. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Audit change v0.4.0:** Recorded the user's confirmation of mandatory risk-assessment dimensions and the CONTINUE / STOP-CONTAIN / HOLD outcomes. Documentation-only; no code or Supabase changes.
+
+
+**Risk-severity decision — non-compensatory assessment**
+
+**Date:** 2026-12-05  
+**Decision:** The user confirmed that risk dimensions are assessed independently and must not be collapsed into a compensatory arithmetic score. The most severe identified risk constrains the permissible course of action; low risk in another dimension cannot offset a more severe risk.
+
+Confirmed qualitative scale:
+- **LOW** — limited impact; ordinary safeguards.
+- **MODERATE** — meaningful but controlled impact; defined safeguards/monitoring.
+- **HIGH** — substantial potential impact; specific safeguards and applicable policy basis, potentially an authorized decision.
+- **CRITICAL** — unacceptable potential impact under applicable policy; continuation must not proceed while the critical condition remains; stop/contain where safe and feasible.
+- **UNKNOWN** — insufficient evidence for reliable assessment.
+
+The individual dimension ratings and supporting reasons/evidence must be retained; the assessment is not represented solely by an average or sum. UNKNOWN is not LOW. If an unknown dimension could materially change the safe course, use HOLD pending evidence or authorized policy-based resolution. If immediate danger is apparent, protective STOP / CONTAIN takes precedence.
+
+Numeric thresholds, domain-specific definitions, evidence confidence, simultaneous-risk handling and exact severity-to-authority mapping remain open. OFFICE retains administrative authority; risk ratings do not grant ORCHESTRA administrative powers. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Audit change v0.5.0:** Recorded the user's confirmation of a non-compensatory risk model and five qualitative severity states. Documentation-only; no code or Supabase changes.
