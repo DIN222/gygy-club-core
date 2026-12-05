@@ -5,9 +5,9 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `1.1.0`  
+**Version:** `1.2.0`  
 **Date:** `2026-12-05`  
-**Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT AND ERROR TAXONOMY CONFIRMED`
+**Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT, ERROR TAXONOMY AND AUTHORITY SEPARATION CONFIRMED`
 
 > The user has explicitly confirmed the ATOMIC qualification and the functional boundaries recorded in this version. This confirms the qualification and boundary decision for SFW-001; it does not by itself approve every specification detail or authorize implementation. The document remains DRAFT pending closure of the concrete artifact-reference resolution contract, detailed serialization and remaining specification checks.
 
@@ -218,4 +218,36 @@ Agreed principles:
 
 This principle does not itself define a universal priority matrix, exact risk thresholds, cancellation mechanics, compensation/rollback behavior or the authority permitted to decide exceptions. Those require separate policy and execution-contract design. It does not override the ORCHESTRA TASK/ATTEMPT lifecycle defined by the approved Transition Contract; the detailed mapping to those states remains to be specified.
 
-**Still open:** Operation classes and risk tiers; criteria for safe completion versus interruption; who/what may authorize an exception; safe-stop and partial-effect handling; deadlines and escalation; state mapping and event recording; behavior when revocation arrives during an irreversible external action. This decision confirms the risk-sensitive architectural principle only. It does not approve a complete SFW-001 specification or authorize implementation.
+**Still open:** Operation classes and risk tiers; criteria for safe completion versus interruption; safe-stop and partial-effect handling; deadlines and escalation; state mapping and event recording; behavior when revocation arrives during an irreversible external action. This decision confirms the risk-sensitive architectural principle only. It does not approve a complete SFW-001 specification or authorize implementation.
+
+
+## 20. Authority separation for authorization-revocation exceptions
+
+The following authority boundary is confirmed as an architectural principle:
+
+### OFFICE — administrative authority
+- Defines the applicable exception policy and the limits within which exceptions may be considered.
+- Makes administrative exception decisions within its established competence.
+- Authorizes or prohibits exceptions only where the applicable policy permits such a decision.
+- Assigns responsible persons or roles to resolve disputes and cases requiring an authorized decision.
+- Retains administrative authority; ORCHESTRA does not override or replace OFFICE decisions.
+
+### ORCHESTRA — technical protection and orchestration authority
+- Detects authorization revocation or change and assesses the technical state, operation type, reversibility and consequences.
+- Prevents initiation of new operations that are no longer authorized.
+- Recommends safe completion, interruption/cancellation/containment, or a controlled hold, with recorded reasons.
+- Executes or coordinates only actions permitted by applicable policy and authorized decisions.
+- Records the detected change, technical assessment, decision source, rationale, actions and outcome.
+- Does not grant itself administrative exception authority and cannot override OFFICE.
+
+### Executor — execution responsibility
+- Performs the authorized operation and reports its actual state, results, errors and partial effects.
+- Applies the permitted stop, containment or completion instruction.
+- Does not infer administrative authorization from technical access and does not make administrative exception decisions.
+
+### Immediate protective intervention
+Where an immediate safety threat or unacceptable technical danger is present, ORCHESTRA may pause, contain or otherwise technically prevent dangerous continuation without waiting for an OFFICE decision. This is a protective intervention only: it does not authorize resumption. Resumption requires the applicable policy conditions and an authorized decision where one is required.
+
+**Confirmed principle:** OFFICE holds administrative authority for exceptional decisions; ORCHESTRA holds technical authority to prevent dangerous continuation, maintain a controlled hold and coordinate execution of permitted decisions; the executor performs authorized actions and reports their actual effects.
+
+This section establishes an authority boundary, not a complete exception workflow. Detailed policy, role mapping, escalation, decision records, risk thresholds, stop/rollback mechanics and TASK/ATTEMPT mapping remain to be specified. SFW-001 remains DRAFT. No implementation is authorized by this decision.
