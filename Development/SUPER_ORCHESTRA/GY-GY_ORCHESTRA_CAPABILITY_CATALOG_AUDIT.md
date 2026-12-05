@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 1.3.0  
+**Version:** 1.4.0  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -700,3 +700,19 @@ Candidates with a material conflict of interest—including participation in the
 The register remains under OFFICE governance. Screening, register reference/version, competence and authority basis, conflict and availability checks, handoff and response must be traceable. Register schema, conflict materiality, declaration/update rules, substitution, deadlines and TASK/ATTEMPT event mapping remain open. SFW-001 remains DRAFT; documentation-only, no code or Supabase changes.
 
 **Audit change v1.3.0:** Recorded the confirmed OFFICE register-based reviewer selection and conflict-of-interest exclusion principles. Documentation-only; no code or Supabase changes.
+
+
+## Additional user decision — reviewer substitution, continuity and explicit handoff acceptance
+
+**Date:** 2026-12-05  
+**Decision:** The user confirmed that OFFICE must approve the reviewer substitution chain in advance: primary reviewer, reserve candidates, order of approach, conditions for moving to the next candidate and response deadlines. ORCHESTRA executes and records the approved sequence; when exhausted, it escalates to OFFICE.
+
+Expiry of a response deadline is recorded as `NO_RESPONSE`. Silence is not consent, refusal, a merits decision or permission to continue. ORCHESTRA may proceed to the next reserve only under the approved chain. HOLD or STOP / CONTAIN remains in force; deadline expiry does not release a protective state.
+
+If a reviewer becomes unavailable or stops responding after beginning work, ORCHESTRA preserves the complete review record—including materials, evidence, interim findings, comments, unresolved questions and current state—and transfers it to the next eligible candidate. The successor continues from that record but may independently reassess evidence and reject prior conclusions. Earlier assessments remain immutable and traceable.
+
+A handoff is complete only after the successor explicitly confirms receipt of the complete materials, review of prior history, understanding of current state and unresolved questions, and acceptance of responsibility within assigned authority. Until confirmation, handoff remains incomplete and the protective state remains. Acceptance does not authorize resumption.
+
+Exact substitution schema, risk-sensitive deadlines, event mapping and TASK/ATTEMPT integration remain open. SFW-001 remains DRAFT. Documentation-only; no code or Supabase changes.
+
+**Audit change v1.4.0:** Recorded the confirmed reviewer substitution, no-response, continuity and explicit handoff-acceptance principles. Documentation-only; no code or Supabase changes.
