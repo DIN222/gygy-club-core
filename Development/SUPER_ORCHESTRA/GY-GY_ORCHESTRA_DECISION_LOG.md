@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 2.5.0  
+**Version:** 2.6.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -421,3 +421,21 @@ A candidate with a material conflict of interest must not be the sole reviewer. 
 OFFICE owns the register and authority assignments. The candidate-selection basis, register reference/version, competence, authority, independence/conflict and availability checks, and handoff outcome must be traceable. Exact register schema, conflict materiality thresholds, declaration/update cadence, substitution rules, response deadlines and TASK/ATTEMPT event mapping remain open. Documentation-only decision; no code or Supabase changes are authorized.
 
 **Decision Log v2.5.0:** Recorded the user's confirmation of OFFICE-governed reviewer selection and conflict-of-interest screening.
+
+
+## Decision — reviewer substitution chain, no-response handling and handoff acceptance
+
+**Date:** 2026-12-05  
+**Status:** CONFIRMED ARCHITECTURAL PRINCIPLES
+
+OFFICE must define and approve the reviewer substitution chain in advance: primary reviewer, reserve candidates, sequence, conditions for moving to the next candidate and response deadlines. ORCHESTRA follows the approved chain, records each attempt and escalates to OFFICE when the chain is exhausted. It cannot invent or alter the approved order or confer authority.
+
+A missed response deadline is recorded as `NO_RESPONSE`. Silence is not consent, refusal, a merits decision or authorization to continue. ORCHESTRA proceeds to the next reserve only under the approved rules. HOLD or STOP / CONTAIN remains active; deadline expiry cannot release a protective restriction.
+
+If a reviewer becomes unavailable or stops responding after starting the review, ORCHESTRA preserves and transfers the complete review record, including materials, evidence, interim findings, comments, unresolved questions and current state. The successor continues from that record, may independently reassess the evidence and is not bound by prior conclusions. Earlier assessments remain immutable and traceable.
+
+Transfer is complete only after the successor explicitly confirms receipt of the complete materials, review of prior history, understanding of current state and unresolved questions, and acceptance of responsibility within assigned authority. Until then, the handoff is pending and protective state remains. Acceptance does not itself authorize resumption.
+
+Risk-sensitive deadlines, exact substitution and event schemas, acknowledgement escalation and TASK/ATTEMPT mapping remain open. Documentation-only decision; no code or Supabase changes are authorized.
+
+**Decision Log v2.6.0:** Recorded the user's confirmation of the OFFICE-approved substitution chain, `NO_RESPONSE` semantics, continuity of review and explicit handoff acceptance.
