@@ -5,9 +5,9 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `2.3.0`  
+**Version:** `2.4.0`  
 **Date:** `2026-12-05`  
-**Status:** `DRAFT — QUALIFICATION, BOUNDARIES, RESULT/ERROR CONTRACTS, AUTHORITY, RISK GOVERNANCE AND REVIEWER HANDOFF PRINCIPLES CONFIRMED`
+**Status:** `DRAFT — QUALIFICATION, BOUNDARIES, RESULT/ERROR CONTRACTS, AUTHORITY, RISK GOVERNANCE, REVIEWER HANDOFF AND EVIDENCE ASSESSMENT PRINCIPLES CONFIRMED`
 
 > The user has explicitly confirmed the ATOMIC qualification and the functional boundaries recorded in this version. This confirms the qualification and boundary decision for SFW-001; it does not by itself approve every specification detail or authorize implementation. The document remains DRAFT pending closure of the concrete artifact-reference resolution contract, detailed serialization and remaining specification checks.
 
@@ -504,3 +504,53 @@ A handoff is not complete merely because materials were sent or made available. 
 Until this confirmation is recorded, the handoff remains pending/incomplete and the protective state remains in force. Acceptance of the handoff does not imply agreement with prior findings, grant additional authority or authorize resumption of the underlying operation.
 
 **Still open:** Exact register and substitution-chain schema; candidate-specific and risk-sensitive deadline rules; the event representation for `NO_RESPONSE`, unavailability, transfer and acceptance; acknowledgement timeout/escalation details; and TASK/ATTEMPT event mapping. These decisions establish architectural principles only. SFW-001 remains DRAFT; no implementation is authorized.
+
+
+## 32. Separate assessment of evidence impact and uncertainty — confirmed principle
+
+**User decision (2026-12-05):** The user confirmed that the assessment of evidence used in risk-sensitive decisions must keep **IMPACT** and **UNCERTAINTY** as separate, independent dimensions. They must not be collapsed into one score or allowed to compensate for one another.
+
+### 32.1 Evidence impact (IMPACT)
+
+IMPACT describes the potential reach and consequence of a change in the evidence assessment. Relevant considerations include:
+- the number and scope of directly and indirectly dependent decisions;
+- whether any dependent decision has critical consequences;
+- the possible propagation of an erroneous or unsupported conclusion;
+- the availability and sufficiency of independent alternative evidence; and
+- the potential harm if the evidence is assessed incorrectly.
+
+A single item may have high impact even if it affects only one decision, where that decision has serious consequences. Impact is not a measure of truthfulness or reliability.
+
+### 32.2 Evidence uncertainty (UNCERTAINTY)
+
+UNCERTAINTY describes the degree to which the evidence's reliability and evidential basis remain unresolved. Relevant considerations include:
+- reliability and provenance of the original signal/source;
+- independence of corroborating sources;
+- completeness and traceability of the provenance chain;
+- contradictions, missing information and unresolved dependencies; and
+- the strength and limitations of verification.
+
+Uncertainty is not a measure of the consequences of a decision. A highly influential source may be well supported; a low-impact source may remain highly uncertain.
+
+### 32.3 Non-compensation and recordkeeping
+
+IMPACT and UNCERTAINTY must be assessed separately, with their own evidence, rationale, provenance and known limitations. They must not be averaged or combined so that a low value in one dimension offsets a serious concern in the other. Unknown or unassessed values must remain explicitly unknown and must not be silently treated as low.
+
+These dimensions inform prioritization and reassessment. They do not independently establish that a source is true or false, and they do not transfer administrative decision authority from OFFICE to ORCHESTRA.
+
+## 33. Evidence freshness as a third independent dimension — confirmed principle
+
+**User decision (2026-12-05):** The user confirmed that evidence assessment must additionally account for **FRESHNESS**: how current the information is in relation to the particular decision and the time at which that decision is made.
+
+FRESHNESS is a third independent dimension, distinct from both IMPACT and UNCERTAINTY:
+- **IMPACT** concerns the potential consequences and reach of relying on or changing the evidence.
+- **UNCERTAINTY** concerns how well the evidence's reliability, provenance and meaning are established.
+- **FRESHNESS** concerns whether the evidence remains temporally relevant to the state or question being assessed.
+
+A source may be reliable and well corroborated but too old to describe the current state. Conversely, recent information is not automatically reliable or independently corroborated.
+
+The freshness assessment must be contextual to the decision and, where available, consider the time the underlying fact/event occurred, the time the information was obtained or updated, the rate at which the relevant condition can change, and whether newer information supersedes or materially qualifies it. The event's actual time must not be silently replaced by its recording time.
+
+FRESHNESS must be recorded separately, with its own supporting facts, rationale and limitations. It must not be averaged with IMPACT or UNCERTAINTY or used to compensate for them. If freshness cannot be established, it remains unknown; it is not presumed current.
+
+**Still open:** The exact freshness vocabulary/statuses, domain-specific validity periods, thresholds, required timestamps, revalidation triggers, source-specific refresh policies and mapping to evidence/event schemas remain to be designed. These principles do not define a numerical score, automatic rejection rule or implementation. They do not change SFW-001's functional responsibility for file creation or make SFW-001 the owner of the cross-cutting evidence-governance process.
