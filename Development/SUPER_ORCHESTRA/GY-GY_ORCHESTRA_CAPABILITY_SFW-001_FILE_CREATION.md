@@ -5,7 +5,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `1.6.0`  
+**Version:** `1.7.0`  
 **Date:** `2026-12-05`  
 **Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT, ERROR TAXONOMY, AUTHORITY SEPARATION AND RISK ASSESSMENT DIMENSIONS CONFIRMED`
 
@@ -343,3 +343,24 @@ ORCHESTRA must retain its technical assessment and must not present the disagree
 If authority, evidence or the resolution remains unclear, the operation stays in HOLD; no automatic continuation or restart is permitted.
 
 The detailed dispute workflow, authority verification, required record fields, deadlines, escalation path and mapping to TASK/ATTEMPT remain open. SFW-001 remains DRAFT; this decision does not authorize implementation.
+
+
+## 25. Event-triggered reassessment of operational risk
+
+A risk assessment is not considered permanently valid for the entire lifetime of an operation. ORCHESTRA must reassess risk when a material event can change the operation's risk profile.
+
+Mandatory reassessment triggers are:
+1. a change to authorization, permission or applicable policy relevant to the operation;
+2. receipt of new facts or evidence that may affect one or more risk dimensions;
+3. a material change in the operation's execution state;
+4. transition to a new operational stage;
+5. an error, unexpected result, partial effect or other unplanned event;
+6. immediately before an irreversible action or an action with external consequences.
+
+The reassessment must identify the triggering event, the time/context, the dimensions reviewed, the updated ratings and supporting evidence, the rationale for any change, and the resulting decision/action. Earlier assessments must remain available in the history; a new assessment supplements rather than silently overwrites them.
+
+The reassessment may be limited to affected dimensions where there is a reasoned basis for doing so. It must cover all dimensions that may reasonably be affected by the event. An unresolved material uncertainty remains UNKNOWN and is handled under the established HOLD / STOP / CONTAIN rules; it must not be silently treated as LOW.
+
+Before an irreversible or externally consequential action, ORCHESTRA must confirm that the latest assessment remains applicable and that the action is authorized and technically safe. A material change after that check requires reassessment before proceeding.
+
+The detailed event schema, thresholds for materiality, monitoring cadence for long-running operations, and TASK/ATTEMPT event mapping remain open. This principle does not define a fixed time-based review interval. SFW-001 remains DRAFT; no implementation is authorized.
