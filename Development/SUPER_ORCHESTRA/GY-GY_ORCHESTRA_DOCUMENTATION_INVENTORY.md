@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.2.3  
+**Version:** 1.2.4  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -282,3 +282,6 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 
 
 **v1.2.3 change:** recorded the confirmed event-triggered reassessment principle for operational risk. Mandatory triggers include relevant authorization/policy changes; new risk-relevant facts/evidence; material execution-state changes; stage transitions; errors/unexpected results/partial effects; and immediately before irreversible or externally consequential actions. Preserve each prior assessment; record trigger, context, dimensions, updated ratings/evidence, rationale and resulting action. Material unknowns remain UNKNOWN and follow HOLD / STOP / CONTAIN. No fixed time-based interval approved; detailed schema, materiality thresholds, long-running-operation cadence and TASK/ATTEMPT mapping remain open. Updated SFW-001 to v1.7.0, audit to v0.8.0 and Decision Log to v2.0.0. Documentation-only; no code or Supabase changes.
+
+
+**v1.2.4 change:** recorded four confirmed source classes that may initiate unscheduled risk reassessment: ORCHESTRA, the operation executor, OFFICE and an external system/monitoring signal. Initiation does not confer authority to determine the result, approve an exception, establish the signal's truth or authorize continuation. ORCHESTRA evaluates relevance and records the trigger source; external signals do not override policy or safety controls. Existing OFFICE / ORCHESTRA / executor authority boundaries and STOP / CONTAIN / HOLD rules remain unchanged. Source authentication, signal validation, trust levels, duplicate/conflicting signals and event-schema mapping remain open. Updated SFW-001 to v1.8.0, audit to v0.9.0 and Decision Log to v2.1.0. Documentation-only; no code or Supabase changes.
