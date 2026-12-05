@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.1.5  
+**Version:** 0.1.6  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -43,13 +43,13 @@ Each row is checked for:
 | Measure | Current result |
 |---|---:|
 | Active catalogue records in approved baseline | 111 |
-| Active records examined at source-row level | 62 |
+| Active records examined at source-row level | 74 |
 | Records with full standalone-specification review | 10 |
-| Additional records with preliminary source-row review only | 52 |
+| Additional records with preliminary source-row review only | 64 |
 | Records with standalone specifications among examined | 10 |
 | Records with ARCHITECTURALLY APPROVED standalone specifications among examined | 4 |
 | Records with reconstructed DRAFT specifications among examined | 6 |
-| Active records not yet examined at source-row level | 49 |
+| Active records not yet examined at source-row level | 37 |
 
 The first ten records are the SOFTWARE group SFW-001 through SFW-010. This is a partial audit, not completion of the 111-record review.
 
@@ -235,7 +235,35 @@ The INFORMATION category contains 12 active catalogue rows. No standalone INF ca
 6. INF-010 concerns information provenance; it is not a substitute for SFW-027 execution history.
 7. INF-011 requires a precise definition of structured knowledge stores and its relationship with INF-002 internal search.
 
-## 9. Audit status vocabulary
+
+## 9. Source-row review — PRODUCTION PRD-001 to PRD-012
+
+The PRODUCTION category contains 12 active catalogue rows. No standalone PRD capability specifications were found in the inspected repository directory. The following are preliminary semantic and boundary findings based on the recovered catalogue and approved v0.1.3 baseline.
+
+| ID | Catalogue name | Catalogue purpose | Preliminary boundary / overlap finding | Specification / qualification status |
+|---|---|---|---|---|
+| PRD-001 | PRINT_FILE_PREPARATION | Подготовка файла к печати | Prepares an existing design/file for a specific print process and technical profile. Distinguish from SFW-008 image processing (general image operations), SFW-002 file conversion and PRD-002 print-specific technical validation. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| PRD-002 | PRINT_TECHNICAL_VALIDATION | Техническая проверка печатного файла | Checks print-specific technical requirements such as dimensions, resolution, color/profile and production constraints. Distinguish from SFW-003 general file validation, SFW-006 data validation and PRD-010 process quality control. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| PRD-003 | DTF_PRINTING | DTF-печать | Performs DTF printing as a specific production operation. Distinguish from preparation/validation (PRD-001/002), transfer/finishing or generic physical production (PRD-007), and order ownership (PRD-011). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| PRD-004 | EMBROIDERY_PRODUCTION | Производство вышивки | Performs embroidery production. Distinguish from design preparation, material preparation (PRD-005), production setup (PRD-006), and generic physical production (PRD-007). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| PRD-005 | MATERIAL_PREPARATION | Подготовка материалов | Prepares materials for a production run. Distinguish from inventory accounting (OPS-024), supply management (OPS-025) and physical product manufacture (PRD-007). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| PRD-006 | PRODUCTION_SETUP | Подготовка производственного процесса | Configures/prepares equipment, parameters and workspace for a production operation. Distinguish from SFW-011 SYSTEM_AUTOMATION (technical automation), PRD-005 material preparation and actual production execution. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| PRD-007 | PHYSICAL_PRODUCTION | Изготовление физических изделий | Generic capability for physical manufacture. Its relationship to specialized PRD-003 DTF_PRINTING and PRD-004 EMBROIDERY_PRODUCTION must be explicit: general umbrella versus separate specialized capabilities, avoiding duplicate counting of the same operation. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| PRD-008 | PRODUCT_ASSEMBLY | Сборка изделий | Combines components into a finished or intermediate product. Distinguish from manufacturing components (PRD-007) and inspection (PRD-009). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| PRD-009 | PRODUCT_INSPECTION | Осмотр готового изделия | Inspects the physical product after production. Approved Registry Architecture §20.2 distinguishes this from INT-015 QUALITY_ASSESSMENT, PRD-010 process control and HUM-006 human quality inspection. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| PRD-010 | PRODUCTION_QUALITY_CONTROL | Контроль производственных параметров и качества | Controls quality/parameters of the production process. Distinguish from final product inspection (PRD-009), technical print-file validation (PRD-002) and general intellectual assessment (INT-015). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| PRD-011 | PRODUCTION_ORDER_EXECUTION | Исполнение производственного заказа | Executes the production work described by an order. Approved Registry Architecture §19.6 states this does not transfer ownership of the order to ORCHESTRA; Atelier retains production-order ownership. Distinguish from OPS-013 ORDER_MANAGEMENT. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| PRD-012 | PRODUCTION_CAPACITY_ASSESSMENT | Оценка производственных мощностей | Assesses production capacity/throughput and constraints. Distinguish from OPS-023 RESOURCE_SCHEDULING (allocating time/load) and from resource availability/qualification records. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+
+### 9.1. Findings requiring architectural discipline
+
+1. PRD-003 and PRD-004 are specific production methods; PRD-007 must be defined so it does not duplicate their actual work.
+2. Preparation, technical validation, setup, production, assembly and inspection are distinct stages and should not be collapsed into a single production capability.
+3. PRD-009 concerns the product; PRD-010 concerns the production process. HUM-006 adds a human expert's inspection, while INT-015 provides intellectual assessment against criteria.
+4. PRD-011 does not own the order record or its commercial/administrative lifecycle; OPS-013 and the Atelier workflow retain their respective responsibilities.
+5. PRD-012 assesses capacity; OPS-023 schedules resources. Assessment is not scheduling or assignment.
+
+## 10. Audit status vocabulary
 
 - **CONFIRMED — APPROVED SPEC:** specification exists and its scope is consistent with the catalogue and approved architecture.
 - **SCOPE COHERENT — DRAFT:** scope is sufficiently clear for the present comparison, but record-level approval is not evidenced.
@@ -244,6 +272,11 @@ The INFORMATION category contains 12 active catalogue rows. No standalone INF ca
 - **NOT REVIEWED:** no row-level semantic audit has yet been performed.
 
 ## 8. Change history
+
+**v0.1.6 — 2026-12-05**
+- Added source-row review of all 12 PRODUCTION records (PRD-001–PRD-012).
+- Recorded production-specific boundaries and the relationship between PRD-011 and Atelier/OPS-013 order ownership.
+- Updated progress to 74 of 111 active records examined at source-row level.
 
 **v0.1.5 — 2026-12-05**
 - Added source-row review of all 12 INFORMATION records (INF-001–INF-012).
