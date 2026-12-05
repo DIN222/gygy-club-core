@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.2.1  
+**Version:** 1.2.2  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -276,3 +276,6 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 
 
 **v1.2.1 change:** recorded the confirmed risk-assessment responsibility model: ORCHESTRA gathers evidence and technical facts, assigns preliminary per-dimension ratings with reasons, uses UNKNOWN rather than guessing, and escalates critical/disputed/policy-designated cases for authorized human or OFFICE-rule review. Ratings, evidence, reasons, assessment source, review outcomes and adjustments must be retained in operation history with prior assessments traceable. Updated SFW-001 to v1.5.0, audit to v0.6.0 and Decision Log to v1.8.0. Detailed evidence, reviewer roles and event mapping remain open. Documentation-only update; no code or Supabase changes.
+
+
+**v1.2.2 change:** recorded the confirmed non-destructive handling of disagreement between ORCHESTRA and authorized human risk assessments: preserve both assessments, evidence, reasons, disagreement points, authority reference, final decision source/basis and resulting action/outcome. Human authority remains limited by assigned role and OFFICE policy. Administrative approval does not automatically erase a technical risk finding or release a protective STOP / CONTAIN; unclear cases remain HOLD. Updated SFW-001 to v1.6.0, audit to v0.7.0 and Decision Log to v1.9.0. Detailed dispute workflow and event mapping remain open. Documentation-only update; no code or Supabase changes.
