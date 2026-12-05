@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.1.8  
+**Version:** 1.1.9  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -267,3 +267,6 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 
 
 **v1.1.8 change:** recorded the confirmed separation of authority for exceptions involving in-flight operations after authorization revocation: OFFICE retains administrative exception authority; ORCHESTRA provides technical assessment, prevention and protective hold/containment but cannot override OFFICE; the executor performs authorized actions and reports actual effects. Immediate protective intervention by ORCHESTRA does not authorize resumption. Updated SFW-001 to v1.2.0, audit to v0.3.0 and Decision Log to v1.5.0. Detailed policy and execution mechanics remain open. Documentation-only update; no code or Supabase changes.
+
+
+**v1.1.9 change:** recorded the confirmed mandatory risk-assessment dimensions for in-flight operations after authorization revocation: safety, reversibility, external consequences, data integrity, confidentiality, financial consequences and execution state/safe interruption point. Confirmed CONTINUE / STOP-CONTAIN / HOLD outcomes, with uncertainty not treated as permission to continue and no automatic restart in HOLD. Added explicit distinction between completed work, active work and partial effects; valid pre-revocation results are not automatically erased, while further retention/use/transfer remains policy-controlled. Updated SFW-001 to v1.3.0, audit to v0.4.0 and Decision Log to v1.6.0. Numeric thresholds, domain-specific additions and detailed execution mapping remain open. Documentation-only update; no code or Supabase changes.
