@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 2.2.0  
+**Version:** 2.3.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -371,3 +371,21 @@ The author's role may be relevant to provenance, access rights and administrativ
 No averaging or compensatory risk score is introduced. A numerical evidence/trust model, detailed conflict-resolution workflow, reviewer/decision procedure, signal validation and TASK/ATTEMPT event mapping remain open. Documentation-only decision; no code or Supabase changes are authorized.
 
 **Decision Log v2.2.0:** Recorded the user's confirmation of evidence-based conflict handling, independent risk dimensions, and HOLD / STOP / CONTAIN outcomes.
+
+
+## Decision — contradictory evidence and release of protective restrictions
+
+**Date:** 2026-12-05  
+**Status:** CONFIRMED ARCHITECTURAL PRINCIPLE
+
+A contradictory or exculpatory signal does not by itself prove that danger has been eliminated and does not automatically release **HOLD** or **STOP / CONTAIN**.
+
+ORCHESTRA must assess evidence provenance/authenticity, relevance to the affected risk dimension, timeliness, reliability and independence, and whether the evidence resolves the material contradiction. It preserves the previous assessment, new evidence, remaining gaps, rationale and resulting action.
+
+HOLD remains while material uncertainty is unresolved. STOP / CONTAIN remains while immediate danger is confirmed or has not been sufficiently ruled out under applicable protective criteria.
+
+Release of a protective restriction is a separate, reasoned decision requiring documented reassessment, sufficient evidence and confirmation of required authority/approval conditions. Critical cases require authorized human review. A new signal, administrative status or passage of time alone is insufficient.
+
+Exact evidence thresholds, release workflow, reviewer roles, deadlines, escalation and TASK/ATTEMPT event mapping remain open. Documentation-only decision; no code or Supabase changes are authorized.
+
+**Decision Log v2.3.0:** Recorded the user's confirmation of evidence-based reassessment and separate authorization conditions for release of protective restrictions.
