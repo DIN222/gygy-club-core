@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 1.5.0  
+**Version:** 1.6.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -218,3 +218,32 @@ The user confirmed the following separation:
 The detailed exception workflow, role mapping, escalation, risk thresholds, safe-stop/rollback mechanics and TASK/ATTEMPT mapping remain open. This decision is architectural and documentation-only; it does not authorize implementation.
 
 **Decision Log v1.5.0:** Recorded the user's confirmation of the authority boundary for in-flight operations after authorization revocation. No code or Supabase changes.
+
+
+## Decision — mandatory risk-assessment dimensions for in-flight operations
+
+**Date:** 2026-12-05  
+**Status:** CONFIRMED ARCHITECTURAL PRINCIPLE
+
+The user confirmed seven mandatory dimensions for assessing an in-flight operation after authorization revocation:
+
+1. Safety.
+2. Reversibility.
+3. External consequences.
+4. Data integrity.
+5. Confidentiality.
+6. Financial consequences.
+7. Execution state, including progress and availability of a safe interruption point.
+
+These are independent mandatory dimensions, not a universal aggregate score. Additional operation- or domain-specific criteria may be added.
+
+The technical outcome must be one of:
+- **CONTINUE** — only if continuation is assessed as safe and is permitted by applicable policy and authorization.
+- **STOP / CONTAIN** — if continuation presents unacceptable risk; partial effects and consistency must be handled safely.
+- **HOLD** — if no safe course can be reliably determined. Uncertainty is not permission to continue; automatic continuation or restart is prohibited.
+
+The assessment distinguishes completed work, active work and partial effects, and determines which results can safely be retained or which effects require containment/compensation. Revocation does not automatically erase or invalidate results validly produced before revocation; subsequent retention, use or transfer remains subject to applicable policy and authorization.
+
+Numeric weights, universal scores/thresholds, fixed priority order, domain-specific additions, evidence requirements, escalation and TASK/ATTEMPT mapping remain open. This decision is documentation-only and does not authorize implementation.
+
+**Decision Log v1.6.0:** Recorded the user's confirmation of risk-assessment dimensions and decision outcomes. No code or Supabase changes.
