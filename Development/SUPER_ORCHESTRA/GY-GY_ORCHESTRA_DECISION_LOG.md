@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 1.3.0  
+**Version:** 1.4.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -190,3 +190,14 @@ On 2026-12-05 the user confirmed that authorization is not a permanent grant con
 The handling of operations already in progress after revocation (safe completion, interruption or cancellation) remains to be specified separately. A descriptor is a technical access mechanism, not an unlimited or permanent authorization. Policy authority/attributes, recheck points, revocation propagation, in-flight handling, audit evidence and executor coordination remain open. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Decision Log v1.3.0:** Recorded the authorization-check lifecycle principle. Documentation-only; no code or Supabase changes.
+
+
+## 17. User-confirmed risk-sensitive handling of in-flight operations after authorization revocation
+
+On 2026-12-05 the user selected a risk- and operation-sensitive approach. Revocation blocks new operations that are no longer authorized, but does not automatically require every in-flight operation to stop or allow every in-flight operation to finish.
+
+The agreed principle requires assessment of the operation type and current state, reversibility, potential harm, and the consequences of continuation versus interruption. Safe completion may be permitted only where policy allows and continuation is assessed as safe. Work presenting unacceptable risk must be interrupted, cancelled or contained with safe handling of partial effects. If a safe course cannot be determined reliably, the operation must be held in a controlled uncertain state; automatic continuation or restart is not permitted.
+
+The detailed operation/risk taxonomy, thresholds, decision authority, safe-stop and rollback/compensation rules, escalation, TASK/ATTEMPT state mapping, audit events and treatment of irreversible external actions remain open. This is an architectural principle, not implementation approval. SFW-001 remains DRAFT.
+
+**Decision Log v1.4.0:** Recorded the user's decision on risk-sensitive treatment of in-flight operations after authorization revocation. Documentation-only; no code or Supabase changes.
