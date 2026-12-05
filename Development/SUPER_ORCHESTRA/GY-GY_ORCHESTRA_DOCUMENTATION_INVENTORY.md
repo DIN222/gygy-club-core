@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.0.8  
+**Version:** 1.0.9  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -26,7 +26,7 @@ This inventory is not evidence that any described mechanism has been implemented
 | ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.1.0; DRAFT | Parent specification restored as a draft; field-level schemas remain open |
 | SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Separate source responsibility formalized as a draft |
 | RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Responsibility separation drafted; must be reconciled with Resource chapters in Capability Registry to prevent duplicate sources of truth |
-| SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v0.2.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification and neighboring boundaries confirmed by user; remaining contract details open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
+| SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v0.3.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, neighboring boundaries and unified `artifact_ref` principle confirmed by user; detailed metadata/reference-resolution/error contracts remain open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
 | Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v0.3.0; WORKING RECORD | Records approved baselines, recovered capability decisions, completion of source-row review for all 111 active CAPABILITY records and remaining specification-level work |
 
 | CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v0.1.9; IN PROGRESS — source-row pass complete; SFW-001–006 detailed review recorded | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 101 still require detailed qualification/specification review |
@@ -40,7 +40,7 @@ This inventory is not evidence that any described mechanism has been implemented
 
 | Required document | Current finding | Required treatment |
 |---|---|---|
-| SFW-001 FILE_CREATION | Standalone DRAFT v0.2.0; ATOMIC and boundaries confirmed by user | Close output-contract/error-taxonomy details; complete-spec approval not implied |
+| SFW-001 FILE_CREATION | Standalone DRAFT v0.3.0; ATOMIC, boundaries and unified `artifact_ref` principle confirmed by user | Close detailed metadata, reference-resolution and error-taxonomy contracts; complete-spec approval not implied |
 | SFW-002 FILE_CONVERSION | Standalone DRAFT created | Complete detailed review and verify final acceptance/qualification |
 | SFW-003 FILE_VALIDATION | Standalone DRAFT created | Complete detailed review and verify final acceptance/qualification |
 | SFW-004 FILE_STORAGE | Standalone DRAFT created | Confirm COMPOSITE qualification and functional decomposition |
@@ -240,3 +240,5 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 **v1.0.7 change:** indexed CAPABILITY CATALOG AUDIT v0.1.9. The document contains detailed review of SFW-001–SFW-006, proposed qualifications and remaining decision points. Their DRAFT status was preserved pending explicit user confirmation.
 
 **v1.0.8 change:** recorded the user's explicit confirmation of SFW-001 ATOMIC qualification and neighboring boundaries. Indexed its v0.2.0 DRAFT state and updated the next action: close remaining contract details for SFW-001, then continue SFW-002–SFW-006 individually.
+
+**v1.0.9 change:** recorded the user's confirmation of the unified `artifact_ref` result principle and downstream-retention boundary. Indexed SFW-001 v0.3.0 DRAFT; detailed metadata, reference-resolution and error-taxonomy contracts remain open.
