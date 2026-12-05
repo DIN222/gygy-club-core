@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.1.6  
+**Version:** 0.1.7  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -43,13 +43,13 @@ Each row is checked for:
 | Measure | Current result |
 |---|---:|
 | Active catalogue records in approved baseline | 111 |
-| Active records examined at source-row level | 74 |
+| Active records examined at source-row level | 83 |
 | Records with full standalone-specification review | 10 |
-| Additional records with preliminary source-row review only | 64 |
+| Additional records with preliminary source-row review only | 73 |
 | Records with standalone specifications among examined | 10 |
 | Records with ARCHITECTURALLY APPROVED standalone specifications among examined | 4 |
 | Records with reconstructed DRAFT specifications among examined | 6 |
-| Active records not yet examined at source-row level | 37 |
+| Active records not yet examined at source-row level | 28 |
 
 The first ten records are the SOFTWARE group SFW-001 through SFW-010. This is a partial audit, not completion of the 111-record review.
 
@@ -263,7 +263,35 @@ The PRODUCTION category contains 12 active catalogue rows. No standalone PRD cap
 4. PRD-011 does not own the order record or its commercial/administrative lifecycle; OPS-013 and the Atelier workflow retain their respective responsibilities.
 5. PRD-012 assesses capacity; OPS-023 schedules resources. Assessment is not scheduling or assignment.
 
-## 10. Audit status vocabulary
+
+## 10. Source-row review — HUMAN HUM-001 to HUM-012
+
+The HUMAN source group contains nine active records and three historical/excluded/deferred records. The approved v0.1.3 baseline governs their adopted status: HUM-005 is excluded as a duplicate of PRODUCTION capabilities; HUM-008 and HUM-012 are deferred. No standalone HUMAN capability specifications were found in the inspected repository directory.
+
+| ID | Catalogue name | Catalogue purpose | Preliminary boundary / overlap finding | Adopted status / specification |
+|---|---|---|---|---|
+| HUM-001 | EXPERT_REVIEW | Экспертное рассмотрение | Human expert examination and professional judgment. Distinguish from automated/intellectual assessment (INT-015), manual verification (HUM-002) and formal approval (HUM-009). | ACTIVE; no standalone spec; qualification not evidenced. |
+| HUM-002 | MANUAL_VERIFICATION | Ручная проверка | Human-performed verification against specified facts/rules/evidence. Distinguish from expert judgment (HUM-001), human product/quality inspection (HUM-006) and automated validation capabilities. | ACTIVE; no standalone spec; qualification not evidenced. |
+| HUM-003 | CREATIVE_WORK | Самостоятельная творческая работа человека | Human-originated creative production. Distinguish from AI content/image generation (INT-001/007), design review (HUM-004) and physical production (PRD group). Rights, authorship and consent are constraints, not part of creative execution itself. | ACTIVE; no standalone spec; qualification not evidenced. |
+| HUM-004 | DESIGN_REVIEW | Рассмотрение и оценка дизайна | Human review of a design. Distinguish from INT-015 general quality assessment, HUM-001 broad expert review and HUM-009 formal approval. Must define whether it is advisory or an approval gate in a specific workflow. | ACTIVE; no standalone spec; qualification not evidenced. |
+| HUM-005 | PRODUCTION_WORK | Содержание покрывается производственными возможностями категории PRODUCTION и профилем HUMAN-ресурса | Duplicates production capabilities and the HUMAN resource profile; must not remain an active capability. | EXCLUDED from active catalogue by approved v0.1.3; historical only. |
+| HUM-006 | QUALITY_INSPECTION | Человеческий осмотр и профессиональная оценка качества | Human physical/professional inspection. Approved Registry Architecture §20.2 distinguishes it from INT-015 intellectual quality assessment, PRD-009 product inspection and PRD-010 process quality control. The human judgment aspect must be explicit. | ACTIVE; no standalone spec; qualification not evidenced. |
+| HUM-007 | CONSULTATION | Консультация | Human consultation/advice. Distinguish from HUM-001 expert review (formal examination of a subject) and HUM-010 governance decision (authority to decide). Advice is not approval or execution authority. | ACTIVE; no standalone spec; qualification not evidenced. |
+| HUM-008 | COMMUNICATION | Слишком широкая запись; конкретные коммуникационные операции должны описываться в соответствующих процессах | Too broad as a standalone capability; concrete communication operations belong in the relevant process/capability. | DEFERRED by approved v0.1.3; excluded from active 111. |
+| HUM-009 | APPROVAL | Утверждение уполномоченным лицом | Formal approval by an authorized person within delegated authority. Approved Registry Architecture §20.2 distinguishes this from HUM-010 governance decision. Approval is not automatically equivalent to a new policy/governance decision. | ACTIVE; no standalone spec; qualification not evidenced. |
+| HUM-010 | GOVERNANCE_DECISION | Управленческое решение | Human governance decision within club authority. Must remain outside AI authority; distinguish from INT-014 recommendations, INT-018 decision support and HUM-009 approval. | ACTIVE; no standalone spec; qualification not evidenced. |
+| HUM-011 | DISPUTE_REVIEW | Рассмотрение спора | Human examination of a dispute and relevant positions/evidence. Distinguish from HUM-001 expert review, HUM-009 approval and HUM-010 governance decision; authority and outcome contract need explicit definition. | ACTIVE; no standalone spec; qualification not evidenced. |
+| HUM-012 | MANUAL_OPERATION | Слишком широкая запись без определённого результата исполнения | Too broad without a defined operation/result and executor scope. Specific manual work should be represented by the appropriate capability and HUMAN resource profile. | DEFERRED by approved v0.1.3; excluded from active 111. |
+
+### 10.1. Findings requiring architectural discipline
+
+1. HUMAN capabilities describe human-provided work/decision functions, not a second identity model. HUMAN identity remains separate from mutable club passport/account identifiers under v0.1.3.
+2. HUM-001, HUM-002, HUM-004, HUM-006 and HUM-011 must be separated by the kind of human judgment or review performed.
+3. HUM-009 APPROVAL and HUM-010 GOVERNANCE_DECISION must not be conflated. The former confirms/approves within delegated authority; the latter is the governance decision itself.
+4. HUM-003 creative work raises authorship/rights constraints, but does not itself grant GY-GY rights to store, publish or reuse the work.
+5. HUM-005 remains historical/excluded; HUM-008 and HUM-012 remain deferred. None is counted among the active 111.
+
+## 11. Audit status vocabulary
 
 - **CONFIRMED — APPROVED SPEC:** specification exists and its scope is consistent with the catalogue and approved architecture.
 - **SCOPE COHERENT — DRAFT:** scope is sufficiently clear for the present comparison, but record-level approval is not evidenced.
@@ -272,6 +300,11 @@ The PRODUCTION category contains 12 active catalogue rows. No standalone PRD cap
 - **NOT REVIEWED:** no row-level semantic audit has yet been performed.
 
 ## 8. Change history
+
+**v0.1.7 — 2026-12-05**
+- Added source-row review of the complete HUMAN group, including adopted status for HUM-005, HUM-008 and HUM-012.
+- Recorded distinctions between expert review, manual verification, design review, quality inspection, approval, governance decision and dispute review.
+- Updated progress to 83 of 111 active records examined at source-row level.
 
 **v0.1.6 — 2026-12-05**
 - Added source-row review of all 12 PRODUCTION records (PRD-001–PRD-012).
