@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.2.4  
+**Version:** 0.2.5  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -449,3 +449,13 @@ The CLUB_OPERATIONAL category contains 28 active catalogue rows. No standalone O
 **Audit effect:** The opacity and non-authorization principles are closed. Resolver interface/result, validity and expiry semantics, access-check integration and serialization remain open. No implementation approval is implied.
 
 **Audit change v0.2.4:** Recorded the user's confirmation of the opaque `artifact_ref` and resolver boundary. SFW-001 remains DRAFT; concrete resolver and serialization contracts remain open.
+
+
+## 15. User decision — resolver returns abstract access, not physical path
+
+**Date:** 2026-12-05  
+**Decision:** Confirmed that the resolver provides an abstract mechanism for accessing the file object rather than returning its physical path to ORCHESTRA. Depending on the object and operation, this may be a temporary descriptor or a read/transfer interface.  
+**Boundary:** ORCHESTRA remains independent of local filesystem paths, cloud-provider storage identifiers and transport details. Authorization remains a separate check, as recorded in §14.  
+**Still open:** Resolver request/response schema, concrete descriptor/interface types, supported operations, lifetime/cleanup, error model and authorization integration. No implementation approval is implied.
+
+**Audit change v0.2.5:** Recorded the user's confirmation of the abstract resolver-access principle. SFW-001 remains DRAFT pending concrete resolver and serialization contracts.
