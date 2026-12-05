@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -660,3 +660,17 @@ OFFICE retains its administrative and policy authority within its competence. Th
 A numerical trust/weighting model, complete dispute workflow, reviewer/decision procedure, signal-validation rules and TASK/ATTEMPT event mapping remain open. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Audit change v1.0.0:** Recorded the confirmed evidence-based handling of conflicting risk signals, with no averaging or status-based automatic preference. Documentation-only; no code or Supabase changes.
+
+
+## Additional user decision — contradictory evidence and release of protective restrictions
+
+**Date:** 2026-12-05  
+**Decision:** A contradictory or exculpatory signal alone does not prove that danger has been eliminated and does not automatically release HOLD or STOP / CONTAIN.
+
+Before revising the assessment or releasing a protective restriction, ORCHESTRA checks the evidence's provenance/authenticity, relevance to the affected risk dimension, timeliness, reliability and independence, and whether it resolves the material contradiction. It records the affected dimension, prior assessment, new evidence, remaining gaps, rationale and resulting action.
+
+HOLD remains while material uncertainty is unresolved. STOP / CONTAIN remains while immediate danger is confirmed or has not been sufficiently ruled out under applicable protective criteria. Release is a separate reasoned decision requiring documented reassessment, sufficient evidence and confirmation of required authority/approval conditions. Critical cases require authorized human review.
+
+Exact evidence thresholds, release workflow, reviewer roles, deadlines, escalation and TASK/ATTEMPT event mapping remain open. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Audit change v1.1.0:** Recorded the confirmed evidence requirements for reassessment and release of protective restrictions. Documentation-only; no code or Supabase changes.
