@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.2.3  
+**Version:** 0.2.4  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -439,3 +439,13 @@ The CLUB_OPERATIONAL category contains 28 active catalogue rows. No standalone O
 **Responsibility boundary:** The taxonomy covers failures to perform file creation. Conversion, validation, transfer, storage, reading, updating and deletion failures belong to the corresponding downstream capability/operation.  
 **History rule:** A successful SFW-001 creation result is not retroactively changed to `CREATION_FAILED` because a later operation fails.  
 **Still open:** Exact error payload serialization, retryability metadata and provider-error mapping. No implementation approval is implied.
+
+
+## 14. User decision — opaque artifact_ref and resolver boundary
+
+**Date:** 2026-12-05  
+**Decision:** Confirmed that `artifact_ref` is an opaque logical reference. ORCHESTRA must not parse or interpret its internal structure; it passes the reference to a dedicated resolver without independently interpreting it.  
+**Authorization boundary:** The reference itself is not an access permission or authorization token. Access rights must be checked separately.  
+**Audit effect:** The opacity and non-authorization principles are closed. Resolver interface/result, validity and expiry semantics, access-check integration and serialization remain open. No implementation approval is implied.
+
+**Audit change v0.2.4:** Recorded the user's confirmation of the opaque `artifact_ref` and resolver boundary. SFW-001 remains DRAFT; concrete resolver and serialization contracts remain open.
