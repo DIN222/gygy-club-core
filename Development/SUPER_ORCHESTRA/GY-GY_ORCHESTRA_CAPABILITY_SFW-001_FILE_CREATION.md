@@ -5,11 +5,11 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `0.1.0`  
+**Version:** `0.2.0`  
 **Date:** `2026-12-05`  
-**Status:** `DRAFT — RECONSTRUCTED FROM PRIOR DISCUSSION`
+**Status:** `DRAFT — QUALIFICATION AND BOUNDARIES CONFIRMED`
 
-> This document records the recoverable scope and boundaries from prior ORCHESTRA capability review. It is not marked ARCHITECTURALLY APPROVED because the complete final record-level approval evidence and, where applicable, the qualification decision have not been independently verified. No software implementation is implied.
+> The user has explicitly confirmed the ATOMIC qualification and the functional boundaries recorded in this version. This confirms the qualification and boundary decision for SFW-001; it does not by itself approve every specification detail or authorize implementation. The document remains DRAFT pending closure of the remaining output-contract and error-taxonomy questions.
 
 ---
 
@@ -38,7 +38,7 @@
 
 ## 5. Qualification review
 
-The qualification recorded above is the classification recovered from the later review summary. For `ATOMIC` records it is treated as the proposed working classification. For `COMPOSITE (provisional)` records it explicitly remains provisional pending a direct confirmation against the complete catalogue and the user's final approval.
+The `ATOMIC` qualification for SFW-001 was explicitly confirmed by the user on 2026-12-05. Qualification is independent of resource availability, executor type, execution route and ORCHESTRA task lifecycle.
 
 Qualification concerns the capability's functional composition. It is independent of resource availability, executor type, execution route and ORCHESTRA task lifecycle.
 
@@ -63,14 +63,19 @@ This capability performs only the operation described in this specification. It 
 
 ## 8. Open points
 
-- Confirm the complete record-level scope and qualification.
-- Verify all neighboring CAPABILITY IDs and names against the authoritative current 111-record catalogue.
-- Add final acceptance evidence and promote the document status only after explicit architectural approval.
-- Confirm any required output contract and error taxonomy during detailed implementation design.
+- Confirm the required output contract, including the minimum result metadata and whether streams/temporary file representations are in scope.
+- Define the error taxonomy and distinguish creation failure from downstream storage, conversion or validation failures.
+- Recheck the specification against any later changes to the authoritative catalogue or neighboring capability contracts.
 
 ## 9. Approval and change control
 
-**Current status:** DRAFT — reconstructed.  
-**Architectural approval:** not asserted.  
+**Current status:** DRAFT — qualification and boundaries confirmed; remaining contract details open.  
+**User decision:** ATOMIC qualification and the boundaries in §6 confirmed on 2026-12-05.  
+**Architectural approval:** not asserted for the complete specification.  
 **Implementation status:** not specified; this document does not authorize or claim implementation.
 
+
+## 10. Confirmed user decisions
+
+- **2026-12-05:** The user confirmed `ATOMIC` qualification for `SFW-001 FILE_CREATION` and accepted the stated boundary separation from `SFW-002 FILE_CONVERSION`, `SFW-003 FILE_VALIDATION`, `SFW-004 FILE_STORAGE` and `SFW-009 DOCUMENT_GENERATION`.
+- This decision confirms the qualification and boundary model only. It does not imply approval of unresolved output/error contracts or implementation.
