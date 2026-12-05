@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.2.1  
+**Version:** 0.2.2  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -409,6 +409,8 @@ The CLUB_OPERATIONAL category contains 28 active catalogue rows. No standalone O
 
 **Audit change v0.2.1:** Recorded the user's confirmation that SFW-001 returns a unified `artifact_ref`, independent of the underlying file representation/transfer mechanism, and does not own downstream retention or continued availability. Detailed metadata fields, reference resolution and error taxonomy remain open.
 
+**Audit change v0.2.2:** Recorded the user's confirmation of the minimum successful-result fields: mandatory `status=SUCCESS` and `artifact_ref`; conditional `file_name`, `media_type`, `format`, `size_bytes`, `checksum`; optional diagnostic `warnings`. Missing optional fields do not invalidate success. Error taxonomy remains open.
+
 
 ## 11. Additional user decision — SFW-001 artifact reference
 
@@ -416,3 +418,13 @@ The CLUB_OPERATIONAL category contains 28 active catalogue rows. No standalone O
 **Confirmed principle:** The result exposes a unified `artifact_ref`; the abstraction is independent of whether the underlying file is represented/transferred as a local file, temporary object, cloud object or stream.  
 **Responsibility boundary:** SFW-001 creates the file and returns the reference. It does not own downstream retention or continued availability.  
 **Still open:** Concrete reference/resolution contract, detailed result metadata schema and error taxonomy. This decision does not approve unconfirmed fields or implementation.
+
+
+## 12. Additional user decision — SFW-001 minimum success result
+
+**Date:** 2026-12-05  
+**Mandatory on success:** `status = SUCCESS`, `artifact_ref`.  
+**Conditional:** `file_name`, `media_type`, `format`, `size_bytes`, `checksum` — include when applicable and reliably known.  
+**Diagnostic/optional:** `warnings` — may report non-blocking issues.  
+**Rule:** Missing conditional or diagnostic fields do not invalidate a successful result.  
+**Still open:** Error taxonomy and detailed serialization/reference-resolution protocol. No implementation approval is implied.
