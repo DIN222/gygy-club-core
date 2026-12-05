@@ -5,7 +5,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `1.3.0`  
+**Version:** `1.4.0`  
 **Date:** `2026-12-05`  
 **Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT, ERROR TAXONOMY, AUTHORITY SEPARATION AND RISK ASSESSMENT DIMENSIONS CONFIRMED`
 
@@ -288,3 +288,22 @@ Revocation does not automatically erase or invalidate results that were validly 
 ### Scope and remaining specification
 
 The seven dimensions are mandatory baseline dimensions. They do not define numeric weights, a universal risk score, fixed thresholds or a universal priority order. Domain-specific additions, evaluation method, evidence requirements, decision thresholds, escalation and the detailed mapping to TASK/ATTEMPT remain open. SFW-001 remains DRAFT; this decision does not authorize implementation.
+
+
+## 22. Non-compensatory risk assessment and severity scale
+
+The user confirmed the following assessment principle: risk dimensions must not be collapsed into a single arithmetic sum in which a low risk in one dimension can compensate for a severe risk in another. The most severe identified risk constrains the permissible course of action.
+
+Each applicable risk dimension is assessed independently using this qualitative scale:
+
+- **LOW** — limited impact; ordinary safeguards are sufficient.
+- **MODERATE** — meaningful but controlled impact; defined safeguards and monitoring are required.
+- **HIGH** — substantial potential impact; continuation requires specific safeguards and an applicable policy basis, and may require an authorized decision.
+- **CRITICAL** — unacceptable potential impact under the applicable policy; continuation must not proceed while the critical condition remains. Stop or containment is required where safe and feasible.
+- **UNKNOWN** — available evidence is insufficient to determine the level reliably.
+
+The overall assessment is not an average or sum. The highest applicable severity sets the risk boundary; a lower rating in another dimension cannot cancel it. The result must preserve the individual dimension ratings and their evidence/reasons, rather than reporting only a single overall label.
+
+**UNKNOWN is not LOW.** Where an unknown dimension could materially change the safe course of action, ORCHESTRA must use HOLD until adequate evidence or an authorized policy-based resolution is available. If an immediate danger is already apparent, protective STOP / CONTAIN takes precedence over waiting for further assessment.
+
+This scale establishes qualitative categories only. Numeric thresholds, domain-specific definitions/examples, evidence quality/confidence, rules for aggregating multiple simultaneous risks, and the exact mapping from severity to authorization/decision authority remain open. A HIGH or CRITICAL rating does not itself confer administrative decision authority on ORCHESTRA; OFFICE retains the authority boundary recorded in §20. SFW-001 remains DRAFT; no implementation is authorized.
