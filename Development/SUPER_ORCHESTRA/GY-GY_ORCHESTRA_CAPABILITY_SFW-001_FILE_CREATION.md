@@ -5,7 +5,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `2.1.0`  
+**Version:** `2.2.0`  
 **Date:** `2026-12-05`  
 **Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT, ERROR TAXONOMY, AUTHORITY SEPARATION AND RISK ASSESSMENT DIMENSIONS CONFIRMED`
 
@@ -436,3 +436,32 @@ OFFICE may designate or refer the administrative resolution to a person authoriz
 Resumption requires both: (a) sufficient evidence-based resolution of the material safety uncertainty, and (b) confirmation of all required authorization and approval conditions. If either condition is absent, the protective state remains. The person resolving an administrative issue cannot exceed their assigned authority.
 
 Detailed escalation routes, role/competence matrix, deadlines, evidence sufficiency criteria, tie-break procedure where policy permits one, and TASK/ATTEMPT event mapping remain open. SFW-001 remains DRAFT; no implementation is authorized.
+
+
+## 30. Appointment of a responsible reviewer and conflict-of-interest screening — confirmed principles
+
+**User decisions (2026-12-05):** The responsible person for reviewing a material risk disagreement must be selected by reference to the competence-and-authority register established and approved by OFFICE. ORCHESTRA may identify and verify a suitable candidate against that register and the requirements of the particular case, but it may not grant, expand or independently assign that person's authority.
+
+Selection must assess four distinct criteria:
+1. **Competence:** relevant knowledge and experience for the affected risk domain.
+2. **Authority:** explicit authorization under the OFFICE-approved register and applicable policy to make the decision in question.
+3. **Independence:** absence of a material conflict of interest in the case.
+4. **Availability:** ability to review the matter within the required timeframe.
+
+A candidate's title, seniority or organizational status does not substitute for demonstrated competence, assigned authority or independence. All four criteria must be checked and the basis recorded.
+
+### 30.1 Conflict-of-interest exclusion
+
+ORCHESTRA must screen for material conflicts, including where a candidate:
+- participates in the operation under review;
+- is a party to the disagreement;
+- may receive a personal or service-related benefit from the outcome; or
+- is in a direct dependency relationship with one of the disputing parties that could compromise independent review.
+
+A candidate with a relevant conflict must not be assigned as the sole reviewer/resolver of that dispute. ORCHESTRA must seek an independent eligible candidate from the OFFICE-approved register. If no suitable independent candidate is available, the matter is referred to OFFICE for handling under its governance authority; the protective state remains in force (HOLD, or STOP / CONTAIN where immediate danger requires it).
+
+### 30.2 Authority and fallback boundaries
+
+The register and its authority assignments are maintained and approved by OFFICE. ORCHESTRA may verify register entries, match competence and authority to the case, screen conflicts, propose/route an eligible candidate and record the handoff. It cannot create a register entry, confer authority, waive a conflict or convert an administrative referral into permission to resume the operation.
+
+The appointment, screening result, register reference/version, competence and authority basis, conflict declaration or identified conflict, availability, referral and acceptance/decline must be traceable. Exact register schema, conflict categories and materiality thresholds, declaration/update cadence, substitution rules, response deadlines and TASK/ATTEMPT event mapping remain open. SFW-001 remains DRAFT; no implementation is authorized.
