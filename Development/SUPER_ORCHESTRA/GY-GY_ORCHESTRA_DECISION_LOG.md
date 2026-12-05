@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 1.6.0  
+**Version:** 1.7.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -247,3 +247,24 @@ The assessment distinguishes completed work, active work and partial effects, an
 Numeric weights, universal scores/thresholds, fixed priority order, domain-specific additions, evidence requirements, escalation and TASK/ATTEMPT mapping remain open. This decision is documentation-only and does not authorize implementation.
 
 **Decision Log v1.6.0:** Recorded the user's confirmation of risk-assessment dimensions and decision outcomes. No code or Supabase changes.
+
+
+## Decision — non-compensatory risk assessment and qualitative severity scale
+
+**Date:** 2026-12-05  
+**Status:** CONFIRMED ARCHITECTURAL PRINCIPLE
+
+Risk dimensions are assessed independently, not combined into a compensatory arithmetic score. The most severe identified risk constrains the permissible course of action; a low rating in one dimension cannot cancel a more severe rating in another. The individual ratings and their evidence/reasons must be preserved.
+
+The user confirmed the qualitative scale:
+- **LOW** — limited impact; ordinary safeguards.
+- **MODERATE** — meaningful but controlled impact; safeguards and monitoring.
+- **HIGH** — substantial potential impact; specific safeguards and applicable policy basis, possibly an authorized decision.
+- **CRITICAL** — unacceptable potential impact under applicable policy; continuation must not proceed while the critical condition remains; stop/contain where safe and feasible.
+- **UNKNOWN** — insufficient evidence for reliable assessment.
+
+UNKNOWN is not LOW. If an unknown dimension could materially change the safe course, use HOLD pending sufficient evidence or an authorized policy-based resolution. If immediate danger is apparent, protective STOP / CONTAIN takes precedence.
+
+Numeric thresholds, domain-specific definitions, evidence quality/confidence, simultaneous-risk handling and exact severity-to-authority mapping remain open. HIGH/CRITICAL labels do not transfer administrative authority to ORCHESTRA; OFFICE retains the authority boundary already confirmed. This is documentation-only and does not authorize implementation.
+
+**Decision Log v1.7.0:** Recorded the user's confirmation of the non-compensatory risk model and qualitative severity scale. No code or Supabase changes.
