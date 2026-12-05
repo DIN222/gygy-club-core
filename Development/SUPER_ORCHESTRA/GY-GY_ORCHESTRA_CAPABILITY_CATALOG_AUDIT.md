@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.1.3  
+**Version:** 0.1.4  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -43,13 +43,13 @@ Each row is checked for:
 | Measure | Current result |
 |---|---:|
 | Active catalogue records in approved baseline | 111 |
-| Active records examined at source-row level | 32 |
+| Active records examined at source-row level | 50 |
 | Records with full standalone-specification review | 10 |
-| Additional records with preliminary source-row review only | 22 |
+| Additional records with preliminary source-row review only | 40 |
 | Records with standalone specifications among examined | 10 |
 | Records with ARCHITECTURALLY APPROVED standalone specifications among examined | 4 |
 | Records with reconstructed DRAFT specifications among examined | 6 |
-| Active records not yet examined at source-row level | 79 |
+| Active records not yet examined at source-row level | 61 |
 
 The first ten records are the SOFTWARE group SFW-001 through SFW-010. This is a partial audit, not completion of the 111-record review.
 
@@ -170,7 +170,42 @@ As in the previous segment, these findings are based on the recovered catalogue 
 5. SFW-030 records maintenance/fault information; it does not imply authority or capability to repair equipment.
 6. SFW-031–SFW-033 provide the specialized database responsibilities replacing deprecated SFW-012. They must remain distinct from file-object lifecycle SFW-004.
 
-## 7. Audit status vocabulary
+
+## 7. Source-row review — INTELLIGENCE INT-001 to INT-018
+
+The complete INTELLIGENCE catalogue group contains 18 active rows. The repository directory was checked and no standalone INT capability specifications were found. The following review checks the catalogue definitions and obvious responsibility boundaries only. It does not approve any qualification or replace detailed specifications.
+
+| ID | Catalogue name | Catalogue purpose | Preliminary boundary / overlap finding | Specification / qualification status |
+|---|---|---|---|---|
+| INT-001 | TEXT_GENERATION | Создание текстов | Produces new text/content. Distinguish from INT-002 rewriting existing text, INT-005 translation, INT-006 summarization and INT-014 recommendation generation. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-002 | TEXT_REWRITING | Переработка и редактирование текстов | Transforms supplied text while retaining or intentionally changing its content according to instructions. Distinguish from creating new content (INT-001), translation (INT-005), summarization (INT-006) and technical document composition (SFW-009). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-003 | TEXT_ANALYSIS | Анализ содержания и смысла | Interprets meaning, themes, argumentation and content properties of text. Distinguish from mechanical classification (INT-004), fact verification (INF-005) and structured data analysis (INT-012). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-004 | TEXT_CLASSIFICATION | Классификация текстов и обращений | Assigns text/request to defined categories or labels. Distinguish from deeper semantic analysis (INT-003) and club request intake/routing (OPS-010/011). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-005 | TRANSLATION | Перевод | Transfers content between languages. Distinguish from cultural adaptation/localization if that requires rewriting beyond translation (INT-002/001); document layout/composition remains SFW-009. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-006 | SUMMARIZATION | Сжатие и структурирование информации | Produces a condensed representation of supplied information. Distinguish from general rewriting (INT-002), analysis (INT-003), extraction (INF-007) and formatting/composition (SFW-009). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-007 | IMAGE_GENERATION | Создание изображений | Generates new image content. Distinguish from technical processing of existing image data (SFW-008), intelligent editing of an existing image (INT-008), analysis (INT-009) and recognition (INT-010). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-008 | IMAGE_EDITING | Интеллектуальное изменение изображений | Semantically/intelligently changes image content, not merely pixel/geometry operations. Distinguish from SFW-008 technical image processing and INT-007 new image generation. Boundary needs precise definition of what constitutes semantic editing. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-009 | IMAGE_ANALYSIS | Анализ содержания и композиции изображения | Interprets image content, composition and visual characteristics. Distinguish from object identification (INT-010) and image transformation (SFW-008/INT-008). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-010 | IMAGE_RECOGNITION | Распознавание объектов и элементов | Identifies objects/elements in image data. Distinguish from broader image interpretation (INT-009) and technical image processing (SFW-008). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-011 | DOCUMENT_ANALYSIS | Анализ документов | Interprets/extracts meaning and structure from documents. Distinguish from document assembly (SFW-009), file technical validation (SFW-003), information extraction (INF-007) and data analysis (INT-012). Exact boundary with INF-007 requires specification. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-012 | DATA_ANALYSIS | Анализ структурированных данных | Interprets and analyzes structured datasets. Distinguish from technical transformation (SFW-005), computation (SFW-007), formal data validation (SFW-006) and pattern detection (INT-013). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-013 | PATTERN_DETECTION | Поиск закономерностей | Detects recurring patterns, correlations or anomalies in supplied data. Distinguish from general data analysis (INT-012) and source/fact verification (INF group). Need define whether statistical computation is delegated to SFW-007. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-014 | RECOMMENDATION_GENERATION | Подготовка рекомендаций | Generates proposed recommendations from supplied context/criteria. Distinguish from decision support (INT-018), which frames alternatives/arguments for a human decision, and from governance authority (HUM-010). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-015 | QUALITY_ASSESSMENT | Интеллектуальная оценка качества по критериям | Evaluates quality against criteria. Distinguish from product inspection (PRD-009), process quality control (PRD-010), human quality inspection (HUM-006) and technical/formal validation. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-016 | PROMPT_ENGINEERING | Подготовка и оптимизация запросов к ИИ | Prepares and optimizes prompts/instructions for AI resources. Distinguish from task decomposition/planning (SFW-018/019) and from the actual downstream generation/analysis capability. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-017 | MULTIMODAL_ANALYSIS | Совместный анализ разных типов данных | Analyses combined inputs across modalities. Must define whether this is a genuinely distinct capability or a composite orchestration of INT-003/009/011/012 and related capabilities. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| INT-018 | DECISION_SUPPORT | Подготовка вариантов и аргументов для решения человеком | Structures alternatives, arguments, consequences and decision context for a human decision. Must not make or approve the club's governance decision; distinguish from INT-014 recommendations and HUM-010 GOVERNANCE_DECISION. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+
+### 7.1. Findings requiring architectural discipline
+
+1. INT-001, INT-002, INT-005 and INT-006 must be separated by operation: create, rewrite, translate and summarize.
+2. INT-007–INT-010 require a stable distinction between generation, semantic editing, image analysis and object recognition, while SFW-008 remains technical image processing.
+3. INT-011 DOCUMENT_ANALYSIS and INF-007 INFORMATION_EXTRACTION have a likely boundary overlap; the former should own document-level interpretation while the latter should describe extraction across source types, if that is the intended model.
+4. INT-012 DATA_ANALYSIS and INT-013 PATTERN_DETECTION may overlap; the latter needs a demonstrably narrower pattern/anomaly detection responsibility or should be reconsidered as a sub-capability.
+5. INT-014 and INT-018 must not confer decision authority. HUM-010 remains the human governance decision capability.
+6. INT-017 MULTIMODAL_ANALYSIS requires a qualification test: if it only coordinates multiple atomic analysis capabilities, it may be a composite capability; if it is only a task route, it may not belong as a distinct capability.
+
+## 8. Audit status vocabulary
 
 - **CONFIRMED — APPROVED SPEC:** specification exists and its scope is consistent with the catalogue and approved architecture.
 - **SCOPE COHERENT — DRAFT:** scope is sufficiently clear for the present comparison, but record-level approval is not evidenced.
@@ -179,6 +214,11 @@ As in the previous segment, these findings are based on the recovered catalogue 
 - **NOT REVIEWED:** no row-level semantic audit has yet been performed.
 
 ## 8. Change history
+
+**v0.1.4 — 2026-12-05**
+- Added source-row review of all 18 INTELLIGENCE records (INT-001–INT-018).
+- Identified boundary questions around document analysis/information extraction, data analysis/pattern detection, and recommendation/decision support.
+- Updated progress to 50 of 111 active records examined at source-row level.
 
 **v0.1.3 — 2026-12-05**
 - Corrected the progress counters after the complete SOFTWARE category review: 32 active records examined, 79 remain.
