@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 0.3.0  
+**Version:** 0.5.0  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -23,7 +23,13 @@ This inventory is not evidence that any described mechanism has been implemented
 | Capability Registry Architecture | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` | v0.1.3; APPROVED BASELINE — OPEN POINTS REMAIN | Exists in unified folder; user-approved baseline; open points remain in §20.3 |
 | Transition Contract | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` | v0.2.0; APPROVED | Exists in unified folder; approved transition rules for TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT |
 | SUPER ORCHESTRA Architecture | `Development/SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE.md` | v0.1.0; initial architecture fixation | Exists; intentionally limited in scope |
-| ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.1.0; DRAFT | Parent specification restored as a draft; field-level schemas remain open |\n| SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Separate source responsibility formalized as a draft |\n| RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Responsibility separation drafted; must be reconciled with Resource chapters in Capability Registry to prevent duplicate sources of truth |\n| SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | v0.1.0; DRAFT | Six standalone reconstructed capability drafts created; final record-level approval not asserted |\n| Documentation Inventory | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md` | v0.5.0; WORKING INVENTORY | Current inventory and completion register |\n| Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v0.1.0; WORKING RECORD | Records approved baselines, recovered capability decisions and unresolved items |\n| SFW-007 COMPUTATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-007_COMPUTATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
+| ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.1.0; DRAFT | Parent specification restored as a draft; field-level schemas remain open |
+| SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Separate source responsibility formalized as a draft |
+| RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Responsibility separation drafted; must be reconciled with Resource chapters in Capability Registry to prevent duplicate sources of truth |
+| SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | v0.1.0; DRAFT | Six standalone reconstructed capability drafts created; final record-level approval not asserted |
+| Documentation Inventory | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md` | v0.5.0; WORKING INVENTORY | Current inventory and completion register |
+| Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v0.1.0; WORKING RECORD | Records approved baselines, recovered capability decisions and unresolved items |
+| SFW-007 COMPUTATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-007_COMPUTATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-008 IMAGE_PROCESSING | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-008_IMAGE_PROCESSING.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-009 DOCUMENT_GENERATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-009_DOCUMENT_GENERATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-010 API_INTEGRATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-010_API_INTEGRATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
@@ -155,4 +161,8 @@ This inventory does not claim:
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1.0 | 2026-12-05 | Initial repository inventory; confirmed existing files, missing standalone specifications, catalogue gaps and documentation consolidation worklist |\n| 0.2.0 | 2026-12-05 | Recorded creation of SFW-001–006 drafts, ORC-001 and Source Registry drafts; recorded consolidation of core ORCHESTRA documents into the unified folder |\n| 0.3.0 | 2026-12-05 | Added Resource Registry draft; aligned ORCHESTRA v0.4.0 and Capability Registry v0.1.3 metadata with their approved baseline status; documented that the full 111-record catalogue remains unrecoverable from available sources |\n| 0.4.0 | 2026-12-05 | Corrected parent-specification and relocation status; expanded the remaining design/documentation gaps from Capability Registry §20.3, including snapshots, evidence, assessment, qualification, availability, assignments and integration contracts |\n| 0.5.0 | 2026-12-05 | Added Architectural Decision Log and linked it from the document index |
+| 0.1.0 | 2026-12-05 | Initial repository inventory; confirmed existing files, missing standalone specifications, catalogue gaps and documentation consolidation worklist |
+| 0.2.0 | 2026-12-05 | Recorded creation of SFW-001–006 drafts, ORC-001 and Source Registry drafts; recorded consolidation of core ORCHESTRA documents into the unified folder |
+| 0.3.0 | 2026-12-05 | Added Resource Registry draft; aligned ORCHESTRA v0.4.0 and Capability Registry v0.1.3 metadata with their approved baseline status; documented that the full 111-record catalogue remains unrecoverable from available sources |
+| 0.4.0 | 2026-12-05 | Corrected parent-specification and relocation status; expanded the remaining design/documentation gaps from Capability Registry §20.3, including snapshots, evidence, assessment, qualification, availability, assignments and integration contracts |
+| 0.5.0 | 2026-12-05 | Added Architectural Decision Log and linked it from the document index |
