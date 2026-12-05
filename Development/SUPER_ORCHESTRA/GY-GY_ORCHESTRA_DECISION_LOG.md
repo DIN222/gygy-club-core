@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 0.9.0  
+**Version:** 1.0.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -138,3 +138,12 @@ On 2026-12-05 the user confirmed the error codes `INVALID_INPUT`, `UNSUPPORTED_F
 On 2026-12-05 the user confirmed that `artifact_ref` is an opaque logical reference: ORCHESTRA does not parse or interpret its internal structure and passes it to a dedicated resolver. The reference does not reveal or define the physical storage location and does not itself grant access permission; authorization is checked separately. The resolver interface/result contract, validity/expiry semantics, access-check integration and serialization remain open. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Decision Log v0.9.0:** Recorded the opaque-reference and separate-authorization principles.
+
+
+## 13. User-confirmed resolver access abstraction
+
+On 2026-12-05 the user confirmed that the resolver must provide an abstract access mechanism rather than expose the object's physical path to ORCHESTRA. Depending on the object type and requested operation, this may be a temporary descriptor or a read/transfer interface. ORCHESTRA must not depend on local filesystem paths, cloud-provider-specific storage identifiers or transport details. Authorization remains separate from possession of `artifact_ref`.
+
+The concrete request/response schema, descriptor/interface types, supported operations, lifetime/cleanup semantics, error model and authorization integration remain open. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Decision Log v1.0.0:** Recorded the resolver access abstraction decision.
