@@ -8,7 +8,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / API_INTEGRATION`  
 **Qualification:** `COMPOSITE`  
-**Registry architecture reference:** `Development/ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md`
+**Registry architecture reference:** `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md`
 
 ---
 
