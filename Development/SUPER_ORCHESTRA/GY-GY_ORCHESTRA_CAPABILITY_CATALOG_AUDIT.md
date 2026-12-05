@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 1.1.0  
+**Version:** 1.2.0  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -674,3 +674,17 @@ HOLD remains while material uncertainty is unresolved. STOP / CONTAIN remains wh
 Exact evidence thresholds, release workflow, reviewer roles, deadlines, escalation and TASK/ATTEMPT event mapping remain open. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Audit change v1.1.0:** Recorded the confirmed evidence requirements for reassessment and release of protective restrictions. Documentation-only; no code or Supabase changes.
+
+
+## Additional user decision — unresolved disagreement between authorized risk assessors
+
+**Date:** 2026-12-05  
+**Decision:** Material disagreement remaining after evidence review is not resolved by averaging, majority vote, organizational rank alone or silent selection of one assessment.
+
+All assessments, sources/authors, roles and authority bases, evidence, assumptions, rationales and timestamps must be preserved. ORCHESTRA identifies the disputed points, affected risk dimensions and evidence gaps. OFFICE may designate or refer the administrative resolution to an appropriately authorized person under applicable policy, but this cannot erase technical evidence or turn unresolved technical uncertainty into a safety finding.
+
+HOLD remains while material risk uncertainty is unresolved. STOP / CONTAIN applies where immediate danger is present or cannot be sufficiently excluded. Resumption requires both sufficient evidence-based resolution of material safety uncertainty and confirmation of required authorization/approval conditions. Administrative resolution alone is insufficient.
+
+Escalation routes, role/competence matrix, deadlines, evidence sufficiency criteria, any policy-permitted tie-break procedure and TASK/ATTEMPT event mapping remain open. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Audit change v1.2.0:** Recorded the confirmed non-destructive handling of unresolved disagreement and the dual conditions for resumption. Documentation-only; no code or Supabase changes.
