@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.0.4  
+**Version:** 1.0.5  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -29,7 +29,7 @@ This inventory is not evidence that any described mechanism has been implemented
 | SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | v0.1.0; DRAFT | Six standalone reconstructed capability drafts created; final record-level approval not asserted |
 | Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v0.2.0; WORKING RECORD | Records approved baselines, recovered capability decisions and unresolved items |
 
-| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v0.1.0; IN PROGRESS | Created; first ten SOFTWARE records SFW-001–SFW-010 examined; 101 active records remain to be examined |
+| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v0.1.8; IN PROGRESS — source-row pass complete | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 101 still require detailed qualification/specification review |
 | Capability Catalog Source v0.1.0 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md` | RECOVERED SOURCE; NOT A NEW BASELINE | Full row-by-row catalogue recovered from the user-supplied original v0.1.0; reconciliation required against approved v0.1.3 |
 | SFW-007 COMPUTATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-007_COMPUTATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-008 IMAGE_PROCESSING | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-008_IMAGE_PROCESSING.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
@@ -224,3 +224,6 @@ The row-by-row audit is now recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDI
 
 
 **v1.0.4 change:** updated the inventory after source-row review of all 12 INFORMATION records. The audit now covers 62 of 111 active records across SOFTWARE, INTELLIGENCE and INFORMATION. The 49 active records in PRODUCTION, HUMAN and CLUB_OPERATIONAL remain to be examined. No standalone INFORMATION capability specifications were found in the inspected repository folder.
+
+
+**v1.0.5 change:** recorded completion of the source-row review for all 111 active CAPABILITY entries. The audit is not declared fully complete: 10 records have standalone specifications reviewed, while the other 101 require detailed record-level qualification confirmation, specification development/review, or both. Historical/excluded/deferred records remain separately identified and are not included in the active 111.
