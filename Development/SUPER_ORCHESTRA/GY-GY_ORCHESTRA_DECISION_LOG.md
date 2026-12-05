@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 0.8.0  
+**Version:** 0.9.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -131,3 +131,10 @@ On 2026-12-05 the user confirmed that a successful SFW-001 result must include `
 ## 11. User-confirmed SFW-001 error taxonomy
 
 On 2026-12-05 the user confirmed the error codes `INVALID_INPUT`, `UNSUPPORTED_FORMAT`, `CREATION_FAILED`, `RESOURCE_LIMIT_EXCEEDED` and `INTERNAL_ERROR` for failures within SFW-001 file creation. Errors in subsequent conversion, validation, transfer, storage, reading, updating or deletion belong to the responsible downstream capability/operation. A later downstream failure must not retroactively change a previously successful SFW-001 result to `CREATION_FAILED`. Exact error payload serialization, retryability metadata and provider-error mapping remain open. The complete specification remains DRAFT; no implementation approval is implied.
+
+
+## 12. User-confirmed SFW-001 artifact_ref opacity
+
+On 2026-12-05 the user confirmed that `artifact_ref` is an opaque logical reference: ORCHESTRA does not parse or interpret its internal structure and passes it to a dedicated resolver. The reference does not reveal or define the physical storage location and does not itself grant access permission; authorization is checked separately. The resolver interface/result contract, validity/expiry semantics, access-check integration and serialization remain open. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Decision Log v0.9.0:** Recorded the opaque-reference and separate-authorization principles.
