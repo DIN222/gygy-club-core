@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 0.8.0  
+**Version:** 0.9.0  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -27,7 +27,7 @@ This inventory is not evidence that any described mechanism has been implemented
 | SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Separate source responsibility formalized as a draft |
 | RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Responsibility separation drafted; must be reconciled with Resource chapters in Capability Registry to prevent duplicate sources of truth |
 | SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | v0.1.0; DRAFT | Six standalone reconstructed capability drafts created; final record-level approval not asserted |
-| Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v0.1.0; WORKING RECORD | Records approved baselines, recovered capability decisions and unresolved items |
+| Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v0.2.0; WORKING RECORD | Records approved baselines, recovered capability decisions and unresolved items |
 | Capability Catalog Source v0.1.0 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md` | RECOVERED SOURCE; NOT A NEW BASELINE | Full row-by-row catalogue recovered from the user-supplied original v0.1.0; reconciliation required against approved v0.1.3 |
 | SFW-007 COMPUTATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-007_COMPUTATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-008 IMAGE_PROCESSING | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-008_IMAGE_PROCESSING.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
@@ -47,7 +47,7 @@ This inventory is not evidence that any described mechanism has been implemented
 | ORC-001 TASK MANAGEMENT SPECIFICATION | Standalone DRAFT created | Review entity hierarchy and supporting records; finalize field-level contracts only after separate design work |
 | RESOURCE REGISTRY specification | Standalone responsibility-separation DRAFT created; resource entities remain extensively described in Capability Registry Architecture | Reconcile the two drafts and establish one authoritative source of truth before approving either boundary |
 | SOURCE REGISTRY specification | Standalone DRAFT created | Review taxonomy, lifecycle, evidence and provenance model |
-| Complete CAPABILITY catalogue | Full row-by-row catalogue source v0.1.0 has now been recovered and preserved in a standalone repository file | Recover the authoritative 111-record source before claiming a complete catalogue or cross-catalogue audit |
+| Complete CAPABILITY catalogue | Full row-by-row catalogue source v0.1.0 has now been recovered and preserved in a standalone repository file | Source recovered and preserved; complete semantic reconciliation against all standalone capability documents remains open |
 | CAPABILITY_BINDING / BINDING_INSTANCE | Their model is described in Registry Architecture; no standalone data contract was found | Preserve the two-entity model; formal field-level schema and lifecycle contract remain open |
 | RESOURCE / RESOURCE_INSTANCE | Their model is described in Registry Architecture; no standalone data contract was found | Preserve the distinction; formal field-level schema and lifecycle contract remain open |
 
@@ -195,3 +195,4 @@ This inventory does not claim:
 | 0.6.0 | 2026-12-05 | Added Git commit references for traceable documentation publication and consolidation |
 | 0.7.0 | 2026-12-05 | Recorded final verification of all 19 indexed documents, parent reference and stale-path check |
 | 0.8.0 | 2026-12-05 | Recorded recovery and preservation of the full v0.1.0 row-by-row capability catalogue; updated the remaining work from source recovery to semantic reconciliation |
+| 0.9.0 | 2026-12-05 | Updated the inventory's follow-up action and decision-log version after repository verification of the recovered catalogue source |
