@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.2.2  
+**Version:** 0.2.3  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -57,7 +57,7 @@ The first ten records with standalone specifications are SFW-001 through SFW-010
 
 | ID | Catalogue name | Category / domain | Qualification in specification | Standalone specification | Audit result |
 |---|---|---|---|---|---|
-| SFW-001 | FILE_CREATION | SOFTWARE / FILE | ATOMIC — CONFIRMED BY USER | Exists; v0.2.0 DRAFT — qualification and boundaries confirmed | User explicitly confirmed ATOMIC and the stated boundaries with SFW-002, SFW-003, SFW-004 and SFW-009 on 2026-12-05. Remaining output-contract/error-taxonomy details are open; complete specification approval and implementation are not implied. |
+| SFW-001 | FILE_CREATION | SOFTWARE / FILE | ATOMIC — CONFIRMED BY USER | Exists; v0.5.0 DRAFT — qualification, boundaries, success result and error taxonomy confirmed | User explicitly confirmed ATOMIC and the stated boundaries with SFW-002, SFW-003, SFW-004 and SFW-009 on 2026-12-05. Artifact-reference resolution/serialization and complete specification approval remain open; implementation is not implied. |
 | SFW-002 | FILE_CONVERSION | SOFTWARE / FILE | ATOMIC | Exists; DRAFT reconstructed | Scope coherent. Converts an existing file's format/technical representation. Distinct from data transformation, image editing, document composition and new-file creation. Record-level approval evidence still required. |
 | SFW-003 | FILE_VALIDATION | SOFTWARE / FILE | ATOMIC | Exists; DRAFT reconstructed | Scope coherent. Checks technical file structure, format, readability and integrity. Must remain distinct from SFW-006 DATA_VALIDATION, which checks data/schema/value rules. Record-level approval evidence still required. |
 | SFW-004 | FILE_STORAGE | SOFTWARE / STORAGE | COMPOSITE (provisional) | Exists; DRAFT reconstructed | Functional scope combines write, read, update, delete and storage-location management. COMPOSITE is plausible but still explicitly provisional; confirm decomposition and boundaries against database capabilities SFW-031–033. |
@@ -409,7 +409,9 @@ The CLUB_OPERATIONAL category contains 28 active catalogue rows. No standalone O
 
 **Audit change v0.2.1:** Recorded the user's confirmation that SFW-001 returns a unified `artifact_ref`, independent of the underlying file representation/transfer mechanism, and does not own downstream retention or continued availability. Detailed metadata fields, reference resolution and error taxonomy remain open.
 
-**Audit change v0.2.2:** Recorded the user's confirmation of the minimum successful-result fields: mandatory `status=SUCCESS` and `artifact_ref`; conditional `file_name`, `media_type`, `format`, `size_bytes`, `checksum`; optional diagnostic `warnings`. Missing optional fields do not invalidate success. Error taxonomy remains open.
+**Audit change v0.2.2:** Recorded the user's confirmation of the minimum successful-result fields: mandatory `status=SUCCESS` and `artifact_ref`; conditional `file_name`, `media_type`, `format`, `size_bytes`, `checksum`; optional diagnostic `warnings`. Missing optional fields do not invalidate success.
+
+**Audit change v0.2.3:** Recorded the user's confirmation of the SFW-001 error taxonomy (`INVALID_INPUT`, `UNSUPPORTED_FORMAT`, `CREATION_FAILED`, `RESOURCE_LIMIT_EXCEEDED`, `INTERNAL_ERROR`) and the rule that downstream operation failures do not retroactively change a successful creation result.
 
 
 ## 11. Additional user decision — SFW-001 artifact reference
@@ -428,3 +430,12 @@ The CLUB_OPERATIONAL category contains 28 active catalogue rows. No standalone O
 **Diagnostic/optional:** `warnings` — may report non-blocking issues.  
 **Rule:** Missing conditional or diagnostic fields do not invalidate a successful result.  
 **Still open:** Error taxonomy and detailed serialization/reference-resolution protocol. No implementation approval is implied.
+
+
+## 13. Additional user decision — SFW-001 error taxonomy
+
+**Date:** 2026-12-05  
+**Confirmed error codes:** `INVALID_INPUT`, `UNSUPPORTED_FORMAT`, `CREATION_FAILED`, `RESOURCE_LIMIT_EXCEEDED`, `INTERNAL_ERROR`.  
+**Responsibility boundary:** The taxonomy covers failures to perform file creation. Conversion, validation, transfer, storage, reading, updating and deletion failures belong to the corresponding downstream capability/operation.  
+**History rule:** A successful SFW-001 creation result is not retroactively changed to `CREATION_FAILED` because a later operation fails.  
+**Still open:** Exact error payload serialization, retryability metadata and provider-error mapping. No implementation approval is implied.
