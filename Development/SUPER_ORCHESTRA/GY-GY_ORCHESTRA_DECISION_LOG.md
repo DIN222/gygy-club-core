@@ -1,0 +1,86 @@
+# GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
+
+**Version:** 0.1.0  
+**Date:** 2026-12-05  
+**Status:** WORKING RECORD — DRAFT  
+**Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
+
+This log records significant architectural decisions and their evidence status. It deliberately distinguishes user-approved decisions from drafts, proposals and unresolved items. Publication of a document does not mean its described mechanisms have been implemented.
+
+---
+
+## 1. Approved architectural baselines
+
+| Decision | Recorded outcome | Evidence/status |
+|---|---|---|
+| ORCHESTRA architecture baseline | `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.4.0 is the accepted current ORCHESTRA architecture | User acceptance recorded 2026-12-04; repository metadata aligned to APPROVED |
+| ORCHESTRA scope | ORCHESTRA is a club-wide, provider-independent intellectual infrastructure; Atelier is the first practical user, not its only domain | Included in approved v0.4.0 |
+| ORCHESTRA and INTELLIGENCE CORE | Separate but coordinated responsibilities; neither replaces the other | Included in approved v0.4.0 |
+| Human authority | AI analyzes and recommends; club governance decisions remain with authorized people/systems | Included in approved v0.4.0 |
+| ORCHESTRA task ownership | ORCHESTRA owns its task lifecycle and uses its own task storage; external systems submit facts/results but do not directly mutate ORCHESTRA states | Architectural decision recorded 2026-12-04 |
+| Task hierarchy | TASK → TASK_STAGE → TASK_OPERATION → TASK_ATTEMPT | Basis of ORC-001 and approved Transition Contract |
+| Transition Contract | `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.0 | APPROVED in repository, dated 2026-12-05 |
+| Capability Registry baseline | `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.3 | User-approved baseline; open points remain in §20.3 |
+| SUPER ORCHESTRA relationship | SUPER ORCHESTRA is a higher-level platform; ORCHESTRA is its first independent functional component; GY-GY Club is the first practical user | Initial architecture fixation v0.1.0 |
+
+## 2. Capability decisions
+
+| ID | Name | Qualification | Current repository status | Notes |
+|---|---|---|---|---|
+| SFW-001 | FILE_CREATION | ATOMIC — recovered working classification | DRAFT | Standalone reconstructed document; final record-level acceptance evidence requires verification |
+| SFW-002 | FILE_CONVERSION | ATOMIC — recovered working classification | DRAFT | Standalone reconstructed document; final record-level acceptance evidence requires verification |
+| SFW-003 | FILE_VALIDATION | ATOMIC — recovered working classification | DRAFT | Standalone reconstructed document; final record-level acceptance evidence requires verification |
+| SFW-004 | FILE_STORAGE | COMPOSITE — provisional | DRAFT | FILE_WRITE/READ/UPDATE/DELETE and STORAGE_LOCATION_MANAGEMENT; confirm qualification |
+| SFW-005 | DATA_TRANSFORMATION | COMPOSITE — provisional | DRAFT | Mapping, normalization, aggregation, filtering, enrichment and restructuring; confirm qualification |
+| SFW-006 | DATA_VALIDATION | ATOMIC — recovered working classification | DRAFT | Distinct from technical file validation; final record-level acceptance evidence requires verification |
+| SFW-007 | COMPUTATION | ATOMIC | ARCHITECTURALLY APPROVED | Published standalone specification |
+| SFW-008 | IMAGE_PROCESSING | COMPOSITE | ARCHITECTURALLY APPROVED | Published standalone specification |
+| SFW-009 | DOCUMENT_GENERATION | COMPOSITE | ARCHITECTURALLY APPROVED | Published standalone specification |
+| SFW-010 | API_INTEGRATION | COMPOSITE | ARCHITECTURALLY APPROVED | Published standalone specification |
+
+The SFW-001–006 drafts are intentionally not marked approved. Earlier review summaries are not sufficiently consistent to treat every reconstructed record and qualification as conclusively approved. This log preserves the recoverable result without upgrading uncertainty into approval.
+
+## 3. Registry and catalogue decisions
+
+- The catalogue count is 111 active records: INTELLIGENCE 18, SOFTWARE 32, INFORMATION 12, PRODUCTION 12, HUMAN 9, CLUB_OPERATIONAL 28.
+- `SFW-012 DATABASE_OPERATIONS` is deprecated and replaced by `SFW-031 DATABASE_READ`, `SFW-032 DATABASE_WRITE` and `SFW-033 DATABASE_TRANSACTION`.
+- `HUM-005 PRODUCTION_WORK` is excluded from the active list as a duplicate.
+- `HUM-008 COMMUNICATION` and `HUM-012 MANUAL_OPERATION` are deferred.
+- The full authoritative row-by-row 111-record catalogue has not been recovered. No missing IDs or names may be invented, and no exhaustive cross-catalogue audit may be claimed until the source list is recovered.
+- RESOURCE and CAPABILITY are separate entities.
+- RESOURCE and RESOURCE_INSTANCE are separate levels.
+- CAPABILITY_BINDING and BINDING_INSTANCE are separate entities.
+- QUALIFICATION and AVAILABILITY are independent dimensions.
+- EVIDENCE and RESULT_ASSESSMENT are separate: evidence preserves what was observed; assessment records evaluation.
+- SOURCE and RESOURCE are separate: a source provides information; a resource performs an operation or provides access.
+
+## 4. Documentation and folder decisions
+
+- The unified documentation destination is `Development/SUPER_ORCHESTRA/`.
+- ORCHESTRA Architecture v0.4.0, Capability Registry Architecture v0.1.3 and Transition Contract v0.2.0 were consolidated into this folder. Superseded copies in `Development/ORCHESTRA/` were removed after the target copies were verified.
+- SFW-001–SFW-006, ORC-001 Task Management, Resource Registry and Source Registry standalone drafts were created in the unified folder.
+- The Resource Registry draft must be reconciled with the resource chapters already in Capability Registry Architecture. A single authoritative source of truth must be chosen before approval.
+
+## 5. Open decisions and unresolved design work
+
+1. Recover and audit the complete authoritative 111-record capability catalogue.
+2. Finalize SFW-001–SFW-006 scope, qualification and approval evidence.
+3. Review ORC-001 Task Management Specification v0.1.0 DRAFT against Transition Contract v0.2.0.
+4. Reconcile Resource Registry and Capability Registry responsibility boundaries.
+5. Finalize Source Registry taxonomy, lifecycle, evidence and provenance model.
+6. Define formal lifecycle state machines for RESOURCE, RESOURCE_INSTANCE, CAPABILITY_BINDING, BINDING_INSTANCE, QUALIFICATION and AVAILABILITY.
+7. Define immutable TASK_ATTEMPT execution snapshot fields.
+8. Define EVIDENCE / EXECUTION_EVIDENCE and RESULT_ASSESSMENT contracts.
+9. Define RESOURCE_ASSIGNMENT and combined/hybrid execution contracts.
+10. Finalize HUMAN identity links and privacy rules with the Club identity architecture.
+11. Validate INTERNAL / EXTERNAL classification against concrete execution contracts.
+12. Define CONSTRAINT scope, precedence, exception and override rules.
+13. Define system-specific integration contracts and delivery/feedback flows.
+
+---
+
+## 6. Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1.0 | 2026-12-05 | Initial decision log reconstructed from approved repository documents and prior user decisions |
