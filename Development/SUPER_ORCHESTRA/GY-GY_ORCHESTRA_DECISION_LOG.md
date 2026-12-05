@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 1.7.0  
+**Version:** 1.8.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -268,3 +268,22 @@ UNKNOWN is not LOW. If an unknown dimension could materially change the safe cou
 Numeric thresholds, domain-specific definitions, evidence quality/confidence, simultaneous-risk handling and exact severity-to-authority mapping remain open. HIGH/CRITICAL labels do not transfer administrative authority to ORCHESTRA; OFFICE retains the authority boundary already confirmed. This is documentation-only and does not authorize implementation.
 
 **Decision Log v1.7.0:** Recorded the user's confirmation of the non-compensatory risk model and qualitative severity scale. No code or Supabase changes.
+
+
+## Decision — risk assessment authorship, evidence and review
+
+**Date:** 2026-12-05  
+**Status:** CONFIRMED ARCHITECTURAL PRINCIPLE
+
+The user confirmed:
+1. ORCHESTRA gathers available facts, technical state, relevant policy inputs and evidence for each applicable risk dimension.
+2. ORCHESTRA produces a preliminary rating per dimension, with reasons and supporting evidence.
+3. If evidence is insufficient for a reliable rating, ORCHESTRA assigns UNKNOWN; it must not guess or silently default to LOW.
+4. Critical, disputed and policy-designated cases are reviewed by an authorized person or applicable OFFICE-defined rule.
+5. Ratings, evidence, reasons, assessment source, review outcomes, overrides/adjustments and subsequent changes are recorded in operation history. Earlier assessments remain traceable and are not silently overwritten.
+
+ORCHESTRA's preliminary assessment is technical, not an administrative exception decision. Any override or adjustment must identify its authorized source and rationale; OFFICE retains the administrative authority previously confirmed.
+
+Detailed evidence schema, confidence/provenance, reviewer roles, review triggers/deadlines, disagreement handling and TASK/ATTEMPT event mapping remain open. This decision is documentation-only and does not authorize implementation.
+
+**Decision Log v1.8.0:** Recorded the user's confirmation of risk-assessment authorship, evidence, review and history requirements. No code or Supabase changes.
