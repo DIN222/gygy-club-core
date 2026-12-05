@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.1.0  
+**Version:** 1.1.1  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -103,7 +103,7 @@ Known boundary rules:
 ## 7. Documentation completion worklist
 
 ### 7.1 Recover and formalize
-- Close the remaining SFW-001 error taxonomy and detailed serialization/reference-resolution protocol; then continue sequential review and individual decisions for SFW-002–SFW-006. Do not promote a proposal to APPROVED without evidence.
+- Close the remaining SFW-001 detailed serialization/reference-resolution protocol; then continue sequential review and individual decisions for SFW-002–SFW-006. Do not promote a proposal to APPROVED without evidence.
 - Review the restored ORC-001 parent task-management DRAFT against Transition Contract v0.2.0.
 - Review the SOURCE REGISTRY DRAFT.
 - Reconcile the RESOURCE REGISTRY DRAFT with the resource chapters already in Capability Registry and choose one authoritative model.
@@ -214,7 +214,7 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 
 - 111 of 111 active records examined at source-row level across all six categories.
 - 10 standalone specifications found for SFW-001–SFW-010; no standalone specifications were found for SFW-011 or SFW-013–SFW-033.
-- SFW-001–SFW-006 remain reconstructed DRAFT specifications; their record-level approval evidence and/or qualification confirmation remains open as noted in the audit.
+- SFW-001 v0.5.0 remains DRAFT with qualification, boundaries, success-result fields and error taxonomy confirmed; artifact-reference resolution/serialization and full specification approval remain open. SFW-002–SFW-006 remain reconstructed DRAFT specifications; their record-level approval evidence and/or qualification confirmation remains open as noted in the audit.
 - SFW-007–SFW-010 have ARCHITECTURALLY APPROVED standalone specifications.
 - 0 active records remain NOT REVIEWED at source-row level.
 - The audit is documentation-only; no application code or Supabase changes were made.
@@ -244,3 +244,5 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 **v1.0.9 change:** recorded the user's confirmation of the unified `artifact_ref` result principle and downstream-retention boundary. Indexed SFW-001 v0.3.0 DRAFT; detailed metadata, reference-resolution and error-taxonomy contracts remain open.
 
 **v1.1.0 change:** recorded the user's confirmation of the minimum successful-result contract for SFW-001: mandatory `status` and `artifact_ref`; conditional metadata; optional diagnostic `warnings`. Indexed standalone specification v0.4.0 DRAFT; error taxonomy and detailed serialization/reference-resolution remain open.
+
+**v1.1.1 change:** recorded the user's confirmation of the five-code SFW-001 error taxonomy and the separation between creation failures and downstream operation failures. Indexed standalone specification v0.5.0 DRAFT; detailed artifact-reference resolution/serialization remains open.
