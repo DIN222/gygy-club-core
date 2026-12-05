@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 0.7.0  
+**Version:** 0.8.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -72,7 +72,7 @@ SFW-002–SFW-006 remain DRAFT and their qualification/approval decisions remain
 ## 6. Open decisions and unresolved design work
 
 1. Complete the detailed specification-level semantic audit for the 101 records without reviewed standalone specifications; validate purpose, qualification, boundaries, overlaps and approval evidence against v0.1.3.
-2. Finalize SFW-001 output contract and error taxonomy; then continue sequential review of SFW-002–SFW-006, confirming their scope, qualification and approval evidence individually.
+2. Finalize the concrete SFW-001 artifact-reference resolution/serialization contract; then continue sequential review of SFW-002–SFW-006, confirming their scope, qualification and approval evidence individually.
 3. Review ORC-001 Task Management Specification v0.1.0 DRAFT against Transition Contract v0.2.0.
 4. Reconcile Resource Registry and Capability Registry responsibility boundaries.
 5. Finalize Source Registry taxonomy, lifecycle, evidence and provenance model.
@@ -98,6 +98,7 @@ SFW-002–SFW-006 remain DRAFT and their qualification/approval decisions remain
 | 0.5.0 | 2026-12-05 | Recorded the user's explicit confirmation of SFW-001 ATOMIC qualification and neighboring capability boundaries; kept the full specification DRAFT pending remaining contract details |
 | 0.6.0 | 2026-12-05 | Recorded the user's confirmation of the unified SFW-001 `artifact_ref` result principle and the separation from downstream retention/availability responsibility |
 | 0.7.0 | 2026-12-05 | Recorded the user's confirmation of mandatory and conditional fields for the SFW-001 successful-result contract |
+| 0.8.0 | 2026-12-05 | Recorded the user's confirmation of the SFW-001 five-code error taxonomy and the rule separating creation outcome from downstream operation failures |
 
 
 ## Detailed CAPABILITY specification review — SFW-001–SFW-006
@@ -125,3 +126,8 @@ On 2026-12-05 the user confirmed that `SFW-001 FILE_CREATION` returns a unified 
 ## 10. User-confirmed SFW-001 minimum success result
 
 On 2026-12-05 the user confirmed that a successful SFW-001 result must include `status = SUCCESS` and `artifact_ref`. `file_name`, `media_type`, `format`, `size_bytes` and `checksum` are conditional and included when applicable/reliably known. `warnings` is an optional diagnostic field for non-blocking warnings. Missing optional fields do not invalidate success. Error taxonomy and implementation remain open.
+
+
+## 11. User-confirmed SFW-001 error taxonomy
+
+On 2026-12-05 the user confirmed the error codes `INVALID_INPUT`, `UNSUPPORTED_FORMAT`, `CREATION_FAILED`, `RESOURCE_LIMIT_EXCEEDED` and `INTERNAL_ERROR` for failures within SFW-001 file creation. Errors in subsequent conversion, validation, transfer, storage, reading, updating or deletion belong to the responsible downstream capability/operation. A later downstream failure must not retroactively change a previously successful SFW-001 result to `CREATION_FAILED`. Exact error payload serialization, retryability metadata and provider-error mapping remain open. The complete specification remains DRAFT; no implementation approval is implied.
