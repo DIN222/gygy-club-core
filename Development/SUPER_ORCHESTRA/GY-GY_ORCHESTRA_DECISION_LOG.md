@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 2.6.0  
+**Version:** 2.7.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -439,3 +439,25 @@ Transfer is complete only after the successor explicitly confirms receipt of the
 Risk-sensitive deadlines, exact substitution and event schemas, acknowledgement escalation and TASK/ATTEMPT mapping remain open. Documentation-only decision; no code or Supabase changes are authorized.
 
 **Decision Log v2.6.0:** Recorded the user's confirmation of the OFFICE-approved substitution chain, `NO_RESPONSE` semantics, continuity of review and explicit handoff acceptance.
+
+
+## Decision — separate evidence impact, uncertainty and freshness dimensions
+
+**Date:** 2026-12-05  
+**Status:** CONFIRMED ARCHITECTURAL PRINCIPLES
+
+The user confirmed that evidence assessment must preserve three separate dimensions:
+
+1. **IMPACT** — the potential consequences and reach of relying on or changing the evidence, including dependent decisions, critical consequences, propagation, independent alternatives and potential harm.
+2. **UNCERTAINTY** — unresolved questions about source reliability, provenance, independence of corroboration, completeness, contradictions and verification.
+3. **FRESHNESS** — whether the information remains temporally relevant to the specific decision and the time at which it is made.
+
+These dimensions are independent. High impact does not imply low reliability or high uncertainty; low impact does not imply high reliability. A reliable and corroborated source may nevertheless be outdated, while recent information is not automatically reliable.
+
+Each dimension must be recorded with its own evidence, rationale and limitations. They must not be averaged, collapsed into a composite score or used to compensate for one another. Unknown values remain unknown; freshness is not presumed merely because a source is available. Contextual freshness assessment should consider the time of the underlying fact/event, acquisition/update time, the rate at which the relevant condition changes and whether newer information supersedes or qualifies it. Actual event time must not be silently replaced by record time.
+
+The dimensions support prioritization and reassessment; they do not themselves prove truth/falsity or transfer administrative authority from OFFICE to ORCHESTRA.
+
+Exact freshness vocabulary/statuses, domain-specific validity periods, thresholds, timestamp requirements, refresh/revalidation triggers and evidence/event schema remain open. No numerical scoring model, automatic rejection rule or implementation is approved. Documentation-only decision; no code or Supabase changes are authorized.
+
+**Decision Log v2.7.0:** Recorded the user's confirmation of independent IMPACT, UNCERTAINTY and FRESHNESS dimensions.
