@@ -5,7 +5,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `1.5.0`  
+**Version:** `1.6.0`  
 **Date:** `2026-12-05`  
 **Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT, ERROR TAXONOMY, AUTHORITY SEPARATION AND RISK ASSESSMENT DIMENSIONS CONFIRMED`
 
@@ -322,3 +322,24 @@ The user confirmed the following responsibility model for assigning and reviewin
 ORCHESTRA's preliminary assessment is a technical assessment, not an administrative exception decision. Review or confirmation by an authorized person/rule does not transfer OFFICE's administrative authority to ORCHESTRA. Any override or adjustment must identify its authorized source and rationale.
 
 The detailed evidence schema, confidence/provenance model, reviewer roles, mandatory review triggers, response deadlines, disagreement handling and mapping to TASK/ATTEMPT events remain open. SFW-001 remains DRAFT; this decision does not authorize implementation.
+
+
+## 24. Disagreement between ORCHESTRA assessment and authorized human assessment
+
+When ORCHESTRA's preliminary risk assessment differs from an assessment or decision made by an authorized person, the system must not silently replace one assessment with the other.
+
+The record must preserve, separately:
+- ORCHESTRA's original assessment, dimension ratings, evidence and rationale;
+- the human assessment, identity/role or verifiable authority reference, dimension ratings (where supplied), evidence and rationale;
+- the exact dimensions and points of disagreement;
+- any additional evidence or clarification obtained;
+- the final decision, its source and authority basis under OFFICE policy;
+- the resulting operational action and outcome.
+
+A human review or decision may resolve an administrative or policy question only within the reviewer's assigned authority and applicable OFFICE policy. The fact that a person disagrees with ORCHESTRA does not itself establish authority to approve an exception.
+
+ORCHESTRA must retain its technical assessment and must not present the disagreement as consensus. Where the final authorized decision permits an action, ORCHESTRA may coordinate it only if the action is also technically safe and permitted by applicable policy. A protective STOP / CONTAIN imposed because of an immediate safety threat or unacceptable technical danger remains in effect until the relevant safety condition is resolved and resumption is permitted under the applicable policy and authority. Administrative approval alone does not erase the technical risk finding or automatically release a protective hold.
+
+If authority, evidence or the resolution remains unclear, the operation stays in HOLD; no automatic continuation or restart is permitted.
+
+The detailed dispute workflow, authority verification, required record fields, deadlines, escalation path and mapping to TASK/ATTEMPT remain open. SFW-001 remains DRAFT; this decision does not authorize implementation.
