@@ -5,7 +5,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `1.4.0`  
+**Version:** `1.5.0`  
 **Date:** `2026-12-05`  
 **Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT, ERROR TAXONOMY, AUTHORITY SEPARATION AND RISK ASSESSMENT DIMENSIONS CONFIRMED`
 
@@ -307,3 +307,18 @@ The overall assessment is not an average or sum. The highest applicable severity
 **UNKNOWN is not LOW.** Where an unknown dimension could materially change the safe course of action, ORCHESTRA must use HOLD until adequate evidence or an authorized policy-based resolution is available. If an immediate danger is already apparent, protective STOP / CONTAIN takes precedence over waiting for further assessment.
 
 This scale establishes qualitative categories only. Numeric thresholds, domain-specific definitions/examples, evidence quality/confidence, rules for aggregating multiple simultaneous risks, and the exact mapping from severity to authorization/decision authority remain open. A HIGH or CRITICAL rating does not itself confer administrative decision authority on ORCHESTRA; OFFICE retains the authority boundary recorded in §20. SFW-001 remains DRAFT; no implementation is authorized.
+
+
+## 23. Risk assessment authorship, evidence and review
+
+The user confirmed the following responsibility model for assigning and reviewing risk ratings:
+
+1. **Evidence collection:** ORCHESTRA gathers available facts, technical state, relevant policy inputs and supporting evidence for each applicable risk dimension.
+2. **Preliminary assessment:** ORCHESTRA produces a preliminary rating for each dimension (LOW, MODERATE, HIGH, CRITICAL or UNKNOWN), with reasons and evidence references where available.
+3. **Insufficient evidence:** ORCHESTRA assigns UNKNOWN when the evidence is insufficient for a reliable rating. It must not guess, silently default to LOW or conceal uncertainty.
+4. **Review and escalation:** Critical, disputed or otherwise policy-designated cases are subject to review by an authorized person or an applicable OFFICE-defined rule. The exact triggers, roles and review procedure remain to be specified.
+5. **History and traceability:** Ratings, evidence, reasons, assessor/source, review outcomes, overrides or adjustments, and subsequent changes must be recorded in the operation history. Earlier assessments must remain traceable; a new assessment supplements rather than silently erases the prior one.
+
+ORCHESTRA's preliminary assessment is a technical assessment, not an administrative exception decision. Review or confirmation by an authorized person/rule does not transfer OFFICE's administrative authority to ORCHESTRA. Any override or adjustment must identify its authorized source and rationale.
+
+The detailed evidence schema, confidence/provenance model, reviewer roles, mandatory review triggers, response deadlines, disagreement handling and mapping to TASK/ATTEMPT events remain open. SFW-001 remains DRAFT; this decision does not authorize implementation.
