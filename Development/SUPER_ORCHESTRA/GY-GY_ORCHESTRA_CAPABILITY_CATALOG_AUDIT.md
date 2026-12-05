@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.1.9  
+**Version:** 0.2.0  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -57,7 +57,7 @@ The first ten records with standalone specifications are SFW-001 through SFW-010
 
 | ID | Catalogue name | Category / domain | Qualification in specification | Standalone specification | Audit result |
 |---|---|---|---|---|---|
-| SFW-001 | FILE_CREATION | SOFTWARE / FILE | ATOMIC | Exists; DRAFT reconstructed | Scope coherent. Creates/materializes a file object from supplied content. Keep intellectual content generation, document composition, conversion, validation, storage and publication outside. Record-level approval evidence still required. |
+| SFW-001 | FILE_CREATION | SOFTWARE / FILE | ATOMIC — CONFIRMED BY USER | Exists; v0.2.0 DRAFT — qualification and boundaries confirmed | User explicitly confirmed ATOMIC and the stated boundaries with SFW-002, SFW-003, SFW-004 and SFW-009 on 2026-12-05. Remaining output-contract/error-taxonomy details are open; complete specification approval and implementation are not implied. |
 | SFW-002 | FILE_CONVERSION | SOFTWARE / FILE | ATOMIC | Exists; DRAFT reconstructed | Scope coherent. Converts an existing file's format/technical representation. Distinct from data transformation, image editing, document composition and new-file creation. Record-level approval evidence still required. |
 | SFW-003 | FILE_VALIDATION | SOFTWARE / FILE | ATOMIC | Exists; DRAFT reconstructed | Scope coherent. Checks technical file structure, format, readability and integrity. Must remain distinct from SFW-006 DATA_VALIDATION, which checks data/schema/value rules. Record-level approval evidence still required. |
 | SFW-004 | FILE_STORAGE | SOFTWARE / STORAGE | COMPOSITE (provisional) | Exists; DRAFT reconstructed | Functional scope combines write, read, update, delete and storage-location management. COMPOSITE is plausible but still explicitly provisional; confirm decomposition and boundaries against database capabilities SFW-031–033. |
@@ -134,7 +134,7 @@ This segment uses the recovered catalogue rows and the approved v0.1.3 architect
 
 ## 6. Open items from this segment
 
-1. Confirm final record-level acceptance evidence for SFW-001, SFW-002, SFW-003 and SFW-006; their current documents remain reconstructed DRAFTs.
+1. SFW-001 ATOMIC qualification and boundaries are confirmed by the user; close its remaining output-contract/error-taxonomy details. Confirm final qualification and record-level acceptance evidence for SFW-002, SFW-003 and SFW-006; their documents remain DRAFT.
 2. Confirm COMPOSITE qualification and decomposition for SFW-004 FILE_STORAGE.
 3. Confirm COMPOSITE qualification and decomposition for SFW-005 DATA_TRANSFORMATION.
 4. Verify the full detailed scope of SFW-004 against SFW-031 DATABASE_READ, SFW-032 DATABASE_WRITE and SFW-033 DATABASE_TRANSACTION. File storage must not silently absorb database operations.
@@ -397,3 +397,12 @@ The CLUB_OPERATIONAL category contains 28 active catalogue rows. No standalone O
 - Recorded the first ten SOFTWARE capabilities, SFW-001 through SFW-010.
 - Recorded cross-record boundary findings and explicit open items.
 - No changes made to application code or Supabase.
+
+
+## 10. User decision record — SFW-001
+
+**Date:** 2026-12-05  
+**Decision:** Confirmed `ATOMIC` qualification for `SFW-001 FILE_CREATION` and accepted the boundary separation from `SFW-002 FILE_CONVERSION`, `SFW-003 FILE_VALIDATION`, `SFW-004 FILE_STORAGE` and `SFW-009 DOCUMENT_GENERATION`.  
+**Effect:** Qualification and boundaries are no longer open for SFW-001. The standalone specification remains DRAFT while output-contract and error-taxonomy details remain open. No implementation approval is implied.
+
+**Audit change v0.2.0:** Recorded the explicit user decision for SFW-001; updated its specification to v0.2.0 DRAFT and narrowed the remaining open work. No other SFW-001–SFW-006 decision was changed.
