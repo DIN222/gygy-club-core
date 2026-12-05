@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 2.4.0  
+**Version:** 2.5.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -407,3 +407,17 @@ Resumption requires both (1) sufficient evidence-based resolution of material sa
 Escalation routes, role/competence matrix, deadlines, evidence sufficiency criteria, any policy-permitted tie-break procedure and TASK/ATTEMPT event mapping remain open. Documentation-only decision; no code or Supabase changes are authorized.
 
 **Decision Log v2.4.0:** Recorded the user's confirmation of non-destructive disagreement handling and the dual conditions required before resumption.
+
+
+## Decision — reviewer selection from OFFICE register and conflict-of-interest exclusion
+
+**Date:** 2026-12-05  
+**Status:** CONFIRMED ARCHITECTURAL PRINCIPLES
+
+The responsible reviewer for a material risk disagreement is selected using the competence-and-authority register maintained and approved by OFFICE. ORCHESTRA checks four separate case-specific criteria: relevant competence, explicit authority, independence and availability. ORCHESTRA may identify and route a suitable candidate, but cannot create or grant authority. Title or seniority alone does not establish competence, authority or independence.
+
+A candidate with a material conflict of interest must not be the sole reviewer. Screening includes participation in the operation, being a party to the disagreement, potential personal/service benefit, and direct dependency on a disputing party where independence may be compromised. ORCHESTRA seeks an independent eligible candidate. If none is available, it refers the matter to OFFICE while preserving HOLD, or STOP / CONTAIN if immediate danger requires it.
+
+OFFICE owns the register and authority assignments. The candidate-selection basis, register reference/version, competence, authority, independence/conflict and availability checks, and handoff outcome must be traceable. Exact register schema, conflict materiality thresholds, declaration/update cadence, substitution rules, response deadlines and TASK/ATTEMPT event mapping remain open. Documentation-only decision; no code or Supabase changes are authorized.
+
+**Decision Log v2.5.0:** Recorded the user's confirmation of OFFICE-governed reviewer selection and conflict-of-interest screening.
