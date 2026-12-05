@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -28,6 +28,8 @@ This inventory is not evidence that any described mechanism has been implemented
 | RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Responsibility separation drafted; must be reconciled with Resource chapters in Capability Registry to prevent duplicate sources of truth |
 | SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | v0.1.0; DRAFT | Six standalone reconstructed capability drafts created; final record-level approval not asserted |
 | Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v0.2.0; WORKING RECORD | Records approved baselines, recovered capability decisions and unresolved items |
+
+| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v0.1.0; IN PROGRESS | Created; first ten SOFTWARE records SFW-001–SFW-010 examined; 101 active records remain to be examined |
 | Capability Catalog Source v0.1.0 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md` | RECOVERED SOURCE; NOT A NEW BASELINE | Full row-by-row catalogue recovered from the user-supplied original v0.1.0; reconciliation required against approved v0.1.3 |
 | SFW-007 COMPUTATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-007_COMPUTATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-008 IMAGE_PROCESSING | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-008_IMAGE_PROCESSING.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
@@ -199,3 +201,17 @@ This inventory does not claim:
 | 0.8.0 | 2026-12-05 | Recorded recovery and preservation of the full v0.1.0 row-by-row capability catalogue; updated the remaining work from source recovery to semantic reconciliation |
 | 0.9.0 | 2026-12-05 | Updated the inventory's follow-up action and decision-log version after repository verification of the recovered catalogue source |
 | 1.0.0 | 2026-12-05 | Verified all 20 indexed documents; recorded the recovered catalogue source and updated publication trace |
+
+
+## 8. Row-by-row audit progress
+
+The row-by-row audit is now recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` (v0.1.0). The first ten active records, `SFW-001` through `SFW-010`, have been examined against the recovered catalogue source, the approved Registry Architecture v0.1.3 and their standalone specifications.
+
+- 10 of 111 active records examined.
+- 10 standalone specifications found for these ten records.
+- SFW-001–SFW-006 remain reconstructed DRAFT specifications; their record-level approval evidence and/or qualification confirmation remains open as noted in the audit.
+- SFW-007–SFW-010 have ARCHITECTURALLY APPROVED standalone specifications.
+- 101 active records remain NOT REVIEWED in the row-by-row audit.
+- The audit is documentation-only; no application code or Supabase changes were made.
+
+**v1.0.1 change:** added the audit register and its initial progress state.
