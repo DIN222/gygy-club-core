@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 2.0.0  
+**Version:** 2.1.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -335,3 +335,23 @@ Before an irreversible or externally consequential action, verify that the lates
 Detailed event schema, materiality thresholds, monitoring cadence for long-running operations and TASK/ATTEMPT mapping remain open. No fixed time-based review interval was approved. This is a documentation decision only; no code or Supabase changes are authorized.
 
 **Decision Log v2.0.0:** Recorded the user's confirmation of mandatory event-triggered risk reassessment.
+
+
+## Decision — initiators of unscheduled risk reassessment
+
+**Date:** 2026-12-05  
+**Status:** CONFIRMED ARCHITECTURAL PRINCIPLE
+
+An unscheduled risk reassessment may be initiated by:
+1. ORCHESTRA;
+2. the operation executor;
+3. OFFICE;
+4. an external system signal from another system or technical monitoring mechanism.
+
+Initiating reassessment does not confer authority to determine its outcome or approve an exception. The source of a signal does not, by itself, establish its truth or authorize continuation. ORCHESTRA evaluates the information's relevance under the event-triggered reassessment principle and records the trigger source. External signals are inputs to assessment, not commands that override policy or safety controls.
+
+The existing authority boundaries remain unchanged: OFFICE retains administrative/policy authority within its competence; ORCHESTRA performs technical assessment and coordination; the executor reports and performs operational work within authorization. STOP / CONTAIN and HOLD protections apply regardless of the initiator.
+
+Detailed source authentication, signal validation, trust levels, duplicate/conflicting signal handling and event-schema mapping remain open. Documentation-only decision; no code or Supabase changes are authorized.
+
+**Decision Log v2.1.0:** Recorded the user's confirmation of four initiator classes and the separation between initiating reassessment and deciding its outcome.
