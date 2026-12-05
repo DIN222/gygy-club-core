@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.2.0  
+**Version:** 0.2.1  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -406,3 +406,13 @@ The CLUB_OPERATIONAL category contains 28 active catalogue rows. No standalone O
 **Effect:** Qualification and boundaries are no longer open for SFW-001. The standalone specification remains DRAFT while output-contract and error-taxonomy details remain open. No implementation approval is implied.
 
 **Audit change v0.2.0:** Recorded the explicit user decision for SFW-001; updated its specification to v0.2.0 DRAFT and narrowed the remaining open work. No other SFW-001–SFW-006 decision was changed.
+
+**Audit change v0.2.1:** Recorded the user's confirmation that SFW-001 returns a unified `artifact_ref`, independent of the underlying file representation/transfer mechanism, and does not own downstream retention or continued availability. Detailed metadata fields, reference resolution and error taxonomy remain open.
+
+
+## 11. Additional user decision — SFW-001 artifact reference
+
+**Date:** 2026-12-05  
+**Confirmed principle:** The result exposes a unified `artifact_ref`; the abstraction is independent of whether the underlying file is represented/transferred as a local file, temporary object, cloud object or stream.  
+**Responsibility boundary:** SFW-001 creates the file and returns the reference. It does not own downstream retention or continued availability.  
+**Still open:** Concrete reference/resolution contract, detailed result metadata schema and error taxonomy. This decision does not approve unconfirmed fields or implementation.
