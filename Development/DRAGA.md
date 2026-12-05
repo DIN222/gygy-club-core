@@ -3,8 +3,8 @@
 **Project:** GY-GY Club / SUPER ORCHESTRA  
 **Repository:** DIN222/gygy-club-core  
 **Path:** `Development/DRAGA.md`  
-**Status:** EXPERIMENT IN PROGRESS  
-**Purpose:** Extract and preserve the substantive architectural material from the 15-chat series "Уточнение CAPABILITY" before comparing it with the current contents of `Development/SUPER_ORCHESTRA/`.
+**Status:** ORIGINAL 15-CHAT EXTRACTION PAUSED; SUPPLEMENTAL EXTRACTION FOR CHATS 16–21 ADDED (PARTIAL FIRST PASS)  
+**Purpose:** Preserve substantive architectural material from the CAPABILITY conversation series and its continuation, distinguish approved decisions from proposals and unresolved questions, and later compare the extracted material with `Development/SUPER_ORCHESTRA/`.
 
 ## Operating rules
 
@@ -15,8 +15,9 @@
 5. No missing date, source text, approval, or technical detail is invented. Unknown information is marked `UNKNOWN`.
 6. Each extract identifies its source by the exact chat title supplied by the user. Message dates are included only when verifiably available.
 7. This file is an extraction workspace, not yet an authoritative specification and not authorization to change code, Supabase, or other project documents.
-8. After all 15 extracts are complete, compare them against `Development/SUPER_ORCHESTRA/`, identify coverage, omissions, duplication, contradictions, and decisions present only in chat.
-9. Do not mark the experiment complete until all 15 source chats have been processed and the comparison has been performed.
+8. After all intended source extracts are complete, compare them against `Development/SUPER_ORCHESTRA/`, identify coverage, omissions, duplication, contradictions, and decisions present only in chat.
+9. Do not mark the original 15-chat experiment complete until all 15 source chats have been processed and the comparison has been performed.
+10. A supplemental extraction for chats 16–21 does not imply that chats 1–15 have been completed or verified.
 
 ## Extraction record format
 
@@ -140,19 +141,205 @@ _To be extracted when the user supplies this chat history._
 
 ### 15 — Уточнение CAPABILITY (15)
 
-**Processing status:** IN PROGRESS  
+**Processing status:** IN PROGRESS / SOURCE MATERIAL NOT FULLY RECONSTRUCTED  
 **Date:** UNKNOWN
 
-_The current chat will be extracted after the user supplies the source history or confirms that the available conversation context is sufficient for a deliberately partial first-pass extract._
+_The original 15-chat extraction remains paused. Do not infer completion from the supplemental work below._
 
 ---
 
-## Experiment completion checklist
+## Supplemental continuation: chats 16–21
 
-- [ ] All 15 source chats received and individually extracted.
-- [ ] Every extract distinguishes approved decisions from proposals and unresolved items.
+**Processing status:** PARTIAL FIRST-PASS EXTRACT  
+**Source dates:** UNKNOWN  
+**Source basis:** Saved conversation summaries and the visible continuation in the current conversation. Full verbatim histories of every chat 16–21 were not available during this extraction. Therefore, the thematic decisions below are recorded as approved where approval is established, but are not artificially assigned to a specific chat number when the exact chat-to-decision mapping cannot be verified.
+
+### A. CAPABILITY classification and boundaries
+
+The following decisions are available from the saved summaries of the CAPABILITY work. They are preserved here as approved decisions, with the qualification that some details require checking against the original chat text before specification-level use.
+
+- **SFW-001 FILE_CREATION — ATOMIC.**
+- **SFW-002 FILE_CONVERSION — ATOMIC.**
+- **SFW-003 FILE_VALIDATION — ATOMIC.**
+- **SFW-004 FILE_STORAGE — COMPOSITE.**
+- **SFW-005 DATA_TRANSFORMATION — COMPOSITE.**
+- **SFW-006 DATA_VALIDATION — ATOMIC.**
+- **SFW-007 COMPUTATION — ATOMIC; domain SOFTWARE / COMPUTATION.** Batch and mass computations are included regardless of data volume. A batch execution mode does not make the CAPABILITY COMPOSITE. Executor selection, workload distribution and preparation of input data are separated through ORCHESTRA and neighbouring CAPABILITY. The distinction between a computed result and its interpretation remains an open boundary requiring source-level verification.
+- **SFW-008 IMAGE_PROCESSING — COMPOSITE.** Scope includes static images, individual frames and frame sequences, GIF, batch processing, layers, masks, channels and image restoration. Technical processing according to parameters, masks, coordinates and rules belongs here. Semantic object recognition and deciding what should be changed belong to intelligent CAPABILITY. Video editing, timelines, transitions and continuous video-stream processing are outside this CAPABILITY; frame extraction can involve both image and video-related capabilities. Queues, load distribution and executor selection remain ORCHESTRA concerns.
+- **SFW-009 DOCUMENT_GENERATION.** Its agreed purpose is the formation of a content- and structure-based document, not the creation of a file as such. Sources may include the user, data, templates and other CAPABILITY; autonomous intelligent generation is not mandatory. Document structure and presentation include sections, tables, images, links, contents, styles and numbering. File creation and file format remain within SFW-001 / SFW-002. The full range of document types and the final consistency review were not confirmed in the available summary and remain open.
+
+The classifications ATOMIC / COMPOSITE describe the nature and composition of a CAPABILITY, not the volume of data, number of records, batch mode or number of execution steps by themselves.
+
+### B. AI provider, model and supply-chain governance
+
+The continuation established a broad governance direction for the use of AI providers and models. The following areas are recorded as approved architectural subjects:
+
+1. Model and software supply-chain inventory, provenance, dependencies, vulnerabilities, limitations and evidence completeness (MODEL-SBOM).
+2. Vulnerability and exposure assessment, including distinction between a vulnerability existing and the system actually being exposed to it.
+3. Supply-chain risk registration and assessment of shared or common-cause dependencies.
+4. Change-impact analysis for models, libraries, providers, infrastructure and interfaces, including reassessment of affected CAPABILITY and bindings.
+5. Continuous assurance of third-party providers, including security, availability, privacy, data handling, incidents, quality, contracts and portability.
+6. Provider exit and portability, including preservation or transfer of tasks, configurations, results and history where feasible, and verification of alternatives and deletion obligations.
+7. Identification and assessment of provider concentration and common dependencies.
+8. Provider performance, service quality, reliability, latency, throughput, availability, errors, limits and post-update changes.
+9. Monitoring of contractual and SLA compliance, distinguishing contractual commitments from marketing claims.
+10. Provider privacy and data governance, including processing purposes, training use, retention, deletion, subprocessors, recipients and cross-border transfers.
+11. Provider incident and breach management, including the distinction between suspicion, corroboration and confirmation.
+12. Provider trust and evidence register, preserving source, authenticity, date, scope, validity, independence, conflicts and exclusions.
+13. Multidimensional provider assessment; no simple average should conceal critical deficiencies.
+14. Provider approval lifecycle and bounded conditional approval.
+15. Capability-level provider-use policy: permitted CAPABILITY, data, operation, criticality and context must be considered; absence of explicit permission is not permission.
+16. Technical enforcement of authorization before data transfer and whenever provider, route, task or data context changes. If authorization cannot be checked, protected execution is not allowed and must be held.
+17. Auditability and reconstruction of authorization decisions, including ALLOW / DENY / HOLD and the policy and evidence basis.
+18. Policy versioning, change control, conflict detection and resolution, testing, validation, rollback and recovery.
+19. Governance of emergency overrides, abuse detection, independent audit, accountability and systemic learning.
+20. Continuous improvement and effectiveness verification for provider authorization and governance.
+
+### C. Expert review and expert-panel governance
+
+The following expert-governance subjects were approved as architectural areas:
+
+1. External independent expert review: grounds for engagement, qualifications, independence, conflicts, mandate, confidentiality, scope, limitations and evidence-based conclusions.
+2. Expert panel and collective review: multidisciplinary composition, individual opinions before collective discussion, comparison of evidence and methods, preservation of minority opinions and no automatic majority rule.
+3. Expert panel governance and accountability: appointment, chair, quorum, conflicts, recusals, replacement, participation, individual authorship, dissent and auditability.
+4. Expert panel performance and quality assurance: methodology, evidence quality and completeness, reasoning, independence, timeliness and later verification.
+5. Expert panel continuous improvement, based on audits, reviews, appeals, disputes, incidents and tests; improvements have ownership, deadlines and effectiveness checks.
+6. Continuous monitoring of expert independence, including disclosure of relevant relationships and contacts, assessment of pressure or interference, and appropriate restrictions or recusal.
+7. Expert rotation and term limits, with controlled exceptions where unique competencies are required.
+8. Expert succession and knowledge continuity, including competency mapping, preparation of successors, transfer of unfinished work and preservation of original authorship.
+9. Expert panel dissolution and reactivation, with preservation of records, assignment of unfinished obligations and independent reassessment when a panel is reactivated.
+10. Integrity of expert-panel archives, including protection against silent alteration, loss, substitution and unauthorized deletion.
+11. Access, disclosure, privacy, data classification, lifecycle, retention, legal hold, retention compliance and controlled deletion for expert-panel archives.
+12. Risk assessment, risk treatment, residual-risk acceptance, effectiveness monitoring, risk aggregation and scenario-based stress testing for the archive.
+13. Archive disaster-recovery readiness, exercises, maturity assessment and continuous improvement.
+
+### D. Archive disaster recovery and knowledge governance
+
+The following areas were approved in the continuation. They are recorded at the architectural subject level; detailed scenarios, statuses, identifiers, thresholds and technical mechanisms are intentionally deferred.
+
+**Archive resilience and governance**
+- Archive disaster recovery and business continuity.
+- Archive access governance and audit.
+- Archive privacy and data protection.
+- Data classification and handling.
+- Data lifecycle management.
+- Retention schedules and legal holds.
+- Retention compliance, exceptions and deviations.
+- Retention risk assessment, risk treatment and acceptance.
+- Effectiveness and residual-risk monitoring.
+- Risk aggregation and correlation analysis.
+- Risk scenario simulation and stress testing.
+- Disaster-recovery exercises and readiness governance.
+- Disaster-recovery maturity assessment.
+- Continuous improvement and capability development.
+
+**Disaster-recovery knowledge base**
+- Knowledge-base and lessons-learned management.
+- Knowledge validation and verification.
+- Knowledge dependency and impact analysis.
+- Knowledge change notification and alerting.
+- Knowledge conflict resolution.
+- Knowledge quality, confidence and uncertainty assessment.
+- Knowledge validation levels and acceptance criteria.
+- Validation independence and separation of duties.
+- Validation review and appeal.
+- Knowledge dispute management.
+- External independent expert review and collective expert review.
+- Expert-panel governance, performance, independence, rotation, succession and dissolution/reactivation.
+- Archive integrity, access, privacy, classification, lifecycle, retention, legal hold, compliance, exceptions, risk assessment, treatment, monitoring, aggregation, stress testing, exercises, maturity and continuous improvement.
+- Knowledge governance, lifecycle, access and sharing, integration and reuse, obsolescence and deprecation, coverage and gap analysis, metrics and performance monitoring, security and integrity, audit and compliance, documentation and standardization, search and discovery, interoperability and exchange, backup and restoration, continuity and portability, deletion and disposal, maturity and continuous improvement.
+- Knowledge governance scope and boundaries, requirements and acceptance criteria, change management, incident and problem management.
+
+**Specific approved data concepts retained from the more detailed prior formulations**
+- `recovery_knowledge_id` for registered disaster-recovery knowledge.
+- `recovery_knowledge_conflict_id` for a registered knowledge conflict.
+- `recovery_knowledge_appeal_id` for a validation appeal.
+- `recovery_knowledge_dispute_id` for a knowledge dispute.
+- `recovery_improvement_id` for an archive disaster-recovery improvement.
+- `recovery_expert_panel_improvement_id` for an expert-panel improvement.
+- `retention_rule_id`, `legal_hold_id` and `retention_exception_id` for retention governance.
+
+These identifiers are preserved as previously agreed concepts, not as a finalized database schema.
+
+### E. Cross-cutting authority and evidence principles
+
+The following division of responsibility applies across the approved governance areas:
+
+- **ORCHESTRA:** gathers and organizes information, analyzes and routes work, coordinates providers and experts, enforces technical policy, maintains traceability and proposes actions. It does not replace administrative authority or independent professional judgment.
+- **Independent experts / expert panels:** provide professional, technical, scientific or other qualified assessments within their mandate; preserve evidence, assumptions, limitations and dissent.
+- **OFFICE:** approves organizational and administrative rules, permissions, restrictions, sanctions, appointments and other decisions assigned to administrative authority.
+- **AI:** advisory and operational support only; it does not acquire OFFICE decision authority merely by analyzing or recommending.
+
+Additional cross-cutting principles:
+- Preserve evidence, provenance, versions, uncertainty, dissent, corrections and historical reconstruction.
+- Distinguish root causes from contributing factors.
+- Unknown or unverified information is not treated as permission or as confirmed fact.
+- Critical unresolved conditions may require HOLD or restrictions.
+- Changes to closed findings do not silently rewrite history; new evidence and later conclusions are recorded as new, traceable events.
+- A provider or contractor should not be the sole independent certifier of critical properties of its own service or infrastructure.
+- High confidence does not itself grant authorization; confidence, applicability and permission are distinct.
+
+### F. New document-construction rule approved during the continuation
+
+The user explicitly approved a change in the method for drafting the remaining procedures and future architecture documents.
+
+**At the initial architecture stage, a document describes the questions and subject areas that require regulation. It does not prematurely prescribe detailed situations, exceptional cases, statuses, identifiers, algorithms or implementation mechanisms.**
+
+The agreed general document structure is:
+
+1. Purpose.
+2. Scope of regulation.
+3. Questions subject to regulation.
+4. Main principles and requirements.
+5. Boundaries and responsibility.
+6. Relationships with other components and procedures.
+7. Questions reserved for later detailed design.
+
+Practical drafting constraints:
+- Use general formulations for the remaining procedures.
+- Describe what must be regulated, not every possible situation.
+- Avoid premature scenario catalogues, detailed state machines, exhaustive status lists and technical implementation choices.
+- Leave detailed mechanisms, data structures, criteria and procedures for later design stages.
+- Preserve already approved specific principles and identifiers where they are material; do not expand them into an implementation specification without a later decision.
+
+### G. Current point of continuation and unresolved matters
+
+**Last approved procedure:** `ARCHIVE DISASTER RECOVERY KNOWLEDGE GOVERNANCE INCIDENT & PROBLEM MANAGEMENT`.
+
+Its agreed scope is the regulation of detection, registration, analysis and resolution of incidents and systemic problems in the knowledge-governance system, including causes, consequences, containment, restoration, corrective measures, effectiveness and lessons learned.
+
+**Current unanswered proposal:** `ARCHIVE DISASTER RECOVERY KNOWLEDGE GOVERNANCE RISK MANAGEMENT` — regulation of identification, assessment, treatment and monitoring of risks associated with the operation and development of the knowledge-governance system. The assistant recommended approval, but the user had not yet answered. It must remain PROPOSED / AWAITING USER DECISION.
+
+Other items requiring source-level verification:
+- Exact mapping of each approved subject to chats 16, 17, 18, 19, 20 or 21.
+- Full original wording and rationale where only saved summaries are available.
+- Final boundary between computation result and its interpretation for SFW-007.
+- Full scope and completion status of SFW-009.
+- Any additional CAPABILITY decisions or corrections that are absent from the saved summaries.
+
+### H. Processing limitations and next extraction step
+
+This is a consolidated, partial first-pass extract for the continuation chats 16–21, not a claim that six complete verbatim transcripts were independently audited. The material available at extraction time includes saved summaries and the visible current continuation. Exact dates are UNKNOWN.
+
+The next safe step is to continue from the unanswered `ARCHIVE DISASTER RECOVERY KNOWLEDGE GOVERNANCE RISK MANAGEMENT` question, maintaining the newly approved high-level drafting rule. Source-level verification and comparison with `Development/SUPER_ORCHESTRA/` remain separate later tasks.
+
+---
+
+## Original experiment completion checklist
+
+- [ ] All 15 original source chats received and individually extracted.
+- [ ] Every original extract distinguishes approved decisions from proposals and unresolved items.
 - [ ] Cross-chat refinements, repetitions, and contradictions identified.
-- [ ] All extracts checked for missing or ambiguous source material.
+- [ ] All original extracts checked for missing or ambiguous source material.
 - [ ] Extracted material compared against `Development/SUPER_ORCHESTRA/`.
 - [ ] Coverage and gap report prepared.
 - [ ] No repository specification is silently changed by this experiment.
+
+## Supplemental continuation checklist (chats 16–21)
+
+- [x] Partial consolidated first-pass extract added.
+- [x] Explicitly distinguish approved decisions from the unanswered risk-management proposal.
+- [x] Record the new general document-construction rule.
+- [ ] Verify chat-by-chat attribution against full source histories.
+- [ ] Verify the partial SFW boundaries against original source messages.
+- [ ] Compare the extracted continuation with `Development/SUPER_ORCHESTRA/`.
