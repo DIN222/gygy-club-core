@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.2.0  
+**Version:** 1.2.1  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -273,3 +273,6 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 
 
 **v1.2.0 change:** recorded the confirmed non-compensatory risk-assessment principle: assess each dimension independently; the most severe identified risk constrains the permissible action and cannot be offset by lower ratings elsewhere. Added qualitative levels LOW, MODERATE, HIGH, CRITICAL and UNKNOWN; UNKNOWN is not LOW, and materially decision-relevant uncertainty requires HOLD unless immediate danger requires protective STOP / CONTAIN. Individual dimension ratings and supporting evidence/reasons must be retained. Updated SFW-001 to v1.4.0, audit to v0.5.0 and Decision Log to v1.7.0. Numeric thresholds, domain definitions and detailed authority mapping remain open. Documentation-only update; no code or Supabase changes.
+
+
+**v1.2.1 change:** recorded the confirmed risk-assessment responsibility model: ORCHESTRA gathers evidence and technical facts, assigns preliminary per-dimension ratings with reasons, uses UNKNOWN rather than guessing, and escalates critical/disputed/policy-designated cases for authorized human or OFFICE-rule review. Ratings, evidence, reasons, assessment source, review outcomes and adjustments must be retained in operation history with prior assessments traceable. Updated SFW-001 to v1.5.0, audit to v0.6.0 and Decision Log to v1.8.0. Detailed evidence, reviewer roles and event mapping remain open. Documentation-only update; no code or Supabase changes.
