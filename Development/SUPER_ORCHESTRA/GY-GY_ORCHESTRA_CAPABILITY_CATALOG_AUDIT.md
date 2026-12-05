@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.2.6  
+**Version:** 0.2.7  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -469,3 +469,19 @@ The CLUB_OPERATIONAL category contains 28 active catalogue rows. No standalone O
 **Still open:** Exact rules and reporting for reference validity and object existence/retention; resolver renewal, revocation and cleanup behavior; detailed request/response schema and serialization. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Audit change v0.2.6:** Recorded the user's confirmation of the logical-reference versus temporary-access-lifetime distinction and indexed SFW-001 v0.8.0. No implementation or Supabase changes.
+
+
+## 17. User decision — independent Resolver state dimensions
+
+**Date:** 2026-12-05  
+**Decision:** Confirmed the conceptual separation of three independent Resolver result dimensions:
+
+1. `object_status`: `EXISTS`, `NOT_FOUND`, `UNKNOWN`.
+2. `access_status`: `GRANTED`, `DENIED`, `NOT_CHECKED`, `UNAVAILABLE`.
+3. `access_mechanism_status`: `AVAILABLE`, `EXPIRED`, `REVOKED`, `NOT_ISSUED`.
+
+**Security rule:** These dimensions must not be collapsed or inferred from one another. Where policy prohibits disclosing object existence, Resolver must not expose `EXISTS` or `NOT_FOUND` to the requesting party; at the conceptual level it reports `object_status = UNKNOWN` and the applicable access result. Exact anti-enumeration response behavior remains open.
+
+**Still open:** Wire schema, authorization-check scope, selective versus combined reporting, status freshness/caching, error mapping, non-disclosing response behavior and access-mechanism issuance/renewal/revocation rules. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Audit change v0.2.7:** Recorded the user's confirmation of the three independent Resolver state dimensions and indexed SFW-001 v0.9.0. No code or Supabase changes.
