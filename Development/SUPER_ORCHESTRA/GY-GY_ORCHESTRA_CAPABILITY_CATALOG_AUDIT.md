@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.3.0  
+**Version:** 0.4.0  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -535,3 +535,26 @@ Agreed boundary:
 The detailed exception workflow, role mapping, escalation, risk thresholds, stop/rollback mechanics and TASK/ATTEMPT mapping remain open. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Audit change v0.3.0:** Recorded the user's confirmation of authority separation for authorization-revocation exceptions. Documentation-only; no code or Supabase changes.
+
+
+**Risk-assessment decision — mandatory dimensions for in-flight operations**
+
+**Date:** 2026-12-05  
+**Decision:** The user confirmed seven mandatory assessment dimensions for an in-flight operation affected by authorization revocation:
+1. safety;
+2. reversibility;
+3. external consequences;
+4. data integrity;
+5. confidentiality;
+6. financial consequences;
+7. execution state and availability of a safe interruption point.
+
+The dimensions are independent assessment inputs, not a single aggregate score. Operation-specific criteria may be added.
+
+Three technical outcomes are confirmed: **CONTINUE** only when safe and permitted; **STOP / CONTAIN** when continuation presents unacceptable risk; **HOLD** when no safe course can be reliably determined. Uncertainty is not permission to continue, and automatic continuation/restart is prohibited in HOLD.
+
+The assessment must distinguish completed work, active work and partial effects, and determine what can safely be retained or requires containment/compensation. Revocation does not automatically erase or invalidate results validly produced before revocation; their further retention, use or transfer remains subject to policy and authorization.
+
+Numeric weights, universal scores/thresholds, priority order, domain-specific criteria, evidence requirements, escalation and TASK/ATTEMPT mapping remain open. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Audit change v0.4.0:** Recorded the user's confirmation of mandatory risk-assessment dimensions and the CONTINUE / STOP-CONTAIN / HOLD outcomes. Documentation-only; no code or Supabase changes.
