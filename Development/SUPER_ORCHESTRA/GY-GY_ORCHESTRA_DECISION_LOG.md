@@ -71,7 +71,7 @@ The SFW-001–006 drafts are intentionally not marked approved. Earlier review s
 
 ## 6. Open decisions and unresolved design work
 
-1. Recover and audit the complete authoritative 111-record capability catalogue.
+1. Complete the semantic audit of the recovered 111-record catalogue against approved v0.1.3 and all standalone capability specifications.
 2. Finalize SFW-001–SFW-006 scope, qualification and approval evidence.
 3. Review ORC-001 Task Management Specification v0.1.0 DRAFT against Transition Contract v0.2.0.
 4. Reconcile Resource Registry and Capability Registry responsibility boundaries.
@@ -87,7 +87,7 @@ The SFW-001–006 drafts are intentionally not marked approved. Earlier review s
 
 ---
 
-## 6. Change history
+## 7. Change history
 
 | Version | Date | Change |
 |---|---|---|
