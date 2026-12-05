@@ -5,7 +5,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `1.9.0`  
+**Version:** `2.0.0`  
 **Date:** `2026-12-05`  
 **Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT, ERROR TAXONOMY, AUTHORITY SEPARATION AND RISK ASSESSMENT DIMENSIONS CONFIRMED`
 
@@ -398,3 +398,23 @@ ORCHESTRA must:
 The identity, role and authority of a signal's author may be relevant to provenance, access rights or who may make an administrative decision. They do not, by themselves, establish the factual truth of the signal or replace evidence-based risk assessment. OFFICE retains its administrative and policy authority within its competence; that authority does not erase technical evidence or remove a protective safety condition.
 
 This principle governs assessment of conflicting signals; it does not define a numerical trust score, evidence-weighting formula, complete dispute-resolution workflow or final reviewer/decision procedure. Those details, along with signal-validation and TASK/ATTEMPT event mapping, remain open. SFW-001 remains DRAFT; no implementation is authorized.
+
+
+## 28. Conflicting evidence and release of protective restrictions — confirmed principle
+
+**User decision (2026-12-05):** A contradictory or exculpatory signal does not, by itself, establish that a danger has been eliminated and does not automatically release **HOLD** or **STOP / CONTAIN**.
+
+Before changing a risk assessment or releasing a protective restriction, ORCHESTRA must assess the new evidence, including:
+- provenance and authenticity;
+- relevance to the specific risk dimension and condition under review;
+- timeliness and whether it describes the current operational state;
+- reliability and independence from other evidence;
+- whether it actually resolves the contradiction or leaves a material evidence gap.
+
+The reassessment must identify which risk dimension is affected and preserve the previous assessment, new evidence, remaining disagreement, rationale and resulting action in the operation history.
+
+**HOLD** remains in force while material uncertainty is unresolved. **STOP / CONTAIN** remains in force while an immediate danger is confirmed or has not been sufficiently ruled out under the applicable protective criteria.
+
+Release of a protective restriction is a separate, reasoned decision. It requires a documented reassessment of the relevant risk, sufficient supporting evidence and confirmation that the required authority/approval conditions are met. Critical cases require review by an authorized human. A new signal alone, an administrative status alone, or the mere passage of time is not sufficient.
+
+This principle does not define exhaustive evidence thresholds, a complete release workflow, exact critical-case reviewer roles, deadlines, escalation or TASK/ATTEMPT event mapping. SFW-001 remains DRAFT; no implementation is authorized.
