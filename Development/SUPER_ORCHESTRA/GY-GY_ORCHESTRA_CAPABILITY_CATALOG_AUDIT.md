@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.8.0  
+**Version:** 0.9.0  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -630,3 +630,19 @@ Before an irreversible or externally consequential action, ORCHESTRA confirms th
 Detailed event schema, materiality thresholds, monitoring cadence for long-running operations and TASK/ATTEMPT mapping remain open. No fixed time-based interval was approved. SFW-001 remains DRAFT; documentation-only, no implementation authorization.
 
 **Audit change v0.8.0:** Added the confirmed event-triggered reassessment principle.
+
+
+**Initiators of unscheduled risk reassessment — confirmed**
+
+**Date:** 2026-12-05  
+**Decision:** The user confirmed four permissible source classes for initiating an unscheduled risk reassessment:
+- ORCHESTRA;
+- the operation executor;
+- OFFICE;
+- an external system signal (another system or technical monitoring mechanism).
+
+Initiation is not authority to determine the outcome or approve an exception. A signal's origin alone does not establish its truth or authorize continuation. ORCHESTRA assesses relevance under the event-triggered reassessment principle and records the trigger source. External signals are assessment inputs, not commands that override policy or safety controls.
+
+The existing authority boundaries and STOP / CONTAIN / HOLD rules remain unchanged. Detailed source authentication, signal validation, trust levels, duplicate/conflicting signal handling and event-schema mapping remain open. SFW-001 remains DRAFT; documentation-only, no implementation authorization.
+
+**Audit change v0.9.0:** Added the confirmed initiator classes and preserved authority separation.
