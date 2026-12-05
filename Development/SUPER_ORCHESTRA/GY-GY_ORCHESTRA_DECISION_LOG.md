@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 1.4.0  
+**Version:** 1.5.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -201,3 +201,20 @@ The agreed principle requires assessment of the operation type and current state
 The detailed operation/risk taxonomy, thresholds, decision authority, safe-stop and rollback/compensation rules, escalation, TASK/ATTEMPT state mapping, audit events and treatment of irreversible external actions remain open. This is an architectural principle, not implementation approval. SFW-001 remains DRAFT.
 
 **Decision Log v1.4.0:** Recorded the user's decision on risk-sensitive treatment of in-flight operations after authorization revocation. Documentation-only; no code or Supabase changes.
+
+
+## Decision — authority separation for authorization-revocation exceptions
+
+**Date:** 2026-12-05  
+**Status:** CONFIRMED ARCHITECTURAL PRINCIPLE
+
+The user confirmed the following separation:
+
+1. **OFFICE — administrative authority.** OFFICE defines exception policy and makes administrative exception decisions within its competence. It authorizes or prohibits exceptions only where applicable policy permits. ORCHESTRA cannot override OFFICE.
+2. **ORCHESTRA — technical protective and orchestration authority.** ORCHESTRA detects authorization revocation/change, assesses technical state and risk, prevents new unauthorized operations, recommends and coordinates safe completion, interruption/containment or controlled hold, and records the decision source, rationale and outcome. It does not grant itself administrative exception authority.
+3. **Executor — execution responsibility.** The executor performs authorized actions and reports actual state, results and partial effects. It does not make administrative exception decisions or treat technical access as administrative authorization.
+4. **Immediate protective intervention.** In an immediate safety threat, ORCHESTRA may technically pause or contain dangerous continuation without waiting for OFFICE. This protective intervention does not authorize resumption.
+
+The detailed exception workflow, role mapping, escalation, risk thresholds, safe-stop/rollback mechanics and TASK/ATTEMPT mapping remain open. This decision is architectural and documentation-only; it does not authorize implementation.
+
+**Decision Log v1.5.0:** Recorded the user's confirmation of the authority boundary for in-flight operations after authorization revocation. No code or Supabase changes.
