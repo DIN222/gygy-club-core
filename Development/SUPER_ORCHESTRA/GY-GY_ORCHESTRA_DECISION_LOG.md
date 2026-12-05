@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 1.2.0  
+**Version:** 1.3.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -176,3 +176,17 @@ Where security policy prohibits disclosure of object existence, Resolver must no
 This decision approves the conceptual dimensions and vocabulary only. Exact request/response serialization, authorization-check scope, status freshness/caching, error mapping, and access-mechanism issuance/renewal/revocation remain open. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Decision Log v1.2.0:** Recorded the independent Resolver state dimensions. Documentation-only; no code or Supabase changes.
+
+
+## 16. User-confirmed authorization checks across the access lifecycle
+
+On 2026-12-05 the user confirmed that authorization is not a permanent grant conferred by issuing a temporary access descriptor. The agreed architectural principle requires:
+
+- an authorization check before issuing the requested access mechanism, scoped to the requester and stated purpose/operation;
+- an authorization check when the actual operation is performed, specific to that operation (read does not imply update or delete);
+- policy-defined rechecks during long-running operations where authorization may have changed;
+- prevention of newly initiated operations after relevant authorization is revoked or changed.
+
+The handling of operations already in progress after revocation (safe completion, interruption or cancellation) remains to be specified separately. A descriptor is a technical access mechanism, not an unlimited or permanent authorization. Policy authority/attributes, recheck points, revocation propagation, in-flight handling, audit evidence and executor coordination remain open. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Decision Log v1.3.0:** Recorded the authorization-check lifecycle principle. Documentation-only; no code or Supabase changes.
