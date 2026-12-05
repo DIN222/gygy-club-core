@@ -5,9 +5,9 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `0.2.0`  
+**Version:** `0.3.0`  
 **Date:** `2026-12-05`  
-**Status:** `DRAFT — QUALIFICATION AND BOUNDARIES CONFIRMED`
+**Status:** `DRAFT — QUALIFICATION, BOUNDARIES AND ARTIFACT REFERENCE PRINCIPLE CONFIRMED`
 
 > The user has explicitly confirmed the ATOMIC qualification and the functional boundaries recorded in this version. This confirms the qualification and boundary decision for SFW-001; it does not by itself approve every specification detail or authorize implementation. The document remains DRAFT pending closure of the remaining output-contract and error-taxonomy questions.
 
@@ -63,8 +63,9 @@ This capability performs only the operation described in this specification. It 
 
 ## 8. Open points
 
-- Confirm the required output contract, including the minimum result metadata and whether streams/temporary file representations are in scope.
+- Define the detailed output metadata schema and success-result contract. The user has confirmed the `artifact_ref` abstraction, but has not yet approved every proposed metadata field.
 - Define the error taxonomy and distinguish creation failure from downstream storage, conversion or validation failures.
+- Specify how the reference is resolved/consumed and how its validity or availability is reported, without making SFW-001 responsible for downstream retention.
 - Recheck the specification against any later changes to the authoritative catalogue or neighboring capability contracts.
 
 ## 9. Approval and change control
@@ -78,4 +79,11 @@ This capability performs only the operation described in this specification. It 
 ## 10. Confirmed user decisions
 
 - **2026-12-05:** The user confirmed `ATOMIC` qualification for `SFW-001 FILE_CREATION` and accepted the stated boundary separation from `SFW-002 FILE_CONVERSION`, `SFW-003 FILE_VALIDATION`, `SFW-004 FILE_STORAGE` and `SFW-009 DOCUMENT_GENERATION`.
-- This decision confirms the qualification and boundary model only. It does not imply approval of unresolved output/error contracts or implementation.
+- **2026-12-05:** The user confirmed that the execution result must expose a unified `artifact_ref` for the created file object, independent of the underlying transfer/representation mechanism (local file, temporary object, cloud storage or stream). SFW-001 does not thereby assume responsibility for downstream retention or continued availability.
+- The confirmed decisions do not imply approval of the remaining metadata schema, error taxonomy or implementation.
+
+## 11. Artifact reference contract — confirmed principle
+
+The executor returns a unified `artifact_ref` identifying or referencing the created file object. ORCHESTRA consumes this abstraction without depending on whether the underlying representation is a local file, temporary object, cloud-stored object or stream. The concrete reference scheme and resolution contract remain to be specified.
+
+`SFW-001` is responsible for file creation and returning the reference. It is not responsible for downstream storage policy, retention period or continued availability after responsibility passes to the relevant storage/lifecycle mechanism. The precise result metadata fields and error taxonomy remain open and must not be treated as approved merely because the `artifact_ref` principle is confirmed.
