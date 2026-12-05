@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 0.3.0  
+**Version:** 0.4.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -94,3 +94,16 @@ The SFW-001–006 drafts are intentionally not marked approved. Earlier review s
 | 0.1.0 | 2026-12-05 | Initial decision log reconstructed from approved repository documents and prior user decisions |
 | 0.2.0 | 2026-12-05 | Recorded recovery of the complete row-by-row v0.1.0 catalogue, source inconsistency and reconciliation with the approved v0.1.3 baseline |
 | 0.3.0 | 2026-12-05 | Recorded completion of preliminary source-row review of all 111 active CAPABILITY records; linked audit register v0.1.8; distinguished this milestone from the remaining detailed specification-level review and qualification work |
+| 0.4.0 | 2026-12-05 | Recorded detailed review recommendations for SFW-001–SFW-006 in audit register v0.1.9; no approval inferred |
+
+
+## Detailed CAPABILITY specification review — SFW-001–SFW-006
+
+**Date:** 2026-12-05  
+**Record:** Review findings entered in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` v0.1.9.  
+**Status:** Recommendations only; user decisions pending.
+
+- Proposed ATOMIC: SFW-001 FILE_CREATION, SFW-002 FILE_CONVERSION, SFW-003 FILE_VALIDATION, SFW-006 DATA_VALIDATION.
+- Proposed COMPOSITE: SFW-004 FILE_STORAGE, SFW-005 DATA_TRANSFORMATION.
+- Key unresolved boundary: SFW-004 storage-location management and file-object lifecycle semantics; SFW-005 DATA_ENRICHMENT must not absorb information retrieval or factual interpretation.
+- All six standalone documents remain DRAFT. This review does not approve the specifications or authorize code/Supabase implementation.
