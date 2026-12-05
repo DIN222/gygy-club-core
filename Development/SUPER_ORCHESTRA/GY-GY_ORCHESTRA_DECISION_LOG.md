@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 2.1.0  
+**Version:** 2.2.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -355,3 +355,19 @@ The existing authority boundaries remain unchanged: OFFICE retains administrativ
 Detailed source authentication, signal validation, trust levels, duplicate/conflicting signal handling and event-schema mapping remain open. Documentation-only decision; no code or Supabase changes are authorized.
 
 **Decision Log v2.1.0:** Recorded the user's confirmation of four initiator classes and the separation between initiating reassessment and deciding its outcome.
+
+
+## Decision — evidence-based handling of conflicting risk signals
+
+**Date:** 2026-12-05  
+**Status:** CONFIRMED ARCHITECTURAL PRINCIPLE
+
+Conflicting risk signals must not be averaged and must not be resolved by automatically selecting the signal whose author has the higher organizational status.
+
+ORCHESTRA compares the evidence supporting each signal and assesses each risk dimension independently. It preserves signal provenance, evidence, disagreement and unresolved gaps. A materially unresolved uncertainty requires **HOLD**. Immediate danger requires **STOP / CONTAIN** under the established protective rules.
+
+The author's role may be relevant to provenance, access rights and administrative decision authority, but status alone does not establish factual truth and does not replace evidence-based assessment. OFFICE retains administrative and policy authority within its competence; this does not erase technical evidence or automatically release a protective safety condition.
+
+No averaging or compensatory risk score is introduced. A numerical evidence/trust model, detailed conflict-resolution workflow, reviewer/decision procedure, signal validation and TASK/ATTEMPT event mapping remain open. Documentation-only decision; no code or Supabase changes are authorized.
+
+**Decision Log v2.2.0:** Recorded the user's confirmation of evidence-based conflict handling, independent risk dimensions, and HOLD / STOP / CONTAIN outcomes.
