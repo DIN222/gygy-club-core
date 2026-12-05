@@ -5,9 +5,9 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `0.3.0`  
+**Version:** `0.4.0`  
 **Date:** `2026-12-05`  
-**Status:** `DRAFT — QUALIFICATION, BOUNDARIES AND ARTIFACT REFERENCE PRINCIPLE CONFIRMED`
+**Status:** `DRAFT — QUALIFICATION, BOUNDARIES, ARTIFACT REFERENCE AND MINIMUM SUCCESS RESULT CONFIRMED`
 
 > The user has explicitly confirmed the ATOMIC qualification and the functional boundaries recorded in this version. This confirms the qualification and boundary decision for SFW-001; it does not by itself approve every specification detail or authorize implementation. The document remains DRAFT pending closure of the remaining output-contract and error-taxonomy questions.
 
@@ -63,7 +63,6 @@ This capability performs only the operation described in this specification. It 
 
 ## 8. Open points
 
-- Define the detailed output metadata schema and success-result contract. The user has confirmed the `artifact_ref` abstraction, but has not yet approved every proposed metadata field.
 - Define the error taxonomy and distinguish creation failure from downstream storage, conversion or validation failures.
 - Specify how the reference is resolved/consumed and how its validity or availability is reported, without making SFW-001 responsible for downstream retention.
 - Recheck the specification against any later changes to the authoritative catalogue or neighboring capability contracts.
@@ -80,10 +79,29 @@ This capability performs only the operation described in this specification. It 
 
 - **2026-12-05:** The user confirmed `ATOMIC` qualification for `SFW-001 FILE_CREATION` and accepted the stated boundary separation from `SFW-002 FILE_CONVERSION`, `SFW-003 FILE_VALIDATION`, `SFW-004 FILE_STORAGE` and `SFW-009 DOCUMENT_GENERATION`.
 - **2026-12-05:** The user confirmed that the execution result must expose a unified `artifact_ref` for the created file object, independent of the underlying transfer/representation mechanism (local file, temporary object, cloud storage or stream). SFW-001 does not thereby assume responsibility for downstream retention or continued availability.
-- The confirmed decisions do not imply approval of the remaining metadata schema, error taxonomy or implementation.
+- **2026-12-05:** The user confirmed the minimum successful-result contract: `status` and `artifact_ref` are mandatory when `status = SUCCESS`; `file_name`, `media_type`, `format`, `size_bytes` and `checksum` are conditional fields included when applicable and reliably known; `warnings` is a diagnostic field and may be present when non-blocking warnings exist. Missing optional fields do not invalidate a successful result.
+- The detailed error taxonomy and implementation remain unapproved.
 
 ## 11. Artifact reference contract — confirmed principle
 
 The executor returns a unified `artifact_ref` identifying or referencing the created file object. ORCHESTRA consumes this abstraction without depending on whether the underlying representation is a local file, temporary object, cloud-stored object or stream. The concrete reference scheme and resolution contract remain to be specified.
 
 `SFW-001` is responsible for file creation and returning the reference. It is not responsible for downstream storage policy, retention period or continued availability after responsibility passes to the relevant storage/lifecycle mechanism. The precise result metadata fields and error taxonomy remain open and must not be treated as approved merely because the `artifact_ref` principle is confirmed.
+
+
+## 12. Minimum successful-result contract — confirmed
+
+When creation succeeds, the result must contain:
+
+| Field | Requirement | Meaning |
+|---|---|---|
+| `status` | Mandatory | `SUCCESS` |
+| `artifact_ref` | Mandatory | Unified reference to the created file object |
+| `file_name` | Conditional | Included when the object has a name |
+| `media_type` | Conditional | Included when reliably determined |
+| `format` | Conditional | Included when reliably determined |
+| `size_bytes` | Conditional | Included when the size is reliably known |
+| `checksum` | Conditional | Included when calculated |
+| `warnings` | Diagnostic / optional | Non-blocking warnings; absence is valid |
+
+Only `status` and `artifact_ref` are universally mandatory for a successful result. An absent conditional or diagnostic field does not convert success into failure. This decision defines the minimum result-field requirements; it does not yet define the exact serialization, checksum algorithm, reference-resolution protocol or error taxonomy.
