@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.2.2  
+**Version:** 1.2.3  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -279,3 +279,6 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 
 
 **v1.2.2 change:** recorded the confirmed non-destructive handling of disagreement between ORCHESTRA and authorized human risk assessments: preserve both assessments, evidence, reasons, disagreement points, authority reference, final decision source/basis and resulting action/outcome. Human authority remains limited by assigned role and OFFICE policy. Administrative approval does not automatically erase a technical risk finding or release a protective STOP / CONTAIN; unclear cases remain HOLD. Updated SFW-001 to v1.6.0, audit to v0.7.0 and Decision Log to v1.9.0. Detailed dispute workflow and event mapping remain open. Documentation-only update; no code or Supabase changes.
+
+
+**v1.2.3 change:** recorded the confirmed event-triggered reassessment principle for operational risk. Mandatory triggers include relevant authorization/policy changes; new risk-relevant facts/evidence; material execution-state changes; stage transitions; errors/unexpected results/partial effects; and immediately before irreversible or externally consequential actions. Preserve each prior assessment; record trigger, context, dimensions, updated ratings/evidence, rationale and resulting action. Material unknowns remain UNKNOWN and follow HOLD / STOP / CONTAIN. No fixed time-based interval approved; detailed schema, materiality thresholds, long-running-operation cadence and TASK/ATTEMPT mapping remain open. Updated SFW-001 to v1.7.0, audit to v0.8.0 and Decision Log to v2.0.0. Documentation-only; no code or Supabase changes.
