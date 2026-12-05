@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.1.7  
+**Version:** 0.1.8  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -43,13 +43,13 @@ Each row is checked for:
 | Measure | Current result |
 |---|---:|
 | Active catalogue records in approved baseline | 111 |
-| Active records examined at source-row level | 83 |
+| Active records examined at source-row level | 111 |
 | Records with full standalone-specification review | 10 |
-| Additional records with preliminary source-row review only | 73 |
+| Additional records with preliminary source-row review only | 101 |
 | Records with standalone specifications among examined | 10 |
 | Records with ARCHITECTURALLY APPROVED standalone specifications among examined | 4 |
 | Records with reconstructed DRAFT specifications among examined | 6 |
-| Active records not yet examined at source-row level | 28 |
+| Active records not yet examined at source-row level | 0 |
 
 The first ten records are the SOFTWARE group SFW-001 through SFW-010. This is a partial audit, not completion of the 111-record review.
 
@@ -291,7 +291,55 @@ The HUMAN source group contains nine active records and three historical/exclude
 4. HUM-003 creative work raises authorship/rights constraints, but does not itself grant GY-GY rights to store, publish or reuse the work.
 5. HUM-005 remains historical/excluded; HUM-008 and HUM-012 remain deferred. None is counted among the active 111.
 
-## 11. Audit status vocabulary
+
+## 11. Source-row review — CLUB_OPERATIONAL OPS-001 to OPS-028
+
+The CLUB_OPERATIONAL category contains 28 active catalogue rows. No standalone OPS capability specifications were found in the inspected repository directory. The following is the source-row review of the final category. It identifies responsibility boundaries but does not approve ATOMIC/COMPOSITE qualifications or imply implementation.
+
+| ID | Catalogue name | Catalogue purpose | Preliminary boundary / overlap finding | Specification / qualification status |
+|---|---|---|---|---|
+| OPS-001 | PARTICIPANT_REGISTRATION | Регистрация участников | Registers a participant in club processes. Distinguish from OPS-002 identity management, OPS-003 profile management and SFW-017 task registration. Registration must follow the club's identity/passport governance rules. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-002 | IDENTITY_MANAGEMENT | Управление идентичностью | Manages participant identity records and identity linkage. Distinguish from profile data (OPS-003), technical access enforcement (SFW-013) and registration workflow (OPS-001). Must align with the stable HUMAN identity and mutable club passport distinction. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-003 | PROFILE_MANAGEMENT | Управление профилями | Manages participant profile information. Distinguish from identity/authentication (OPS-002) and access control (SFW-013). A profile or avatar must not itself grant authorization. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-004 | CONTENT_PUBLICATION | Публикация материалов | Publishes content to club surfaces/channels. Distinguish from SFW-009 document generation and SFW-004 file storage. Publication must respect author consent, rights (OPS-007) and applicable moderation (OPS-005). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-005 | CONTENT_MODERATION | Модерация материалов | Applies club content moderation processes. Distinguish from INT-004 text classification (which may assist), INT-015 quality assessment and HUM/Office authority for decisions/sanctions. AI recommendations do not automatically become moderation decisions. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-006 | CONTENT_ARCHIVING | Архивирование материалов | Archives club content as a content lifecycle operation. Distinguish from SFW-004 generic file storage and SFW-027 execution history; archiving must preserve content context, rights and retention rules. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-007 | CONTENT_RIGHTS_MANAGEMENT | Учёт и применение сведений о правах | Tracks and applies rights concerning works/content. Approved Registry Architecture §20.2 distinguishes this from OPS-026 CONSENT_MANAGEMENT, which concerns consent to data processing/transfer. It must not infer ownership from mere upload or storage. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-008 | BOOKMARK_MANAGEMENT | Управление закладками | Manages user bookmarks/saved references. Distinguish from content archiving (OPS-006), file storage (SFW-004) and content publication (OPS-004). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-009 | CHAT_MANAGEMENT | Управление чатами | Manages club chat spaces and their operational lifecycle. Distinguish from SFW-029 technical event delivery and OPS-012 notification delivery. Deferred HUM-008 COMMUNICATION does not become an active generic communication capability. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-010 | REQUEST_INTAKE | Приём обращений и запросов | Receives/records incoming requests. Distinguish from SFW-017 TASK_REGISTRATION (creation of an ORCHESTRA TASK object) and OPS-011 REQUEST_ROUTING (directing the request). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-011 | REQUEST_ROUTING | Направление запросов | Routes incoming club requests to the responsible process/role. Distinguish from SFW-021 EXECUTION_ROUTING (technical execution route) and OPS-022 WORKFLOW_COORDINATION (coordination of a club process). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-012 | NOTIFICATION_DELIVERY | Доставка уведомлений | Delivers notifications to participants. Approved Registry Architecture §20.2 distinguishes it from SFW-029 EVENT_DELIVERY_MANAGEMENT, which transports/acknowledges inter-system events. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-013 | ORDER_MANAGEMENT | Управление заказами | Owns the club order lifecycle. Distinguish from PRD-011 PRODUCTION_ORDER_EXECUTION (performing production work) and payment processing (OPS-014). Atelier retains ownership of its production-order workflow. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-014 | PAYMENT_PROCESSING | Обработка платежей | Coordinates payment processing through authorized payment systems/providers. Approved Registry Architecture §20.2 states this does not make ORCHESTRA a bank or payment provider. Distinguish from accounting records (OPS-015) and order management (OPS-013). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-015 | ACCOUNTING_OPERATIONS | Бухгалтерские операции | Performs/coordinates accounting operations and records. Distinguish from payment processing (OPS-014), cost estimation (OPS-028) and order management (OPS-013). ORCHESTRA does not become the authoritative accounting system merely by coordinating access. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-016 | ADMINISTRATIVE_WORKFLOW | Координация административных процедур | Coordinates administrative procedures and their steps. Distinguish from OPS-022 general workflow coordination and from HUM-009/HUM-010 human approval/governance authority. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-017 | EVENT_MANAGEMENT | Управление мероприятиями | Manages club events as operational objects/processes. Distinguish from SFW-029 event-message transport and OPS-012 participant notifications. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-018 | MEMBER_SUPPORT | Поддержка участников | Provides participant support and routes support needs. Distinguish from HUM-007 CONSULTATION (human advisory service), OPS-010 request intake and OPS-020 appeal handling. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-019 | ACCESS_REQUEST_HANDLING | Обработка запросов доступа | Handles requests for access and routes them for authorized review. Distinguish from SFW-013 ACCESS_CONTROL (technical enforcement) and OPS-026 CONSENT_MANAGEMENT. Handling a request is not granting access. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-020 | APPEAL_HANDLING | Обработка апелляций | Receives and coordinates appeals. Distinguish from OPS-019 access requests, HUM-011 dispute review and HUM-010 governance decision; an appeal process does not itself confer decision authority on ORCHESTRA. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-021 | CLUB_ASSET_MANAGEMENT | Управление активами клуба | Manages club asset records and lifecycle. Distinguish from OPS-024 inventory/material stock, SFW-030 maintenance tracking and SFW-004 digital file storage. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-022 | WORKFLOW_COORDINATION | Координация клубных процессов | Coordinates club business workflows. Distinguish from SFW-019 technical execution planning, SFW-011 system automation and OPS-016 administrative workflow. Workflow ownership remains with the relevant functional system/process owner. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-023 | RESOURCE_SCHEDULING | Планирование расписания и загрузки ресурсов | Schedules resource time/capacity. Distinguish from SFW-020 task-specific resource selection and PRD-012 production capacity assessment. Scheduling is not qualification or permission. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-024 | INVENTORY_MANAGEMENT | Учёт запасов и материалов | Manages stock/material inventory. Distinguish from OPS-021 club assets, OPS-025 supply management and PRD-005 material preparation. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-025 | SUPPLY_MANAGEMENT | Управление поставками | Coordinates supply/procurement and replenishment processes. Distinguish from stock accounting (OPS-024), material preparation (PRD-005) and order management (OPS-013). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-026 | CONSENT_MANAGEMENT | Учёт и управление согласиями | Records and manages consent for data processing/transfer and related permitted uses. Approved Registry Architecture §20.2 distinguishes this from OPS-007 content/works rights. Consent is not the same as technical access enforcement (SFW-013). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-027 | DECISION_EXECUTION_TRACKING | Контроль исполнения принятых решений | Tracks execution of decisions already made. Approved Registry Architecture §20.2 explicitly states this is not decision-making. Distinguish from SFW-027 execution history and SFW-023 execution monitoring; this capability tracks the club decision's implementation. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| OPS-028 | COST_ESTIMATION | Предварительная оценка стоимости операций и заказов | Estimates costs for operations/orders. Approved Registry Architecture §20.2 states it is not expense approval, accounting entry or price-setting. Distinguish from SFW-007 computation (calculation mechanism) and OPS-015 accounting. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+
+### 11.1. Findings requiring architectural discipline
+
+1. Identity, registration, profile and access are separate: OPS-001, OPS-002, OPS-003 and SFW-013 must not be collapsed.
+2. Publication, moderation, archiving, rights and consent are separate content lifecycle/governance concerns. Uploading or storing content does not grant publication rights.
+3. Request intake/routing and ORCHESTRA task registration/execution routing are separate layers: OPS-010/011 are club request operations; SFW-017/SFW-021 are ORCHESTRA execution functions.
+4. OPS-012 participant notifications and SFW-029 inter-system event delivery are explicitly distinct.
+5. OPS-013 owns order management; PRD-011 performs production-order execution. The production capability does not take ownership of the order.
+6. Payment, accounting and cost estimation are separate and do not transfer financial authority to ORCHESTRA.
+7. OPS-022 coordinates club workflows; it does not replace the owning functional systems or the technical execution planning mechanism.
+8. OPS-023 schedules resources; SFW-020 selects a task-specific eligible resource; PRD-012 assesses production capacity.
+9. OPS-027 tracks execution of an already adopted decision; it does not make that decision.
+
+## 12. Audit status vocabulary
 
 - **CONFIRMED — APPROVED SPEC:** specification exists and its scope is consistent with the catalogue and approved architecture.
 - **SCOPE COHERENT — DRAFT:** scope is sufficiently clear for the present comparison, but record-level approval is not evidenced.
@@ -300,6 +348,11 @@ The HUMAN source group contains nine active records and three historical/exclude
 - **NOT REVIEWED:** no row-level semantic audit has yet been performed.
 
 ## 8. Change history
+
+**v0.1.8 — 2026-12-05**
+- Completed source-row review of all 28 CLUB_OPERATIONAL records (OPS-001–OPS-028).
+- All 111 active catalogue entries have now received a source-row review across all six categories.
+- 10 records have additionally received full standalone-specification review; the remaining 101 still require detailed qualification, boundary validation and/or standalone specifications.
 
 **v0.1.7 — 2026-12-05**
 - Added source-row review of the complete HUMAN group, including adopted status for HUM-005, HUM-008 and HUM-012.
