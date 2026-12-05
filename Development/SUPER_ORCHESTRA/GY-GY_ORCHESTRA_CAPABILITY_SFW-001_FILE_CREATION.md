@@ -5,7 +5,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `0.8.0`  
+**Version:** `0.9.0`  
 **Date:** `2026-12-05`  
 **Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT AND ERROR TAXONOMY CONFIRMED`
 
@@ -155,3 +155,36 @@ ORCHESTRA must use the abstract access mechanism without depending on local file
 - Object existence, retention/deletion, logical-reference validity, authorization and temporary access-mechanism validity are distinct conditions. They must not be inferred from one another.
 
 **Still open:** The concrete rules for determining/reporting logical-reference validity, object existence and retention; resolver renewal/reacquisition behavior; descriptor lifetime, revocation and cleanup; and exact request/response serialization. This decision confirms the conceptual separation only. It does not define implementation details or authorize implementation.
+
+
+## 17. Resolver result: independent state dimensions — confirmed conceptual model
+
+**User decision (2026-12-05):** Resolver reporting must distinguish three independent dimensions. The following names and values are the agreed conceptual vocabulary; the complete wire schema and transition rules remain open.
+
+### 17.1 Object state (`object_status`)
+
+- `EXISTS` — the object is confirmed to exist.
+- `NOT_FOUND` — the object was not found.
+- `UNKNOWN` — the resolver cannot reliably determine the object's state.
+
+### 17.2 Authorization result (`access_status`)
+
+- `GRANTED` — the requested access is authorized.
+- `DENIED` — the requested access is not authorized.
+- `NOT_CHECKED` — authorization has not been checked in this resolver operation.
+- `UNAVAILABLE` — the authorization check could not currently be completed.
+
+### 17.3 Access mechanism state (`access_mechanism_status`)
+
+- `AVAILABLE` — an access mechanism has been issued and is currently usable.
+- `EXPIRED` — the temporary access mechanism has expired.
+- `REVOKED` — the access mechanism has been revoked.
+- `NOT_ISSUED` — no access mechanism has been issued.
+
+### 17.4 Security and interpretation rule
+
+The three dimensions must not be collapsed into one status or inferred from one another. In particular, possession of `artifact_ref` does not imply authorization, and an expired/revoked/not-issued access mechanism does not by itself establish object deletion or logical-reference invalidity.
+
+Where security policy prohibits disclosure of object existence to the requesting party, the resolver must not expose `EXISTS` or `NOT_FOUND` to that party. It must return a non-disclosing result, represented at this conceptual level as `object_status = UNKNOWN`, together with the applicable access result. The exact external response and anti-enumeration behavior remain to be specified.
+
+**Still open:** Exact request/response schema; which operations perform authorization checks; whether status dimensions are returned together or selectively; status freshness and caching; error mapping; non-disclosing response behavior; and rules for issuing, renewing and revoking access mechanisms. This decision approves the conceptual separation and vocabulary only, not a production protocol or implementation.
