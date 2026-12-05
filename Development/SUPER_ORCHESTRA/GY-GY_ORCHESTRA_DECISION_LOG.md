@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 2.3.0  
+**Version:** 2.4.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -389,3 +389,21 @@ Release of a protective restriction is a separate, reasoned decision requiring d
 Exact evidence thresholds, release workflow, reviewer roles, deadlines, escalation and TASK/ATTEMPT event mapping remain open. Documentation-only decision; no code or Supabase changes are authorized.
 
 **Decision Log v2.3.0:** Recorded the user's confirmation of evidence-based reassessment and separate authorization conditions for release of protective restrictions.
+
+
+## Decision — unresolved disagreement between authorized risk assessors
+
+**Date:** 2026-12-05  
+**Status:** CONFIRMED ARCHITECTURAL PRINCIPLE
+
+Material disagreement remaining after evidence review is not resolved by averaging, majority vote, organizational rank alone or silently selecting one assessment.
+
+All assessments, their authors/sources, roles and authority bases, evidence, assumptions, rationales and timestamps must be preserved. ORCHESTRA identifies disputed points, affected risk dimensions and evidence gaps. OFFICE may designate or refer the administrative resolution to a person authorized under applicable policy. Such administrative resolution cannot erase technical evidence or convert unresolved technical uncertainty into a finding of safety.
+
+HOLD remains while material risk uncertainty is unresolved. STOP / CONTAIN applies where immediate danger is present or cannot be sufficiently excluded under protective criteria.
+
+Resumption requires both (1) sufficient evidence-based resolution of material safety uncertainty and (2) confirmation of all required authorization and approval conditions. Administrative resolution alone is insufficient; no participant may exceed their assigned authority.
+
+Escalation routes, role/competence matrix, deadlines, evidence sufficiency criteria, any policy-permitted tie-break procedure and TASK/ATTEMPT event mapping remain open. Documentation-only decision; no code or Supabase changes are authorized.
+
+**Decision Log v2.4.0:** Recorded the user's confirmation of non-destructive disagreement handling and the dual conditions required before resumption.
