@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 1.2.0  
+**Version:** 1.3.0  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -688,3 +688,15 @@ HOLD remains while material risk uncertainty is unresolved. STOP / CONTAIN appli
 Escalation routes, role/competence matrix, deadlines, evidence sufficiency criteria, any policy-permitted tie-break procedure and TASK/ATTEMPT event mapping remain open. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Audit change v1.2.0:** Recorded the confirmed non-destructive handling of unresolved disagreement and the dual conditions for resumption. Documentation-only; no code or Supabase changes.
+
+
+## Additional user decision — OFFICE-approved reviewer register and conflict-of-interest screening
+
+**Date:** 2026-12-05  
+**Decision:** The responsible reviewer is selected against an OFFICE-maintained and OFFICE-approved competence-and-authority register. ORCHESTRA checks case-specific competence, assigned authority, independence and availability; it may propose/route a candidate but cannot confer or expand authority. Seniority or title alone is not a substitute for competence, authority or independence.
+
+Candidates with a material conflict of interest—including participation in the operation, being a party to the dispute, a potential personal/service benefit, or a direct dependency relationship compromising independence—must not act as the sole reviewer. ORCHESTRA seeks an independent eligible candidate. If none is available, the matter is referred to OFFICE and the protective state remains HOLD, or STOP / CONTAIN where immediate danger requires it.
+
+The register remains under OFFICE governance. Screening, register reference/version, competence and authority basis, conflict and availability checks, handoff and response must be traceable. Register schema, conflict materiality, declaration/update rules, substitution, deadlines and TASK/ATTEMPT event mapping remain open. SFW-001 remains DRAFT; documentation-only, no code or Supabase changes.
+
+**Audit change v1.3.0:** Recorded the confirmed OFFICE register-based reviewer selection and conflict-of-interest exclusion principles. Documentation-only; no code or Supabase changes.
