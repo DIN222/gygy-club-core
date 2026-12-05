@@ -5,7 +5,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `1.0.0`  
+**Version:** `1.1.0`  
 **Date:** `2026-12-05`  
 **Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT AND ERROR TAXONOMY CONFIRMED`
 
@@ -197,8 +197,25 @@ Where security policy prohibits disclosure of object existence to the requesting
 1. **Access-mechanism issuance:** before issuing a descriptor or equivalent mechanism, check whether providing the requested mechanism is permitted for the requesting party and stated purpose/scope.
 2. **Operation execution:** when an operation is actually performed, check authorization for that specific operation. Permission to read does not imply permission to update or delete.
 3. **Long-running operations:** apply additional checks at policy-defined control points where authorization may have changed during execution.
-4. **Revocation or changed authorization:** prevent new operations that are no longer authorized. Treatment of an operation already in progress must follow separately defined safe completion, interruption or cancellation rules.
+4. **Revocation or changed authorization:** prevent new operations that are no longer authorized. Treatment of an operation already in progress must follow separately defined safe completion, interruption or cancellation rules; see §19.
 
 A descriptor/access mechanism establishes a technical means of access; it does not itself constitute an unlimited or permanent authorization. The authorization decision remains distinct from the existence of `artifact_ref`, object state and the validity of the access mechanism.
 
 **Still open:** The authority/source of authorization policy; exact subject, purpose and operation attributes; policy-defined recheck points; revocation propagation and latency; treatment of in-flight operations; audit evidence and denial/error mapping; and how Resolver coordinates with the operation executor. This decision confirms the architectural principle only. It does not define implementation details or authorize implementation.
+
+
+## 19. Handling operations already in progress after authorization revocation — confirmed architectural principle
+
+**User decision (2026-12-05):** The user selected a risk- and operation-sensitive approach. Revocation of authorization must not cause unconditional interruption of every in-flight operation, nor grant every already-started operation an automatic right to finish. The treatment depends on the operation type, its current state, reversibility, potential harm and the consequences of continuation versus interruption.
+
+Agreed principles:
+
+1. **Block new unauthorized work:** after relevant authorization is revoked or changed, do not initiate a new operation that is no longer permitted.
+2. **Assess the in-flight operation:** determine its operation type, current execution state, reversibility, potential impact, and the risks of both continuing and interrupting it.
+3. **Permit safe completion only when justified:** an already-running operation may be allowed to complete only where the applicable policy permits it and the assessed continuation is safe.
+4. **Interrupt or contain unsafe work:** stop, cancel or move an operation into a controlled state when continuation presents unacceptable risk or violates the applicable policy. Interruption itself must be handled safely, accounting for partial effects and consistency.
+5. **Do not guess under uncertainty:** if the system cannot reliably determine a safe course, place the operation into a controlled uncertain/held state, prevent automatic continuation or restart, and require the applicable authorized decision or recovery procedure.
+
+This principle does not itself define a universal priority matrix, exact risk thresholds, cancellation mechanics, compensation/rollback behavior or the authority permitted to decide exceptions. Those require separate policy and execution-contract design. It does not override the ORCHESTRA TASK/ATTEMPT lifecycle defined by the approved Transition Contract; the detailed mapping to those states remains to be specified.
+
+**Still open:** Operation classes and risk tiers; criteria for safe completion versus interruption; who/what may authorize an exception; safe-stop and partial-effect handling; deadlines and escalation; state mapping and event recording; behavior when revocation arrives during an irreversible external action. This decision confirms the risk-sensitive architectural principle only. It does not approve a complete SFW-001 specification or authorize implementation.
