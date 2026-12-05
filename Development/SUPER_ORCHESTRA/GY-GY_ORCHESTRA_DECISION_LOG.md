@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 1.8.0  
+**Version:** 1.9.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -287,3 +287,27 @@ ORCHESTRA's preliminary assessment is technical, not an administrative exception
 Detailed evidence schema, confidence/provenance, reviewer roles, review triggers/deadlines, disagreement handling and TASK/ATTEMPT event mapping remain open. This decision is documentation-only and does not authorize implementation.
 
 **Decision Log v1.8.0:** Recorded the user's confirmation of risk-assessment authorship, evidence, review and history requirements. No code or Supabase changes.
+
+
+## Decision — disagreement between ORCHESTRA and authorized human assessment
+
+**Date:** 2026-12-05  
+**Status:** CONFIRMED ARCHITECTURAL PRINCIPLE
+
+A disagreement between ORCHESTRA's preliminary risk assessment and an authorized person's assessment must not be resolved by silently replacing either assessment.
+
+The operation history must preserve:
+- ORCHESTRA's original assessment, ratings, evidence and rationale;
+- the human assessment and verifiable authority reference;
+- the dimensions and points of disagreement;
+- additional evidence/clarification;
+- the final decision, its source and authority basis under OFFICE policy;
+- the operational action and outcome.
+
+Human review resolves administrative or policy questions only within the reviewer's assigned authority and OFFICE policy. Disagreement alone does not grant exception authority. ORCHESTRA retains its technical assessment and must not describe a disagreement as consensus.
+
+An authorized decision does not, by itself, erase a technical risk finding or release a protective STOP / CONTAIN imposed for immediate safety threat or unacceptable technical danger. Resumption requires resolution of the safety condition and permission under applicable policy and authority. If authority, evidence or resolution is unclear, the operation remains in HOLD without automatic continuation/restart.
+
+Detailed dispute workflow, authority verification, record schema, deadlines, escalation and TASK/ATTEMPT mapping remain open. This decision is documentation-only and does not authorize implementation.
+
+**Decision Log v1.9.0:** Recorded the user's confirmation of non-destructive disagreement handling. No code or Supabase changes.
