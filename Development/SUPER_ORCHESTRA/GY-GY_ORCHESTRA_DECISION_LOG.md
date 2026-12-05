@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 0.5.0  
+**Version:** 0.6.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -96,6 +96,7 @@ SFW-002–SFW-006 remain DRAFT and their qualification/approval decisions remain
 | 0.3.0 | 2026-12-05 | Recorded completion of preliminary source-row review of all 111 active CAPABILITY records; linked audit register v0.1.8; distinguished this milestone from the remaining detailed specification-level review and qualification work |
 | 0.4.0 | 2026-12-05 | Recorded detailed review recommendations for SFW-001–SFW-006 in audit register v0.1.9; no approval inferred |
 | 0.5.0 | 2026-12-05 | Recorded the user's explicit confirmation of SFW-001 ATOMIC qualification and neighboring capability boundaries; kept the full specification DRAFT pending remaining contract details |
+| 0.6.0 | 2026-12-05 | Recorded the user's confirmation of the unified SFW-001 `artifact_ref` result principle and the separation from downstream retention/availability responsibility |
 
 
 ## Detailed CAPABILITY specification review — SFW-001–SFW-006
@@ -112,4 +113,9 @@ SFW-002–SFW-006 remain DRAFT and their qualification/approval decisions remain
 
 ## 8. User-confirmed capability decision — SFW-001
 
-On 2026-12-05 the user confirmed `ATOMIC` qualification for `SFW-001 FILE_CREATION` and accepted its boundary separation from `SFW-002 FILE_CONVERSION`, `SFW-003 FILE_VALIDATION`, `SFW-004 FILE_STORAGE` and `SFW-009 DOCUMENT_GENERATION`. The qualification and boundary decision is closed. The full standalone specification remains DRAFT pending its output contract and error taxonomy. No code, Supabase or implementation authorization is implied.
+On 2026-12-05 the user confirmed `ATOMIC` qualification for `SFW-001 FILE_CREATION` and accepted its boundary separation from `SFW-002 FILE_CONVERSION`, `SFW-003 FILE_VALIDATION`, `SFW-004 FILE_STORAGE` and `SFW-009 DOCUMENT_GENERATION`. The qualification and neighboring-boundary decision is closed. The user has additionally confirmed a unified `artifact_ref` result abstraction, independent of the underlying representation/transfer mechanism, with no downstream retention/availability responsibility assigned to SFW-001. The full standalone specification remains DRAFT pending detailed metadata, reference-resolution and error-taxonomy contracts. No code, Supabase or implementation authorization is implied.
+
+
+## 9. User-confirmed SFW-001 result principle
+
+On 2026-12-05 the user confirmed that `SFW-001 FILE_CREATION` returns a unified `artifact_ref` for the created file object. ORCHESTRA must not depend on whether the underlying representation is a local file, temporary object, cloud object or stream. SFW-001 does not own downstream retention or continued availability. The concrete reference-resolution contract, detailed metadata schema and error taxonomy remain open; this is not implementation approval.
