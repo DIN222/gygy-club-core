@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 0.4.0  
+**Version:** 0.5.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -27,7 +27,7 @@ This log records significant architectural decisions and their evidence status. 
 
 | ID | Name | Qualification | Current repository status | Notes |
 |---|---|---|---|---|
-| SFW-001 | FILE_CREATION | ATOMIC — recovered working classification | DRAFT | Standalone reconstructed document; final record-level acceptance evidence requires verification |
+| SFW-001 | FILE_CREATION | ATOMIC — CONFIRMED BY USER (2026-12-05) | DRAFT v0.2.0 — qualification and boundaries confirmed | User confirmed ATOMIC and boundaries with SFW-002, SFW-003, SFW-004 and SFW-009; output/error contract details remain open; complete specification approval not implied |
 | SFW-002 | FILE_CONVERSION | ATOMIC — recovered working classification | DRAFT | Standalone reconstructed document; final record-level acceptance evidence requires verification |
 | SFW-003 | FILE_VALIDATION | ATOMIC — recovered working classification | DRAFT | Standalone reconstructed document; final record-level acceptance evidence requires verification |
 | SFW-004 | FILE_STORAGE | COMPOSITE — provisional | DRAFT | FILE_WRITE/READ/UPDATE/DELETE and STORAGE_LOCATION_MANAGEMENT; confirm qualification |
@@ -38,7 +38,7 @@ This log records significant architectural decisions and their evidence status. 
 | SFW-009 | DOCUMENT_GENERATION | COMPOSITE | ARCHITECTURALLY APPROVED | Published standalone specification |
 | SFW-010 | API_INTEGRATION | COMPOSITE | ARCHITECTURALLY APPROVED | Published standalone specification |
 
-The SFW-001–006 drafts are intentionally not marked approved. Earlier review summaries are not sufficiently consistent to treat every reconstructed record and qualification as conclusively approved. This log preserves the recoverable result without upgrading uncertainty into approval.
+SFW-002–SFW-006 remain DRAFT and their qualification/approval decisions remain open as recorded below. SFW-001 is a specific exception: its ATOMIC qualification and stated neighboring boundaries were explicitly confirmed by the user on 2026-12-05. Its complete specification remains DRAFT pending output-contract and error-taxonomy details; this decision does not authorize implementation.
 
 ## 3. Registry and catalogue decisions
 
@@ -72,7 +72,7 @@ The SFW-001–006 drafts are intentionally not marked approved. Earlier review s
 ## 6. Open decisions and unresolved design work
 
 1. Complete the detailed specification-level semantic audit for the 101 records without reviewed standalone specifications; validate purpose, qualification, boundaries, overlaps and approval evidence against v0.1.3.
-2. Finalize SFW-001–SFW-006 scope, qualification and approval evidence.
+2. Finalize SFW-001 output contract and error taxonomy; then continue sequential review of SFW-002–SFW-006, confirming their scope, qualification and approval evidence individually.
 3. Review ORC-001 Task Management Specification v0.1.0 DRAFT against Transition Contract v0.2.0.
 4. Reconcile Resource Registry and Capability Registry responsibility boundaries.
 5. Finalize Source Registry taxonomy, lifecycle, evidence and provenance model.
@@ -95,6 +95,7 @@ The SFW-001–006 drafts are intentionally not marked approved. Earlier review s
 | 0.2.0 | 2026-12-05 | Recorded recovery of the complete row-by-row v0.1.0 catalogue, source inconsistency and reconciliation with the approved v0.1.3 baseline |
 | 0.3.0 | 2026-12-05 | Recorded completion of preliminary source-row review of all 111 active CAPABILITY records; linked audit register v0.1.8; distinguished this milestone from the remaining detailed specification-level review and qualification work |
 | 0.4.0 | 2026-12-05 | Recorded detailed review recommendations for SFW-001–SFW-006 in audit register v0.1.9; no approval inferred |
+| 0.5.0 | 2026-12-05 | Recorded the user's explicit confirmation of SFW-001 ATOMIC qualification and neighboring capability boundaries; kept the full specification DRAFT pending remaining contract details |
 
 
 ## Detailed CAPABILITY specification review — SFW-001–SFW-006
@@ -107,3 +108,8 @@ The SFW-001–006 drafts are intentionally not marked approved. Earlier review s
 - Proposed COMPOSITE: SFW-004 FILE_STORAGE, SFW-005 DATA_TRANSFORMATION.
 - Key unresolved boundary: SFW-004 storage-location management and file-object lifecycle semantics; SFW-005 DATA_ENRICHMENT must not absorb information retrieval or factual interpretation.
 - All six standalone documents remain DRAFT. This review does not approve the specifications or authorize code/Supabase implementation.
+
+
+## 8. User-confirmed capability decision — SFW-001
+
+On 2026-12-05 the user confirmed `ATOMIC` qualification for `SFW-001 FILE_CREATION` and accepted its boundary separation from `SFW-002 FILE_CONVERSION`, `SFW-003 FILE_VALIDATION`, `SFW-004 FILE_STORAGE` and `SFW-009 DOCUMENT_GENERATION`. The qualification and boundary decision is closed. The full standalone specification remains DRAFT pending its output contract and error taxonomy. No code, Supabase or implementation authorization is implied.
