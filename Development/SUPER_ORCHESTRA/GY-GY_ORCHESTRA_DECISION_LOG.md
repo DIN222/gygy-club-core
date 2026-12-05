@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 2.7.0  
+**Version:** 2.8.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -461,3 +461,23 @@ The dimensions support prioritization and reassessment; they do not themselves p
 Exact freshness vocabulary/statuses, domain-specific validity periods, thresholds, timestamp requirements, refresh/revalidation triggers and evidence/event schema remain open. No numerical scoring model, automatic rejection rule or implementation is approved. Documentation-only decision; no code or Supabase changes are authorized.
 
 **Decision Log v2.7.0:** Recorded the user's confirmation of independent IMPACT, UNCERTAINTY and FRESHNESS dimensions.
+
+
+## Decision — OFFICE-governed freshness policy and continuous policy-impact control
+
+**Date:** 2026-12-05  
+**Status:** CONFIRMED ARCHITECTURAL PRINCIPLES
+
+OFFICE approves separate `FRESHNESS POLICY` rules for relevant domains and evidence classes. Each version records its ID, approval time, effective date/time, scope, transition mode, treatment of open and critical cases, and replaced version. Transition modes: `IMMEDIATE`, `SCHEDULED`, `PHASED`, `CASE_SPECIFIC`. ORCHESTRA applies the effective approved version and records it with each assessment. If no applicable policy exists, it does not invent a freshness period.
+
+A policy change does not rewrite historical assessments or automatically cancel decisions. ORCHESTRA identifies affected open cases and dependent decisions, marks affected items `REASSESSMENT_REQUIRED`, and reassesses under the new version while retaining both old and new assessments. If freshness is material to the safety/permissibility of a critical operation and reassessment is incomplete, apply `HOLD`; immediate danger requires `STOP / CONTAIN`. Other cases follow the OFFICE-approved transition regime. Reassessment alone does not authorize continuation.
+
+ORCHESTRA builds a `POLICY IMPACT MAP` covering affected cases, evidence, dependent decisions, protective states, critical priorities, reassessment progress and policy versions. It performs an `IMPACT COVERAGE CHECK` with `COMPLETE`, `PARTIAL`, `FAILED` or `UNKNOWN` outcomes. COMPLETE is limited to the defined, known scope and time of the check; other outcomes must not be represented as complete. Unknown dependencies are not absent dependencies.
+
+Coverage is checked continuously and re-run on new cases/evidence/sources; newly discovered or changed dependencies; new dependent decisions; operation-state changes; discovery of an in-scope object; and correction/clarification of incomplete data. Each run records trigger, changed objects/links, prior/new result, gaps, protective actions, time and source. A previous COMPLETE result is not a permanent guarantee.
+
+The user confirmed measurement of `DETECTION LATENCY` from receipt of significant information to detection of its relevance to the impact map. Record `received_at`, `detected_at`, `registered_at`, `impact_map_updated_at`, measured latency/calculation basis, delay reasons and consequences. OFFICE sets acceptable timeframes by criticality/domain; ORCHESTRA monitors and reports breaches. Delays are not concealed or backdated. Material uncertainty requires HOLD; immediate danger requires STOP / CONTAIN.
+
+Exact policy/map/coverage schemas, freshness thresholds, open-case transition mechanics, coverage guarantees, latency targets and event mapping remain open. Three-stage latency decomposition (`DETECTION_LATENCY`, `ASSESSMENT_LATENCY`, `RESPONSE_LATENCY`) was not approved here. Documentation-only decision; no code or Supabase changes are authorized.
+
+**Decision Log v2.8.0:** Recorded OFFICE-governed freshness policy, version/effective-date transition control, policy impact mapping, continuous coverage checking and detection-latency measurement.
