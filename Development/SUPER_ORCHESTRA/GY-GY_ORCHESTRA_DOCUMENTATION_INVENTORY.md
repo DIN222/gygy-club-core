@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 0.9.0  
+**Version:** 1.0.0  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -93,7 +93,7 @@ Known boundary rules:
 
 1. Transition Contract v0.2.0 names `GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` as its parent. The missing parent file has now been restored as ORC-001 v0.1.0 DRAFT; the parent-child relationship is present, but the draft still requires architectural review.
 2. ORCHESTRA Architecture v0.4.0, Capability Registry Architecture v0.1.3 and Transition Contract v0.2.0 have been consolidated into `Development/SUPER_ORCHESTRA/`. The superseded copies were removed after the target copies were fetched and verified.
-3. SFW-010's explicit registry path reference was updated to `Development/SUPER_ORCHESTRA/`; SFW-007–SFW-009 did not contain that old full path. A final check of all 19 indexed documents found no active references to the superseded path; historical mentions remain only in this inventory and the decision log.
+3. SFW-010's explicit registry path reference was updated to `Development/SUPER_ORCHESTRA/`; SFW-007–SFW-009 did not contain that old full path. A final check of all 20 indexed documents found no active references to the superseded path; historical mentions remain only in this inventory and the decision log.
 4. Capability Registry v0.1.3 was approved by the user as the baseline. Repository metadata has been aligned to APPROVED BASELINE — OPEN POINTS REMAIN; the open points in §20.3 are not treated as closed.
 5. ORCHESTRA Architecture v0.4.0 was accepted by the user as the current baseline. Repository metadata and revision history have been aligned to APPROVED.
 6. SUPER ORCHESTRA v0.1.0 is intentionally an initial high-level fixation, not a complete platform architecture.
@@ -169,6 +169,8 @@ The following commit references identify the GitHub changes made during this doc
 | SFW-009 DOCUMENT_GENERATION | `2331af17ad4096e8456d70eb774441924efc2e7b` |
 | SFW-010 API_INTEGRATION (registry path reference updated) | `578618bfd5bc48c5aed05d042eadaf282e5aa6e7` |
 | Architectural Decision Log | `52d51dc1636ee2da96b87859067832bee46e1d2f` |
+| Capability Catalog Source v0.1.0 | `e1e277af335fc3635d4188ec7068326216e93fd8` |
+| Architectural Decision Log v0.2.0 | `20c7c8ac0c567e325aff0ffb666fca90fc8dbe0d` |
 | Folder consolidation — superseded old-path files removed | `4229832b4103b81cb8427a4b046c32844ffb4394` |
 
 ## 9. Explicit non-claims
@@ -193,6 +195,7 @@ This inventory does not claim:
 | 0.4.0 | 2026-12-05 | Corrected parent-specification and relocation status; expanded the remaining design/documentation gaps from Capability Registry §20.3, including snapshots, evidence, assessment, qualification, availability, assignments and integration contracts |
 | 0.5.0 | 2026-12-05 | Added Architectural Decision Log and linked it from the document index |
 | 0.6.0 | 2026-12-05 | Added Git commit references for traceable documentation publication and consolidation |
-| 0.7.0 | 2026-12-05 | Recorded final verification of all 19 indexed documents, parent reference and stale-path check |
+| 0.7.0 | 2026-12-05 | Recorded final verification of all 20 indexed documents, including recovered catalogue source, parent reference and stale-path check |
 | 0.8.0 | 2026-12-05 | Recorded recovery and preservation of the full v0.1.0 row-by-row capability catalogue; updated the remaining work from source recovery to semantic reconciliation |
 | 0.9.0 | 2026-12-05 | Updated the inventory's follow-up action and decision-log version after repository verification of the recovered catalogue source |
+| 1.0.0 | 2026-12-05 | Verified all 20 indexed documents; recorded the recovered catalogue source and updated publication trace |
