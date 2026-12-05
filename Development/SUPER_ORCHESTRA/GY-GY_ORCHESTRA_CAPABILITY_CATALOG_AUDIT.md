@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.6.0  
+**Version:** 0.7.0  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -594,3 +594,19 @@ ORCHESTRA's assessment is technical, not an administrative exception decision. A
 Exact evidence schema, confidence/provenance, reviewer roles, review triggers/deadlines, disagreement handling and TASK/ATTEMPT event mapping remain open. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Audit change v0.6.0:** Recorded the user's confirmation of risk-assessment responsibility, evidence, UNKNOWN handling, review and history requirements. Documentation-only; no code or Supabase changes.
+
+
+**Disagreement-handling decision — ORCHESTRA versus authorized human assessment**
+
+**Date:** 2026-12-05  
+**Decision:** The user confirmed that disagreement between ORCHESTRA's assessment and an authorized person's assessment must not be resolved by silently overwriting either assessment.
+
+The record must preserve ORCHESTRA's original ratings/evidence/reasons; the human assessment and verifiable authority reference; the dimensions and points of disagreement; additional evidence; the final decision, source and authority basis under OFFICE policy; and the resulting action/outcome.
+
+A human review resolves administrative or policy questions only within the person's assigned authority and applicable OFFICE policy. Disagreement alone does not confer exception authority. ORCHESTRA retains its technical assessment and must not report consensus where disagreement exists.
+
+ORCHESTRA may coordinate an action permitted by an authorized decision only where the action is also technically safe and policy-permitted. A protective STOP / CONTAIN imposed for immediate safety threat or unacceptable technical danger is not automatically released by administrative approval; the safety condition must be resolved and resumption permitted under policy and authority. If authority, evidence or resolution is unclear, maintain HOLD without automatic continuation/restart.
+
+Detailed dispute workflow, authority verification, record schema, deadlines, escalation and TASK/ATTEMPT mapping remain open. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Audit change v0.7.0:** Recorded the user's confirmation of non-destructive disagreement handling and preservation of both assessments. Documentation-only; no code or Supabase changes.
