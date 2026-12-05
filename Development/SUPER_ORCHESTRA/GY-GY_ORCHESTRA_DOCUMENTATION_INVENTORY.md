@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.1.2  
+**Version:** 1.1.3  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -249,3 +249,6 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 
 
 **v1.1.2 change:** recorded the user's confirmation that SFW-001's `artifact_ref` is opaque and must be passed to a dedicated resolver without ORCHESTRA parsing its internal structure. Clarified that the reference itself is not authorization. Resolver interface/result, validity/expiry semantics, access-check integration and exact serialization remain open. Indexed SFW-001 v0.6.0 DRAFT, audit v0.2.4 and Decision Log v0.9.0. Documentation-only update; no code or Supabase changes.
+
+
+**v1.1.3 change:** recorded the user's confirmation that the resolver supplies an abstract access mechanism (such as a temporary descriptor or read/transfer interface), not a physical path exposed to ORCHESTRA. Preserved separation from authorization and storage/retention policy. Concrete resolver schema, supported operations, lifetime/cleanup and error model remain open. Indexed SFW-001 v0.7.0 DRAFT, audit v0.2.5 and Decision Log v1.0.0. Documentation-only update; no code or Supabase changes.
