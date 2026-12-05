@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.0.1  
+**Version:** 1.0.2  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -205,13 +205,16 @@ This inventory does not claim:
 
 ## 8. Row-by-row audit progress
 
-The row-by-row audit is now recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` (v0.1.0). The first ten active records, `SFW-001` through `SFW-010`, have been examined against the recovered catalogue source, the approved Registry Architecture v0.1.3 and their standalone specifications.
+The row-by-row audit is now recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` (v0.1.0). The first 32 active SOFTWARE records, `SFW-001` through `SFW-011` and `SFW-013` through `SFW-033`, have been examined at source-row level; SFW-001–SFW-010 also received standalone-specification review against the recovered catalogue source, the approved Registry Architecture v0.1.3 and their standalone specifications.
 
-- 10 of 111 active records examined.
-- 10 standalone specifications found for these ten records.
+- 32 of 111 active records examined at source-row level (the full SOFTWARE category).
+- 10 standalone specifications found for SFW-001–SFW-010; no standalone specifications were found for SFW-011 or SFW-013–SFW-033.
 - SFW-001–SFW-006 remain reconstructed DRAFT specifications; their record-level approval evidence and/or qualification confirmation remains open as noted in the audit.
 - SFW-007–SFW-010 have ARCHITECTURALLY APPROVED standalone specifications.
-- 101 active records remain NOT REVIEWED in the row-by-row audit.
+- 79 active records remain NOT REVIEWED in the row-by-row audit.
 - The audit is documentation-only; no application code or Supabase changes were made.
 
 **v1.0.1 change:** added the audit register and its initial progress state.
+
+
+**v1.0.2 change:** updated the audit progress after the source-row review of the complete SOFTWARE category (32 active records). SFW-012 remains a deprecated historical record, not an active catalogue entry. The 21 active records SFW-011 and SFW-013–SFW-033 have no standalone capability specifications in the inspected repository folder; their qualification and detailed scopes remain open. The audit register distinguishes preliminary catalogue review from full specification review.
