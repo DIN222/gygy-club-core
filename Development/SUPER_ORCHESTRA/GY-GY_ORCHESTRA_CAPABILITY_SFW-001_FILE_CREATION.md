@@ -5,7 +5,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `0.9.0`  
+**Version:** `1.0.0`  
 **Date:** `2026-12-05`  
 **Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT AND ERROR TAXONOMY CONFIRMED`
 
@@ -188,3 +188,17 @@ The three dimensions must not be collapsed into one status or inferred from one 
 Where security policy prohibits disclosure of object existence to the requesting party, the resolver must not expose `EXISTS` or `NOT_FOUND` to that party. It must return a non-disclosing result, represented at this conceptual level as `object_status = UNKNOWN`, together with the applicable access result. The exact external response and anti-enumeration behavior remain to be specified.
 
 **Still open:** Exact request/response schema; which operations perform authorization checks; whether status dimensions are returned together or selectively; status freshness and caching; error mapping; non-disclosing response behavior; and rules for issuing, renewing and revoking access mechanisms. This decision approves the conceptual separation and vocabulary only, not a production protocol or implementation.
+
+
+## 18. Authorization-check timing and operation scope — confirmed architectural principle
+
+**User decision (2026-12-05):** Authorization is not a one-time permission granted indefinitely by issuing a temporary access mechanism. Resolver/access control must apply checks at the relevant stages:
+
+1. **Access-mechanism issuance:** before issuing a descriptor or equivalent mechanism, check whether providing the requested mechanism is permitted for the requesting party and stated purpose/scope.
+2. **Operation execution:** when an operation is actually performed, check authorization for that specific operation. Permission to read does not imply permission to update or delete.
+3. **Long-running operations:** apply additional checks at policy-defined control points where authorization may have changed during execution.
+4. **Revocation or changed authorization:** prevent new operations that are no longer authorized. Treatment of an operation already in progress must follow separately defined safe completion, interruption or cancellation rules.
+
+A descriptor/access mechanism establishes a technical means of access; it does not itself constitute an unlimited or permanent authorization. The authorization decision remains distinct from the existence of `artifact_ref`, object state and the validity of the access mechanism.
+
+**Still open:** The authority/source of authorization policy; exact subject, purpose and operation attributes; policy-defined recheck points; revocation propagation and latency; treatment of in-flight operations; audit evidence and denial/error mapping; and how Resolver coordinates with the operation executor. This decision confirms the architectural principle only. It does not define implementation details or authorize implementation.
