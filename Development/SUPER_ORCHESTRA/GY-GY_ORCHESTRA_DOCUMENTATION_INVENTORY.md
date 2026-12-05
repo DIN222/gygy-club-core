@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.2.7  
+**Version:** 1.2.8  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -294,3 +294,6 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 
 
 **v1.2.7 change:** recorded the user's confirmation that material disagreement between authorized risk assessors is not resolved by averaging, majority vote, organizational rank or silent selection. All assessments and supporting evidence are preserved; OFFICE may resolve or refer only the administrative issue within assigned authority. HOLD / STOP / CONTAIN remains until material technical uncertainty is sufficiently resolved; resumption additionally requires all authorization and approval conditions. Updated SFW-001 to v2.1.0, CAPABILITY AUDIT to v1.2.0 and Decision Log to v2.4.0. Detailed escalation, roles, deadlines, evidence thresholds and event mapping remain open. Documentation-only; no code or Supabase changes.
+
+
+**v1.2.8 change:** recorded the user's confirmation that the responsible reviewer is selected from an OFFICE-maintained/approved competence-and-authority register, with case-specific checks for competence, authority, independence and availability; ORCHESTRA may route but cannot confer authority. Added mandatory conflict-of-interest screening and exclusion from sole review, independent-candidate search, and referral to OFFICE with protective state preserved when no suitable independent reviewer is available. Updated SFW-001 to v2.2.0, CAPABILITY AUDIT to v1.3.0 and Decision Log to v2.5.0. Register schema, conflict materiality, declaration/update cadence, substitution, deadlines and event mapping remain open. Documentation-only; no code or Supabase changes.
