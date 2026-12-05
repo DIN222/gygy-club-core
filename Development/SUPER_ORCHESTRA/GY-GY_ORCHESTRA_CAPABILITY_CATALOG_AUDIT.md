@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.9.0  
+**Version:** 1.0.0  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -646,3 +646,17 @@ Initiation is not authority to determine the outcome or approve an exception. A 
 The existing authority boundaries and STOP / CONTAIN / HOLD rules remain unchanged. Detailed source authentication, signal validation, trust levels, duplicate/conflicting signal handling and event-schema mapping remain open. SFW-001 remains DRAFT; documentation-only, no implementation authorization.
 
 **Audit change v0.9.0:** Added the confirmed initiator classes and preserved authority separation.
+
+
+## Additional user decision — conflicting risk signals
+
+**Date:** 2026-12-05  
+**Decision:** The user confirmed that conflicting risk signals must not be averaged and must not be resolved by automatically preferring the author with the higher organizational status.
+
+ORCHESTRA compares the supporting evidence and assesses each risk dimension independently. It preserves the signal sources, evidence, disagreements and unresolved gaps. A materially unresolved uncertainty requires **HOLD**; immediate danger requires **STOP / CONTAIN**. The author's role may matter for provenance and administrative authority, but does not by itself prove the factual content of a signal or replace evidence.
+
+OFFICE retains its administrative and policy authority within its competence. That authority does not erase technical evidence or automatically release a protective safety condition.
+
+A numerical trust/weighting model, complete dispute workflow, reviewer/decision procedure, signal-validation rules and TASK/ATTEMPT event mapping remain open. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Audit change v1.0.0:** Recorded the confirmed evidence-based handling of conflicting risk signals, with no averaging or status-based automatic preference. Documentation-only; no code or Supabase changes.
