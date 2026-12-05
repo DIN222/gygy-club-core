@@ -5,7 +5,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `1.8.0`  
+**Version:** `1.9.0`  
 **Date:** `2026-12-05`  
 **Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT, ERROR TAXONOMY, AUTHORITY SEPARATION AND RISK ASSESSMENT DIMENSIONS CONFIRMED`
 
@@ -381,3 +381,20 @@ ORCHESTRA must assess the relevance of the received information under the event-
 The existing division of authority remains unchanged: OFFICE retains administrative and policy authority within its competence; ORCHESTRA performs technical assessment and coordination; the executor reports and performs operational work within authorization. Protective STOP / CONTAIN and HOLD rules remain applicable regardless of who initiated the reassessment.
 
 Detailed source authentication, signal validation, trust levels, duplicate/conflicting signal handling and event-schema mapping remain open. SFW-001 remains DRAFT; this decision does not authorize implementation.
+
+
+## 27. Conflicting risk signals and evidence-based assessment — confirmed principle
+
+**User decision (2026-12-05):** Conflicting risk signals must not be resolved by averaging their ratings or by automatically preferring a signal because its author has a higher organizational status.
+
+ORCHESTRA must:
+1. preserve the source and content of each relevant signal;
+2. compare the supporting evidence, its relevance and its reliability;
+3. assess each risk dimension independently, without allowing a low rating in one dimension to compensate for a high or critical rating in another;
+4. record material disagreement and any remaining evidence gaps rather than silently selecting one account;
+5. apply **HOLD** when a material uncertainty remains unresolved;
+6. apply **STOP / CONTAIN** when there is an immediate danger, using the established protective-intervention rules.
+
+The identity, role and authority of a signal's author may be relevant to provenance, access rights or who may make an administrative decision. They do not, by themselves, establish the factual truth of the signal or replace evidence-based risk assessment. OFFICE retains its administrative and policy authority within its competence; that authority does not erase technical evidence or remove a protective safety condition.
+
+This principle governs assessment of conflicting signals; it does not define a numerical trust score, evidence-weighting formula, complete dispute-resolution workflow or final reviewer/decision procedure. Those details, along with signal-validation and TASK/ATTEMPT event mapping, remain open. SFW-001 remains DRAFT; no implementation is authorized.
