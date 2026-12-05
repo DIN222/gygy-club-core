@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 0.2.7  
+**Version:** 0.2.8  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -485,3 +485,20 @@ The CLUB_OPERATIONAL category contains 28 active catalogue rows. No standalone O
 **Still open:** Wire schema, authorization-check scope, selective versus combined reporting, status freshness/caching, error mapping, non-disclosing response behavior and access-mechanism issuance/renewal/revocation rules. SFW-001 remains DRAFT; no implementation approval is implied.
 
 **Audit change v0.2.7:** Recorded the user's confirmation of the three independent Resolver state dimensions and indexed SFW-001 v0.9.0. No code or Supabase changes.
+
+
+## 18. User decision — authorization checks across the access lifecycle
+
+**Date:** 2026-12-05  
+**Decision:** Confirmed the architectural principle that authorization must not be treated as a permanent grant merely because a temporary access mechanism was issued. Checks apply at the relevant stages:
+
+1. Before issuing an access mechanism, verify permission to provide the requested mechanism for the requester and stated scope/purpose.
+2. At actual operation execution, verify authorization for that specific operation; read permission does not imply update or delete permission.
+3. For long-running operations, recheck at policy-defined control points where authorization may have changed.
+4. After revocation or changed authorization, prevent newly initiated operations that are no longer permitted. Handling of already-running operations requires separately defined safe completion/interruption/cancellation rules.
+
+A descriptor is a technical access mechanism, not an unlimited authorization. The principle preserves separation between authorization, object existence, logical-reference validity and access-mechanism validity.
+
+**Still open:** Policy authority and attributes, recheck points, revocation propagation/latency, in-flight operation handling, audit evidence, denial/error mapping and coordination with the executor. SFW-001 remains DRAFT; no implementation approval is implied.
+
+**Audit change v0.2.8:** Recorded the user's confirmation of authorization-check timing and operation scope; indexed SFW-001 v1.0.0. No code or Supabase changes.
