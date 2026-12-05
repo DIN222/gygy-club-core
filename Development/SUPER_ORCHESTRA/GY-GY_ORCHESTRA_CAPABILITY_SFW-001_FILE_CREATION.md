@@ -5,7 +5,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `2.4.0`  
+**Version:** `2.5.0`  
 **Date:** `2026-12-05`  
 **Status:** `DRAFT — QUALIFICATION, BOUNDARIES, RESULT/ERROR CONTRACTS, AUTHORITY, RISK GOVERNANCE, REVIEWER HANDOFF AND EVIDENCE ASSESSMENT PRINCIPLES CONFIRMED`
 
@@ -554,3 +554,77 @@ The freshness assessment must be contextual to the decision and, where available
 FRESHNESS must be recorded separately, with its own supporting facts, rationale and limitations. It must not be averaged with IMPACT or UNCERTAINTY or used to compensate for them. If freshness cannot be established, it remains unknown; it is not presumed current.
 
 **Still open:** The exact freshness vocabulary/statuses, domain-specific validity periods, thresholds, required timestamps, revalidation triggers, source-specific refresh policies and mapping to evidence/event schemas remain to be designed. These principles do not define a numerical score, automatic rejection rule or implementation. They do not change SFW-001's functional responsibility for file creation or make SFW-001 the owner of the cross-cutting evidence-governance process.
+
+
+## 34. OFFICE-governed freshness policy and policy-change impact control — confirmed cross-cutting principles
+
+**User decisions (2026-12-05):** The user confirmed that OFFICE approves freshness rules and that ORCHESTRA applies them without inventing policy thresholds or assuming administrative authority.
+
+### 34.1 FRESHNESS POLICY governance
+
+OFFICE approves separate freshness rules for relevant domains and evidence classes. Each policy version must identify:
+- policy/version ID;
+- approval time and effective date/time;
+- covered domains and evidence classes;
+- transition mode;
+- treatment of open cases;
+- handling of critical cases; and
+- the version it replaces.
+
+The agreed transition modes are:
+- `IMMEDIATE` — immediate application;
+- `SCHEDULED` — application from a specified future date/time;
+- `PHASED` — staged application;
+- `CASE_SPECIFIC` — a separately defined regime for identified cases.
+
+ORCHESTRA applies the effective OFFICE-approved policy and records the policy version used for each assessment. If no applicable policy exists, ORCHESTRA must not invent a validity period; the gap is recorded as unknown/unresolved.
+
+### 34.2 Effect on existing cases and historical assessments
+
+A policy change does not rewrite or silently invalidate assessments and decisions made under an earlier version. ORCHESTRA identifies open cases and dependent decisions potentially affected by the new policy and marks relevant items `REASSESSMENT_REQUIRED`. Reassessment uses the new policy while preserving the previous assessment, its policy version, rationale and resulting decision history.
+
+A policy change alone does not cancel a decision or authorize an operation to continue. Where the freshness of evidence is material to the safety or permissibility of a critical operation and reassessment is incomplete, apply `HOLD`; where there is immediate danger, apply `STOP / CONTAIN`. Other cases follow the OFFICE-approved transition regime. Completion of reassessment does not itself grant operational authorization.
+
+### 34.3 POLICY IMPACT MAP
+
+When a new policy is approved or becomes effective, ORCHESTRA builds a `POLICY IMPACT MAP` showing:
+- affected open cases;
+- evidence requiring reassessment;
+- directly and indirectly dependent decisions;
+- operations requiring protective states;
+- critical-priority cases;
+- reassessment progress/status; and
+- old and new policy versions.
+
+The map uses the evidence/dependency graph. Unknown dependencies are not treated as absent. Changes to the map are recorded. The map informs OFFICE but does not itself cancel decisions, grant exceptions or release protective restrictions.
+
+### 34.4 IMPACT COVERAGE CHECK and continuous rechecking
+
+ORCHESTRA checks the coverage of the impact map against all known in-scope cases, evidence, sources, dependent decisions, operations, domains and evidence classes, including inaccessible or unresolved links and search limitations.
+
+The agreed coverage outcomes are:
+- `COMPLETE` — all objects within the defined scope have been checked and no known coverage gaps remain;
+- `PARTIAL` — incomplete data or unchecked objects remain;
+- `FAILED` — the check could not reliably establish coverage;
+- `UNKNOWN` — coverage cannot be determined reliably.
+
+Only `COMPLETE` represents complete coverage within the defined and known scope at the time of the check. `PARTIAL`, `FAILED` and `UNKNOWN` must not be presented as complete. Reasons and specific gaps are recorded. Material uncertainty affecting a critical case requires `HOLD`; immediate danger requires `STOP / CONTAIN`.
+
+Coverage checking is continuous, not a one-time approval-time action. Recheck when a new case, evidence item or source is registered; a dependency or evidence-decision relationship is discovered or changed; a dependent decision is created; an operation state changes; an in-scope object is newly discovered; or previously incomplete data is corrected or clarified. Each check records its trigger, changed objects/links, prior and new coverage result, gaps, protective measures, time and source.
+
+A `COMPLETE` result is time- and scope-bounded. It does not guarantee coverage after new objects or relationships appear.
+
+### 34.5 DETECTION LATENCY
+
+ORCHESTRA measures the elapsed time between receipt of a significant item and its detection/recognition as potentially relevant to the policy impact map. Record, where available:
+- `received_at` — when the information was received;
+- `detected_at` — when its relevance was detected;
+- `registered_at` — when it was registered in the system;
+- `impact_map_updated_at` — when the impact map was updated;
+- `detection_latency` — the measured delay, with its calculation basis;
+- known reasons for delay; and
+- consequences for affected cases and operations.
+
+OFFICE sets acceptable detection timeframes according to criticality and domain. ORCHESTRA monitors and reports breaches. Delays must not be concealed or retrospectively backdated. Where delay creates immediate danger, use `STOP / CONTAIN`; where it creates material unresolved uncertainty, use `HOLD`. Record the breach and subsequent response.
+
+**Still open:** Detailed policy schema and version lifecycle; domain/evidence-class freshness vocabulary and thresholds; exact transition mechanics for open cases; impact-map and coverage data contracts; coverage scope/denominator and discovery guarantees; detection-latency target values, clock semantics, alerting and event mapping; and any additional stage-specific latency metrics. No three-stage latency decomposition is approved by this decision. These are cross-cutting ORCHESTRA governance principles recorded in the SFW-001 review history; they do not expand SFW-001's file-creation responsibility or approve implementation.
