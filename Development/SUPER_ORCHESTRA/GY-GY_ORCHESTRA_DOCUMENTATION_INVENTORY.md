@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.1.3  
+**Version:** 1.1.4  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -26,10 +26,10 @@ This inventory is not evidence that any described mechanism has been implemented
 | ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.1.0; DRAFT | Parent specification restored as a draft; field-level schemas remain open |
 | SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Separate source responsibility formalized as a draft |
 | RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Responsibility separation drafted; must be reconciled with Resource chapters in Capability Registry to prevent duplicate sources of truth |
-| SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v0.3.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, neighboring boundaries and unified `artifact_ref` principle confirmed by user; detailed metadata/reference-resolution/error contracts remain open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
-| Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v0.3.0; WORKING RECORD | Records approved baselines, recovered capability decisions, completion of source-row review for all 111 active CAPABILITY records and remaining specification-level work |
+| SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v0.8.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, neighboring boundaries, success-result contract, error taxonomy, opaque artifact_ref, abstract resolver access and separation of logical-reference validity from temporary access lifetime confirmed by user; concrete resolver/serialization rules remain open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
+| Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v1.1.0; WORKING RECORD — DRAFT | Records approved baselines and user-confirmed capability decisions, including the SFW-001 logical-reference/access-lifetime distinction |
 
-| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v0.1.9; IN PROGRESS — source-row pass complete; SFW-001–006 detailed review recorded | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 101 still require detailed qualification/specification review |
+| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v0.2.6; IN PROGRESS — source-row pass complete; SFW-001–010 detailed review recorded | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 101 still require detailed qualification/specification review; SFW-001 latest confirmed principles recorded |
 | Capability Catalog Source v0.1.0 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md` | RECOVERED SOURCE; NOT A NEW BASELINE | Full row-by-row catalogue recovered from the user-supplied original v0.1.0; reconciliation required against approved v0.1.3 |
 | SFW-007 COMPUTATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-007_COMPUTATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-008 IMAGE_PROCESSING | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-008_IMAGE_PROCESSING.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
@@ -40,7 +40,7 @@ This inventory is not evidence that any described mechanism has been implemented
 
 | Required document | Current finding | Required treatment |
 |---|---|---|
-| SFW-001 FILE_CREATION | Standalone DRAFT v0.4.0; ATOMIC, boundaries, unified `artifact_ref` and minimum success-result fields confirmed by user | Close error taxonomy and detailed serialization/reference-resolution protocol; complete-spec approval not implied |
+| SFW-001 FILE_CREATION | Standalone DRAFT v0.8.0; ATOMIC, boundaries, success-result fields, error taxonomy, opaque `artifact_ref`, abstract resolver access and logical-reference/temporary-access lifetime distinction confirmed | Close concrete resolver request/response, validity and renewal rules, authorization integration and serialization; complete-spec approval not implied |
 | SFW-002 FILE_CONVERSION | Standalone DRAFT created | Complete detailed review and verify final acceptance/qualification |
 | SFW-003 FILE_VALIDATION | Standalone DRAFT created | Complete detailed review and verify final acceptance/qualification |
 | SFW-004 FILE_STORAGE | Standalone DRAFT created | Confirm COMPOSITE qualification and functional decomposition |
@@ -210,11 +210,11 @@ This inventory does not claim:
 
 ## 8. Row-by-row audit progress
 
-The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` (v0.1.8). All 111 active records across the six categories have received a preliminary source-row review against the recovered catalogue source and approved Registry Architecture v0.1.3. SFW-001–SFW-010 additionally received standalone-specification review.
+The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` (v0.2.6). All 111 active records across the six categories have received a preliminary source-row review against the recovered catalogue source and approved Registry Architecture v0.1.3. SFW-001–SFW-010 additionally received standalone-specification review.
 
 - 111 of 111 active records examined at source-row level across all six categories.
 - 10 standalone specifications found for SFW-001–SFW-010; no standalone specifications were found for SFW-011 or SFW-013–SFW-033.
-- SFW-001 v0.5.0 remains DRAFT with qualification, boundaries, success-result fields and error taxonomy confirmed; artifact-reference resolution/serialization and full specification approval remain open. SFW-002–SFW-006 remain reconstructed DRAFT specifications; their record-level approval evidence and/or qualification confirmation remains open as noted in the audit.
+- SFW-001 v0.8.0 remains DRAFT with qualification, boundaries, success-result fields, error taxonomy, opaque artifact_ref, abstract resolver access and the distinction between logical-reference validity and temporary access lifetime confirmed; concrete resolver/serialization and full specification approval remain open. SFW-002–SFW-006 remain reconstructed DRAFT specifications; their record-level approval evidence and/or qualification confirmation remains open as noted in the audit.
 - SFW-007–SFW-010 have ARCHITECTURALLY APPROVED standalone specifications.
 - 0 active records remain NOT REVIEWED at source-row level.
 - The audit is documentation-only; no application code or Supabase changes were made.
@@ -252,3 +252,6 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 
 
 **v1.1.3 change:** recorded the user's confirmation that the resolver supplies an abstract access mechanism (such as a temporary descriptor or read/transfer interface), not a physical path exposed to ORCHESTRA. Preserved separation from authorization and storage/retention policy. Concrete resolver schema, supported operations, lifetime/cleanup and error model remain open. Indexed SFW-001 v0.7.0 DRAFT, audit v0.2.5 and Decision Log v1.0.0. Documentation-only update; no code or Supabase changes.
+
+
+**v1.1.4 change:** recorded the user's confirmation that logical artifact_ref validity and temporary access-mechanism lifetime are independent. Expiry of a temporary descriptor does not by itself imply object deletion, retention expiry or invalidity of artifact_ref; a fresh access mechanism may be requested from the resolver. Updated the SFW-001 index to v0.8.0, audit to v0.2.6 and Decision Log to v1.1.0. Documentation-only update; no code or Supabase changes.
