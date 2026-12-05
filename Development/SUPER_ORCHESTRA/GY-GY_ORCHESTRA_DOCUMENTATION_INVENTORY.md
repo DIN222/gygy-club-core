@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.2.6  
+**Version:** 1.2.7  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -291,3 +291,6 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 
 
 **v1.2.6 change:** recorded the user's confirmation that contradictory evidence does not automatically resolve danger or release HOLD / STOP / CONTAIN. Protective restrictions may be released only through documented reassessment of the affected risk, sufficient evidence and confirmation of required authority/approval conditions; critical cases require authorized human review. Updated SFW-001 to v2.0.0, CAPABILITY AUDIT to v1.1.0 and Decision Log to v2.3.0. Detailed thresholds, release workflow and implementation remain open. Documentation-only; no code or Supabase changes.
+
+
+**v1.2.7 change:** recorded the user's confirmation that material disagreement between authorized risk assessors is not resolved by averaging, majority vote, organizational rank or silent selection. All assessments and supporting evidence are preserved; OFFICE may resolve or refer only the administrative issue within assigned authority. HOLD / STOP / CONTAIN remains until material technical uncertainty is sufficiently resolved; resumption additionally requires all authorization and approval conditions. Updated SFW-001 to v2.1.0, CAPABILITY AUDIT to v1.2.0 and Decision Log to v2.4.0. Detailed escalation, roles, deadlines, evidence thresholds and event mapping remain open. Documentation-only; no code or Supabase changes.
