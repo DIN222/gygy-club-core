@@ -67,7 +67,7 @@ The user-supplied v0.1.0 source and the current approved Capability Registry Arc
 | CLUB_OPERATIONAL | 28 |
 | **Total** | **111** |
 
-The recovered source contains all 111 active rows plus the visible deprecated/deferred historical records. The arithmetic and category totals reconcile. A full record-by-record semantic audit against standalone capability specifications is still pending.
+The recovered source contains all 111 active rows plus the visible deprecated/deferred historical records. The arithmetic and category totals reconcile. The preliminary source-row review of all 111 active records is complete and recorded in the audit register. The deeper semantic review, qualification confirmation, boundary decisions and standalone specification work are still pending for 101 records.
 
 The registry also records that `SFW-012 DATABASE_OPERATIONS` is deprecated and replaced by `SFW-031 DATABASE_READ`, `SFW-032 DATABASE_WRITE` and `SFW-033 DATABASE_TRANSACTION`.
 
@@ -178,7 +178,7 @@ The following commit references identify the GitHub changes made during this doc
 ## 9. Explicit non-claims
 
 This inventory does not claim:
-- that all 111 CAPABILITY records have been individually checked;
+- that all 111 CAPABILITY records have completed detailed specification-level review or qualification approval; (all 111 have received a preliminary source-row review, recorded separately)
 - that all ORCHESTRA mechanisms are implemented;
 - that a RESOURCE, SOURCE, TASK or BINDING database schema is finalized;
 - that Supabase or application code has been changed;
@@ -201,17 +201,22 @@ This inventory does not claim:
 | 0.8.0 | 2026-12-05 | Recorded recovery and preservation of the full v0.1.0 row-by-row capability catalogue; updated the remaining work from source recovery to semantic reconciliation |
 | 0.9.0 | 2026-12-05 | Updated the inventory's follow-up action and decision-log version after repository verification of the recovered catalogue source |
 | 1.0.0 | 2026-12-05 | Verified all 20 indexed documents; recorded the recovered catalogue source and updated publication trace |
+| 1.0.1 | 2026-12-05 | Added the row-by-row CAPABILITY audit register and initial SFW-001–SFW-010 review |
+| 1.0.2 | 2026-12-05 | Recorded source-row review of the complete SOFTWARE category |
+| 1.0.3 | 2026-12-05 | Recorded source-row review of the INTELLIGENCE category |
+| 1.0.4 | 2026-12-05 | Recorded source-row review of the INFORMATION category |
+| 1.0.5 | 2026-12-05 | Recorded source-row review of all 111 active records and clarified remaining specification-level work |
 
 
 ## 8. Row-by-row audit progress
 
-The row-by-row audit is now recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` (v0.1.0). The 32 active SOFTWARE records and all 18 INTELLIGENCE records have been examined at source-row level; SFW-001–SFW-010 also received standalone-specification review against the recovered catalogue source, the approved Registry Architecture v0.1.3 and their standalone specifications.
+The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` (v0.1.8). All 111 active records across the six categories have received a preliminary source-row review against the recovered catalogue source and approved Registry Architecture v0.1.3. SFW-001–SFW-010 additionally received standalone-specification review.
 
-- 62 of 111 active records examined at source-row level (all SOFTWARE, INTELLIGENCE and INFORMATION categories).
+- 111 of 111 active records examined at source-row level across all six categories.
 - 10 standalone specifications found for SFW-001–SFW-010; no standalone specifications were found for SFW-011 or SFW-013–SFW-033.
 - SFW-001–SFW-006 remain reconstructed DRAFT specifications; their record-level approval evidence and/or qualification confirmation remains open as noted in the audit.
 - SFW-007–SFW-010 have ARCHITECTURALLY APPROVED standalone specifications.
-- 49 active records remain NOT REVIEWED in the row-by-row audit.
+- 0 active records remain NOT REVIEWED at source-row level.
 - The audit is documentation-only; no application code or Supabase changes were made.
 
 **v1.0.1 change:** added the audit register and its initial progress state.
