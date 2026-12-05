@@ -5,9 +5,9 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `2.2.0`  
+**Version:** `2.3.0`  
 **Date:** `2026-12-05`  
-**Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT, ERROR TAXONOMY, AUTHORITY SEPARATION AND RISK ASSESSMENT DIMENSIONS CONFIRMED`
+**Status:** `DRAFT — QUALIFICATION, BOUNDARIES, RESULT/ERROR CONTRACTS, AUTHORITY, RISK GOVERNANCE AND REVIEWER HANDOFF PRINCIPLES CONFIRMED`
 
 > The user has explicitly confirmed the ATOMIC qualification and the functional boundaries recorded in this version. This confirms the qualification and boundary decision for SFW-001; it does not by itself approve every specification detail or authorize implementation. The document remains DRAFT pending closure of the concrete artifact-reference resolution contract, detailed serialization and remaining specification checks.
 
@@ -465,3 +465,42 @@ A candidate with a relevant conflict must not be assigned as the sole reviewer/r
 The register and its authority assignments are maintained and approved by OFFICE. ORCHESTRA may verify register entries, match competence and authority to the case, screen conflicts, propose/route an eligible candidate and record the handoff. It cannot create a register entry, confer authority, waive a conflict or convert an administrative referral into permission to resume the operation.
 
 The appointment, screening result, register reference/version, competence and authority basis, conflict declaration or identified conflict, availability, referral and acceptance/decline must be traceable. Exact register schema, conflict categories and materiality thresholds, declaration/update cadence, substitution rules, response deadlines and TASK/ATTEMPT event mapping remain open. SFW-001 remains DRAFT; no implementation is authorized.
+
+
+## 31. Reviewer substitution, continuity and acceptance of handoff — confirmed principles
+
+**User decisions (2026-12-05):** The user confirmed the following rules for replacing an assigned reviewer and transferring an unresolved material risk disagreement.
+
+### 31.1 OFFICE-defined substitution chain
+
+OFFICE must establish and approve the reviewer substitution order in advance, including:
+- the primary reviewer and reserve candidates;
+- the order in which reserve candidates are approached;
+- the conditions that permit moving to the next candidate; and
+- the applicable response deadlines.
+
+ORCHESTRA executes the approved sequence and records every handoff attempt and its outcome. When the approved chain is exhausted, ORCHESTRA escalates the matter to OFFICE. ORCHESTRA cannot invent or alter the substitution order or assign authority outside the approved register and rules.
+
+### 31.2 Expired response deadline
+
+When a candidate does not respond within the applicable deadline, ORCHESTRA records `NO_RESPONSE`. Silence is not consent, refusal, a decision on the merits or permission to continue the operation. ORCHESTRA proceeds to the next reserve candidate only as permitted by the OFFICE-approved sequence. If the chain is exhausted, it escalates to OFFICE.
+
+The protective state remains in force throughout: HOLD, or STOP / CONTAIN where immediate danger requires it. Expiry of a response deadline does not release a protective restriction.
+
+### 31.3 Reviewer becomes unavailable after starting
+
+If an assigned reviewer becomes unavailable, stops responding or cannot complete the review after work has begun, ORCHESTRA records the event and the known reason, preserves the complete work product and transfers it through the approved substitution chain. The preserved package includes received materials, evidence, interim findings, comments, unresolved questions and the current review state.
+
+The successor continues from the preserved record rather than restarting from zero. The successor is not bound by the predecessor's conclusions and may independently re-examine evidence and form a different assessment. Earlier assessments and their provenance remain immutable and traceable.
+
+### 31.4 Explicit acceptance completes the handoff
+
+A handoff is not complete merely because materials were sent or made available. The successor must explicitly confirm:
+1. receipt of the complete case materials;
+2. review of the prior history;
+3. understanding of the current state and unresolved questions; and
+4. acceptance of responsibility for the further review within the successor's assigned authority.
+
+Until this confirmation is recorded, the handoff remains pending/incomplete and the protective state remains in force. Acceptance of the handoff does not imply agreement with prior findings, grant additional authority or authorize resumption of the underlying operation.
+
+**Still open:** Exact register and substitution-chain schema; candidate-specific and risk-sensitive deadline rules; the event representation for `NO_RESPONSE`, unavailability, transfer and acceptance; acknowledgement timeout/escalation details; and TASK/ATTEMPT event mapping. These decisions establish architectural principles only. SFW-001 remains DRAFT; no implementation is authorized.
