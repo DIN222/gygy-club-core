@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.2.9  
+**Version:** 1.3.0  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -26,10 +26,10 @@ This inventory is not evidence that any described mechanism has been implemented
 | ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.1.0; DRAFT | Parent specification restored as a draft; field-level schemas remain open |
 | SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Separate source responsibility formalized as a draft |
 | RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Responsibility separation drafted; must be reconciled with Resource chapters in Capability Registry to prevent duplicate sources of truth |
-| SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v2.3.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, boundaries, artifact/result/error contracts, resolver and authorization principles, risk governance, OFFICE-approved reviewer selection/conflict screening, substitution chain, NO_RESPONSE handling, review continuity and explicit handoff acceptance confirmed; concrete resolver protocol, substitution schema, risk-sensitive deadlines and TASK/ATTEMPT mapping remain open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
-| Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v2.6.0; WORKING RECORD — DRAFT | Records approved baselines and user-confirmed decisions, including SFW-001 risk governance and reviewer handoff rules |
+| SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v2.4.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, boundaries, artifact/result/error contracts, resolver and authorization principles, risk governance, OFFICE-approved reviewer selection/conflict screening, substitution chain, NO_RESPONSE handling, review continuity, explicit handoff acceptance, and separate evidence IMPACT, UNCERTAINTY and FRESHNESS principles confirmed; concrete resolver protocol, substitution schema, freshness criteria, risk-sensitive deadlines and TASK/ATTEMPT mapping remain open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
+| Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v2.7.0; WORKING RECORD — DRAFT | Records approved baselines and user-confirmed decisions, including reviewer handoff and independent evidence IMPACT, UNCERTAINTY and FRESHNESS principles |
 
-| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v1.4.0; IN PROGRESS — source-row pass complete; SFW-001–010 detailed review recorded | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 101 still require detailed qualification/specification review; SFW-001's confirmed risk governance and reviewer handoff principles are recorded |
+| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v1.5.0; IN PROGRESS — source-row pass complete; SFW-001–010 detailed review recorded | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 101 still require detailed qualification/specification review; SFW-001's confirmed risk governance, reviewer handoff and evidence assessment principles are recorded |
 | Capability Catalog Source v0.1.0 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md` | RECOVERED SOURCE; NOT A NEW BASELINE | Full row-by-row catalogue recovered from the user-supplied original v0.1.0; reconciliation required against approved v0.1.3 |
 | SFW-007 COMPUTATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-007_COMPUTATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-008 IMAGE_PROCESSING | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-008_IMAGE_PROCESSING.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
@@ -191,6 +191,7 @@ This inventory does not claim:
 
 | Version | Date | Change |
 |---|---|---|
+| 1.3.0 | 2026-12-05 | Recorded the user's confirmation of separate evidence IMPACT and UNCERTAINTY dimensions and FRESHNESS as a third independent dimension; indexed SFW-001 v2.4.0, CAPABILITY AUDIT v1.5.0 and Decision Log v2.7.0. Documentation-only; no code or Supabase changes. |
 | 0.1.0 | 2026-12-05 | Initial repository inventory; confirmed existing files, missing standalone specifications, catalogue gaps and documentation consolidation worklist |
 | 0.2.0 | 2026-12-05 | Recorded creation of SFW-001–006 drafts, ORC-001 and Source Registry drafts; recorded consolidation of core ORCHESTRA documents into the unified folder |
 | 0.3.0 | 2026-12-05 | Added Resource Registry draft; aligned ORCHESTRA v0.4.0 and Capability Registry v0.1.3 metadata with their approved baseline status; documented that the full 111-record catalogue remains unrecoverable from available sources |
