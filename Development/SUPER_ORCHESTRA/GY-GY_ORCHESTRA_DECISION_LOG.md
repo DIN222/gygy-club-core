@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 0.2.0  
+**Version:** 0.3.0  
 **Date:** 2026-12-05  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -46,7 +46,7 @@ The SFW-001–006 drafts are intentionally not marked approved. Earlier review s
 - `SFW-012 DATABASE_OPERATIONS` is deprecated and replaced by `SFW-031 DATABASE_READ`, `SFW-032 DATABASE_WRITE` and `SFW-033 DATABASE_TRANSACTION`.
 - `HUM-005 PRODUCTION_WORK` is excluded from the active list as a duplicate.
 - `HUM-008 COMMUNICATION` and `HUM-012 MANUAL_OPERATION` are deferred.
-- The complete row-by-row catalogue source v0.1.0 was supplied by the user and preserved at GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md. Category totals and active count reconcile to 111. This is source recovery, not completion of the semantic audit against standalone specifications.
+- The complete row-by-row catalogue source v0.1.0 was supplied by the user and preserved at GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md. Category totals and active count reconcile to 111. The source-row review of all 111 active records is now complete and recorded in GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md v0.1.8. This does not complete the deeper specification-level semantic audit: only SFW-001–SFW-010 have standalone specifications reviewed; 101 records still require detailed qualification confirmation, boundary validation and/or standalone specifications.
 - RESOURCE and CAPABILITY are separate entities.
 - RESOURCE and RESOURCE_INSTANCE are separate levels.
 - CAPABILITY_BINDING and BINDING_INSTANCE are separate entities.
@@ -67,11 +67,11 @@ The SFW-001–006 drafts are intentionally not marked approved. Earlier review s
 - The source v0.1.0 §4.5 groups HUM-005, HUM-008 and HUM-012 as deferred, while §4.7 says only two HUMAN entries are deferred. This is an internal source inconsistency.
 - The later user-approved v0.1.3 resolves the adopted treatment: HUM-005 is excluded as a duplicate; HUM-008 and HUM-012 are deferred.
 - SFW-012 remains historical DEPRECATED and is replaced by SFW-031, SFW-032 and SFW-033.
-- Active category arithmetic is consistent: 18 + 32 + 12 + 12 + 9 + 28 = 111. The semantic cross-catalogue audit remains open.
+- Active category arithmetic is consistent: 18 + 32 + 12 + 12 + 9 + 28 = 111. The source-row cross-catalogue pass is complete; the detailed specification-level audit and record-level qualification decisions remain open for 101 records.
 
 ## 6. Open decisions and unresolved design work
 
-1. Complete the semantic audit of the recovered 111-record catalogue against approved v0.1.3 and all standalone capability specifications.
+1. Complete the detailed specification-level semantic audit for the 101 records without reviewed standalone specifications; validate purpose, qualification, boundaries, overlaps and approval evidence against v0.1.3.
 2. Finalize SFW-001–SFW-006 scope, qualification and approval evidence.
 3. Review ORC-001 Task Management Specification v0.1.0 DRAFT against Transition Contract v0.2.0.
 4. Reconcile Resource Registry and Capability Registry responsibility boundaries.
@@ -93,3 +93,4 @@ The SFW-001–006 drafts are intentionally not marked approved. Earlier review s
 |---|---|---|
 | 0.1.0 | 2026-12-05 | Initial decision log reconstructed from approved repository documents and prior user decisions |
 | 0.2.0 | 2026-12-05 | Recorded recovery of the complete row-by-row v0.1.0 catalogue, source inconsistency and reconciliation with the approved v0.1.3 baseline |
+| 0.3.0 | 2026-12-05 | Recorded completion of preliminary source-row review of all 111 active CAPABILITY records; linked audit register v0.1.8; distinguished this milestone from the remaining detailed specification-level review and qualification work |
