@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.0.9  
+**Version:** 1.1.0  
 **Date:** 2026-12-05  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -40,7 +40,7 @@ This inventory is not evidence that any described mechanism has been implemented
 
 | Required document | Current finding | Required treatment |
 |---|---|---|
-| SFW-001 FILE_CREATION | Standalone DRAFT v0.3.0; ATOMIC, boundaries and unified `artifact_ref` principle confirmed by user | Close detailed metadata, reference-resolution and error-taxonomy contracts; complete-spec approval not implied |
+| SFW-001 FILE_CREATION | Standalone DRAFT v0.4.0; ATOMIC, boundaries, unified `artifact_ref` and minimum success-result fields confirmed by user | Close error taxonomy and detailed serialization/reference-resolution protocol; complete-spec approval not implied |
 | SFW-002 FILE_CONVERSION | Standalone DRAFT created | Complete detailed review and verify final acceptance/qualification |
 | SFW-003 FILE_VALIDATION | Standalone DRAFT created | Complete detailed review and verify final acceptance/qualification |
 | SFW-004 FILE_STORAGE | Standalone DRAFT created | Confirm COMPOSITE qualification and functional decomposition |
@@ -77,7 +77,7 @@ The following is a recovery summary, not a substitute for the complete individua
 
 | ID | Name | Recovered responsibility | Qualification evidence |
 |---|---|---|---|
-| SFW-001 | FILE_CREATION | Create a file object; does not own intellectual/document content generation | ATOMIC was proposed and accepted in the sequential review, but final record-level acceptance needs verification |
+| SFW-001 | FILE_CREATION | Create a file object; does not own intellectual/document content generation | ATOMIC qualification and neighboring boundaries explicitly confirmed by user; see standalone v0.4.0 and decision log |
 | SFW-002 | FILE_CONVERSION | Convert an existing file between formats or technical representations while preserving intended content | ATOMIC was proposed and accepted in the sequential review, but final record-level acceptance needs verification |
 | SFW-003 | FILE_VALIDATION | Check technical correctness, structure, format and integrity of a file | ATOMIC was proposed and accepted in the sequential review, but final record-level acceptance needs verification |
 | SFW-004 | FILE_STORAGE | File-object lifecycle operations including write, read, update, delete and storage-location management; excludes database operations | COMPOSITE appears in a later reconstruction; explicit final approval of this qualification must be verified |
@@ -103,7 +103,7 @@ Known boundary rules:
 ## 7. Documentation completion worklist
 
 ### 7.1 Recover and formalize
-- Close the remaining output-contract/error-taxonomy details for SFW-001; continue sequential review and individual decisions for SFW-002–SFW-006. Do not promote a proposal to APPROVED without evidence.
+- Close the remaining SFW-001 error taxonomy and detailed serialization/reference-resolution protocol; then continue sequential review and individual decisions for SFW-002–SFW-006. Do not promote a proposal to APPROVED without evidence.
 - Review the restored ORC-001 parent task-management DRAFT against Transition Contract v0.2.0.
 - Review the SOURCE REGISTRY DRAFT.
 - Reconcile the RESOURCE REGISTRY DRAFT with the resource chapters already in Capability Registry and choose one authoritative model.
@@ -242,3 +242,5 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 **v1.0.8 change:** recorded the user's explicit confirmation of SFW-001 ATOMIC qualification and neighboring boundaries. Indexed its v0.2.0 DRAFT state and updated the next action: close remaining contract details for SFW-001, then continue SFW-002–SFW-006 individually.
 
 **v1.0.9 change:** recorded the user's confirmation of the unified `artifact_ref` result principle and downstream-retention boundary. Indexed SFW-001 v0.3.0 DRAFT; detailed metadata, reference-resolution and error-taxonomy contracts remain open.
+
+**v1.1.0 change:** recorded the user's confirmation of the minimum successful-result contract for SFW-001: mandatory `status` and `artifact_ref`; conditional metadata; optional diagnostic `warnings`. Indexed standalone specification v0.4.0 DRAFT; error taxonomy and detailed serialization/reference-resolution remain open.
