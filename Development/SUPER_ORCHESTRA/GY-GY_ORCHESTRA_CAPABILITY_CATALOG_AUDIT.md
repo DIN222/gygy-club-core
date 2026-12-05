@@ -43,11 +43,13 @@ Each row is checked for:
 | Measure | Current result |
 |---|---:|
 | Active catalogue records in approved baseline | 111 |
-| Records examined in this audit | 10 |
+| Active records examined at source-row level | 19 |
+| Records with full standalone-specification review | 10 |
+| Additional records with preliminary source-row review only | 9 |
 | Records with standalone specifications among examined | 10 |
 | Records with ARCHITECTURALLY APPROVED standalone specifications among examined | 4 |
 | Records with reconstructed DRAFT specifications among examined | 6 |
-| Records not yet examined | 101 |
+| Active records not yet examined at source-row level | 92 |
 
 The first ten records are the SOFTWARE group SFW-001 through SFW-010. This is a partial audit, not completion of the 111-record review.
 
@@ -105,6 +107,31 @@ The distinction is by operation and responsibility, not by whether the same tool
 
 SFW-010 may technically support many other capabilities, but it does not absorb their domain responsibility. An API call that creates a participant, publishes content, processes a payment or reads a database remains an integration mechanism around the relevant business/data capability.
 
+
+## 5. Additional source-row review — SOFTWARE SFW-011 to SFW-020
+
+This segment uses the recovered catalogue rows and the approved v0.1.3 architecture. The repository directory was checked: no standalone capability specification exists for SFW-011 or SFW-013–SFW-020. SFW-012 is historical/deprecated and is not one of the 111 active records. Therefore the following are preliminary semantic findings, not final qualification or record-level approval.
+
+| ID | Catalogue name | Catalogue purpose | Preliminary boundary / overlap finding | Specification / qualification status |
+|---|---|---|---|---|
+| SFW-011 | SYSTEM_AUTOMATION | Автоматизация системных операций | Must describe execution of technical/system operations. Keep distinct from OPS-022 WORKFLOW_COORDINATION (coordination of club processes), SFW-019 EXECUTION_PLANNING (planning), and SFW-021 EXECUTION_ROUTING (route choice). Exact scope and automation boundary require a standalone specification. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-012 | DATABASE_OPERATIONS | Устаревшая широкая запись; заменена специализированными возможностями | Historical DEPRECATED record only. It must not be counted among the active 111. Its successor responsibilities are separated into SFW-031 DATABASE_READ, SFW-032 DATABASE_WRITE and SFW-033 DATABASE_TRANSACTION. | Historical; excluded from active audit count; no active qualification. |
+| SFW-013 | ACCESS_CONTROL | Техническая проверка и применение прав доступа | Must remain technical enforcement/checking of access. Distinguish from OPS-019 ACCESS_REQUEST_HANDLING (handling a request), OPS-002 IDENTITY_MANAGEMENT (identity), OPS-026 CONSENT_MANAGEMENT (consent), and rights/permission policy decisions. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-014 | BACKUP_RECOVERY | Резервное копирование и восстановление | Distinct from SFW-004 FILE_STORAGE: backup/recovery protects and restores data/system state; ordinary file persistence and lifecycle are storage. Exact scope across files, databases and system state needs specification. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-015 | CODE_EXECUTION | Выполнение программного кода | Distinguish execution of a program/code artifact in a runtime from SFW-007 COMPUTATION, which performs supplied calculations/algorithms. Runtime isolation, permissions, resource limits and execution result contract require explicit scope. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-016 | TECHNICAL_MONITORING | Технический мониторинг | Must monitor technical health/metrics/logs of systems/resources. Distinguish from SFW-023 EXECUTION_MONITORING (progress/state of a particular execution), INF-012 INFORMATION_MONITORING (changes in information) and OPS-012 NOTIFICATION_DELIVERY (delivery of notifications). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-017 | TASK_REGISTRATION | Регистрация задач | Must register/create a TASK object under the ORCHESTRA task contract. Distinguish from OPS-010 REQUEST_INTAKE (receiving an incoming request) and from task-state management SFW-022. Its ownership must align with ORC-001 and Transition Contract. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-018 | TASK_DECOMPOSITION | Разложение задач на операции и этапы | Decomposition produces constituent operations/stages and dependencies; it is not the same as SFW-019 execution ordering/planning, SFW-020 resource selection or SFW-021 routing. Avoid duplicating TASK_STAGE / TASK_OPERATION data ownership in ORC-001. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-019 | EXECUTION_PLANNING | Планирование исполнения | Planning determines feasible order, dependencies and execution plan. Distinguish from SFW-018 decomposition (what parts exist), SFW-020 resource selection (who/what executes), and SFW-021 routing (how/through which route). | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+| SFW-020 | RESOURCE_SELECTION | Выбор ресурсов | Selects an eligible resource according to capability, qualification, availability, constraints and permissions. Distinguish from SFW-021 route selection and from Resource Registry, which stores resource facts rather than making the task-specific selection. | No standalone spec found; ATOMIC/COMPOSITE not evidenced. |
+
+### 5.1. Findings requiring architectural discipline
+
+1. SFW-017–SFW-027 describe orchestration/task execution functions. They must not be allowed to create a second owner for TASK/TASK_STAGE/TASK_OPERATION/TASK_ATTEMPT state or bypass the approved Transition Contract.
+2. SFW-018, SFW-019, SFW-020 and SFW-021 must have non-overlapping definitions: decomposition, planning, resource selection and route selection are different decisions.
+3. SFW-016 and SFW-023 must be separated by monitoring target: system/resource health versus a specific execution's progress and state.
+4. SFW-014 must not be treated as ordinary storage CRUD; recovery semantics and consistency guarantees need separate definition.
+
 ## 6. Open items from this segment
 
 1. Confirm final record-level acceptance evidence for SFW-001, SFW-002, SFW-003 and SFW-006; their current documents remain reconstructed DRAFTs.
@@ -122,6 +149,11 @@ SFW-010 may technically support many other capabilities, but it does not absorb 
 - **NOT REVIEWED:** no row-level semantic audit has yet been performed.
 
 ## 8. Change history
+
+**v0.1.1 — 2026-12-05**
+- Added preliminary source-row review for SFW-011 and SFW-013–SFW-020.
+- Confirmed SFW-012 as historical/deprecated and excluded it from the 111 active records.
+- Identified task-orchestration boundary risks requiring explicit separation.
 
 **v0.1.0 — 2026-12-05**
 - Created the audit register.
