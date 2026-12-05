@@ -5,7 +5,7 @@
 **Category:** `SOFTWARE`  
 **Domain:** `SOFTWARE / FILE`  
 **Qualification:** `ATOMIC`  
-**Version:** `0.7.0`  
+**Version:** `0.8.0`  
 **Date:** `2026-12-05`  
 **Status:** `DRAFT — QUALIFICATION, BOUNDARIES, SUCCESS RESULT AND ERROR TAXONOMY CONFIRMED`
 
@@ -63,12 +63,12 @@ This capability performs only the operation described in this specification. It 
 
 ## 8. Open points
 
-- Specify how the reference is resolved/consumed and how its validity or availability is reported, without making SFW-001 responsible for downstream retention.
+- Specify the concrete resolver request/response and validity/availability reporting, preserving the distinction between the logical reference's validity and any temporary access mechanism's lifetime, without making SFW-001 responsible for downstream retention.
 - Recheck the specification against any later changes to the authoritative catalogue or neighboring capability contracts.
 
 ## 9. Approval and change control
 
-**Current status:** DRAFT — qualification and boundaries confirmed; remaining contract details open.  
+**Current status:** DRAFT — qualification, boundaries and core artifact-reference/access-abstraction principles confirmed; concrete resolver and serialization contracts remain open.  
 **User decision:** ATOMIC qualification and the boundaries in §6 confirmed on 2026-12-05.  
 **Architectural approval:** not asserted for the complete specification.  
 **Implementation status:** not specified; this document does not authorize or claim implementation.
@@ -143,3 +143,15 @@ The reference is an abstraction, not a physical path or a declaration of where t
 ORCHESTRA must use the abstract access mechanism without depending on local filesystem paths, cloud-provider-specific storage identifiers or transport implementation details.
 
 **Still open:** The concrete resolver request/response schema, descriptor/interface types, supported operations, lifetime and cleanup semantics, error model, and integration of authorization checks. This principle does not define a storage/retention policy and does not authorize implementation.
+
+
+## 16. Logical reference validity and temporary access lifetime — confirmed distinction
+
+**User decision (2026-12-05):** The logical artifact_ref and the temporary access mechanism returned by the resolver are separate concepts with potentially independent validity periods.
+
+- artifact_ref identifies/references the logical file object. Its validity period is not required to equal the lifetime of any access descriptor or access session.
+- A temporary access descriptor or equivalent mechanism may expire after a limited period. Expiry of that mechanism may require ORCHESTRA to request a fresh access mechanism from the resolver.
+- Expiry of a temporary access mechanism does not, by itself, mean that the underlying object has been deleted, that its retention period has ended, or that the logical artifact_ref is invalid.
+- Object existence, retention/deletion, logical-reference validity, authorization and temporary access-mechanism validity are distinct conditions. They must not be inferred from one another.
+
+**Still open:** The concrete rules for determining/reporting logical-reference validity, object existence and retention; resolver renewal/reacquisition behavior; descriptor lifetime, revocation and cleanup; and exact request/response serialization. This decision confirms the conceptual separation only. It does not define implementation details or authorize implementation.
