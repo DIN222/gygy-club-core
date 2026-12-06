@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.4.0  
-**Date:** 2026-12-05  
+**Version:** 1.5.0  
+**Date:** 2026-12-06  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
 **Branch inspected:** `main`  
@@ -23,6 +23,8 @@ This inventory is not evidence that any described mechanism has been implemented
 | Capability Registry Architecture | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` | v0.1.3; APPROVED BASELINE — OPEN POINTS REMAIN | Exists in unified folder; user-approved baseline; open points remain in §20.3 |
 | Transition Contract | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` | v0.2.0; APPROVED | Exists in unified folder; approved transition rules for TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT |
 | SUPER ORCHESTRA Architecture | `Development/SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE.md` | v0.1.0; initial architecture fixation | Exists; intentionally limited in scope |
+| Architecture Document Construction Principles | `Development/SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md` | v0.1.0; APPROVED | User-approved principles for document scope, architectural levels, decision status, boundaries and change control |
+| Service Management & Ecosystem Governance — Group Map | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md` | v0.1.0; APPROVED WORKING MAP | User-approved ten-group thematic classification; final catalogue completeness and deduplication remain open |
 | ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.1.0; DRAFT | Parent specification restored as a draft; field-level schemas remain open |
 | SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Separate source responsibility formalized as a draft |
 | RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Responsibility separation drafted; must be reconciled with Resource chapters in Capability Registry to prevent duplicate sources of truth |
@@ -304,3 +306,15 @@ The row-by-row audit is recorded in `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md
 
 
 **v1.4.0 change:** recorded the user's confirmation of OFFICE-governed, versioned FRESHNESS POLICY rules; preservation and reassessment of affected open cases; POLICY IMPACT MAP; IMPACT COVERAGE CHECK with continuous event-triggered rechecking; and DETECTION LATENCY measurement. Indexed SFW-001 v2.5.0, CAPABILITY CATALOG AUDIT v1.6.0 and Decision Log v2.8.0. The proposed three-stage latency decomposition remains undecided. Documentation-only; no code or Supabase changes.
+
+
+## 9. Service-management governance documentation added
+
+The following user-approved working documents were published on 2026-12-06:
+
+| Document | Version/status | Repository result |
+|---|---|---|
+| Architecture Document Construction Principles | v0.1.0; APPROVED | Published in `Development/SUPER_ORCHESTRA/`; establishes the common method and level discipline for architecture documentation |
+| Service Management & Ecosystem Governance — Group Map | v0.1.0; APPROVED WORKING MAP | Published in `Development/SUPER_ORCHESTRA/`; establishes the ten-group thematic map and three governance levels |
+
+The documents establish a documentation method and a working classification. They do not close the final service-management catalogue, the 25-comparison boundary register, or the Group 3 completeness review. Those remain separate work items and must not be represented as completed by this publication.
