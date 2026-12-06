@@ -152,7 +152,7 @@ Additional cross-cutting principles:
 
 The following register was approved in the preserved continuation. It remains working catalogue material, not proof that each item requires a standalone document or that the final catalogue has been deduplicated.
 
-### 2. Approved procedure register
+### A. Approved procedure areas
 
 The following procedure areas were approved as part of the ARCHIVE DISASTER RECOVERY KNOWLEDGE GOVERNANCE framework. This consolidated register records the approvals available in the preserved context. It does not claim that all procedures already have standalone specifications or are implemented in code.
 
@@ -268,7 +268,7 @@ The following procedure areas were approved as part of the ARCHIVE DISASTER RECO
 99. SERVICE CONSUMPTION & USAGE MANAGEMENT
 100. SERVICE EXPERIENCE & SATISFACTION MANAGEMENT
 
-### 3. Service-management boundaries
+### B. Service-management boundary definitions
 
 The approved service-management procedures address distinct aspects of the service lifecycle:
 
@@ -283,7 +283,7 @@ These procedures are related but not interchangeable. User feedback and satisfac
 
 ## 4. Additional approved service-management areas
 
-### 1. Additional approved service-management areas
+### Approved areas (working numbering retained)
 
 The following five areas were approved in the continuation after the previously recorded SERVICE IMPROVEMENT MANAGEMENT sequence. Their numbering below is only a continuation aid; it is not a globally validated identifier system.
 
