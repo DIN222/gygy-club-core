@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 2.9.0  
+**Version:** 3.0.0  
 **Date:** 2026-12-06  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -506,3 +506,16 @@ The map contains ten groups and distinguishes three governance levels: individua
 
 **Publication:** `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md`  
 **Decision Log v2.9.0:** Records approval of the working group map. Documentation-only; no application-code, database or Supabase changes.
+
+
+## Decision — service-management cross-group boundary register
+
+**Date:** 2026-12-06  
+**Status:** USER-APPROVED BOUNDARY REVIEW
+
+The user confirmed that the `GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md` draft corresponds to the reviewed requirements. The register v0.1.0 is approved and published.
+
+The register preserves the 25 approved cross-group comparisons, distinguishes boundaries by governed object, responsibility and governance level, and records the residual open questions that still require catalogue reconciliation. It does not declare the final procedure catalogue complete, close the overall completeness review or authorize silent merger, deletion, renaming or reclassification of catalogue entries.
+
+**Publication:** `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md`  
+**Decision Log v3.0.0:** Records approval of the cross-group boundary register. Documentation-only; no application-code, database, Supabase or infrastructure changes.
