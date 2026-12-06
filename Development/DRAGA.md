@@ -597,7 +597,7 @@ This is a working extraction boundary, not a declaration that the entire service
 ## Supplemental continuation — SERVICE MANAGEMENT & SERVICE ECOSYSTEM GOVERNANCE: thematic grouping and first-pass boundary review
 
 **Source:** continuation of «Уточнение CAPABILITY» discussion, 2026-12-06.  
-**Processing status:** THEMATIC MAP COMPLETED; CROSS-GROUP BOUNDARY REVIEW COMPLETED; INTERNAL GROUP REVIEW PARTIAL (GROUPS 1–5); EXTRACTION GATE STILL OPEN.  
+**Processing status (superseded by the 2026-12-06 continuation below):** THEMATIC MAP COMPLETED; INTERNAL GROUP REVIEW COMPLETED FOR GROUPS 1–10; 25 CROSS-GROUP COMPARISONS COMPLETED; GROUP 3 COMPLETENESS REVIEW IN PROGRESS THROUGH DIRECTION 124; FINAL CONSOLIDATION AND EXTRACTION GATE STILL OPEN.  
 **Source limitation:** this is a concise extraction of the visible discussion, not a verbatim transcript and not a final deduplicated catalogue.
 
 ### 1. Agreed working map of ten thematic groups
@@ -688,3 +688,126 @@ For groups 1–5, the review found candidate overlaps and naming ambiguities as 
 - This continuation does not authorize changes to SUPER ORCHESTRA specifications, application code or Supabase.
 - The BLOCK COMPLETION & KNOWLEDGE EXTRACTION GATE remains open. The next step is to continue internal review of group 6, then groups 7–10, followed by a consolidated completeness, duplication, boundary and decision-preservation review.
 - Only after that review should a consolidated extract be presented to the user for separate approval before transfer into SUPER ORCHESTRA architecture documents.
+
+
+---
+
+## Supplemental continuation — SERVICE MANAGEMENT & SERVICE ECOSYSTEM GOVERNANCE: internal review of all ten groups, cross-group review and group 3 completeness
+
+**Source:** continuation of «Уточнение CAPABILITY» discussion, 2026-12-06.  
+**Processing status:** USER-APPROVED REVIEW RESULTS RECORDED; FINAL CATALOGUE CONSOLIDATION AND EXTRACTION GATE REMAIN OPEN.  
+**Source limitation:** this is a structured summary of the discussion and preserved context, not a verbatim transcript. It records approved review conclusions and preserves unresolved final consolidation work.
+
+### 1. Internal review of the ten thematic groups — completed
+
+The internal membership and duplication review was completed for all ten working groups:
+
+1. Service strategy and governance.
+2. Service design and lifecycle.
+3. Service delivery and operation.
+4. Service quality and outcomes.
+5. Users and interaction.
+6. Resources and economics.
+7. Risk, security and compliance.
+8. Knowledge, data and technology.
+9. Cross-service interaction.
+10. Service ecosystem governance.
+
+The review distinguished areas that should remain separate because they govern different objects, scopes or levels from subjects that should be included within an existing area rather than represented as another standalone procedure.
+
+**Key approved internal consolidation decisions:**
+
+- Group 1: decision-making authority and strategic prioritization are included in the relevant governance and portfolio areas; strategic alignment is treated as a required relationship between service-level and ecosystem-level strategy and objectives.
+- Group 2: design constraints and design validation are included in SERVICE DESIGN MANAGEMENT; validation of a completed service remains within SERVICE VALIDATION & ACCEPTANCE MANAGEMENT. Requirements and feasibility/viability management were added as distinct areas.
+- Group 3: the reviewed distinctions among delivery, request fulfilment, operation, monitoring, performance, resources, capacity, incidents, escalation, continuity, recovery, availability and access/channel availability were retained where they concern different responsibilities. Detailed completeness review continued separately (see section 3).
+- Group 4: SERVICE IMPROVEMENT MANAGEMENT is retained as the improvement area, with continual improvement included within it; SERVICE MATURITY MANAGEMENT includes maturity/readiness assessment; SERVICE COMPLIANCE MANAGEMENT has one coherent home in group 7 with a quality-assessment relationship; SERVICE BENEFITS MANAGEMENT has its primary home in group 1, distinct from value-realization assessment.
+- Group 5: SERVICE PARTICIPATION MANAGEMENT includes co-creation as a specialized direction; SERVICE COMPLAINTS & DISPUTE MANAGEMENT includes resolution/redress; community management and membership management remain distinct; accessibility and inclusion has its primary home in group 5; stakeholder governance in group 1 remains distinct from customer relationship management.
+- Group 6: resource optimization is treated as a specialization within the resource-management domain rather than a duplicate standalone procedure; seasonality/cyclicality is an input to demand forecasting; resource management and asset management remain distinct; financial management and cost/pricing management remain distinct; human capital/competence and partner/supplier management remain distinct; procurement remains distinct from supplier relationship management; capacity is one area with planning and operational aspects.
+- Group 7: fraud/abuse prevention remains distinct from response; business continuity/resilience remains distinct from crisis management; crisis communication remains a specialized area using cross-service communication; compliance has one coherent home in group 7; security incident response remains specialized and does not create a parallel incident lifecycle; accessibility/inclusion remains primarily in group 5.
+- Group 8: knowledge management includes documentation and knowledge transfer/continuity; general automation and AI/intelligent automation remain distinct but coordinated, with AI automation aligned to the common GY-GY ORCHESTRA architecture; technology lifecycle management includes obsolescence rather than duplicating it as a separate area.
+- Group 9: integration and interoperability remain distinct; cross-service dependencies remain distinct from dependencies within one service; technological integration/interoperability in group 8 remains distinct from service-level interoperability in group 9; cross-service incidents/problems coordinate across services without creating parallel lifecycles; ecosystem compatibility is not duplicated here.
+- Group 10: SERVICE ECOSYSTEM COMPATIBILITY & COHERENCE MANAGEMENT is retained as one ecosystem-level area; group 9 addresses cross-service interoperability rather than duplicating ecosystem-wide compatibility.
+
+These conclusions are subject to the final consolidated catalogue review. They do not mean every listed subject necessarily requires an independent standalone document.
+
+### 2. Cross-group boundary review — 25 comparisons completed
+
+The user approved the conclusions of the full 25-comparison review. The main distinctions and consolidation rules are:
+
+1. SERVICE STRATEGY MANAGEMENT vs SERVICE ECOSYSTEM STRATEGY MANAGEMENT — individual service vs ecosystem-wide direction.
+2. SERVICE GOVERNANCE & ACCOUNTABILITY MANAGEMENT vs SERVICE ECOSYSTEM GOVERNANCE MANAGEMENT — governance of one service vs governance across the ecosystem.
+3. SERVICE PORTFOLIO MANAGEMENT vs SERVICE ECOSYSTEM PORTFOLIO MANAGEMENT — service-level and ecosystem-level portfolio views; not necessarily independent unrelated portfolios.
+4. SERVICE BENEFITS MANAGEMENT vs SERVICE VALUE REALIZATION MANAGEMENT — expected benefits and their ownership vs assessment of realized value; benefits has its primary home in group 1.
+5. SERVICE STAKEHOLDER MANAGEMENT vs SERVICE CUSTOMER RELATIONSHIP MANAGEMENT — broad stakeholder governance vs customer-specific relationships.
+6. SERVICE LIFECYCLE MANAGEMENT vs SERVICE ECOSYSTEM EVOLUTION & DEVELOPMENT MANAGEMENT — lifecycle of one service vs evolution of the ecosystem.
+7. SERVICE DEPENDENCY MANAGEMENT vs SERVICE CROSS-SERVICE DEPENDENCY & IMPACT MANAGEMENT — dependencies within a service vs dependencies between services.
+8. SERVICE INTEGRATION MANAGEMENT (group 9) vs SERVICE ECOSYSTEM INTEGRATION MANAGEMENT (group 10) — integration among services vs integration of the ecosystem as a whole.
+9. SERVICE INTEGRATION & INTEROPERABILITY MANAGEMENT (group 8) vs SERVICE INTEROPERABILITY MANAGEMENT (group 9) — technological integration/interoperability vs the ability of services to interact compatibly.
+10. SERVICE CAPACITY MANAGEMENT — one coherent area with operational and planning aspects, not duplicate procedures.
+11. SERVICE RESOURCE MANAGEMENT — one coherent area primarily in group 6, with operational links to group 3; resource optimization remains a distinct subject within resource management.
+12. SERVICE RESOURCE OPTIMIZATION MANAGEMENT vs SERVICE ECOSYSTEM CONSOLIDATION & OPTIMIZATION MANAGEMENT — optimization of resources for a service vs consolidation/optimization at ecosystem scale.
+13. SERVICE PERFORMANCE MANAGEMENT vs SERVICE METRICS & INDICATORS MANAGEMENT — managing service performance vs governing the measurement system.
+14. SERVICE CONTINUITY MANAGEMENT vs SERVICE BUSINESS CONTINUITY & OPERATIONAL RESILIENCE MANAGEMENT vs SERVICE ECOSYSTEM RESILIENCE MANAGEMENT — service, organizational/operational and ecosystem scales respectively.
+15. SERVICE INCIDENT MANAGEMENT vs SERVICE CROSS-SERVICE INCIDENT & PROBLEM MANAGEMENT — incident lifecycle for a service vs coordination across services.
+16. SERVICE PROBLEM MANAGEMENT vs SERVICE CROSS-SERVICE INCIDENT & PROBLEM MANAGEMENT — managing causes/problems vs coordinating their cross-service effects and resolution.
+17. SERVICE COMPLIANCE MANAGEMENT — one coherent area primarily in group 7, linked to quality assessment in group 4.
+18. SERVICE MATURITY MANAGEMENT vs SERVICE ECOSYSTEM MATURITY & READINESS MANAGEMENT — maturity of an individual service vs maturity/readiness of the ecosystem.
+19. SERVICE IMPROVEMENT MANAGEMENT vs SERVICE ECOSYSTEM EVOLUTION & DEVELOPMENT MANAGEMENT — improvement of an individual service vs development of the ecosystem.
+20. SERVICE ACCESSIBILITY & INCLUSION MANAGEMENT — one coherent area primarily in group 5, with group 7 addressing rights protection and compliance.
+21. SERVICE PARTNER & SUPPLIER MANAGEMENT vs SERVICE ECOSYSTEM PARTNER MANAGEMENT — partners/suppliers of a service vs partners at ecosystem level.
+22. SERVICE SECURITY INCIDENT RESPONSE MANAGEMENT vs SERVICE INCIDENT MANAGEMENT — specialized security response vs the general service incident lifecycle.
+23. SERVICE KNOWLEDGE TRANSFER & CONTINUITY MANAGEMENT vs SERVICE HANDOFF & TRANSFER MANAGEMENT — transfer and continuity of knowledge vs transfer of work/responsibility; knowledge transfer is included in SERVICE KNOWLEDGE MANAGEMENT.
+24. SERVICE DATA GOVERNANCE MANAGEMENT vs SERVICE ECOSYSTEM GOVERNANCE MANAGEMENT — governance of data vs governance of the ecosystem as a whole.
+25. SERVICE ECOSYSTEM COMPATIBILITY MANAGEMENT (group 9 candidate) vs SERVICE ECOSYSTEM COMPATIBILITY & COHERENCE MANAGEMENT (group 10) — one ecosystem-level area retained in group 10; group 9 uses SERVICE INTEROPERABILITY MANAGEMENT for cross-service interaction.
+
+**General conclusion:** apparent overlaps were assessed by object, responsibility and governance level. The user approved preserving genuine distinctions and avoiding duplicate ownership. The final catalogue still requires consolidation and a complete coverage check.
+
+### 3. Group 3 completeness review — approved directions through 124
+
+The completeness review for group 3 (Service delivery and operation) continued beyond the initial working list. The user approved the conclusion that the following candidate directions do not require additional standalone procedures; their subject matter is included in existing areas or linked to the appropriate neighbouring groups.
+
+**Direction 100 — SERVICE OPERATIONAL SERVICE SUPPORT INCIDENT & PROBLEM COORDINATION MANAGEMENT:** coordination of user support with incident and problem handling is included in SERVICE SUPPORT & ASSISTANCE MANAGEMENT; incident/problem lifecycle remains in the corresponding group 3 areas; cross-service coordination remains in group 9.
+
+**Directions 106–124 reviewed in the visible continuation:**
+
+106. **SERVICE OPERATIONAL SERVICE DELIVERY COORDINATION MANAGEMENT** — operational coordination within one service is included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; general operation remains in SERVICE OPERATION MANAGEMENT; cross-service coordination remains in group 9; overall accountability remains in group 1.
+107. **SERVICE OPERATIONAL SERVICE DELIVERY RESOURCE ALLOCATION MANAGEMENT** — allocation of resources among current tasks within one service is included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; resource/capacity governance remains in group 6; allocation across services remains in group 9.
+108. **SERVICE OPERATIONAL SERVICE DELIVERY RESULT TRACEABILITY MANAGEMENT** — traceability of fulfilment results is included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; linkage to a specific request remains in SERVICE REQUEST & FULFILLMENT MANAGEMENT; data governance and records are linked to group 8.
+109. **SERVICE OPERATIONAL SERVICE DELIVERY EVIDENCE & RECORDS MANAGEMENT** — evidence and records specific to delivery are included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; general operational records remain in SERVICE OPERATION MANAGEMENT; data governance and retention are linked to group 8.
+110. **SERVICE OPERATIONAL SERVICE DELIVERY CUSTOMER NOTIFICATION MANAGEMENT** — delivery-specific operational notifications are included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; general user communication remains in group 5; state information is grounded in monitoring within group 3.
+111. **SERVICE OPERATIONAL SERVICE DELIVERY CUSTOMER EXPECTATION MANAGEMENT** — alignment of expected and deliverable outcomes during fulfilment is included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; customer relationships and experience remain in group 5; contractual commitments remain in group 6.
+112. **SERVICE OPERATIONAL SERVICE DELIVERY CUSTOMER DISPUTE COORDINATION MANAGEMENT** — operational facts and coordination are included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; complaint/dispute handling remains in group 5; contractual grounds in group 6; evidence/data governance in group 8.
+113. **SERVICE OPERATIONAL SERVICE DELIVERY PARTIAL FULFILLMENT MANAGEMENT** — partial fulfilment is included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; request-specific results remain in SERVICE REQUEST & FULFILLMENT MANAGEMENT; exceptions are linked to escalation and contractual conditions.
+114. **SERVICE OPERATIONAL SERVICE DELIVERY REWORK & CORRECTION MANAGEMENT** — correction of delivery results is included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; request changes remain in SERVICE REQUEST & FULFILLMENT MANAGEMENT; incidents/problems remain in their group 3 areas; systemic improvement remains in group 4.
+115. **SERVICE OPERATIONAL SERVICE DELIVERY CANCELLATION & TERMINATION MANAGEMENT** — stopping an individual fulfilment is included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; cancelling a request remains in SERVICE REQUEST & FULFILLMENT MANAGEMENT; user offboarding and service retirement remain in their respective existing areas.
+116. **SERVICE OPERATIONAL SERVICE DELIVERY RESUMPTION MANAGEMENT** — resuming a particular fulfilment is included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; restoration and continuity remain in their existing group 3 areas; request updates remain in SERVICE REQUEST & FULFILLMENT MANAGEMENT.
+117. **SERVICE OPERATIONAL SERVICE DELIVERY COMPLETION & CLOSURE MANAGEMENT** — general completion of delivery is included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; closing a particular request remains in SERVICE REQUEST & FULFILLMENT MANAGEMENT; quality evaluation remains in group 4.
+118. **SERVICE OPERATIONAL SERVICE DELIVERY HANDOVER MANAGEMENT** — handover of work within one service is included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; cross-service handoff remains in group 9; knowledge transfer in group 8; user support in SERVICE SUPPORT & ASSISTANCE MANAGEMENT.
+119. **SERVICE OPERATIONAL SERVICE DELIVERY OWNERSHIP & ACCOUNTABILITY MANAGEMENT** — operational accountability for fulfilment is included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; overall authority/accountability remains in group 1; operational responsibility in SERVICE OPERATION MANAGEMENT; roles and competencies in group 6.
+120. **SERVICE OPERATIONAL SERVICE DELIVERY QUALITY CONTROL MANAGEMENT** — operational quality control during fulfilment is included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; quality system and independent assurance remain in group 4; incidents and systemic causes remain in their group 3 areas.
+121. **SERVICE OPERATIONAL SERVICE DELIVERY PERFORMANCE MANAGEMENT** — operational execution management is included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; overall service performance remains in SERVICE PERFORMANCE MANAGEMENT; metrics in group 4; monitoring in group 3.
+122. **SERVICE OPERATIONAL SERVICE DELIVERY CAPACITY CONSTRAINT MANAGEMENT** — operational handling of delivery constraints is included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; capacity and resources remain in group 6; exceptions in SERVICE ESCALATION & EXCEPTION MANAGEMENT.
+123. **SERVICE OPERATIONAL SERVICE DELIVERY DEPENDENCY COORDINATION MANAGEMENT** — coordination of dependent work within one service is included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; design dependencies remain in group 2; cross-service dependencies/workflows remain in group 9.
+124. **SERVICE OPERATIONAL SERVICE DELIVERY CONSTRAINT & LIMITATION MANAGEMENT** — operational handling of constraints is included in SERVICE DELIVERY & FULFILLMENT MANAGEMENT; resource/capacity aspects remain in group 6; policy boundaries in group 1; risk assessment in group 7.
+
+**Record limitation for directions 101–105:** the approvals were given during the same continuous review sequence, but the exact titles and detailed formulations are not present in the preserved extract available for this update. They are therefore not reconstructed or guessed here and remain to be recovered from the corresponding conversation turns before a detailed catalogue is finalized.
+
+**Group 3 review conclusion:** directions 100 and 106–124 were treated as coverage checks, not as additions to the standalone procedure catalogue. The user approved incorporating their subject matter into existing areas and maintaining cross-group boundaries as described. The full group 3 completeness review is still in progress; direction 124 is the latest completed checkpoint, not a declaration that no further gaps exist.
+
+### 4. Updated gate status and next work
+
+The earlier checkpoint stating that internal group review was complete only for groups 1–5 is superseded by this continuation.
+
+**Current verified status:**
+- Ten-group working map: completed.
+- Internal review of groups 1–10: completed.
+- Cross-group boundary review: 25 comparisons completed and approved.
+- Group 3 completeness review: approved decisions recorded through direction 124; further completeness review remains open.
+- Consolidated final procedure catalogue: not yet completed.
+- Final overall completeness review: not yet completed.
+- Final deduplication and responsibility-boundary reconciliation across the full catalogue: not yet completed.
+- Consolidated knowledge extract for transfer into SUPER ORCHESTRA: not yet presented for final approval.
+
+**Next step:** continue group 3 completeness review from direction 125, while preserving the approved results above. After the completeness work, perform a final consolidated review of all ten groups, identify remaining omissions and duplicates, and prepare a single knowledge extract for separate user approval.
+
+**Authority boundary:** this DRAGA update records approved review results only. It does not authorize or perform changes to SUPER ORCHESTRA architecture documents, application code, Supabase or other repository files.
