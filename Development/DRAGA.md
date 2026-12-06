@@ -297,3 +297,26 @@ The detailed group map, comparison conclusions and open-pair descriptions are ma
 ## 7. Authorization boundary
 
 Approval of architectural knowledge or this cleanup register does not authorize changes to application code, Supabase, deployment, infrastructure or external services. Such changes require separate explicit authorization.
+
+## 8. Current DRAGA review checkpoint — 2026-12-06
+
+The current review of the DRAGA lifecycle and retained content has been completed.
+
+**Review outcome**
+- Section 5 was reduced to a concise status and references; detailed Service Management review results remain in the authoritative SUPER ORCHESTRA documents.
+- Section 2 remains in DRAGA in full. Its knowledge has been only partially consolidated; expert governance and archive / knowledge governance require further source-aware review.
+- Section 3 remains in DRAGA in full. The 100-item procedure register has not yet been consolidated into an authoritative final catalogue.
+- Section 4 remains in DRAGA in full. The five additional approved service-management areas await final catalogue consolidation.
+- Sections 6 and 7 remain unchanged: they protect source fidelity and preserve the authorization boundary.
+
+**Next work focus**
+Continue knowledge extraction and consolidation from the remaining DRAGA content in logically complete blocks, beginning with Section 2. Each block is to be reviewed and agreed separately. A block may be prepared for consolidation without waiting for the entire DRAGA to be completed.
+
+**Deferred work — not cancelled**
+- Final consolidation of the 100-item procedure register and the five additional service-management areas.
+- Review of the seven residual cross-group boundary questions.
+
+The completed ten-group review and Group 3 closure are not to be reopened without a material new gap, scope change or responsibility conflict.
+
+**Cleanup and authorization boundary**
+No further DRAGA content is to be removed merely to reduce document size. Cleanup follows validation and approved consolidation. This checkpoint does not authorize changes to other repository files, application code, Supabase, deployment, infrastructure or external services; each such change requires separate explicit authorization.
