@@ -2,8 +2,8 @@
 # AI PROVIDER, MODEL & SUPPLY-CHAIN GOVERNANCE
 
 **Document ID:** SO-AIPG-001  
-**Version:** 0.1.0  
-**Status:** DRAFT FOR REVIEW  
+**Version:** 0.2.0  
+**Status:** APPROVED  
 **Architecture Level:** Governance Architecture  
 **Parent System:** GY-GY SUPER ORCHESTRA
 
@@ -432,4 +432,4 @@ The architecture is intended to provide a common governance foundation for all G
 
 ---
 
-**END OF DRAFT**
+**END OF DOCUMENT**
