@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.5.0  
+**Version:** 1.6.0  
 **Date:** 2026-12-06  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -25,6 +25,7 @@ This inventory is not evidence that any described mechanism has been implemented
 | SUPER ORCHESTRA Architecture | `Development/SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE.md` | v0.1.0; initial architecture fixation | Exists; intentionally limited in scope |
 | Architecture Document Construction Principles | `Development/SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md` | v0.1.0; APPROVED | User-approved principles for document scope, architectural levels, decision status, boundaries and change control |
 | Service Management & Ecosystem Governance — Group Map | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md` | v0.1.0; APPROVED WORKING MAP | User-approved ten-group thematic classification; final catalogue completeness and deduplication remain open |
+| Service Management — Cross-Group Boundary Register | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md` | v0.1.0; APPROVED | Records 25 user-approved cross-group comparisons; nine residual boundary questions and final catalogue reconciliation remain open |
 | ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.1.0; DRAFT | Parent specification restored as a draft; field-level schemas remain open |
 | SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Separate source responsibility formalized as a draft |
 | RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Responsibility separation drafted; must be reconciled with Resource chapters in Capability Registry to prevent duplicate sources of truth |
@@ -318,3 +319,10 @@ The following user-approved working documents were published on 2026-12-06:
 | Service Management & Ecosystem Governance — Group Map | v0.1.0; APPROVED WORKING MAP | Published in `Development/SUPER_ORCHESTRA/`; establishes the ten-group thematic map and three governance levels |
 
 The documents establish a documentation method and a working classification. They do not close the final service-management catalogue, the 25-comparison boundary register, or the Group 3 completeness review. Those remain separate work items and must not be represented as completed by this publication.
+
+
+The following user-approved boundary register was published on 2026-12-06:
+
+| Document | Version/status | Repository result |
+|---|---|---|
+| Service Management — Cross-Group Boundary Register | v0.1.0; APPROVED | Records the 25 approved comparisons, clarifies primary boundaries and preserves nine residual open questions; final catalogue consolidation and completeness remain open |
