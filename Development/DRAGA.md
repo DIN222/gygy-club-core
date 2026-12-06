@@ -19,7 +19,7 @@ Material already represented in authoritative documents is not repeated here. Hi
 
 Cleanup follows the approved cycle: EXTRACTION → VALIDATION → CONSOLIDATION → CLEANUP. Cleanup occurs only after the knowledge is validated and its required consolidation is complete.
 
-## 2. Untransferred approved knowledge — AI providers, experts and knowledge governance
+## 2. Untransferred approved knowledge — experts and knowledge governance
 
 **Source basis:** partial first-pass extraction of chats 16–21 from preserved summaries and visible discussion. Exact chat-by-chat attribution and full verbatim source histories were not available. The approved subject matter below is retained because repository search did not identify authoritative SUPER ORCHESTRA documents that already contain it.
 
@@ -38,31 +38,6 @@ The following decisions are available from the saved summaries of the CAPABILITY
 - **SFW-009 DOCUMENT_GENERATION.** Its agreed purpose is the formation of a content- and structure-based document, not the creation of a file as such. Sources may include the user, data, templates and other CAPABILITY; autonomous intelligent generation is not mandatory. Document structure and presentation include sections, tables, images, links, contents, styles and numbering. File creation and file format remain within SFW-001 / SFW-002. The full range of document types and the final consistency review were not confirmed in the available summary and remain open.
 
 The classifications ATOMIC / COMPOSITE describe the nature and composition of a CAPABILITY, not the volume of data, number of records, batch mode or number of execution steps by themselves.
-
-### B. AI provider, model and supply-chain governance
-
-The continuation established a broad governance direction for the use of AI providers and models. The following areas are recorded as approved architectural subjects:
-
-1. Model and software supply-chain inventory, provenance, dependencies, vulnerabilities, limitations and evidence completeness (MODEL-SBOM).
-2. Vulnerability and exposure assessment, including distinction between a vulnerability existing and the system actually being exposed to it.
-3. Supply-chain risk registration and assessment of shared or common-cause dependencies.
-4. Change-impact analysis for models, libraries, providers, infrastructure and interfaces, including reassessment of affected CAPABILITY and bindings.
-5. Continuous assurance of third-party providers, including security, availability, privacy, data handling, incidents, quality, contracts and portability.
-6. Provider exit and portability, including preservation or transfer of tasks, configurations, results and history where feasible, and verification of alternatives and deletion obligations.
-7. Identification and assessment of provider concentration and common dependencies.
-8. Provider performance, service quality, reliability, latency, throughput, availability, errors, limits and post-update changes.
-9. Monitoring of contractual and SLA compliance, distinguishing contractual commitments from marketing claims.
-10. Provider privacy and data governance, including processing purposes, training use, retention, deletion, subprocessors, recipients and cross-border transfers.
-11. Provider incident and breach management, including the distinction between suspicion, corroboration and confirmation.
-12. Provider trust and evidence register, preserving source, authenticity, date, scope, validity, independence, conflicts and exclusions.
-13. Multidimensional provider assessment; no simple average should conceal critical deficiencies.
-14. Provider approval lifecycle and bounded conditional approval.
-15. Capability-level provider-use policy: permitted CAPABILITY, data, operation, criticality and context must be considered; absence of explicit permission is not permission.
-16. Technical enforcement of authorization before data transfer and whenever provider, route, task or data context changes. If authorization cannot be checked, protected execution is not allowed and must be held.
-17. Auditability and reconstruction of authorization decisions, including ALLOW / DENY / HOLD and the policy and evidence basis.
-18. Policy versioning, change control, conflict detection and resolution, testing, validation, rollback and recovery.
-19. Governance of emergency overrides, abuse detection, independent audit, accountability and systemic learning.
-20. Continuous improvement and effectiveness verification for provider authorization and governance.
 
 ### C. Expert review and expert-panel governance
 
