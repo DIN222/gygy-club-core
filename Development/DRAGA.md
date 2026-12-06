@@ -23,21 +23,31 @@ Cleanup follows the approved cycle: EXTRACTION → VALIDATION → CONSOLIDATION 
 
 **Source basis:** partial first-pass extraction of chats 16–21 from preserved summaries and visible discussion. Exact chat-by-chat attribution and full verbatim source histories were not available. The approved subject matter below is retained because repository search did not identify authoritative SUPER ORCHESTRA documents that already contain it.
 
-### A. CAPABILITY classification and boundaries
+### A. CAPABILITY classification and boundaries — extracted
 
-The following decisions are available from the saved summaries of the CAPABILITY work. They are preserved here as approved decisions, with the qualification that some details require checking against the original chat text before specification-level use.
+The approved CAPABILITY classification and boundary knowledge for SFW-001–SFW-009 has been extracted into the authoritative standalone specifications and the CAPABILITY catalogue audit. This subsection is therefore closed as an extraction item; the source material is no longer retained here in detail.
 
-- **SFW-001 FILE_CREATION — ATOMIC.**
-- **SFW-002 FILE_CONVERSION — ATOMIC.**
-- **SFW-003 FILE_VALIDATION — ATOMIC.**
-- **SFW-004 FILE_STORAGE — COMPOSITE.**
-- **SFW-005 DATA_TRANSFORMATION — COMPOSITE.**
-- **SFW-006 DATA_VALIDATION — ATOMIC.**
-- **SFW-007 COMPUTATION — ATOMIC; domain SOFTWARE / COMPUTATION.** Batch and mass computations are included regardless of data volume. A batch execution mode does not make the CAPABILITY COMPOSITE. Executor selection, workload distribution and preparation of input data are separated through ORCHESTRA and neighbouring CAPABILITY. The distinction between a computed result and its interpretation remains an open boundary requiring source-level verification.
-- **SFW-008 IMAGE_PROCESSING — COMPOSITE.** Scope includes static images, individual frames and frame sequences, GIF, batch processing, layers, masks, channels and image restoration. Technical processing according to parameters, masks, coordinates and rules belongs here. Semantic object recognition and deciding what should be changed belong to intelligent CAPABILITY. Video editing, timelines, transitions and continuous video-stream processing are outside this CAPABILITY; frame extraction can involve both image and video-related capabilities. Queues, load distribution and executor selection remain ORCHESTRA concerns.
-- **SFW-009 DOCUMENT_GENERATION.** Its agreed purpose is the formation of a content- and structure-based document, not the creation of a file as such. Sources may include the user, data, templates and other CAPABILITY; autonomous intelligent generation is not mandatory. Document structure and presentation include sections, tables, images, links, contents, styles and numbering. File creation and file format remain within SFW-001 / SFW-002. The full range of document types and the final consistency review were not confirmed in the available summary and remain open.
+**Current authoritative status**
+- **SFW-001 FILE_CREATION:** ATOMIC confirmed; specification remains DRAFT. The qualification and principal boundaries are confirmed, while the concrete artifact-reference resolution contract and remaining specification checks remain open.
+- **SFW-002 FILE_CONVERSION:** ATOMIC; DRAFT. Detailed review and record-level approval evidence remain outstanding.
+- **SFW-003 FILE_VALIDATION:** ATOMIC; DRAFT. Detailed review and record-level approval evidence remain outstanding.
+- **SFW-004 FILE_STORAGE:** COMPOSITE remains provisional; DRAFT. Confirm decomposition and boundaries against database capabilities.
+- **SFW-005 DATA_TRANSFORMATION:** COMPOSITE remains provisional; DRAFT. Confirm decomposition and preserve its boundary with computation and semantic interpretation.
+- **SFW-006 DATA_VALIDATION:** ATOMIC; DRAFT. Detailed review and record-level approval evidence remain outstanding.
+- **SFW-007 COMPUTATION:** ATOMIC; v1.0.0 ARCHITECTURALLY APPROVED.
+- **SFW-008 IMAGE_PROCESSING:** COMPOSITE; v1.0.0 ARCHITECTURALLY APPROVED.
+- **SFW-009 DOCUMENT_GENERATION:** COMPOSITE; v1.0.0 ARCHITECTURALLY APPROVED.
 
-The classifications ATOMIC / COMPOSITE describe the nature and composition of a CAPABILITY, not the volume of data, number of records, batch mode or number of execution steps by themselves.
+The current catalogue audit and standalone specifications are authoritative for present status. Where earlier DRAGA summaries differ in certainty or detail, the current repository records take precedence; provisional qualifications and open specification work must not be presented as finally approved.
+
+The shared boundary principle remains: CAPABILITY qualification describes the nature and composition of a capability, not merely data volume, batch size or the number of execution steps. Related capabilities may participate in one end-to-end task without their responsibilities being merged.
+
+**Authoritative records**
+- `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md`
+- `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
+- Standalone capability specifications `SFW-001` through `SFW-009` in `Development/SUPER_ORCHESTRA/`
+
+**Extraction status:** complete for this block. This does not close the six DRAFT specifications, approve their remaining details, or authorize implementation.
 
 ### C. Expert review and expert-panel governance
 
