@@ -530,3 +530,63 @@ Approval of these procedure areas is an architectural decision, not evidence tha
 - corresponding application code or Supabase structures have been implemented.
 
 A later reconciliation must compare this register with repository documentation, identify missing or duplicated coverage, and trace approved requirements toward specifications and implementation.
+
+
+---
+
+## Supplemental continuation — SERVICE MANAGEMENT & SERVICE ECOSYSTEM GOVERNANCE
+
+**Source:** continuation of the CAPABILITY discussion, 2026-12-06.  
+**Processing status:** USER-APPROVED AREAS RECORDED; BLOCK COMPLETION & KNOWLEDGE EXTRACTION GATE OPENED, EXTRACTION NOT YET COMPLETED.  
+**Source limitation:** this record is based on the visible continuation and preserved conversation context. It is not a verbatim transcript or a finalized, deduplicated procedure catalogue.
+
+### 1. Additional approved service-management areas
+
+The following five areas were approved in the continuation after the previously recorded SERVICE IMPROVEMENT MANAGEMENT sequence. Their numbering below is only a continuation aid; it is not a globally validated identifier system.
+
+171. **SERVICE CROSS-SERVICE DEPENDENCY & IMPACT MANAGEMENT** — regulation of identification, assessment and consideration of dependencies between distinct services, including the effects that changes, disruptions or retirement of one service may have on others. Boundary: SERVICE DEPENDENCY MANAGEMENT concerns dependencies within a service and its components; this area concerns interdependencies between services.
+
+172. **SERVICE ECOSYSTEM GOVERNANCE MANAGEMENT** — regulation of common principles, rules, accountability and consistency for governing services as interconnected elements of the GY-GY ecosystem. Boundary: SERVICE GOVERNANCE & ACCOUNTABILITY MANAGEMENT concerns governance and accountability within an individual service; this area concerns coordinated governance across the service ecosystem.
+
+173. **SERVICE ECOSYSTEM PERFORMANCE & VALUE MANAGEMENT** — regulation of the assessment of overall performance and value created by the service ecosystem, considering mutual influence, shared outcomes and the contribution of individual services to GY-GY's common objectives. Boundary: SERVICE PERFORMANCE MANAGEMENT assesses an individual service; this area assesses aggregate outcomes and value across interconnected services.
+
+174. **SERVICE ECOSYSTEM EVOLUTION & DEVELOPMENT MANAGEMENT** — regulation of the long-term development and evolution of the service ecosystem, coordination of its development directions, identification of new opportunities and conditions for creating new interconnected services. Boundary: SERVICE EVOLUTION & INNOVATION MANAGEMENT concerns an individual service; this area concerns the ecosystem as a whole.
+
+175. **SERVICE ECOSYSTEM MATURITY & READINESS MANAGEMENT** — regulation of the assessment of the overall maturity and readiness of the service ecosystem for expansion, transformation, scaling and transition to new operating models. Boundary: SERVICE MATURITY & READINESS ASSESSMENT MANAGEMENT assesses an individual service; this area assesses the interconnected ecosystem as a whole.
+
+### 2. BLOCK COMPLETION & KNOWLEDGE EXTRACTION GATE — opened
+
+The user initiated the gate for the thematic block provisionally named **SERVICE MANAGEMENT & SERVICE ECOSYSTEM GOVERNANCE**.
+
+**Working boundary currently recorded:**
+- Start: SERVICE IMPROVEMENT MANAGEMENT.
+- Current endpoint: SERVICE ECOSYSTEM MATURITY & READINESS MANAGEMENT.
+
+This is a working extraction boundary, not a declaration that the entire service-management domain or its catalogue is complete.
+
+**Agreed review sequence:**
+1. Define and confirm the thematic scope of the block.
+2. Group the accumulated areas by subject and level of governance.
+3. Check coverage and identify missing subject areas.
+4. Identify exact duplicates and conceptual overlaps.
+5. Clarify boundaries between neighbouring areas and between individual-service, multi-service and ecosystem-wide governance.
+6. Preserve approval status, distinctions, rationale and unresolved questions.
+7. Prepare a consolidated knowledge extract for review and separate approval before transfer into SUPER ORCHESTRA architecture documents.
+
+**Review criteria:**
+- Completeness of the subject coverage.
+- Duplication and overlap.
+- Clear responsibility and scope boundaries.
+- Separation of governance levels: individual service, relationships between services, and the ecosystem as a whole.
+- Preservation and traceability of approved decisions.
+
+### 3. Safeguards and current status
+
+- No approved area is deleted, merged or reclassified merely because a possible overlap is found.
+- Potential consolidation is recorded as a proposal and requires separate user approval.
+- The current list is a working register of agreed subject areas, not a verified final catalogue and not proof that every item requires a standalone procedure.
+- The gate has been opened, but grouping, completeness review, deduplication and final extraction have not yet been performed.
+- Approval of this checkpoint does not authorize changes to SUPER ORCHESTRA specifications, application code or Supabase. Any such changes require separate authorization.
+- Transfer of a consolidated extract into SUPER ORCHESTRA architecture documents requires separate review and approval.
+
+**Next step:** begin thematic grouping of the accumulated service-management areas, then review each group for completeness, duplication and scope boundaries.
