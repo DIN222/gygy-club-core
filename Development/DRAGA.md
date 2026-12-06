@@ -303,6 +303,22 @@ The following completed results are now maintained in authoritative SUPER ORCHES
 - Perform the final overall coverage, deduplication and responsibility review.
 - Do not reopen Group 3 or continue candidate numbering unless a substantive new gap, material scope change or conflicting responsibility is found.
 
+### Current work checkpoint — 2026-12-06
+
+**Completed state:** the ten thematic groups have undergone internal review; the 25 cross-group comparisons are recorded; Group 3 is closed and its result is recorded in the repository. The seven residual boundary pairs listed above remain open and are not confirmed duplicates.
+
+**Current focus:** pause the next-stage consolidation of the ten-group catalogue and the review of the seven residual boundary pairs. Return first to the DRAGA operating lifecycle and conduct a focused review of the workspace itself:
+- identify approved knowledge already extracted and transferred to authoritative documents;
+- distinguish approved but not yet transferred knowledge from genuinely open validation or source-verification work;
+- distinguish active working material from historical source material that should remain recoverable but need not occupy the active workspace;
+- determine which completed material can be removed from active DRAGA only after its knowledge and provenance are safely represented elsewhere.
+
+**Next work point:** review DRAGA's current contents and transfer/validation state, then agree the cleanup approach. Do not begin the deferred catalogue consolidation or seven-pair review until the DRAGA lifecycle review has been addressed.
+
+**Deferred, not cancelled:** complete ten-group catalogue consolidation; reconciliation of the seven residual boundary pairs; final overall coverage, deduplication and responsibility review.
+
+This checkpoint records work order and current position. It does not itself approve removal of any additional content, alteration of other repository files, or changes to code, Supabase or deployed systems.
+
 ## 6. Source limitations — do not reconstruct by inference
 
 - The exact titles and formulations for Group 3 review directions 101–105 are absent from the preserved extraction. They must not be invented. Recovery is needed only if a direction-by-direction historical catalogue is specifically required.
