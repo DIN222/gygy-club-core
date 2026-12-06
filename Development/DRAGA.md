@@ -274,50 +274,19 @@ The following five areas were approved in the continuation after the previously 
 
 ## 5. Current Service Management review state
 
-The following completed results are now maintained in authoritative SUPER ORCHESTRA documents and are not duplicated in full here:
+The review of the ten thematic groups is complete. Group 3 is CLOSED, and its reviewed result is recorded in the repository.
 
-- **Ten-group thematic map and governance levels:** [GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md](./SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md).
-- **25 approved cross-group comparisons and residual boundary questions:** [GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md](./SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md).
-- **Architecture document construction and DRAGA cleanup principles:** [GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md](./SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md).
+- Ten-group thematic map and governance levels: [GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md](./SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md).
+- Twenty-five approved cross-group comparisons and seven residual open boundary questions: [GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md](./SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md).
+- Architecture completeness and document-construction principles, including DRAGA extraction and cleanup: [GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md](./SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md).
 
-**Completed and approved**
-- Internal review of all ten thematic groups.
-- Twenty-five cross-group comparisons.
+**Current status**
+- Internal review of all ten thematic groups completed.
 - Group 3 completeness review CLOSED after review through direction 178.
-- Seven principal Group 3 operational coverage areas confirmed.
-- Twenty-five internal Group 3 boundary comparisons completed.
-- No material coverage gap or unresolved duplicate ownership identified within the declared Group 3 scope.
+- Twenty-five cross-group comparisons approved.
+- Seven residual boundary questions remain OPEN; they are not confirmed duplicates.
 
-**Seven residual cross-group boundary questions remain OPEN** (not confirmed duplicates):
-1. SERVICE CHANGE MANAGEMENT / SERVICE CONFIGURATION MANAGEMENT.
-2. SERVICE ONBOARDING & OFFBOARDING MANAGEMENT / SERVICE EXIT & TRANSITION MANAGEMENT.
-3. SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT / SERVICE DEPRECATION & SUNSETTING MANAGEMENT.
-4. SERVICE RELEASE & DEPLOYMENT MANAGEMENT / SERVICE TRANSITION MANAGEMENT.
-5. SERVICE CO-CREATION & USER PARTICIPATION MANAGEMENT / SERVICE PARTICIPATION MANAGEMENT.
-6. SERVICE COMPLAINTS & DISPUTE MANAGEMENT / SERVICE DISPUTE RESOLUTION & REDRESS MANAGEMENT.
-7. SERVICE CUSTOMER & USER COMMUNITY MANAGEMENT / SERVICE MEMBERSHIP MANAGEMENT.
-
-**Remaining overall work**
-- Consolidate the complete procedure catalogue across all ten groups.
-- Reconcile the seven open boundary questions against the complete catalogue.
-- Perform the final overall coverage, deduplication and responsibility review.
-- Do not reopen Group 3 or continue candidate numbering unless a substantive new gap, material scope change or conflicting responsibility is found.
-
-### Current work checkpoint — 2026-12-06
-
-**Completed state:** the ten thematic groups have undergone internal review; the 25 cross-group comparisons are recorded; Group 3 is closed and its result is recorded in the repository. The seven residual boundary pairs listed above remain open and are not confirmed duplicates.
-
-**Current focus:** pause the next-stage consolidation of the ten-group catalogue and the review of the seven residual boundary pairs. Return first to the DRAGA operating lifecycle and conduct a focused review of the workspace itself:
-- identify approved knowledge already extracted and transferred to authoritative documents;
-- distinguish approved but not yet transferred knowledge from genuinely open validation or source-verification work;
-- distinguish active working material from historical source material that should remain recoverable but need not occupy the active workspace;
-- determine which completed material can be removed from active DRAGA only after its knowledge and provenance are safely represented elsewhere.
-
-**Next work point:** review DRAGA's current contents and transfer/validation state, then agree the cleanup approach. Do not begin the deferred catalogue consolidation or seven-pair review until the DRAGA lifecycle review has been addressed.
-
-**Deferred, not cancelled:** complete ten-group catalogue consolidation; reconciliation of the seven residual boundary pairs; final overall coverage, deduplication and responsibility review.
-
-This checkpoint records work order and current position. It does not itself approve removal of any additional content, alteration of other repository files, or changes to code, Supabase or deployed systems.
+The detailed group map, comparison conclusions and open-pair descriptions are maintained in the authoritative documents linked above and are not duplicated in DRAGA.
 
 ## 6. Source limitations — do not reconstruct by inference
 
