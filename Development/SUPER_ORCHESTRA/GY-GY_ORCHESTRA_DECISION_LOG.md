@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 2.8.0  
-**Date:** 2026-12-05  
+**Version:** 2.9.0  
+**Date:** 2026-12-06  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
 
@@ -481,3 +481,28 @@ The user confirmed measurement of `DETECTION LATENCY` from receipt of significan
 Exact policy/map/coverage schemas, freshness thresholds, open-case transition mechanics, coverage guarantees, latency targets and event mapping remain open. Three-stage latency decomposition (`DETECTION_LATENCY`, `ASSESSMENT_LATENCY`, `RESPONSE_LATENCY`) was not approved here. Documentation-only decision; no code or Supabase changes are authorized.
 
 **Decision Log v2.8.0:** Recorded OFFICE-governed freshness policy, version/effective-date transition control, policy impact mapping, continuous coverage checking and detection-latency measurement.
+
+
+## Decision — architecture document construction principles
+
+**Date:** 2026-12-06  
+**Status:** USER-APPROVED DOCUMENTATION GOVERNANCE BASELINE
+
+The user approved `GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md` v0.1.0.
+
+The agreed method is to define the subject, purpose, scope, responsibilities and boundaries first; establish relationships and governance principles next; and introduce detailed processes and technical mechanisms only when the higher-level architecture provides a stable basis. Documents must distinguish facts, approved decisions, audit conclusions, proposals and unresolved questions. Approval of an architecture document does not authorize repository, code, database, Supabase, deployment or infrastructure changes.
+
+**Publication:** `Development/SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md`  
+**Decision Log v2.9.0:** Records the approved documentation-governance baseline. Documentation-only; no application-code, database or Supabase changes.
+
+## Decision — service-management and ecosystem-governance thematic group map
+
+**Date:** 2026-12-06  
+**Status:** USER-APPROVED WORKING CLASSIFICATION
+
+The user approved `GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md` v0.1.0 as the working thematic classification for service-management and service-ecosystem governance.
+
+The map contains ten groups and distinguishes three governance levels: individual service, cross-service interaction and service ecosystem. It is a working classification, not a final procedure catalogue. A subject may have justified relationships with multiple groups; such relationships must be made explicit without creating duplicate ownership. The map does not close the final catalogue completeness review, the consolidated boundary register or the Group 3 completeness review.
+
+**Publication:** `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md`  
+**Decision Log v2.9.0:** Records approval of the working group map. Documentation-only; no application-code, database or Supabase changes.
