@@ -343,3 +343,190 @@ The next safe step is to continue from the unanswered `ARCHIVE DISASTER RECOVERY
 - [ ] Verify chat-by-chat attribution against full source histories.
 - [ ] Verify the partial SFW boundaries against original source messages.
 - [ ] Compare the extracted continuation with `Development/SUPER_ORCHESTRA/`.
+
+
+---
+
+## Supplemental continuation — CAPABILITY / ARCHIVE DISASTER RECOVERY KNOWLEDGE GOVERNANCE
+
+**Source:** continuation of chats «Уточнение CAPABILITY (22)», «Уточнение CAPABILITY (23)» and subsequent discussion.  
+**Date:** 2026-12-06  
+**Processing status:** PARTIAL FIRST-PASS EXTRACTION.  
+**Source limitation:** full verbatim transcripts are not available in the current working context. This extract is based on preserved conversation summaries and available discussion context. Exact attribution of every decision to an individual chat is not verified.
+
+### 1. Approved document-construction principle
+
+The user confirmed a general rule for the initial architecture stage:
+
+Architecture documents must describe the subject, scope, questions and areas requiring regulation. They must not prematurely prescribe detailed situations, exceptional cases, statuses, identifiers, algorithms, thresholds or implementation mechanisms.
+
+The initial document should establish:
+- purpose and scope;
+- questions subject to regulation;
+- general principles and requirements;
+- responsibility boundaries;
+- relationships and dependencies;
+- matters reserved for subsequent detailed design.
+
+Previously approved specific principles and identifiers remain valid where relevant, but must not be expanded into implementation specifications without a separate decision.
+
+### 2. Approved procedure register
+
+The following procedure areas were approved as part of the ARCHIVE DISASTER RECOVERY KNOWLEDGE GOVERNANCE framework. This consolidated register records the approvals available in the preserved context. It does not claim that all procedures already have standalone specifications or are implemented in code.
+
+**A. Incident, risk, resilience, continuity and recovery**
+1. INCIDENT & PROBLEM MANAGEMENT
+2. RISK MANAGEMENT
+3. CHANGE MANAGEMENT
+4. CONFIGURATION MANAGEMENT
+5. SERVICE LEVEL MANAGEMENT
+6. CAPACITY & PERFORMANCE MANAGEMENT
+7. AVAILABILITY & CONTINUITY MANAGEMENT
+8. BACKUP & RESTORE MANAGEMENT
+9. DISASTER RECOVERY MANAGEMENT
+10. BUSINESS IMPACT ANALYSIS
+11. RECOVERY STRATEGY MANAGEMENT
+12. RECOVERY PLAN MANAGEMENT
+13. RECOVERY TESTING & EXERCISE MANAGEMENT
+14. RECOVERY ASSURANCE & VALIDATION
+15. POST-RECOVERY REVIEW & IMPROVEMENT
+16. RESILIENCE MANAGEMENT
+17. DEPENDENCY MANAGEMENT
+18. THIRD-PARTY & SUPPLIER MANAGEMENT
+19. EXIT & TRANSITION MANAGEMENT
+20. PORTABILITY & INTEROPERABILITY MANAGEMENT
+
+**B. Architecture, quality, assurance, governance and accountability**
+21. ARCHITECTURE & DESIGN MANAGEMENT
+22. TECHNICAL DEBT MANAGEMENT
+23. QUALITY MANAGEMENT
+24. PERFORMANCE MEASUREMENT & REPORTING
+25. COMPLIANCE MANAGEMENT
+26. INTERNAL AUDIT MANAGEMENT
+27. EXTERNAL AUDIT & INDEPENDENT ASSURANCE MANAGEMENT
+28. CONTROL MANAGEMENT
+29. SEGREGATION OF DUTIES MANAGEMENT
+30. ACCOUNTABILITY MANAGEMENT
+31. AUTHORITY & DELEGATION MANAGEMENT
+32. DECISION MANAGEMENT
+33. POLICY & STANDARD MANAGEMENT
+34. DOCUMENT & RECORDS MANAGEMENT
+35. COMMUNICATION & NOTIFICATION MANAGEMENT
+36. STAKEHOLDER MANAGEMENT
+37. USER EXPERIENCE & ACCESSIBILITY MANAGEMENT
+38. USER SUPPORT & SERVICE DESK MANAGEMENT
+39. TRAINING & COMPETENCE MANAGEMENT
+40. HUMAN RESOURCE MANAGEMENT
+41. KNOWLEDGE TRANSFER & SUCCESSION MANAGEMENT
+42. ORGANIZATIONAL CHANGE MANAGEMENT
+43. CULTURE & ETHICS MANAGEMENT
+44. INTELLECTUAL PROPERTY & LICENSING MANAGEMENT
+45. PRIVACY & PERSONAL DATA PROTECTION MANAGEMENT
+
+**C. Security**
+46. INFORMATION SECURITY MANAGEMENT
+47. CYBERSECURITY MANAGEMENT
+48. IDENTITY & ACCESS MANAGEMENT
+49. PRIVILEGED ACCESS MANAGEMENT
+50. AUTHENTICATION & CREDENTIAL MANAGEMENT
+51. SECURITY MONITORING & LOGGING MANAGEMENT
+52. VULNERABILITY & PATCH MANAGEMENT
+53. SECURITY INCIDENT RESPONSE MANAGEMENT
+54. SECURITY ASSESSMENT & AUTHORIZATION MANAGEMENT
+55. CRYPTOGRAPHIC KEY MANAGEMENT
+56. ENCRYPTION & DATA PROTECTION MANAGEMENT
+57. NETWORK SECURITY MANAGEMENT
+58. ENDPOINT & DEVICE SECURITY MANAGEMENT
+59. APPLICATION SECURITY MANAGEMENT
+60. SECURE DEVELOPMENT & SOFTWARE SUPPLY CHAIN MANAGEMENT
+61. CLOUD SECURITY MANAGEMENT
+
+**D. Data and information governance**
+62. DATA CLASSIFICATION & HANDLING MANAGEMENT
+63. DATA LOSS PREVENTION MANAGEMENT
+64. DATA RETENTION & DISPOSAL MANAGEMENT
+65. DATA INTEGRITY & VALIDATION MANAGEMENT
+66. DATA QUALITY MANAGEMENT
+67. DATA LINEAGE & PROVENANCE MANAGEMENT
+68. MASTER DATA & REFERENCE DATA MANAGEMENT
+69. METADATA MANAGEMENT
+70. DATA MODEL & SCHEMA MANAGEMENT
+71. DATABASE MANAGEMENT
+72. DATA STORAGE MANAGEMENT
+73. DATA PROCESSING & TRANSFORMATION MANAGEMENT
+74. DATA INTEGRATION & EXCHANGE MANAGEMENT
+75. API & INTERFACE MANAGEMENT
+76. EVENT & MESSAGE MANAGEMENT
+
+**E. Workflow, execution, software, operations, infrastructure and lifecycle**
+77. WORKFLOW & PROCESS ORCHESTRATION MANAGEMENT
+78. SCHEDULING & JOB MANAGEMENT
+79. COMPUTE & RESOURCE EXECUTION MANAGEMENT
+80. SOFTWARE CONFIGURATION & RELEASE MANAGEMENT
+81. SOFTWARE TESTING & VERIFICATION MANAGEMENT
+82. SOFTWARE MAINTENANCE & SUPPORT MANAGEMENT
+83. OBSERVABILITY & SYSTEM MONITORING MANAGEMENT
+84. INCIDENT DIAGNOSIS & TROUBLESHOOTING MANAGEMENT
+85. SYSTEM ADMINISTRATION & OPERATIONS MANAGEMENT
+86. INFRASTRUCTURE MANAGEMENT
+87. ENVIRONMENT MANAGEMENT
+88. DEPLOYMENT & RELEASE MANAGEMENT
+89. ROLLBACK & RECOVERY MANAGEMENT
+90. SYSTEM MIGRATION & MODERNIZATION MANAGEMENT
+91. SYSTEM DECOMMISSIONING & RETIREMENT MANAGEMENT
+92. SYSTEM LIFECYCLE MANAGEMENT
+93. REQUIREMENTS MANAGEMENT
+94. SYSTEM ACCEPTANCE & HANDOVER MANAGEMENT
+
+**F. Service management**
+95. PRODUCT & SERVICE MANAGEMENT
+96. SERVICE CATALOG & PORTFOLIO MANAGEMENT
+97. SERVICE REQUEST MANAGEMENT
+98. SERVICE DELIVERY & FULFILLMENT MANAGEMENT
+99. SERVICE CONSUMPTION & USAGE MANAGEMENT
+100. SERVICE EXPERIENCE & SATISFACTION MANAGEMENT
+
+### 3. Service-management boundaries
+
+The approved service-management procedures address distinct aspects of the service lifecycle:
+
+- PRODUCT & SERVICE MANAGEMENT — the system and its capabilities as products and services, their purpose, value, development and quality.
+- SERVICE CATALOG & PORTFOLIO MANAGEMENT — composition, classification, lifecycle, characteristics, availability and priorities of services.
+- SERVICE REQUEST MANAGEMENT — receipt, review and fulfilment of standard service requests.
+- SERVICE DELIVERY & FULFILLMENT MANAGEMENT — actual provision of services and fulfilment of obligations.
+- SERVICE CONSUMPTION & USAGE MANAGEMENT — how services are used, under what conditions and with what barriers.
+- SERVICE EXPERIENCE & SATISFACTION MANAGEMENT — user experience, satisfaction, expectations, unmet needs and perceived value.
+
+These procedures are related but not interchangeable. User feedback and satisfaction are not the same as actual service delivery; service delivery is not the same as managing the service portfolio.
+
+### 4. Cross-cutting drafting constraint
+
+The procedure list defines areas requiring regulation. It does not by itself establish detailed workflows, technical states, database structures, APIs, implementation status or operational readiness.
+
+Subsequent design must establish relationships and boundaries between procedures, avoid duplicated responsibilities and connect approved regulatory areas to ORCHESTRA architecture, CAPABILITY and eventual implementation.
+
+### 5. Current continuation point
+
+**Last approved procedure:** SERVICE EXPERIENCE & SATISFACTION MANAGEMENT.
+
+**Next proposal awaiting the user's decision:**
+
+SERVICE IMPROVEMENT MANAGEMENT — regulation of systematic identification, planning, coordination and evaluation of service improvements, including the use of feedback, quality assessments, operational experience and lessons learned.
+
+The recommendation is to approve it as a separate procedure, distinct from SERVICE EXPERIENCE & SATISFACTION MANAGEMENT: the latter identifies and evaluates user experience; the former organizes the conversion of findings into improvements.
+
+### 6. Correction to the previous continuation record
+
+The earlier statement that RISK MANAGEMENT was awaiting approval is superseded. RISK MANAGEMENT was subsequently approved.
+
+The previous extract for chats 16–21 remains a partial first-pass record and is not to be silently rewritten as a verified verbatim history.
+
+### 7. Implementation and verification status
+
+Approval of these procedure areas is an architectural decision, not evidence that:
+- all 100 procedures have standalone specifications;
+- all requirements have been mapped to CAPABILITY records;
+- all documentation has been reconciled with the repository;
+- corresponding application code or Supabase structures have been implemented.
+
+A later reconciliation must compare this register with repository documentation, identify missing or duplicated coverage, and trace approved requirements toward specifications and implementation.
