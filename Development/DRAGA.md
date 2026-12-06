@@ -51,87 +51,57 @@ The shared boundary principle remains: CAPABILITY qualification describes the na
 
 ### C. Expert review and expert-panel governance
 
-The following expert-governance subjects were approved as architectural areas:
+The review confirmed five distinct subjects of expert-system governance:
 
-1. External independent expert review: grounds for engagement, qualifications, independence, conflicts, mandate, confidentiality, scope, limitations and evidence-based conclusions.
-2. Expert panel and collective review: multidisciplinary composition, individual opinions before collective discussion, comparison of evidence and methods, preservation of minority opinions and no automatic majority rule.
-3. Expert panel governance and accountability: appointment, chair, quorum, conflicts, recusals, replacement, participation, individual authorship, dissent and auditability.
-4. Expert panel performance and quality assurance: methodology, evidence quality and completeness, reasoning, independence, timeliness and later verification.
-5. Expert panel continuous improvement, based on audits, reviews, appeals, disputes, incidents and tests; improvements have ownership, deadlines and effectiveness checks.
-6. Continuous monitoring of expert independence, including disclosure of relevant relationships and contacts, assessment of pressure or interference, and appropriate restrictions or recusal.
-7. Expert rotation and term limits, with controlled exceptions where unique competencies are required.
-8. Expert succession and knowledge continuity, including competency mapping, preparation of successors, transfer of unfinished work and preservation of original authorship.
-9. Expert panel dissolution and reactivation, with preservation of records, assignment of unfinished obligations and independent reassessment when a panel is reactivated.
-10. Integrity of expert-panel archives, including protection against silent alteration, loss, substitution and unauthorized deletion.
-11. Access, disclosure, privacy, data classification, lifecycle, retention, legal hold, retention compliance and controlled deletion for expert-panel archives.
-12. Risk assessment, risk treatment, residual-risk acceptance, effectiveness monitoring, risk aggregation and scenario-based stress testing for the archive.
-13. Archive disaster-recovery readiness, exercises, maturity assessment and continuous improvement.
+1. **EXPERT PANEL GOVERNANCE & ACCOUNTABILITY** — composition, appointment, mandate, authority, roles, accountability and governance of expert panels.
+2. **EXPERT PANEL PERFORMANCE & QUALITY ASSURANCE** — quality, consistency, evidence basis, methodological soundness and performance of expert work.
+3. **EXPERT PANEL CONTINUOUS IMPROVEMENT** — systematic improvement based on reviews, audits, disputes, incidents, tests and observed outcomes.
+4. **EXPERT INDEPENDENCE & ROTATION** — independence, conflicts of interest, disclosure, protection against interference, rotation and controlled exceptions.
+5. **EXPERT PANEL SUCCESSION & LIFECYCLE** — continuity, succession, preservation of expertise and records, dissolution and possible reactivation.
+
+These subjects govern the expert system and its participants. The integrity, preservation, access, retention and recovery of expert materials are governed under block D.
+
+The expert-system architecture is distinct from individual human CAPABILITY definitions. Expert-review capabilities describe types of human work; they do not replace governance of the expert system. No new CAPABILITY is created by this review.
 
 ### D. Archive disaster recovery and knowledge governance
 
-The following areas were approved in the continuation. They are recorded at the architectural subject level; detailed scenarios, statuses, identifiers, thresholds and technical mechanisms are intentionally deferred.
+The review confirmed two related but distinct subjects:
 
-**Archive resilience and governance**
-- Archive disaster recovery and business continuity.
-- Archive access governance and audit.
-- Archive privacy and data protection.
-- Data classification and handling.
-- Data lifecycle management.
-- Retention schedules and legal holds.
-- Retention compliance, exceptions and deviations.
-- Retention risk assessment, risk treatment and acceptance.
-- Effectiveness and residual-risk monitoring.
-- Risk aggregation and correlation analysis.
-- Risk scenario simulation and stress testing.
-- Disaster-recovery exercises and readiness governance.
-- Disaster-recovery maturity assessment.
-- Continuous improvement and capability development.
+**A. ARCHIVE RESILIENCE & GOVERNANCE**
 
-**Disaster-recovery knowledge base**
-- Knowledge-base and lessons-learned management.
-- Knowledge validation and verification.
-- Knowledge dependency and impact analysis.
-- Knowledge change notification and alerting.
-- Knowledge conflict resolution.
-- Knowledge quality, confidence and uncertainty assessment.
-- Knowledge validation levels and acceptance criteria.
-- Validation independence and separation of duties.
-- Validation review and appeal.
-- Knowledge dispute management.
-- External independent expert review and collective expert review.
-- Expert-panel governance, performance, independence, rotation, succession and dissolution/reactivation.
-- Archive integrity, access, privacy, classification, lifecycle, retention, legal hold, compliance, exceptions, risk assessment, treatment, monitoring, aggregation, stress testing, exercises, maturity and continuous improvement.
-- Knowledge governance, lifecycle, access and sharing, integration and reuse, obsolescence and deprecation, coverage and gap analysis, metrics and performance monitoring, security and integrity, audit and compliance, documentation and standardization, search and discovery, interoperability and exchange, backup and restoration, continuity and portability, deletion and disposal, maturity and continuous improvement.
-- Knowledge governance scope and boundaries, requirements and acceptance criteria, change management, incident and problem management.
+Governance of archive resilience and readiness, including archive protection, access and confidentiality, classification, lifecycle and retention obligations, legal constraints, risk oversight, assurance, exercises and readiness for recovery. General archive and data-governance rules remain in the Common Data Architecture and are not duplicated here.
 
-**Specific approved data concepts retained from the more detailed prior formulations**
-- `recovery_knowledge_id` for registered disaster-recovery knowledge.
-- `recovery_knowledge_conflict_id` for a registered knowledge conflict.
-- `recovery_knowledge_appeal_id` for a validation appeal.
-- `recovery_knowledge_dispute_id` for a knowledge dispute.
-- `recovery_improvement_id` for an archive disaster-recovery improvement.
-- `recovery_expert_panel_improvement_id` for an expert-panel improvement.
-- `retention_rule_id`, `legal_hold_id` and `retention_exception_id` for retention governance.
+**B. DISASTER RECOVERY KNOWLEDGE GOVERNANCE**
 
-These identifiers are preserved as previously agreed concepts, not as a finalized database schema.
+Governance of the knowledge required to plan, validate, exercise and perform recovery. This includes the completeness, reliability, currency, provenance, dependencies, conflicts, verification, applicability and continuous improvement of recovery knowledge.
+
+Disaster-recovery knowledge governance is a specialized domain within the common **SERVICE KNOWLEDGE MANAGEMENT** system, not a separate parallel knowledge system or independent capability.
+
+**Responsibility boundaries**
+- **Group 3:** operational incident handling, recovery and coordination of recovery work.
+- **Group 7:** risk, security, compliance, continuity and resilience requirements.
+- **Group 8:** knowledge lifecycle and governance, data governance and information / technical foundations.
+
+Expert review may be used to validate recovery knowledge. Governance of experts and expert panels remains in block C. The existing group boundaries and Common Data Architecture remain authoritative; this block adds no duplicate general archive or data-management framework.
 
 ### E. Cross-cutting authority and evidence principles
 
-The following division of responsibility applies across the approved governance areas:
+**Distribution of responsibility**
+- **ORCHESTRA** analyzes, coordinates and routes work, supports technical policy, and maintains traceability. It does not acquire administrative authority or replace independent professional judgment.
+- **OFFICE** provides administrative governance within the approved structure of authority.
+- **Creator and other duly authorized persons** make organizational and administrative decisions within their respective competence and delegated authority.
+- **Independent experts** provide professional conclusions within the scope of their mandate.
+- **AI** performs analytical and supporting functions and does not independently acquire administrative decision-making authority.
 
-- **ORCHESTRA:** gathers and organizes information, analyzes and routes work, coordinates providers and experts, enforces technical policy, maintains traceability and proposes actions. It does not replace administrative authority or independent professional judgment.
-- **Independent experts / expert panels:** provide professional, technical, scientific or other qualified assessments within their mandate; preserve evidence, assumptions, limitations and dissent.
-- **OFFICE:** approves organizational and administrative rules, permissions, restrictions, sanctions, appointments and other decisions assigned to administrative authority.
-- **AI:** advisory and operational support only; it does not acquire OFFICE decision authority merely by analyzing or recommending.
+**HOLD and restrictions**
+- A technical HOLD or suspension of a specific ORCHESTRA operation is permissible within previously approved rules.
+- Administrative restrictions affecting a participant's authority, access or activity may be imposed only by an authorized human decision-maker.
 
-Additional cross-cutting principles:
-- Preserve evidence, provenance, versions, uncertainty, dissent, corrections and historical reconstruction.
-- Distinguish root causes from contributing factors.
-- Unknown or unverified information is not treated as permission or as confirmed fact.
-- Critical unresolved conditions may require HOLD or restrictions.
-- Changes to closed findings do not silently rewrite history; new evidence and later conclusions are recorded as new, traceable events.
-- A provider or contractor should not be the sole independent certifier of critical properties of its own service or infrastructure.
-- High confidence does not itself grant authorization; confidence, applicability and permission are distinct.
+**Evidence and history**
+- Preserve provenance, versions, supporting evidence, uncertainty, dissenting opinions, corrections and decision history.
+- New information must not silently overwrite or rewrite previously closed findings; subsequent evidence and conclusions remain traceable.
+- A provider must not be the sole independent confirmer of critical properties of its own service or infrastructure. This requirement is proportionate to criticality and does not require external review of every routine operation.
+- Confidence, including high confidence, does not itself constitute authorization.
 
 ## 3. Approved procedure register requiring authoritative catalogue consolidation
 
@@ -330,3 +300,17 @@ The completed ten-group review and Group 3 closure are not to be reopened withou
 
 **Cleanup and authorization boundary**
 No further DRAGA content is to be removed merely to reduce document size. Cleanup follows validation and approved consolidation. This checkpoint does not authorize changes to other repository files, application code, Supabase, deployment, infrastructure or external services; each such change requires separate explicit authorization.
+
+## 9. Section 2 review checkpoint — 2026-12-07
+
+The cross-review of blocks A, C, D and E in Section 2 is complete and agreed.
+
+- **A — CAPABILITY classification:** remains closed as an extraction item. Current specifications and the CAPABILITY catalogue audit remain authoritative; no repeat classification is required.
+- **C — Expert governance:** five distinct expert-system governance subjects are retained.
+- **D — Archive and recovery knowledge governance:** two related subjects are retained, with recovery knowledge governed as a specialized domain within SERVICE KNOWLEDGE MANAGEMENT.
+- **E — Authority and evidence principles:** the distribution of responsibility, distinction between technical HOLD and administrative restrictions, and evidence/history principles are confirmed.
+
+Overlaps between C and D are resolved by responsibility boundary: governance of experts belongs to C; governance and preservation of expert materials belong to D.
+
+No new directions or CAPABILITY items are created. No further detailed specification is required at this architectural stage. The remaining work is consolidation into the relevant authoritative architecture documents; this checkpoint alone does not authorize edits to those other documents or implementation changes.
+
