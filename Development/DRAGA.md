@@ -4,7 +4,7 @@
 **Repository:** DIN222/gygy-club-core  
 **Path:** `Development/DRAGA.md`  
 **Status:** CLEANED WORKING REGISTER — UNTRANSFERRED APPROVED KNOWLEDGE AND OPEN WORK ONLY  
-**Last consolidated:** 2026-12-06
+**Last consolidated:** 2026-12-07
 
 ## 1. Purpose and operating rule
 
@@ -236,6 +236,86 @@ The approved service-management procedures address distinct aspects of the servi
 
 These procedures are related but not interchangeable. User feedback and satisfaction are not the same as actual service delivery; service delivery is not the same as managing the service portfolio.
 
+
+### C. Primary review and consolidation findings — 2026-12-07
+
+#### 1. Review result
+
+The primary review of all 100 approved procedure areas has been completed.
+
+The review examined the distinct subject matter, purpose and scope of the listed areas, their significant relationships and potential overlaps.
+
+The review confirmed that:
+
+- the reviewed areas represent distinguishable subjects of management;
+- meaningful differences between related areas must be preserved;
+- similar or related titles do not, by themselves, justify merging;
+- inclusion in the register does not establish a requirement for a standalone procedure or document;
+- no additional procedure areas are required as a result of this primary review.
+
+This result does not constitute final catalogue deduplication or approval of a definitive one-to-one mapping of all 100 areas to the ten governance groups.
+
+#### 2. Governance levels considered
+
+The review used four levels to distinguish the scope of responsibility:
+
+- **System-wide:** SUPER ORCHESTRA and common GY-GY mechanisms.
+- **Service-level:** an individual service.
+- **Cross-service:** interaction and dependencies between services.
+- **Ecosystem-level:** integrity, coordination and development of the service ecosystem.
+
+These levels describe the scope of governance. They do not require parallel procedures or duplicate ownership.
+
+#### 3. Agreed distinctions
+
+The following distinctions were confirmed during the review:
+
+1. CHANGE MANAGEMENT and CONFIGURATION MANAGEMENT govern different subjects.
+2. AVAILABILITY & CONTINUITY MANAGEMENT and RESILIENCE MANAGEMENT have different scopes.
+3. DEPENDENCY MANAGEMENT covers dependencies at service, cross-service and ecosystem levels.
+4. THIRD-PARTY & SUPPLIER MANAGEMENT covers both individual-service and ecosystem-wide supplier relationships.
+5. EXIT & TRANSITION MANAGEMENT and PORTABILITY & INTEROPERABILITY MANAGEMENT are distinct.
+6. ARCHITECTURE & DESIGN MANAGEMENT applies across system, service, cross-service and ecosystem levels without creating duplicate governance areas.
+7. ORGANIZATIONAL CHANGE MANAGEMENT remains distinct from technical CHANGE MANAGEMENT.
+8. DATA INTEGRATION & EXCHANGE MANAGEMENT is distinct from the technical implementation of integration mechanisms.
+9. SYSTEM LIFECYCLE MANAGEMENT remains distinct from SERVICE LIFECYCLE MANAGEMENT and ECOSYSTEM EVOLUTION.
+
+#### 4. Group 9 and Group 10 coverage review
+
+The review examined whether the approved procedure register contains a material coverage gap affecting Group 9 or Group 10.
+
+The existing register contains relevant areas covering dependencies, integration, interoperability, data exchange, lifecycle, resilience, governance and portfolio-related subjects.
+
+However, the presence of these general areas does not establish that every distinct cross-service or ecosystem governance subject is fully specified or assigned.
+
+No material gap requiring expansion of the 100-item register was identified in this review.
+
+Group 9 and Group 10 remain independent architectural governance areas. Their subjects and responsibilities must not be reduced to technical implementation areas or individual-service procedures.
+
+#### 5. Outstanding cross-group questions
+
+The seven open questions recorded in the SERVICE MANAGEMENT CROSS-GROUP BOUNDARY REGISTER remain outside the scope of the completed primary review of the 100-item approved procedure register.
+
+Their status is unchanged.
+
+Completion of this review does not resolve, approve, merge or close those questions. They remain subject to separate boundary validation and consolidation.
+
+#### 6. Review conclusion and remaining work
+
+The primary review of the 100 approved procedure areas is complete.
+
+The review does not constitute:
+
+- final catalogue deduplication;
+- definitive allocation of every procedure area to one governance group;
+- closure of the seven outstanding cross-group boundary questions;
+- approval of standalone specifications for all listed areas;
+- confirmation of technical implementation.
+
+The next DRAGA activities are authoritative consolidation, reconciliation with the approved governance group map and cross-group boundary register, and subsequent catalogue cleanup.
+
+No additional procedure areas are introduced by this review.
+
 ## 4. Additional approved service-management areas
 
 ### Approved areas (working numbering retained)
@@ -314,3 +394,21 @@ Overlaps between C and D are resolved by responsibility boundary: governance of 
 
 No new directions or CAPABILITY items are created. No further detailed specification is required at this architectural stage. The remaining work is consolidation into the relevant authoritative architecture documents; this checkpoint alone does not authorize edits to those other documents or implementation changes.
 
+
+## 10. Section 3 primary review checkpoint — 2026-12-07
+
+The primary review of the 100-item approved procedure register in Section 3 has been completed and the review findings have been consolidated in Section 3.C.
+
+**Agreed outcome**
+- All 100 approved procedure areas have been reviewed.
+- Nine material distinctions and their governance-level implications have been recorded.
+- Four governance levels are used to distinguish system-wide, service-level, cross-service and ecosystem-level responsibility.
+- The review found no material gap requiring expansion of the 100-item register.
+- Group 9 and Group 10 remain independent architectural governance areas.
+- The seven open questions in the SERVICE MANAGEMENT CROSS-GROUP BOUNDARY REGISTER remain open and outside the scope of this review.
+
+**Status boundary**
+This checkpoint records completion of the primary review only. It does not complete final catalogue deduplication, definitive allocation of all 100 areas to the ten groups, closure of the seven open boundary questions, approval of standalone specifications, or technical implementation.
+
+**Next work**
+Proceed with authoritative catalogue consolidation and reconciliation against the approved governance group map and cross-group boundary register. Catalogue cleanup follows that validation. No other repository files, application code, Supabase, deployment, infrastructure or external services are changed by this checkpoint.
