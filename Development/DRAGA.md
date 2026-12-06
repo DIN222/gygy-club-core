@@ -590,3 +590,101 @@ This is a working extraction boundary, not a declaration that the entire service
 - Transfer of a consolidated extract into SUPER ORCHESTRA architecture documents requires separate review and approval.
 
 **Next step:** begin thematic grouping of the accumulated service-management areas, then review each group for completeness, duplication and scope boundaries.
+
+
+---
+
+## Supplemental continuation — SERVICE MANAGEMENT & SERVICE ECOSYSTEM GOVERNANCE: thematic grouping and first-pass boundary review
+
+**Source:** continuation of «Уточнение CAPABILITY» discussion, 2026-12-06.  
+**Processing status:** THEMATIC MAP COMPLETED; CROSS-GROUP BOUNDARY REVIEW COMPLETED; INTERNAL GROUP REVIEW PARTIAL (GROUPS 1–5); EXTRACTION GATE STILL OPEN.  
+**Source limitation:** this is a concise extraction of the visible discussion, not a verbatim transcript and not a final deduplicated catalogue.
+
+### 1. Agreed working map of ten thematic groups
+
+The accumulated service-management areas were organized into the following working groups:
+
+1. **Service strategy and governance** — objectives, policy, portfolio, catalogue, priorities and accountability.
+2. **Service design and lifecycle** — creation, onboarding, design, validation, change, transition, versioning, migration and retirement.
+3. **Service delivery and operation** — requests, fulfilment, support, incidents, monitoring, availability, capacity, continuity and recovery.
+4. **Service quality and outcomes** — quality, assurance, measures, reporting, feedback, improvement, benefits, value and maturity.
+5. **Users and interaction** — stakeholder/customer relationships, experience, communication, communities, participation, engagement, adoption, accessibility, localization, complaints, trust and membership.
+6. **Resources and economics** — financial management, costs, pricing, assets, people, suppliers, procurement, capacity and demand.
+7. **Risk, security and compliance** — risk, security, privacy, legal obligations, safety, fraud prevention, audit, crisis and resilience.
+8. **Knowledge, data and technology** — knowledge, documentation, data governance, information, technology architecture, integration, APIs, automation, AI and technical debt.
+9. **Cross-service interaction** — dependencies, coordination, integration, shared resources, cross-service workflows, handoffs, communication, data exchange, incidents, changes and conflicts.
+10. **Service ecosystem governance** — ecosystem-wide strategy, governance, portfolio, architecture, integration, performance, value, maturity, evolution, resilience, resources and transformation.
+
+This is a working thematic map, not a final classification. An area may have legitimate relationships with more than one group. Such relationships are to be recorded rather than hidden by forced single-category assignment.
+
+### 2. Cross-group boundary review completed
+
+Nine boundary comparisons were discussed:
+
+1. Groups 1 and 10 — individual-service governance versus ecosystem-wide governance.
+2. Groups 3 and 4 — operation and delivery versus quality and outcome assessment.
+3. Groups 7 and 8 — risk/security requirements versus knowledge, data and technology mechanisms.
+4. Groups 3 and 7 — operational incident/continuity/recovery versus risk, crisis and resilience governance.
+5. Groups 2 and 3 — design and lifecycle versus delivery and operation.
+6. Groups 5 and 6 — user relationships and needs versus resources and economics.
+7. Groups 8 and 9 — technology and data foundations versus cross-service interaction.
+8. Groups 4 and 5 — quality and outcomes versus user experience and satisfaction.
+9. The final cross-group boundary pass was treated as complete for this first review; this does not establish that all individual entries have been validated.
+
+**General finding:** the ten-group structure is provisionally suitable as a working map. Most apparent overlaps reflect different objects, scopes or governance levels. No final merge, deletion or renaming was approved.
+
+### 3. Specific boundary issues identified for later resolution
+
+The following are recorded as review candidates, not as confirmed duplicates:
+
+- **SERVICE PERFORMANCE MANAGEMENT:** operational performance of an individual service versus assessment of service outcomes and effectiveness; clarify scope and naming.
+- **SERVICE CONTINUITY MANAGEMENT** versus **SERVICE BUSINESS CONTINUITY & OPERATIONAL RESILIENCE MANAGEMENT:** operational continuity of a service versus broader organizational/ecosystem continuity and resilience.
+- **SERVICE CHANGE MANAGEMENT** and **SERVICE CONFIGURATION MANAGEMENT:** both appeared in design/lifecycle and operation contexts; clarify whether each is one lifecycle-wide governance area with stage-specific activities.
+- **SERVICE INTEGRATION MANAGEMENT** versus **SERVICE INTEGRATION & INTEROPERABILITY MANAGEMENT:** distinguish organizational coordination of service integration from technical integration and interoperability.
+- **SERVICE KNOWLEDGE TRANSFER & CONTINUITY MANAGEMENT** versus **SERVICE HANDOFF & TRANSFER MANAGEMENT:** distinguish preservation/transfer of knowledge from transfer of work and responsibility between services.
+- **SERVICE IMPROVEMENT MANAGEMENT** versus **SERVICE IMPROVEMENT & CONTINUAL DEVELOPMENT MANAGEMENT:** possible conceptual duplication.
+- **SERVICE MATURITY MANAGEMENT** versus **SERVICE MATURITY & READINESS ASSESSMENT MANAGEMENT:** distinguish maturity as a governed subject/state from its assessment and readiness evaluation.
+- **SERVICE ONBOARDING & OFFBOARDING MANAGEMENT** versus **SERVICE EXIT & TRANSITION MANAGEMENT:** clarify onboarding/offboarding from an operating environment versus exit and transfer arrangements.
+- **SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT** versus **SERVICE DEPRECATION & SUNSETTING MANAGEMENT:** distinguish actual withdrawal/decommissioning from deprecation and end-of-support decisions.
+- **SERVICE RELEASE & DEPLOYMENT MANAGEMENT** versus **SERVICE TRANSITION MANAGEMENT:** clarify release/deployment activities versus the broader transition into operation.
+- **SERVICE DELIVERY & FULFILLMENT MANAGEMENT** versus **SERVICE REQUEST & FULFILLMENT MANAGEMENT:** distinguish general delivery from fulfilment of specific requests.
+- **SERVICE RECOVERY & RESTORATION MANAGEMENT** versus **SERVICE DEGRADATION & GRACEFUL RECOVERY MANAGEMENT:** distinguish restoration from controlled operation under degraded conditions.
+- **SERVICE RESOURCE MANAGEMENT** versus **SERVICE RESOURCE OPTIMIZATION MANAGEMENT:** determine whether optimization is a separate governance area or a specialization within resource management.
+- **SERVICE CO-CREATION & USER PARTICIPATION MANAGEMENT** versus **SERVICE PARTICIPATION MANAGEMENT:** determine whether co-creation is a specialized form of participation.
+- **SERVICE COMPLAINTS & DISPUTE MANAGEMENT** versus **SERVICE DISPUTE RESOLUTION & REDRESS MANAGEMENT:** distinguish complaint/dispute intake and management from resolution and redress.
+- **SERVICE CUSTOMER & USER COMMUNITY MANAGEMENT** versus **SERVICE MEMBERSHIP MANAGEMENT:** distinguish community governance from membership rules and lifecycle.
+
+### 4. Cross-group repetitions and level distinctions to preserve
+
+- **SERVICE GOVERNANCE & ACCOUNTABILITY MANAGEMENT** and **SERVICE ECOSYSTEM GOVERNANCE MANAGEMENT:** individual-service governance versus governance across the ecosystem.
+- **SERVICE STRATEGY MANAGEMENT** and **SERVICE ECOSYSTEM STRATEGY MANAGEMENT:** service-level direction versus ecosystem-wide direction.
+- **SERVICE BENEFITS MANAGEMENT** appears in strategic and quality/outcome contexts; preserve the distinction between planning/ownership of expected benefits and assessment of realized benefits until resolved.
+- **SERVICE COMPLIANCE MANAGEMENT** appears in quality/outcome and risk/compliance contexts; establish one coherent compliance-governance responsibility and avoid duplicate procedures.
+- **SERVICE ACCESSIBILITY & INCLUSION MANAGEMENT** appears in user-interaction and risk/compliance contexts; distinguish user-facing accessibility/inclusion from assurance of obligations without creating duplicate subject ownership.
+- **SERVICE STAKEHOLDER MANAGEMENT** appears in strategy/governance and user-interaction contexts; distinguish strategic stakeholder governance from ongoing engagement.
+- **SERVICE CAPACITY MANAGEMENT** appears in operation and resource/economic contexts; distinguish operational capacity management from strategic resource and capacity planning.
+- **SERVICE INTEGRATION** and **SERVICE INTEROPERABILITY** span technology and cross-service coordination; preserve both technical and organizational dimensions where justified.
+
+### 5. Internal group review status
+
+The first-pass review of individual group membership and conceptual boundaries has been completed only for:
+
+- Group 1 — Strategy and service governance.
+- Group 2 — Service design and lifecycle.
+- Group 3 — Service delivery and operation.
+- Group 4 — Service quality and outcomes.
+- Group 5 — Users and interaction.
+
+Groups 6–10 have been mapped and included in cross-group comparisons, but their internal membership and duplication reviews remain pending.
+
+For groups 1–5, the review found candidate overlaps and naming ambiguities as listed above. No area was deleted, merged or finally renamed.
+
+### 6. Agreed safeguards and next step
+
+- The ten-group map remains provisional.
+- Potential duplicates and overlaps are recorded as questions for review, not resolved by assumption.
+- No approved area is deleted, merged, renamed or reclassified without separate user approval.
+- The initial architecture level remains intentionally general: define purpose, scope, questions to regulate, principles, responsibility boundaries, dependencies and deferred matters; do not prematurely prescribe detailed scenarios, statuses, identifiers, algorithms or implementation mechanisms.
+- This continuation does not authorize changes to SUPER ORCHESTRA specifications, application code or Supabase.
+- The BLOCK COMPLETION & KNOWLEDGE EXTRACTION GATE remains open. The next step is to continue internal review of group 6, then groups 7–10, followed by a consolidated completeness, duplication, boundary and decision-preservation review.
+- Only after that review should a consolidated extract be presented to the user for separate approval before transfer into SUPER ORCHESTRA architecture documents.
