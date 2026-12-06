@@ -101,13 +101,17 @@ The following nine candidate pairs were not explicitly resolved by the 25-compar
 2. SERVICE ONBOARDING & OFFBOARDING MANAGEMENT / SERVICE EXIT & TRANSITION MANAGEMENT.
 3. SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT / SERVICE DEPRECATION & SUNSETTING MANAGEMENT.
 4. SERVICE RELEASE & DEPLOYMENT MANAGEMENT / SERVICE TRANSITION MANAGEMENT.
-5. SERVICE DELIVERY & FULFILLMENT MANAGEMENT / SERVICE REQUEST & FULFILLMENT MANAGEMENT.
-6. SERVICE RECOVERY & RESTORATION MANAGEMENT / SERVICE DEGRADATION & GRACEFUL RECOVERY MANAGEMENT.
 7. SERVICE CO-CREATION & USER PARTICIPATION MANAGEMENT / SERVICE PARTICIPATION MANAGEMENT.
 8. SERVICE COMPLAINTS & DISPUTE MANAGEMENT / SERVICE DISPUTE RESOLUTION & REDRESS MANAGEMENT.
 9. SERVICE CUSTOMER & USER COMMUNITY MANAGEMENT / SERVICE MEMBERSHIP MANAGEMENT.
 
 Their status is OPEN BOUNDARY QUESTION, not confirmed duplication.
+
+The following two candidates have since been explicitly examined and approved as distinct responsibilities in the completed Group 3 internal boundary review; they are therefore removed from the open list:
+- **SERVICE DELIVERY & FULFILLMENT MANAGEMENT / SERVICE REQUEST & FULFILLMENT MANAGEMENT** — delivery governs the work and result of providing a service; request fulfilment governs the lifecycle of a specific user request. A request may require multiple delivery activities, and a service may be delivered without a separate user request.
+- **SERVICE RECOVERY & RESTORATION MANAGEMENT / SERVICE DEGRADATION & GRACEFUL RECOVERY MANAGEMENT** — recovery/restoration governs recovery in general; graceful degradation governs the specialized handling of an intentionally reduced service mode and gradual return to normal operation.
+
+The remaining seven candidates stay open. Their open status is not evidence of duplication and does not require automatic separation into standalone procedures.
 
 ## 5. Repeated cross-group subjects and primary placement
 
@@ -140,11 +144,11 @@ The approved review applies the following principles:
 - The ten-group working map is completed and approved as a working classification.
 - Internal review of Groups 1–10 is recorded as completed in the source checkpoint.
 - The 25 cross-group comparisons are completed and user-approved.
-- The nine residual boundary questions listed in §4.2 remain open.
+- Seven residual boundary questions listed in §4.2 remain open; two former candidates were resolved in the Group 3 internal boundary review.
 - The consolidated final procedure catalogue is not complete.
 - Final overall completeness review is not complete.
 - Final deduplication and responsibility-boundary reconciliation across the full catalogue remain open.
-- Group 3 completeness review continues separately; the source checkpoint records approved directions through 124, with further review still open at that checkpoint.
+- Group 3 completeness review is CLOSED by explicit user approval after review through direction 178, confirmation of seven coverage areas and completion of 25 internal boundary comparisons.
 
 This register preserves the approved boundary conclusions. It does not authorize deletion, merger, renaming or reclassification of catalogue entries without a separate decision. It does not establish that every candidate subject requires a standalone procedure.
 
@@ -152,7 +156,7 @@ This register preserves the approved boundary conclusions. It does not authorize
 
 The source is the supplemental continuation in `Development/DRAGA.md`, dated 2026-12-06. That file is a structured extraction of approved discussion outcomes and saved context, not a verbatim transcript of every source conversation.
 
-The register therefore records the approved conclusions preserved in that extraction. It does not claim that every underlying procedure has been fully specified or independently audited. Where exact catalogue naming or placement remains uncertain, the issue is explicitly left for reconciliation.
+The register therefore records the approved conclusions preserved in that extraction and the subsequent Group 3 closure decision. It does not claim that every underlying procedure has been fully specified or independently audited. Where exact catalogue naming or placement remains uncertain, the issue is explicitly left for reconciliation.
 
 ## 9. Governing principle
 
