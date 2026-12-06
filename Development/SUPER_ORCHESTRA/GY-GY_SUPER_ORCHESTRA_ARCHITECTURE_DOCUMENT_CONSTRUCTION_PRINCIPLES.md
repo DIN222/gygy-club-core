@@ -1,14 +1,14 @@
 # GY-GY SUPER ORCHESTRA — ARCHITECTURE DOCUMENT CONSTRUCTION PRINCIPLES
 
 **Document ID:** SO-PRINCIPLES-001  
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Status:** APPROVED  
 **Approval:** User-approved baseline  
 **Scope:** Architecture and governance documentation for GY-GY SUPER ORCHESTRA
 
 ## 1. Purpose
 
-This document establishes common principles for preparing, structuring, reviewing and maintaining architecture documents within GY-GY SUPER ORCHESTRA.
+This document establishes common principles for preparing, structuring, reviewing and maintaining architecture documents within GY-GY SUPER ORCHESTRA, including governance of the DRAGA knowledge extraction and cleanup cycle.
 
 Its purpose is to keep architectural work coherent, appropriately scoped and traceable, while preventing premature detail and accidental conversion of proposals into approved decisions.
 
@@ -113,3 +113,41 @@ Where a change affects another document or governance area, that dependency shou
 **Define the subject, purpose, scope, responsibilities and boundaries first. Establish relationships and governance principles next. Develop detailed processes and technical mechanisms only when the higher-level architecture provides a stable basis for them.**
 
 This principle governs the preparation and evolution of GY-GY SUPER ORCHESTRA architecture documentation.
+
+## 11. DRAGA knowledge extraction and cleanup governance
+
+**Governing cycle: EXTRACTION–VALIDATION–CONSOLIDATION–CLEANUP**
+
+### 11.1 Purpose
+
+DRAGA is a working environment for extracting, validating and consolidating valuable architectural knowledge. It is not intended to serve as a permanent repository of all discussions, intermediate material or historical source content.
+
+### 11.2 Mandatory cycle
+
+Every completed knowledge block follows four stages:
+
+1. **EXTRACTION** — identify decisions, principles, verified findings, proposals and unresolved questions.
+2. **VALIDATION** — verify completeness, accuracy, consistency and the status of each extracted item.
+3. **CONSOLIDATION** — incorporate approved results into their appropriate authoritative architectural documents.
+4. **CLEANUP** — remove processed material, redundant content, obsolete formulations and intermediate discussion records from the active DRAGA.
+
+### 11.3 Cleanup requirements
+
+- Cleanup takes place only after the extracted knowledge has been validated and its required consolidation completed.
+- Unresolved questions and unvalidated findings remain in the active DRAGA.
+- Information already reliably incorporated into authoritative documents must not be duplicated in full.
+- Historical material is retained only when necessary to establish the origin, rationale or traceability of an architectural decision.
+- Cleanup must not result in the loss of approved decisions, unresolved issues or information necessary for architectural integrity.
+
+### 11.4 Expected result
+
+DRAGA must become smaller as completed blocks are processed.
+
+Its active content must represent the current state of work, not the accumulated volume of past discussions.
+
+**Governing rule: Preserve the extracted knowledge, not the exhausted source material.**
+
+### 11.5 Authorization boundary
+
+Approval of this governance principle does not authorize changes to GitHub, Supabase, source code or other project resources. Such changes require separate explicit authorization.
+
