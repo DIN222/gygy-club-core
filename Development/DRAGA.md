@@ -1,158 +1,27 @@
-# DRAGA — CAPABILITY Conversation Extraction
+# DRAGA — ACTIVE ARCHITECTURAL KNOWLEDGE WORKSPACE
 
 **Project:** GY-GY Club / SUPER ORCHESTRA  
 **Repository:** DIN222/gygy-club-core  
 **Path:** `Development/DRAGA.md`  
-**Status:** ORIGINAL EXTRACTION PRESERVED; SUPPLEMENTAL CAPABILITY / SERVICE MANAGEMENT REVIEW UPDATED THROUGH GROUP 3 CLOSURE  
-**Purpose:** Preserve substantive architectural material from the CAPABILITY conversation series and its continuation, distinguish approved decisions from proposals and unresolved questions, and later compare the extracted material with `Development/SUPER_ORCHESTRA/`.
+**Status:** CLEANED WORKING REGISTER — UNTRANSFERRED APPROVED KNOWLEDGE AND OPEN WORK ONLY  
+**Last consolidated:** 2026-12-06
 
-## Operating rules
+## 1. Purpose and operating rule
 
-1. Each source chat is processed separately and in the order supplied by the user.
-2. The extraction preserves decisions, principles, requirements, constraints, rationale, exceptions, unresolved questions, disagreements, corrections, and changes of position.
-3. Repetition is consolidated only when it is genuinely the same decision. Important refinements and changes remain visible.
-4. User-approved decisions are distinguished from assistant proposals, tentative interpretations, and unresolved matters.
-5. No missing date, source text, approval, or technical detail is invented. Unknown information is marked `UNKNOWN`.
-6. Each extract identifies its source by the exact chat title supplied by the user. Message dates are included only when verifiably available.
-7. This file is an extraction workspace, not yet an authoritative specification and not authorization to change code, Supabase, or other project documents.
-8. After all intended source extracts are complete, compare them against `Development/SUPER_ORCHESTRA/`, identify coverage, omissions, duplication, contradictions, and decisions present only in chat.
-9. Do not mark the original 15-chat experiment complete until all 15 source chats have been processed and the comparison has been performed.
-10. A supplemental extraction for chats 16–21 does not imply that chats 1–15 have been completed or verified.
+DRAGA contains only:
+- approved knowledge that has not yet been consolidated into its authoritative SUPER ORCHESTRA documents;
+- material whose validation or source verification remains genuinely open;
+- current unresolved questions and the next work point.
 
-## Extraction record format
+Material already represented in authoritative documents is not repeated here. Historical discussion, superseded checkpoints, duplicate extracts and completed review detail are removed from the active DRAGA rather than retained as an archive.
 
-For each chat, record:
+**Governing rule: Preserve the extracted knowledge, not the exhausted source material.**
 
-- Source chat title and sequence number.
-- Date: verified date or `UNKNOWN`.
-- Main subject and scope.
-- Decisions explicitly approved by the user.
-- Architectural principles and rationale.
-- Functional and technical requirements.
-- Authority boundaries and safety constraints.
-- States, statuses, events, data objects, and metrics.
-- Dependencies and links to other CAPABILITY or documents.
-- Proposals not yet approved.
-- Open questions, disagreements, contradictions, and uncertainties.
-- Corrections or superseded formulations.
-- Items requiring verification against the source or repository.
+Cleanup follows the approved cycle: EXTRACTION → VALIDATION → CONSOLIDATION → CLEANUP. Cleanup occurs only after the knowledge is validated and its required consolidation is complete.
 
----
+## 2. Untransferred approved knowledge — AI providers, experts and knowledge governance
 
-## Source extracts
-
-### 01 — Уточнение CAPABILITY (initial chat)
-
-**Processing status:** NOT RECEIVED  
-**Date:** UNKNOWN
-
-_To be extracted when the user supplies this chat history._
-
-### 02 — Уточнение CAPABILITY (2)
-
-**Processing status:** NOT RECEIVED  
-**Date:** UNKNOWN
-
-_To be extracted when the user supplies this chat history._
-
-### 03 — Уточнение CAPABILITY (3)
-
-**Processing status:** NOT RECEIVED  
-**Date:** UNKNOWN
-
-_To be extracted when the user supplies this chat history._
-
-### 04 — Уточнение CAPABILITY (4)
-
-**Processing status:** NOT RECEIVED  
-**Date:** UNKNOWN
-
-_To be extracted when the user supplies this chat history._
-
-### 05 — Уточнение CAPABILITY (5)
-
-**Processing status:** NOT RECEIVED  
-**Date:** UNKNOWN
-
-_To be extracted when the user supplies this chat history._
-
-### 06 — Уточнение CAPABILITY (6)
-
-**Processing status:** NOT RECEIVED  
-**Date:** UNKNOWN
-
-_To be extracted when the user supplies this chat history._
-
-### 07 — Уточнение CAPABILITY (7)
-
-**Processing status:** NOT RECEIVED  
-**Date:** UNKNOWN
-
-_To be extracted when the user supplies this chat history._
-
-### 08 — Уточнение CAPABILITY (8)
-
-**Processing status:** NOT RECEIVED  
-**Date:** UNKNOWN
-
-_To be extracted when the user supplies this chat history._
-
-### 09 — Уточнение CAPABILITY (9)
-
-**Processing status:** NOT RECEIVED  
-**Date:** UNKNOWN
-
-_To be extracted when the user supplies this chat history._
-
-### 10 — Уточнение CAPABILITY (10)
-
-**Processing status:** NOT RECEIVED  
-**Date:** UNKNOWN
-
-_To be extracted when the user supplies this chat history._
-
-### 11 — Уточнение CAPABILITY (11)
-
-**Processing status:** NOT RECEIVED  
-**Date:** UNKNOWN
-
-_To be extracted when the user supplies this chat history._
-
-### 12 — Уточнение CAPABILITY (12)
-
-**Processing status:** NOT RECEIVED  
-**Date:** UNKNOWN
-
-_To be extracted when the user supplies this chat history._
-
-### 13 — Уточнение CAPABILITY (13)
-
-**Processing status:** NOT RECEIVED  
-**Date:** UNKNOWN
-
-_To be extracted when the user supplies this chat history._
-
-### 14 — Уточнение CAPABILITY (14)
-
-**Processing status:** NOT RECEIVED  
-**Date:** UNKNOWN
-
-_To be extracted when the user supplies this chat history._
-
-### 15 — Уточнение CAPABILITY (15)
-
-**Processing status:** IN PROGRESS / SOURCE MATERIAL NOT FULLY RECONSTRUCTED  
-**Date:** UNKNOWN
-
-_The original 15-chat extraction remains paused. Do not infer completion from the supplemental work below._
-
----
-
-## Supplemental continuation: chats 16–21
-
-**Processing status:** PARTIAL FIRST-PASS EXTRACT  
-**Source dates:** UNKNOWN  
-**Source basis:** Saved conversation summaries and the visible continuation in the current conversation. Full verbatim histories of every chat 16–21 were not available during this extraction. Therefore, the thematic decisions below are recorded as approved where approval is established, but are not artificially assigned to a specific chat number when the exact chat-to-decision mapping cannot be verified.
+**Source basis:** partial first-pass extraction of chats 16–21 from preserved summaries and visible discussion. Exact chat-by-chat attribution and full verbatim source histories were not available. The approved subject matter below is retained because repository search did not identify authoritative SUPER ORCHESTRA documents that already contain it.
 
 ### A. CAPABILITY classification and boundaries
 
@@ -279,96 +148,9 @@ Additional cross-cutting principles:
 - A provider or contractor should not be the sole independent certifier of critical properties of its own service or infrastructure.
 - High confidence does not itself grant authorization; confidence, applicability and permission are distinct.
 
-### F. New document-construction rule approved during the continuation
+## 3. Approved procedure register requiring authoritative catalogue consolidation
 
-The user explicitly approved a change in the method for drafting the remaining procedures and future architecture documents.
-
-**At the initial architecture stage, a document describes the questions and subject areas that require regulation. It does not prematurely prescribe detailed situations, exceptional cases, statuses, identifiers, algorithms or implementation mechanisms.**
-
-The agreed general document structure is:
-
-1. Purpose.
-2. Scope of regulation.
-3. Questions subject to regulation.
-4. Main principles and requirements.
-5. Boundaries and responsibility.
-6. Relationships with other components and procedures.
-7. Questions reserved for later detailed design.
-
-Practical drafting constraints:
-- Use general formulations for the remaining procedures.
-- Describe what must be regulated, not every possible situation.
-- Avoid premature scenario catalogues, detailed state machines, exhaustive status lists and technical implementation choices.
-- Leave detailed mechanisms, data structures, criteria and procedures for later design stages.
-- Preserve already approved specific principles and identifiers where they are material; do not expand them into an implementation specification without a later decision.
-
-### G. Current point of continuation and unresolved matters
-
-**Last approved procedure:** `ARCHIVE DISASTER RECOVERY KNOWLEDGE GOVERNANCE INCIDENT & PROBLEM MANAGEMENT`.
-
-Its agreed scope is the regulation of detection, registration, analysis and resolution of incidents and systemic problems in the knowledge-governance system, including causes, consequences, containment, restoration, corrective measures, effectiveness and lessons learned.
-
-**Current unanswered proposal:** `ARCHIVE DISASTER RECOVERY KNOWLEDGE GOVERNANCE RISK MANAGEMENT` — regulation of identification, assessment, treatment and monitoring of risks associated with the operation and development of the knowledge-governance system. The assistant recommended approval, but the user had not yet answered. It must remain PROPOSED / AWAITING USER DECISION.
-
-Other items requiring source-level verification:
-- Exact mapping of each approved subject to chats 16, 17, 18, 19, 20 or 21.
-- Full original wording and rationale where only saved summaries are available.
-- Final boundary between computation result and its interpretation for SFW-007.
-- Full scope and completion status of SFW-009.
-- Any additional CAPABILITY decisions or corrections that are absent from the saved summaries.
-
-### H. Processing limitations and next extraction step
-
-This is a consolidated, partial first-pass extract for the continuation chats 16–21, not a claim that six complete verbatim transcripts were independently audited. The material available at extraction time includes saved summaries and the visible current continuation. Exact dates are UNKNOWN.
-
-The next safe step is to continue from the unanswered `ARCHIVE DISASTER RECOVERY KNOWLEDGE GOVERNANCE RISK MANAGEMENT` question, maintaining the newly approved high-level drafting rule. Source-level verification and comparison with `Development/SUPER_ORCHESTRA/` remain separate later tasks.
-
----
-
-## Original experiment completion checklist
-
-- [ ] All 15 original source chats received and individually extracted.
-- [ ] Every original extract distinguishes approved decisions from proposals and unresolved items.
-- [ ] Cross-chat refinements, repetitions, and contradictions identified.
-- [ ] All original extracts checked for missing or ambiguous source material.
-- [ ] Extracted material compared against `Development/SUPER_ORCHESTRA/`.
-- [ ] Coverage and gap report prepared.
-- [ ] No repository specification is silently changed by this experiment.
-
-## Supplemental continuation checklist (chats 16–21)
-
-- [x] Partial consolidated first-pass extract added.
-- [x] Explicitly distinguish approved decisions from the unanswered risk-management proposal.
-- [x] Record the new general document-construction rule.
-- [ ] Verify chat-by-chat attribution against full source histories.
-- [ ] Verify the partial SFW boundaries against original source messages.
-- [ ] Compare the extracted continuation with `Development/SUPER_ORCHESTRA/`.
-
-
----
-
-## Supplemental continuation — CAPABILITY / ARCHIVE DISASTER RECOVERY KNOWLEDGE GOVERNANCE
-
-**Source:** continuation of chats «Уточнение CAPABILITY (22)», «Уточнение CAPABILITY (23)» and subsequent discussion.  
-**Date:** 2026-12-06  
-**Processing status:** PARTIAL FIRST-PASS EXTRACTION.  
-**Source limitation:** full verbatim transcripts are not available in the current working context. This extract is based on preserved conversation summaries and available discussion context. Exact attribution of every decision to an individual chat is not verified.
-
-### 1. Approved document-construction principle
-
-The user confirmed a general rule for the initial architecture stage:
-
-Architecture documents must describe the subject, scope, questions and areas requiring regulation. They must not prematurely prescribe detailed situations, exceptional cases, statuses, identifiers, algorithms, thresholds or implementation mechanisms.
-
-The initial document should establish:
-- purpose and scope;
-- questions subject to regulation;
-- general principles and requirements;
-- responsibility boundaries;
-- relationships and dependencies;
-- matters reserved for subsequent detailed design.
-
-Previously approved specific principles and identifiers remain valid where relevant, but must not be expanded into implementation specifications without a separate decision.
+The following register was approved in the preserved continuation. It remains working catalogue material, not proof that each item requires a standalone document or that the final catalogue has been deduplicated.
 
 ### 2. Approved procedure register
 
@@ -499,46 +281,7 @@ The approved service-management procedures address distinct aspects of the servi
 
 These procedures are related but not interchangeable. User feedback and satisfaction are not the same as actual service delivery; service delivery is not the same as managing the service portfolio.
 
-### 4. Cross-cutting drafting constraint
-
-The procedure list defines areas requiring regulation. It does not by itself establish detailed workflows, technical states, database structures, APIs, implementation status or operational readiness.
-
-Subsequent design must establish relationships and boundaries between procedures, avoid duplicated responsibilities and connect approved regulatory areas to ORCHESTRA architecture, CAPABILITY and eventual implementation.
-
-### 5. Current continuation point
-
-**Last approved procedure:** SERVICE EXPERIENCE & SATISFACTION MANAGEMENT.
-
-**Next proposal awaiting the user's decision:**
-
-SERVICE IMPROVEMENT MANAGEMENT — regulation of systematic identification, planning, coordination and evaluation of service improvements, including the use of feedback, quality assessments, operational experience and lessons learned.
-
-The recommendation is to approve it as a separate procedure, distinct from SERVICE EXPERIENCE & SATISFACTION MANAGEMENT: the latter identifies and evaluates user experience; the former organizes the conversion of findings into improvements.
-
-### 6. Correction to the previous continuation record
-
-The earlier statement that RISK MANAGEMENT was awaiting approval is superseded. RISK MANAGEMENT was subsequently approved.
-
-The previous extract for chats 16–21 remains a partial first-pass record and is not to be silently rewritten as a verified verbatim history.
-
-### 7. Implementation and verification status
-
-Approval of these procedure areas is an architectural decision, not evidence that:
-- all 100 procedures have standalone specifications;
-- all requirements have been mapped to CAPABILITY records;
-- all documentation has been reconciled with the repository;
-- corresponding application code or Supabase structures have been implemented.
-
-A later reconciliation must compare this register with repository documentation, identify missing or duplicated coverage, and trace approved requirements toward specifications and implementation.
-
-
----
-
-## Supplemental continuation — SERVICE MANAGEMENT & SERVICE ECOSYSTEM GOVERNANCE
-
-**Source:** continuation of the CAPABILITY discussion, 2026-12-06.  
-**Processing status:** USER-APPROVED AREAS RECORDED; BLOCK COMPLETION & KNOWLEDGE EXTRACTION GATE OPENED, EXTRACTION NOT YET COMPLETED.  
-**Source limitation:** this record is based on the visible continuation and preserved conversation context. It is not a verbatim transcript or a finalized, deduplicated procedure catalogue.
+## 4. Additional approved service-management areas
 
 ### 1. Additional approved service-management areas
 
@@ -554,262 +297,43 @@ The following five areas were approved in the continuation after the previously 
 
 175. **SERVICE ECOSYSTEM MATURITY & READINESS MANAGEMENT** — regulation of the assessment of the overall maturity and readiness of the service ecosystem for expansion, transformation, scaling and transition to new operating models. Boundary: SERVICE MATURITY & READINESS ASSESSMENT MANAGEMENT assesses an individual service; this area assesses the interconnected ecosystem as a whole.
 
-### 2. BLOCK COMPLETION & KNOWLEDGE EXTRACTION GATE — opened
+## 5. Current Service Management review state
 
-The user initiated the gate for the thematic block provisionally named **SERVICE MANAGEMENT & SERVICE ECOSYSTEM GOVERNANCE**.
+The following completed results are now maintained in authoritative SUPER ORCHESTRA documents and are not duplicated in full here:
 
-**Working boundary currently recorded:**
-- Start: SERVICE IMPROVEMENT MANAGEMENT.
-- Current endpoint: SERVICE ECOSYSTEM MATURITY & READINESS MANAGEMENT.
+- **Ten-group thematic map and governance levels:** [GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md](./SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md).
+- **25 approved cross-group comparisons and residual boundary questions:** [GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md](./SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md).
+- **Architecture document construction and DRAGA cleanup principles:** [GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md](./SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md).
 
-This is a working extraction boundary, not a declaration that the entire service-management domain or its catalogue is complete.
+**Completed and approved**
+- Internal review of all ten thematic groups.
+- Twenty-five cross-group comparisons.
+- Group 3 completeness review CLOSED after review through direction 178.
+- Seven principal Group 3 operational coverage areas confirmed.
+- Twenty-five internal Group 3 boundary comparisons completed.
+- No material coverage gap or unresolved duplicate ownership identified within the declared Group 3 scope.
 
-**Agreed review sequence:**
-1. Define and confirm the thematic scope of the block.
-2. Group the accumulated areas by subject and level of governance.
-3. Check coverage and identify missing subject areas.
-4. Identify exact duplicates and conceptual overlaps.
-5. Clarify boundaries between neighbouring areas and between individual-service, multi-service and ecosystem-wide governance.
-6. Preserve approval status, distinctions, rationale and unresolved questions.
-7. Prepare a consolidated knowledge extract for review and separate approval before transfer into SUPER ORCHESTRA architecture documents.
+**Seven residual cross-group boundary questions remain OPEN** (not confirmed duplicates):
+1. SERVICE CHANGE MANAGEMENT / SERVICE CONFIGURATION MANAGEMENT.
+2. SERVICE ONBOARDING & OFFBOARDING MANAGEMENT / SERVICE EXIT & TRANSITION MANAGEMENT.
+3. SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT / SERVICE DEPRECATION & SUNSETTING MANAGEMENT.
+4. SERVICE RELEASE & DEPLOYMENT MANAGEMENT / SERVICE TRANSITION MANAGEMENT.
+5. SERVICE CO-CREATION & USER PARTICIPATION MANAGEMENT / SERVICE PARTICIPATION MANAGEMENT.
+6. SERVICE COMPLAINTS & DISPUTE MANAGEMENT / SERVICE DISPUTE RESOLUTION & REDRESS MANAGEMENT.
+7. SERVICE CUSTOMER & USER COMMUNITY MANAGEMENT / SERVICE MEMBERSHIP MANAGEMENT.
 
-**Review criteria:**
-- Completeness of the subject coverage.
-- Duplication and overlap.
-- Clear responsibility and scope boundaries.
-- Separation of governance levels: individual service, relationships between services, and the ecosystem as a whole.
-- Preservation and traceability of approved decisions.
+**Remaining overall work**
+- Consolidate the complete procedure catalogue across all ten groups.
+- Reconcile the seven open boundary questions against the complete catalogue.
+- Perform the final overall coverage, deduplication and responsibility review.
+- Do not reopen Group 3 or continue candidate numbering unless a substantive new gap, material scope change or conflicting responsibility is found.
 
-### 3. Safeguards and current status
+## 6. Source limitations — do not reconstruct by inference
 
-- No approved area is deleted, merged or reclassified merely because a possible overlap is found.
-- Potential consolidation is recorded as a proposal and requires separate user approval.
-- The current list is a working register of agreed subject areas, not a verified final catalogue and not proof that every item requires a standalone procedure.
-- The gate has been opened, but grouping, completeness review, deduplication and final extraction have not yet been performed.
-- Approval of this checkpoint does not authorize changes to SUPER ORCHESTRA specifications, application code or Supabase. Any such changes require separate authorization.
-- Transfer of a consolidated extract into SUPER ORCHESTRA architecture documents requires separate review and approval.
+- The exact titles and formulations for Group 3 review directions 101–105 are absent from the preserved extraction. They must not be invented. Recovery is needed only if a direction-by-direction historical catalogue is specifically required.
+- The chats 16–21 extract is based on preserved summaries, not complete verbatim transcripts; exact attribution of every decision to an individual chat is unverified.
+- The approved procedure register remains a working catalogue pending final consolidation. Its presence here does not establish that every item is a separate standalone procedure or implementation requirement.
 
-**Next step:** begin thematic grouping of the accumulated service-management areas, then review each group for completeness, duplication and scope boundaries.
+## 7. Authorization boundary
 
-
----
-
-## Supplemental continuation — SERVICE MANAGEMENT & SERVICE ECOSYSTEM GOVERNANCE: thematic grouping and first-pass boundary review
-
-**Source:** continuation of «Уточнение CAPABILITY» discussion, 2026-12-06.  
-**Processing status (superseded by the 2026-12-06 continuation below):** THEMATIC MAP COMPLETED; INTERNAL GROUP REVIEW COMPLETED FOR GROUPS 1–10; 25 CROSS-GROUP COMPARISONS COMPLETED; GROUP 3 COMPLETENESS REVIEW IN PROGRESS THROUGH DIRECTION 124; FINAL CONSOLIDATION AND EXTRACTION GATE STILL OPEN.  
-**Source limitation:** this is a concise extraction of the visible discussion, not a verbatim transcript and not a final deduplicated catalogue.
-
-### 1. Agreed working map of ten thematic groups
-
-The accumulated service-management areas were organized into the following working groups:
-
-1. **Service strategy and governance** — objectives, policy, portfolio, catalogue, priorities and accountability.
-2. **Service design and lifecycle** — creation, onboarding, design, validation, change, transition, versioning, migration and retirement.
-3. **Service delivery and operation** — requests, fulfilment, support, incidents, monitoring, availability, capacity, continuity and recovery.
-4. **Service quality and outcomes** — quality, assurance, measures, reporting, feedback, improvement, benefits, value and maturity.
-5. **Users and interaction** — stakeholder/customer relationships, experience, communication, communities, participation, engagement, adoption, accessibility, localization, complaints, trust and membership.
-6. **Resources and economics** — financial management, costs, pricing, assets, people, suppliers, procurement, capacity and demand.
-7. **Risk, security and compliance** — risk, security, privacy, legal obligations, safety, fraud prevention, audit, crisis and resilience.
-8. **Knowledge, data and technology** — knowledge, documentation, data governance, information, technology architecture, integration, APIs, automation, AI and technical debt.
-9. **Cross-service interaction** — dependencies, coordination, integration, shared resources, cross-service workflows, handoffs, communication, data exchange, incidents, changes and conflicts.
-10. **Service ecosystem governance** — ecosystem-wide strategy, governance, portfolio, architecture, integration, performance, value, maturity, evolution, resilience, resources and transformation.
-
-This is a working thematic map, not a final classification. An area may have legitimate relationships with more than one group. Such relationships are to be recorded rather than hidden by forced single-category assignment.
-
-### 2. Cross-group boundary review completed
-
-Nine boundary comparisons were discussed:
-
-1. Groups 1 and 10 — individual-service governance versus ecosystem-wide governance.
-2. Groups 3 and 4 — operation and delivery versus quality and outcome assessment.
-3. Groups 7 and 8 — risk/security requirements versus knowledge, data and technology mechanisms.
-4. Groups 3 and 7 — operational incident/continuity/recovery versus risk, crisis and resilience governance.
-5. Groups 2 and 3 — design and lifecycle versus delivery and operation.
-6. Groups 5 and 6 — user relationships and needs versus resources and economics.
-7. Groups 8 and 9 — technology and data foundations versus cross-service interaction.
-8. Groups 4 and 5 — quality and outcomes versus user experience and satisfaction.
-9. The final cross-group boundary pass was treated as complete for this first review; this does not establish that all individual entries have been validated.
-
-**General finding:** the ten-group structure is provisionally suitable as a working map. Most apparent overlaps reflect different objects, scopes or governance levels. No final merge, deletion or renaming was approved.
-
-### 3. Specific boundary issues identified for later resolution
-
-The following are recorded as review candidates, not as confirmed duplicates:
-
-- **SERVICE PERFORMANCE MANAGEMENT:** operational performance of an individual service versus assessment of service outcomes and effectiveness; clarify scope and naming.
-- **SERVICE CONTINUITY MANAGEMENT** versus **SERVICE BUSINESS CONTINUITY & OPERATIONAL RESILIENCE MANAGEMENT:** operational continuity of a service versus broader organizational/ecosystem continuity and resilience.
-- **SERVICE CHANGE MANAGEMENT** and **SERVICE CONFIGURATION MANAGEMENT:** both appeared in design/lifecycle and operation contexts; clarify whether each is one lifecycle-wide governance area with stage-specific activities.
-- **SERVICE INTEGRATION MANAGEMENT** versus **SERVICE INTEGRATION & INTEROPERABILITY MANAGEMENT:** distinguish organizational coordination of service integration from technical integration and interoperability.
-- **SERVICE KNOWLEDGE TRANSFER & CONTINUITY MANAGEMENT** versus **SERVICE HANDOFF & TRANSFER MANAGEMENT:** distinguish preservation/transfer of knowledge from transfer of work and responsibility between services.
-- **SERVICE IMPROVEMENT MANAGEMENT** versus **SERVICE IMPROVEMENT & CONTINUAL DEVELOPMENT MANAGEMENT:** possible conceptual duplication.
-- **SERVICE MATURITY MANAGEMENT** versus **SERVICE MATURITY & READINESS ASSESSMENT MANAGEMENT:** distinguish maturity as a governed subject/state from its assessment and readiness evaluation.
-- **SERVICE ONBOARDING & OFFBOARDING MANAGEMENT** versus **SERVICE EXIT & TRANSITION MANAGEMENT:** clarify onboarding/offboarding from an operating environment versus exit and transfer arrangements.
-- **SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT** versus **SERVICE DEPRECATION & SUNSETTING MANAGEMENT:** distinguish actual withdrawal/decommissioning from deprecation and end-of-support decisions.
-- **SERVICE RELEASE & DEPLOYMENT MANAGEMENT** versus **SERVICE TRANSITION MANAGEMENT:** clarify release/deployment activities versus the broader transition into operation.
-- **SERVICE DELIVERY & FULFILLMENT MANAGEMENT** versus **SERVICE REQUEST & FULFILLMENT MANAGEMENT:** distinguish general delivery from fulfilment of specific requests.
-- **SERVICE RECOVERY & RESTORATION MANAGEMENT** versus **SERVICE DEGRADATION & GRACEFUL RECOVERY MANAGEMENT:** distinguish restoration from controlled operation under degraded conditions.
-- **SERVICE RESOURCE MANAGEMENT** versus **SERVICE RESOURCE OPTIMIZATION MANAGEMENT:** determine whether optimization is a separate governance area or a specialization within resource management.
-- **SERVICE CO-CREATION & USER PARTICIPATION MANAGEMENT** versus **SERVICE PARTICIPATION MANAGEMENT:** determine whether co-creation is a specialized form of participation.
-- **SERVICE COMPLAINTS & DISPUTE MANAGEMENT** versus **SERVICE DISPUTE RESOLUTION & REDRESS MANAGEMENT:** distinguish complaint/dispute intake and management from resolution and redress.
-- **SERVICE CUSTOMER & USER COMMUNITY MANAGEMENT** versus **SERVICE MEMBERSHIP MANAGEMENT:** distinguish community governance from membership rules and lifecycle.
-
-### 4. Cross-group repetitions and level distinctions to preserve
-
-- **SERVICE GOVERNANCE & ACCOUNTABILITY MANAGEMENT** and **SERVICE ECOSYSTEM GOVERNANCE MANAGEMENT:** individual-service governance versus governance across the ecosystem.
-- **SERVICE STRATEGY MANAGEMENT** and **SERVICE ECOSYSTEM STRATEGY MANAGEMENT:** service-level direction versus ecosystem-wide direction.
-- **SERVICE BENEFITS MANAGEMENT** appears in strategic and quality/outcome contexts; preserve the distinction between planning/ownership of expected benefits and assessment of realized benefits until resolved.
-- **SERVICE COMPLIANCE MANAGEMENT** appears in quality/outcome and risk/compliance contexts; establish one coherent compliance-governance responsibility and avoid duplicate procedures.
-- **SERVICE ACCESSIBILITY & INCLUSION MANAGEMENT** appears in user-interaction and risk/compliance contexts; distinguish user-facing accessibility/inclusion from assurance of obligations without creating duplicate subject ownership.
-- **SERVICE STAKEHOLDER MANAGEMENT** appears in strategy/governance and user-interaction contexts; distinguish strategic stakeholder governance from ongoing engagement.
-- **SERVICE CAPACITY MANAGEMENT** appears in operation and resource/economic contexts; distinguish operational capacity management from strategic resource and capacity planning.
-- **SERVICE INTEGRATION** and **SERVICE INTEROPERABILITY** span technology and cross-service coordination; preserve both technical and organizational dimensions where justified.
-
-### 5. Internal group review status
-
-The first-pass review of individual group membership and conceptual boundaries has been completed only for:
-
-- Group 1 — Strategy and service governance.
-- Group 2 — Service design and lifecycle.
-- Group 3 — Service delivery and operation.
-- Group 4 — Service quality and outcomes.
-- Group 5 — Users and interaction.
-
-Groups 6–10 have been mapped and included in cross-group comparisons, but their internal membership and duplication reviews remain pending.
-
-For groups 1–5, the review found candidate overlaps and naming ambiguities as listed above. No area was deleted, merged or finally renamed.
-
-### 6. Agreed safeguards and next step
-
-- The ten-group map remains provisional.
-- Potential duplicates and overlaps are recorded as questions for review, not resolved by assumption.
-- No approved area is deleted, merged, renamed or reclassified without separate user approval.
-- The initial architecture level remains intentionally general: define purpose, scope, questions to regulate, principles, responsibility boundaries, dependencies and deferred matters; do not prematurely prescribe detailed scenarios, statuses, identifiers, algorithms or implementation mechanisms.
-- This continuation does not authorize changes to SUPER ORCHESTRA specifications, application code or Supabase.
-- The BLOCK COMPLETION & KNOWLEDGE EXTRACTION GATE remains open. The next step is to continue internal review of group 6, then groups 7–10, followed by a consolidated completeness, duplication, boundary and decision-preservation review.
-- Only after that review should a consolidated extract be presented to the user for separate approval before transfer into SUPER ORCHESTRA architecture documents.
-
-
----
-
-## Supplemental continuation — SERVICE MANAGEMENT & SERVICE ECOSYSTEM GOVERNANCE: internal review of all ten groups, cross-group review and group 3 completeness
-
-**Source:** continuation of «Уточнение CAPABILITY» discussion, 2026-12-06.  
-**Processing status:** USER-APPROVED REVIEW RESULTS RECORDED; FINAL CATALOGUE CONSOLIDATION AND EXTRACTION GATE REMAIN OPEN.  
-**Source limitation:** this is a structured summary of the discussion and preserved context, not a verbatim transcript. It records approved review conclusions and preserves unresolved final consolidation work.
-
-### 1. Internal review of the ten thematic groups — completed
-
-The internal membership and duplication review was completed for all ten working groups:
-
-1. Service strategy and governance.
-2. Service design and lifecycle.
-3. Service delivery and operation.
-4. Service quality and outcomes.
-5. Users and interaction.
-6. Resources and economics.
-7. Risk, security and compliance.
-8. Knowledge, data and technology.
-9. Cross-service interaction.
-10. Service ecosystem governance.
-
-The review distinguished areas that should remain separate because they govern different objects, scopes or levels from subjects that should be included within an existing area rather than represented as another standalone procedure.
-
-**Key approved internal consolidation decisions:**
-
-- Group 1: decision-making authority and strategic prioritization are included in the relevant governance and portfolio areas; strategic alignment is treated as a required relationship between service-level and ecosystem-level strategy and objectives.
-- Group 2: design constraints and design validation are included in SERVICE DESIGN MANAGEMENT; validation of a completed service remains within SERVICE VALIDATION & ACCEPTANCE MANAGEMENT. Requirements and feasibility/viability management were added as distinct areas.
-- Group 3: the reviewed distinctions among delivery, request fulfilment, operation, monitoring, performance, resources, capacity, incidents, escalation, continuity, recovery, availability and access/channel availability were retained where they concern different responsibilities. Detailed completeness review continued separately (see section 3).
-- Group 4: SERVICE IMPROVEMENT MANAGEMENT is retained as the improvement area, with continual improvement included within it; SERVICE MATURITY MANAGEMENT includes maturity/readiness assessment; SERVICE COMPLIANCE MANAGEMENT has one coherent home in group 7 with a quality-assessment relationship; SERVICE BENEFITS MANAGEMENT has its primary home in group 1, distinct from value-realization assessment.
-- Group 5: SERVICE PARTICIPATION MANAGEMENT includes co-creation as a specialized direction; SERVICE COMPLAINTS & DISPUTE MANAGEMENT includes resolution/redress; community management and membership management remain distinct; accessibility and inclusion has its primary home in group 5; stakeholder governance in group 1 remains distinct from customer relationship management.
-- Group 6: resource optimization is treated as a specialization within the resource-management domain rather than a duplicate standalone procedure; seasonality/cyclicality is an input to demand forecasting; resource management and asset management remain distinct; financial management and cost/pricing management remain distinct; human capital/competence and partner/supplier management remain distinct; procurement remains distinct from supplier relationship management; capacity is one area with planning and operational aspects.
-- Group 7: fraud/abuse prevention remains distinct from response; business continuity/resilience remains distinct from crisis management; crisis communication remains a specialized area using cross-service communication; compliance has one coherent home in group 7; security incident response remains specialized and does not create a parallel incident lifecycle; accessibility/inclusion remains primarily in group 5.
-- Group 8: knowledge management includes documentation and knowledge transfer/continuity; general automation and AI/intelligent automation remain distinct but coordinated, with AI automation aligned to the common GY-GY ORCHESTRA architecture; technology lifecycle management includes obsolescence rather than duplicating it as a separate area.
-- Group 9: integration and interoperability remain distinct; cross-service dependencies remain distinct from dependencies within one service; technological integration/interoperability in group 8 remains distinct from service-level interoperability in group 9; cross-service incidents/problems coordinate across services without creating parallel lifecycles; ecosystem compatibility is not duplicated here.
-- Group 10: SERVICE ECOSYSTEM COMPATIBILITY & COHERENCE MANAGEMENT is retained as one ecosystem-level area; group 9 addresses cross-service interoperability rather than duplicating ecosystem-wide compatibility.
-
-These conclusions are subject to the final consolidated catalogue review. They do not mean every listed subject necessarily requires an independent standalone document.
-
-### 2. Cross-group boundary review — 25 comparisons completed
-
-The user approved the conclusions of the full 25-comparison review. The main distinctions and consolidation rules are:
-
-1. SERVICE STRATEGY MANAGEMENT vs SERVICE ECOSYSTEM STRATEGY MANAGEMENT — individual service vs ecosystem-wide direction.
-2. SERVICE GOVERNANCE & ACCOUNTABILITY MANAGEMENT vs SERVICE ECOSYSTEM GOVERNANCE MANAGEMENT — governance of one service vs governance across the ecosystem.
-3. SERVICE PORTFOLIO MANAGEMENT vs SERVICE ECOSYSTEM PORTFOLIO MANAGEMENT — service-level and ecosystem-level portfolio views; not necessarily independent unrelated portfolios.
-4. SERVICE BENEFITS MANAGEMENT vs SERVICE VALUE REALIZATION MANAGEMENT — expected benefits and their ownership vs assessment of realized value; benefits has its primary home in group 1.
-5. SERVICE STAKEHOLDER MANAGEMENT vs SERVICE CUSTOMER RELATIONSHIP MANAGEMENT — broad stakeholder governance vs customer-specific relationships.
-6. SERVICE LIFECYCLE MANAGEMENT vs SERVICE ECOSYSTEM EVOLUTION & DEVELOPMENT MANAGEMENT — lifecycle of one service vs evolution of the ecosystem.
-7. SERVICE DEPENDENCY MANAGEMENT vs SERVICE CROSS-SERVICE DEPENDENCY & IMPACT MANAGEMENT — dependencies within a service vs dependencies between services.
-8. SERVICE INTEGRATION MANAGEMENT (group 9) vs SERVICE ECOSYSTEM INTEGRATION MANAGEMENT (group 10) — integration among services vs integration of the ecosystem as a whole.
-9. SERVICE INTEGRATION & INTEROPERABILITY MANAGEMENT (group 8) vs SERVICE INTEROPERABILITY MANAGEMENT (group 9) — technological integration/interoperability vs the ability of services to interact compatibly.
-10. SERVICE CAPACITY MANAGEMENT — one coherent area with operational and planning aspects, not duplicate procedures.
-11. SERVICE RESOURCE MANAGEMENT — one coherent area primarily in group 6, with operational links to group 3; resource optimization remains a distinct subject within resource management.
-12. SERVICE RESOURCE OPTIMIZATION MANAGEMENT vs SERVICE ECOSYSTEM CONSOLIDATION & OPTIMIZATION MANAGEMENT — optimization of resources for a service vs consolidation/optimization at ecosystem scale.
-13. SERVICE PERFORMANCE MANAGEMENT vs SERVICE METRICS & INDICATORS MANAGEMENT — managing service performance vs governing the measurement system.
-14. SERVICE CONTINUITY MANAGEMENT vs SERVICE BUSINESS CONTINUITY & OPERATIONAL RESILIENCE MANAGEMENT vs SERVICE ECOSYSTEM RESILIENCE MANAGEMENT — service, organizational/operational and ecosystem scales respectively.
-15. SERVICE INCIDENT MANAGEMENT vs SERVICE CROSS-SERVICE INCIDENT & PROBLEM MANAGEMENT — incident lifecycle for a service vs coordination across services.
-16. SERVICE PROBLEM MANAGEMENT vs SERVICE CROSS-SERVICE INCIDENT & PROBLEM MANAGEMENT — managing causes/problems vs coordinating their cross-service effects and resolution.
-17. SERVICE COMPLIANCE MANAGEMENT — one coherent area primarily in group 7, linked to quality assessment in group 4.
-18. SERVICE MATURITY MANAGEMENT vs SERVICE ECOSYSTEM MATURITY & READINESS MANAGEMENT — maturity of an individual service vs maturity/readiness of the ecosystem.
-19. SERVICE IMPROVEMENT MANAGEMENT vs SERVICE ECOSYSTEM EVOLUTION & DEVELOPMENT MANAGEMENT — improvement of an individual service vs development of the ecosystem.
-20. SERVICE ACCESSIBILITY & INCLUSION MANAGEMENT — one coherent area primarily in group 5, with group 7 addressing rights protection and compliance.
-21. SERVICE PARTNER & SUPPLIER MANAGEMENT vs SERVICE ECOSYSTEM PARTNER MANAGEMENT — partners/suppliers of a service vs partners at ecosystem level.
-22. SERVICE SECURITY INCIDENT RESPONSE MANAGEMENT vs SERVICE INCIDENT MANAGEMENT — specialized security response vs the general service incident lifecycle.
-23. SERVICE KNOWLEDGE TRANSFER & CONTINUITY MANAGEMENT vs SERVICE HANDOFF & TRANSFER MANAGEMENT — transfer and continuity of knowledge vs transfer of work/responsibility; knowledge transfer is included in SERVICE KNOWLEDGE MANAGEMENT.
-24. SERVICE DATA GOVERNANCE MANAGEMENT vs SERVICE ECOSYSTEM GOVERNANCE MANAGEMENT — governance of data vs governance of the ecosystem as a whole.
-25. SERVICE ECOSYSTEM COMPATIBILITY MANAGEMENT (group 9 candidate) vs SERVICE ECOSYSTEM COMPATIBILITY & COHERENCE MANAGEMENT (group 10) — one ecosystem-level area retained in group 10; group 9 uses SERVICE INTEROPERABILITY MANAGEMENT for cross-service interaction.
-
-**General conclusion:** apparent overlaps were assessed by object, responsibility and governance level. The user approved preserving genuine distinctions and avoiding duplicate ownership. The final catalogue still requires consolidation and a complete coverage check.
-
-### 3. Group 3 completeness review — CLOSED
-
-The completeness review for Group 3 (Service delivery and operation) was continued from direction 125 through direction 178. The user approved closure after the full coverage review, internal boundary checks and reconciliation with neighbouring groups.
-
-**Approved outcome:**
-- Directions 100 and 106–178 were treated as completeness checks, not as an instruction to create one standalone procedure per candidate.
-- The subject matter examined was assigned to existing Group 3 areas or to the relevant specialist areas in other groups.
-- No additional standalone procedure was approved solely to represent a subordinate operational aspect already covered by an existing area.
-- The user confirmed the coverage of all seven principal operational subject areas.
-- Twenty-five internal boundary comparisons within Group 3 were completed and approved. Genuine distinctions were retained; no unresolved overlap requiring a merger was identified in this review.
-- The 25 cross-group comparisons recorded in section 2 remain approved. Group 3's relationships with Groups 1, 2, 4, 5, 6, 7, 8, 9 and 10 were considered in the final responsibility review.
-- The final coverage review found no material governance subject within the declared Group 3 scope left without an appropriate responsible area.
-
-**Seven-part coverage confirmation:**
-1. Organization and coordination of day-to-day service operation.
-2. Service delivery and fulfilment of user requests.
-3. Support, incidents, problems, escalation and exceptions.
-4. Monitoring, availability, access/channel availability, performance and capacity.
-5. Continuity, recovery, restoration, graceful degradation and alternative delivery.
-6. Resources, operational constraints and exceptional conditions, with specialist resource, risk and policy responsibilities retained in their primary groups.
-7. Control of delivery results, completion and closure, with quality and information-governance relationships preserved.
-
-**Internal boundary review:** 25 comparisons were completed. The approved distinctions include operation vs delivery; delivery vs request fulfilment; monitoring vs performance; availability vs continuity; resource optimization vs capacity; general incident management vs security incident response; service continuity vs organizational operational resilience; delivery vs cross-service coordination; escalation vs cross-service coordination; performance vs metrics; problem management vs risk management; support vs CRM; request fulfilment vs CRM; and delivery vs resource management. The full set was assessed in the closing review; this summary records its outcome rather than recreating every comparison as a new procedure.
-
-**Direction-record limitations:**
-- The exact titles and detailed formulations for directions 101–105 are not present in the preserved extraction and are not reconstructed by inference.
-- Direction 178 is the latest reviewed checkpoint, not a claim about a fixed or final number of possible review prompts.
-- The closure decision is based on coverage, responsibility and boundary results, not on reaching direction 178 or any numerical target.
-
-**Group 3 closure decision:** the user explicitly approved closing Group 3 after the final completeness and responsibility review. Group 3 is therefore recorded as CLOSED at the current architectural review level. Reopening requires a substantive newly identified governance gap, material change in scope or evidence of conflicting responsibility—not a desire to increase the number of candidate directions.
-
-### 4. Consolidated review gate — current status
-
-**Completed and approved:**
-- Ten-group thematic working map: internal review completed.
-- Cross-group boundary review: 25 comparisons completed and user-approved.
-- Group 3 completeness review: directions reviewed through 178; group closure approved.
-- Group 3 coverage: all seven principal subject areas confirmed.
-- Group 3 internal boundary review: 25 comparisons completed and approved.
-- Group 3 final responsibility reconciliation: completed; no material uncovered subject or unresolved duplicate ownership identified within the declared scope.
-
-**Still open at the overall catalogue level:**
-- Consolidation of the complete procedure/capability catalogue across all ten groups.
-- Reconciliation of residual boundary questions not yet explicitly resolved.
-- Final overall completeness and deduplication review across all ten groups.
-- Recovery of exact source formulations for directions 101–105 if a detailed direction-by-direction historical catalogue is required.
-- Preparation and separate approval of any further consolidated knowledge extract for SUPER ORCHESTRA.
-
-**Next step:** proceed with the overall ten-group catalogue consolidation and residual boundary reconciliation. Do not reopen Group 3 or continue candidate numbering unless a substantive gap or boundary issue is identified.
-
-**Authority boundary:** this record reflects the user's explicit authorization to update the four named repository documents in the main branch. It does not authorize changes to application code, Supabase, deployment, infrastructure or other repository files beyond the four named documents.
+Approval of architectural knowledge or this cleanup register does not authorize changes to application code, Supabase, deployment, infrastructure or external services. Such changes require separate explicit authorization.
