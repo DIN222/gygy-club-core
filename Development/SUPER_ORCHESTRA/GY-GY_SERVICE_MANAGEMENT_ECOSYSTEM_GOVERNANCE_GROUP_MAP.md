@@ -26,6 +26,8 @@ The map distinguishes three governance levels:
 
 The same broad topic may appear at more than one level when the governed object and responsibility are genuinely different.
 
+Architectural completeness is determined by coverage of material governance subjects and clear allocation of responsibility, not by the number of procedures or candidate directions. A separate area is justified only where it has a distinct governed subject, distinguishable responsibility and material architectural significance. Subordinate aspects should be incorporated into an existing area when doing so creates neither a coverage gap nor confused accountability.
+
 ## 3. The ten thematic groups
 
 ### Group 1 — Service strategy and governance
@@ -66,6 +68,8 @@ Covers the delivery and day-to-day operation of an individual service, including
 - operational performance and service access/channel availability.
 
 **Primary focus:** delivering the service and keeping it operational.
+
+**Review status:** Group 3 completeness and responsibility-boundary review CLOSED at the current architectural level. The review confirmed coverage of seven principal subject areas, completed 25 internal boundary comparisons and found no material uncovered subject or unresolved duplicate ownership within the declared scope. The review covered candidate directions through 178; this number is a review checkpoint, not a target or a fixed catalogue size.
 
 ### Group 4 — Service quality and outcomes
 
@@ -196,7 +200,8 @@ These are boundary review anchors, not a complete list of all cross-group relati
 - Cross-group boundary decisions and catalogue consolidation are maintained in their corresponding registers and audit records.
 - Candidate overlaps must not be treated as confirmed duplicates without review of the governed object, responsibility and governance level.
 - No area is deleted, merged, renamed or reclassified solely by virtue of this map.
-- Completeness and deduplication of the consolidated catalogue remain subject to the final review.
+- Completeness and deduplication of the consolidated catalogue remain subject to the final review across all ten groups.
+- Group 3 is closed at the current review level; it should be reopened only if a substantive new governance gap, material scope change or conflicting responsibility is identified.
 
 ## 7. Governing principle
 
