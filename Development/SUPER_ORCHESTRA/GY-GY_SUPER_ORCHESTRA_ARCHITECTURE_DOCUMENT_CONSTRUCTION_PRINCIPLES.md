@@ -57,6 +57,8 @@ A document should be reviewed for:
 
 Completeness is always relative to the declared scope and review stage. A first-pass review must not be presented as proof that the entire architecture or catalogue is final.
 
+**Governing completeness criterion:** architectural completeness is determined by whether material subjects requiring governance and accountability are covered, not by the number of procedures, capabilities or candidate directions. A separate area should be retained only where it has a distinct governed subject, distinguishable responsibility and material architectural significance. Subordinate aspects should be incorporated into an existing area where this creates neither a coverage gap nor confused responsibility. A review should close when material coverage, responsibility boundaries and relevant cross-area relationships have been checked and no substantive unresolved gap remains. It must not continue merely to increase numbering or catalogue size.
+
 ## 6. Decision status and evidence
 
 Documents must distinguish among:
