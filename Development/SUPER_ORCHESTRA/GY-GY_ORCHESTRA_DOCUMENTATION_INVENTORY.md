@@ -39,7 +39,7 @@ This inventory is not evidence that any described mechanism has been implemented
 | SFW-009 DOCUMENT_GENERATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-009_DOCUMENT_GENERATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-010 API_INTEGRATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-010_API_INTEGRATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-034 TECHNICAL_CONFIGURATION_MANAGEMENT — proposed catalogue entry | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_ENTRY_SFW-034_TECHNICAL_CONFIGURATION_MANAGEMENT.md` | DRAFT | Candidate entry published and verified; not part of the active catalogue |
-| SFW-034 TECHNICAL_CONFIGURATION_MANAGEMENT — standalone specification | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-034_TECHNICAL_CONFIGURATION_MANAGEMENT.md` | v0.1.0; DRAFT — ARCHITECTURAL CONTENT AGREED | 13-section specification published and verified; not yet approved or implemented |
+| SFW-034 TECHNICAL_CONFIGURATION_MANAGEMENT — standalone specification | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-034_TECHNICAL_CONFIGURATION_MANAGEMENT.md` | v0.2.0; DRAFT — CONSOLIDATED FOR REVIEW | Completeness review completed; 13-section consolidated specification published and verified; not promoted to APPROVED or implemented |
 
 ## 3. Missing standalone documents identified
 
@@ -213,6 +213,7 @@ This inventory does not claim:
 | 1.0.4 | 2026-12-05 | Recorded source-row review of the INFORMATION category |
 | 1.0.5 | 2026-12-05 | Recorded source-row review of all 111 active records and clarified remaining specification-level work |
 | 1.7.0 | 2026-12-07 | Indexed the SFW-034 TECHNICAL_CONFIGURATION_MANAGEMENT proposed catalogue entry and standalone architecture specification v0.1.0 as DRAFT documents; recorded candidate ID, classification and repository verification. Active catalogue remains at 111 records; no promotion to APPROVED and no code or Supabase changes. |
+| 1.8.0 | 2026-12-07 | Updated the SFW-034 standalone specification to v0.2.0 after the user-confirmed completeness review; aligned the proposed catalogue entry, recorded the completed review and preserved DRAFT/non-active status. Updated DRAGA and CAPABILITY Catalog Audit to reflect the consolidation. No active catalogue, code or Supabase changes. |
 
 
 ## 8. Row-by-row audit progress
@@ -329,3 +330,6 @@ The following user-approved boundary register was published on 2026-12-06:
 | Document | Version/status | Repository result |
 |---|---|---|
 | Service Management — Cross-Group Boundary Register | v0.1.0; APPROVED | Records the 25 approved comparisons, clarifies primary boundaries and preserves nine residual open questions; final catalogue consolidation and completeness remain open |
+
+
+**v1.8.0 change:** recorded the completed SFW-034 completeness review and publication of consolidated architecture specification v0.2.0; aligned the proposed catalogue entry and updated DRAGA and CAPABILITY Catalog Audit. The candidate remains DRAFT and outside the active 111-record catalogue. Documentation-only; no code or Supabase changes.
