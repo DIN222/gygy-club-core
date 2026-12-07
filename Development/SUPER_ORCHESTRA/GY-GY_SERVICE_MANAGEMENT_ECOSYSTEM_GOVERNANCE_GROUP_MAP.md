@@ -138,6 +138,24 @@ Covers the information and technical foundations of an individual service, inclu
 
 **Primary focus:** governing the knowledge, data and technology foundations that enable the service.
 
+**Review status — CLOSED at the current architectural level**
+
+The Group 8 review confirmed the following internal subject structure:
+
+- **Knowledge, Data and Information:** three distinct management subjects.
+- **Architecture, Configuration and Integration:** three distinct management subjects.
+- **Technology Management:** an overarching area comprising four specialized subjects:
+  - Infrastructure Management;
+  - Platform Management;
+  - Application & Software Management;
+  - Technology Lifecycle Management.
+
+The review confirmed the distinction between these subjects and their responsibility boundaries with Groups 1–7, 9 and 10.
+
+No material uncovered subject or unresolved duplicate ownership was identified within the reviewed scope.
+
+This closure does not establish a requirement for a separate procedure or document for every subject. Final catalogue consolidation and allocation remain subject to the overall review across all ten groups.
+
 ### Group 9 — Cross-service interaction
 
 Covers relationships and coordinated activity among services, including:
