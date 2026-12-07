@@ -412,3 +412,68 @@ This checkpoint records completion of the primary review only. It does not compl
 
 **Next work**
 Proceed with authoritative catalogue consolidation and reconciliation against the approved governance group map and cross-group boundary register. Catalogue cleanup follows that validation. No other repository files, application code, Supabase, deployment, infrastructure or external services are changed by this checkpoint.
+
+## 11. Group 8 architectural review checkpoint — 2026-12-07
+
+The architectural review and consolidation of **Group 8 — Knowledge, Data and Technology** has been completed at the current architectural level. The result below records the agreed subject coverage and responsibility boundaries; it does not establish a requirement for one standalone procedure or document per subject.
+
+### 1. Agreed subject structure
+
+**A. Knowledge, data and information**
+1. **SERVICE KNOWLEDGE MANAGEMENT** — knowledge, experience and expertise required by an individual service.
+2. **SERVICE DATA MANAGEMENT** — service data, including its quality, integrity, lifecycle and conditions of use.
+3. **SERVICE INFORMATION MANAGEMENT** — the organization, structure, representation, availability and use of service information.
+
+These are distinct but closely related subjects. Knowledge, data and information are not interchangeable and are not collapsed into one governance area.
+
+**B. Architecture, configuration and integration**
+4. **SERVICE ARCHITECTURE MANAGEMENT** — the architectural structure, components and governing design principles of an individual service.
+5. **SERVICE CONFIGURATION MANAGEMENT** — the actual composition, parameters and relationships of service components.
+6. **SERVICE INTEGRATION & INTEROPERABILITY MANAGEMENT** — coordinated interaction and compatibility of components within an individual service.
+
+These subjects remain distinct: architecture concerns intended structure and principles; configuration concerns the actual component state; integration and interoperability concern coordinated interaction and compatibility.
+
+**C. Technology**
+7. **SERVICE TECHNOLOGY MANAGEMENT** — the overarching area for governance of the technological environment of an individual service.
+
+Four specialized subjects are retained within this overarching area:
+8. **SERVICE INFRASTRUCTURE MANAGEMENT** — foundational computing, network, hardware and other infrastructure resources.
+9. **SERVICE PLATFORM MANAGEMENT** — platforms and execution environments supporting service components.
+10. **SERVICE APPLICATION & SOFTWARE MANAGEMENT** — application software used by the service.
+11. **SERVICE TECHNOLOGY LIFECYCLE MANAGEMENT** — the lifecycle of technological components, including their development, change, renewal, obsolescence and retirement.
+
+The overarching technology area and its specialized subjects are related but not interchangeable. This structure does not prescribe the number of standalone procedures or documents.
+
+### 2. Related directions considered during consolidation
+
+The review considered, without automatically approving them as separate subject areas, technology assets, licensing and subscriptions, technical documentation and knowledge transfer, technology standards, technical debt and obsolescence, technology resources and dependencies, environments and automation, development and engineering, testing and verification, migration and portability, backup and restore, monitoring and logging, diagnostics and troubleshooting, technology incidents and problems, capacity and performance, continuity and recovery, technical security and compliance, and technology suppliers.
+
+These directions are to be assigned within the agreed areas or to the relevant adjacent governance groups where appropriate. Their review does not create a requirement for separate procedures. In particular, incident and problem governance, service continuity, security and compliance must not be duplicated as parallel systems in Group 8.
+
+### 3. Agreed cross-group responsibility boundaries
+
+The review validated Group 8's relationship with all other governance groups:
+
+- **Group 1:** service strategy, objectives, priorities and governance remain with Group 1; Group 8 provides the information and technological foundation.
+- **Group 2:** design and lifecycle of the service as a whole remain with Group 2; service architecture and the lifecycle of technological components are distinct Group 8 subjects.
+- **Group 3:** service delivery and operation remain with Group 3; Group 8 governs the technological foundation and supports its technical condition without creating a parallel service-operations system.
+- **Group 4:** service quality, outcomes, improvement, maturity and realized value remain with Group 4; Group 8 addresses the technical condition and characteristics of technological components.
+- **Group 5:** user relationships, communication, participation, communities and experience remain with Group 5; Group 8 provides supporting information and technology.
+- **Group 6:** service resources, workforce and economics remain with Group 6; Group 8 governs technological objects and their technical environment.
+- **Group 7:** service and ecosystem risk, security and compliance governance remain with Group 7; Group 8 provides the technological implementation of applicable measures.
+- **Group 9:** cross-service interaction, dependencies and impacts remain with Group 9; Group 8 covers integration and interoperability within an individual service.
+- **Group 10:** ecosystem-wide strategy, governance and architecture remain with Group 10; Group 8 covers the architecture and technological foundation of an individual service within ecosystem-wide requirements.
+
+### 4. Review conclusion and status
+
+- The principal subject coverage of Group 8 has been reviewed and consolidated.
+- Internal distinctions between the agreed subjects have been checked.
+- Responsibility boundaries with Groups 1–7, 9 and 10 have been reviewed and agreed.
+- No material uncovered subject or unresolved duplicate ownership was identified at the current architectural level.
+- The search for additional Group 8 subject areas is closed for this review; expansion is not justified merely by generating further technology-related titles.
+- Related directions listed above remain subject to appropriate allocation and later catalogue consolidation. Their consideration does not make them independently approved procedures.
+- The number and detailed specifications of procedures or documents remain open for subsequent stages.
+
+**Group 8 review status: CLOSED at the current architectural level, subject to later authoritative catalogue consolidation.**
+
+This checkpoint records the agreed review result. It does not by itself approve every related direction as a standalone procedure, authorize implementation, or authorize changes to other repository files, application code, Supabase, deployment, infrastructure or external services.
