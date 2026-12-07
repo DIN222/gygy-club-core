@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 1.7.0  
+**Version:** 1.8.0  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -776,7 +776,7 @@ A focused cross-catalogue reconciliation was completed for the candidate `TECHNI
 6. `INT-015 QUALITY_ASSESSMENT`, `OPS-022 WORKFLOW_COORDINATION`, `OPS-027 DECISION_EXECUTION_TRACKING`.
 7. Software development, source/version control, build, testing, release and deployment responsibilities.
 
-No unacceptable duplication was identified in the focused set. The reviewed existing capabilities retain their own subjects and responsibility. The candidate manages technical configuration states, baselines, dependencies, conformance and configuration changes; it does not absorb the execution of general system operations, access enforcement, backup/recovery, technical monitoring, task execution/history, resource maintenance, file/database operations, production setup/quality, identity, information provenance, general quality assessment, workflow coordination, decision-execution tracking or software lifecycle responsibilities.
+No unacceptable duplication was identified in the focused set. The reviewed existing capabilities retain their own subjects and responsibilities. The candidate manages technical configuration states, baselines, dependencies, conformance and configuration changes; it does not absorb the execution of general system operations, access enforcement, backup/recovery, technical monitoring, task execution/history, resource maintenance, file/database operations, production setup/quality, identity, information provenance, general quality assessment, workflow coordination, decision-execution tracking or software lifecycle responsibilities.
 
 ### 6.2. Confirmed boundary principles
 
@@ -787,9 +787,9 @@ No unacceptable duplication was identified in the focused set. The reviewed exis
 - Configuration conformance is distinct from general quality assessment, workflow coordination and tracking the execution of decisions.
 - Technical configuration of environments and release parameters is distinct from ownership of software development, testing, build, release and deployment.
 
-### 6.3. Agreed candidate classification
+### 6.3. Agreed candidate classification and identifier
 
-The user confirmed the following provisional classification against Registry Architecture v0.1.3:
+The user confirmed the following classification against Registry Architecture v0.1.3:
 
 | Attribute | Value |
 |---|---|
@@ -797,15 +797,24 @@ The user confirmed the following provisional classification against Registry Arc
 | `capability_domain` | `FUNCTIONAL` |
 | `capability_type` | `COMPOSITE` |
 | Working code | `TECHNICAL_CONFIGURATION_MANAGEMENT` |
-| Catalogue identifier | Not assigned |
-| Active catalogue status | Not added; candidate only |
+| Candidate identifier | `SFW-034` |
+| Lifecycle status | DRAFT candidate; not an active catalogue record |
 
-The candidate is `COMPOSITE` because its common management subject requires decomposition into executable constituent capabilities/bindings before direct executor assignment. The existing `capability_domain` taxonomy contains `FUNCTIONAL`, `ORCHESTRATION`, `GOVERNANCE_SUPPORT` and `INTEGRATION`; no new `TECHNICAL_MANAGEMENT` domain is proposed.
+The candidate identifier `SFW-034` is the proposed next sequential SOFTWARE identifier after `SFW-033`. It is recorded in the working DRAFT documents but does not constitute activation in the approved catalogue.
 
-### 6.4. Audit status and limitations
+### 6.4. Published DRAFT documents
 
-This focused reconciliation is complete for the listed overlap groups. It does not constitute a full standalone-specification review of the 111 active records, nor does it establish implementation, qualification or availability of any resource.
+The following two files were published in `Development/SUPER_ORCHESTRA/` and fetched again for verification:
 
-The candidate is not yet an active catalogue record. Its identifier, formal catalogue entry, standalone specification and detailed decomposition remain open and must proceed through CAPABILITY Registry governance. The active catalogue count is therefore unchanged at 111.
+- `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_ENTRY_SFW-034_TECHNICAL_CONFIGURATION_MANAGEMENT.md` — proposed catalogue entry, DRAFT.
+- `GY-GY_ORCHESTRA_CAPABILITY_SFW-034_TECHNICAL_CONFIGURATION_MANAGEMENT.md` — standalone architecture specification v0.1.0, DRAFT — ARCHITECTURAL CONTENT AGREED.
 
-**Audit change v1.7.0:** Recorded the user's confirmed focused reconciliation and provisional classification of `TECHNICAL_CONFIGURATION_MANAGEMENT`. Documentation-only; no code or Supabase changes.
+The specification contains 13 architectural sections. It preserves the agreed authority boundaries: governance applies established standards but does not approve them; change authorization checks the presence of required approvals but does not grant them; source-of-truth management tracks authoritative sources but does not assign authority.
+
+### 6.5. Audit status and limitations
+
+The focused reconciliation is complete for the listed overlap groups. This does not constitute a full standalone-specification review of the 111 active records, nor does it establish implementation, qualification or availability of any resource.
+
+The active catalogue remains at 111 records. `SFW-034` is not included in that count and must not be represented as active. Both newly published documents remain DRAFT; final approval, detailed decomposition and any active-catalogue change require their own review and authorization.
+
+**Audit change v1.8.0:** Recorded the agreed candidate identifier `SFW-034`, classification and publication/verification of its two DRAFT documents. Documentation-only; no active catalogue, code or Supabase changes.
