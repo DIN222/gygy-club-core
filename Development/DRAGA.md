@@ -840,3 +840,66 @@ The following work remains outside this completed scope review:
 **Status:** architectural purpose, broad scope, logical areas, cross-cutting functions, responsibility boundaries and common requirements AGREED; final catalogue reconciliation, classification, decomposition and implementation remain OPEN.
 
 This checkpoint records the current agreed architectural result. It does not approve every logical area as a separate procedure or CAPABILITY, does not authorize code, Supabase, infrastructure or deployment changes, and does not authorize edits to other repository documents.
+
+
+## 14. SUPER ORCHESTRA CAPABILITY catalogue reconciliation — TECHNICAL_CONFIGURATION_MANAGEMENT — 2026-12-07
+
+This checkpoint records the completed focused reconciliation of the candidate capability `TECHNICAL_CONFIGURATION_MANAGEMENT` against the relevant existing CAPABILITY records and the current Capability Registry taxonomy.
+
+### 1. Reconciliation result
+
+The user confirmed that `TECHNICAL_CONFIGURATION_MANAGEMENT` is required as a distinct, common, cross-system management CAPABILITY. The focused overlap review found no unacceptable duplication with the existing capabilities examined. Existing capabilities retain their own subjects and responsibilities; the candidate interacts with them through defined boundaries and contracts rather than absorbing them.
+
+The review covered these groups:
+
+1. **Technical system functions:** `SFW-011 SYSTEM_AUTOMATION`, `SFW-013 ACCESS_CONTROL`, `SFW-014 BACKUP_RECOVERY`, `SFW-016 TECHNICAL_MONITORING`.
+2. **Execution and resource operations:** `SFW-023 EXECUTION_MONITORING`, `SFW-027 EXECUTION_HISTORY_MANAGEMENT`, `SFW-030 RESOURCE_MAINTENANCE_TRACKING`.
+3. **File and database operations:** `SFW-004 FILE_STORAGE`, `SFW-031 DATABASE_READ`, `SFW-032 DATABASE_WRITE`, `SFW-033 DATABASE_TRANSACTION`.
+4. **Production operations:** `PRD-006 PRODUCTION_SETUP`, `PRD-010 PRODUCTION_QUALITY_CONTROL`.
+5. **Identity, access and information provenance:** `OPS-002 IDENTITY_MANAGEMENT`, `SFW-013 ACCESS_CONTROL`, `INF-004 SOURCE_VERIFICATION`, `INF-010 PROVENANCE_TRACKING`.
+6. **Quality and organizational coordination:** `INT-015 QUALITY_ASSESSMENT`, `OPS-022 WORKFLOW_COORDINATION`, `OPS-027 DECISION_EXECUTION_TRACKING`.
+7. **Development and release:** software development, source/version control, build, testing, release and deployment responsibilities.
+
+The confirmed boundaries include:
+- technical configuration state and change history are distinct from task/attempt execution history and technical-maintenance records;
+- configuration of file/database/storage mechanisms is distinct from file persistence, database CRUD and transaction execution, and does not transfer ownership of stored data or its meaning;
+- persistent equipment configuration is distinct from setup for a particular production order and production-quality control;
+- validation of a configuration source is distinct from general information-source verification and information provenance;
+- configuration conformance is distinct from general quality assessment, workflow coordination and tracking execution of decisions;
+- configuration of technical environments and release parameters is distinct from ownership of software development, testing, release and deployment.
+
+### 2. Agreed taxonomy classification
+
+The candidate is provisionally classified against the current Registry Architecture v0.1.3 as follows:
+
+| Attribute | Agreed value |
+|---|---|
+| Category | `SOFTWARE` |
+| `capability_domain` | `FUNCTIONAL` |
+| `capability_type` | `COMPOSITE` |
+| Working code | `TECHNICAL_CONFIGURATION_MANAGEMENT` |
+| Catalogue identifier | Not assigned |
+| Catalogue lifecycle status | Candidate; not yet an active catalogue record |
+
+The category reflects the technical/software nature of the managed configuration capability, while its scope remains ecosystem-wide and includes physical and digital technological components. The `COMPOSITE` type reflects the need to decompose the common management capability into executable constituent capabilities/bindings before direct executor assignment.
+
+The current Registry Architecture v0.1.3 defines only `FUNCTIONAL`, `ORCHESTRATION`, `GOVERNANCE_SUPPORT` and `INTEGRATION` as `capability_domain` values. No new `TECHNICAL_MANAGEMENT` domain is introduced.
+
+### 3. Status and remaining work
+
+The user has confirmed:
+- the need for a distinct capability;
+- the focused boundary findings above;
+- `SOFTWARE / FUNCTIONAL / COMPOSITE` as its provisional taxonomy classification;
+- proceeding to record this reconciliation in DRAGA and the working catalogue audit.
+
+This checkpoint does **not**:
+- assign a catalogue ID;
+- add the candidate to the active catalogue of 111 records;
+- approve a final standalone capability specification or its detailed decomposition;
+- modify the approved Registry Architecture v0.1.3 taxonomy;
+- authorize code, Supabase, infrastructure, deployment or external-service changes.
+
+The next documentation step is to prepare the formal catalogue candidate/record and standalone specification under the registry's change-governance process. Any later change to the active catalogue must preserve its approval and version history.
+
+**Status:** focused catalogue reconciliation COMPLETE; candidate classification AGREED; formal catalogue entry, identifier, standalone specification and implementation remain OPEN.
