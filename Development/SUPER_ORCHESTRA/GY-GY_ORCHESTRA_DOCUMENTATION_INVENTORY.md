@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.6.0  
+**Version:** 1.7.0  
 **Date:** 2026-12-06  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -32,12 +32,14 @@ This inventory is not evidence that any described mechanism has been implemented
 | SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v2.5.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, boundaries, artifact/result/error contracts, resolver and authorization principles, risk governance, reviewer selection/handoff, evidence IMPACT/UNCERTAINTY/FRESHNESS and OFFICE-governed freshness-policy impact/coverage/detection-latency principles confirmed; detailed schemas, thresholds, resolver protocol and TASK/ATTEMPT mapping remain open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
 | Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v2.8.0; WORKING RECORD — DRAFT | Records approved baselines and user-confirmed decisions, including evidence assessment and OFFICE-governed freshness policy, impact map, continuous coverage and detection-latency principles |
 
-| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v1.6.0; IN PROGRESS — source-row pass complete; SFW-001–010 detailed review recorded | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 101 still require detailed qualification/specification review; SFW-001's confirmed risk governance, reviewer handoff, evidence assessment and freshness-policy impact/coverage principles are recorded |
+| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v1.8.0; IN PROGRESS — source-row pass complete; SFW-001–010 detailed review recorded | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 101 still require detailed qualification/specification review; SFW-001's confirmed risk governance, reviewer handoff, evidence assessment and freshness-policy impact/coverage principles are recorded |
 | Capability Catalog Source v0.1.0 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md` | RECOVERED SOURCE; NOT A NEW BASELINE | Full row-by-row catalogue recovered from the user-supplied original v0.1.0; reconciliation required against approved v0.1.3 |
 | SFW-007 COMPUTATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-007_COMPUTATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-008 IMAGE_PROCESSING | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-008_IMAGE_PROCESSING.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-009 DOCUMENT_GENERATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-009_DOCUMENT_GENERATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-010 API_INTEGRATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-010_API_INTEGRATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
+| SFW-034 TECHNICAL_CONFIGURATION_MANAGEMENT — proposed catalogue entry | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_ENTRY_SFW-034_TECHNICAL_CONFIGURATION_MANAGEMENT.md` | DRAFT | Candidate entry published and verified; not part of the active catalogue |
+| SFW-034 TECHNICAL_CONFIGURATION_MANAGEMENT — standalone specification | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-034_TECHNICAL_CONFIGURATION_MANAGEMENT.md` | v0.1.0; DRAFT — ARCHITECTURAL CONTENT AGREED | 13-section specification published and verified; not yet approved or implemented |
 
 ## 3. Missing standalone documents identified
 
