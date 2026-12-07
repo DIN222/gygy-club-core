@@ -47,7 +47,7 @@ CAPABILITY управляет техническими конфигурация�
 
 ## 6. Specification
 
-Полная архитектурная спецификация:
+Полная архитектурная спецификация (v0.2.0; DRAFT — CONSOLIDATED FOR REVIEW):
 
 `GY-GY_ORCHESTRA_CAPABILITY_SFW-034_TECHNICAL_CONFIGURATION_MANAGEMENT.md`
 
