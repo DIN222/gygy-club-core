@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 1.6.0  
+**Version:** 1.7.0  
 **Date:** 2026-12-05  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -760,3 +760,52 @@ The user also confirmed measurement of `DETECTION LATENCY` between receipt of si
 Exact policy, map, coverage and event schemas; freshness thresholds; transition mechanics; coverage guarantees; latency targets and detailed implementation remain open. The proposed decomposition into three separate latency metrics was not decided in this approval. Documentation-only; no code or Supabase changes.
 
 **Audit change v1.6.0:** Recorded the user's confirmation of OFFICE-governed freshness policy, versioned transition rules, policy impact mapping, continuous coverage checking and detection-latency measurement.
+
+
+## 6. Focused reconciliation — TECHNICAL_CONFIGURATION_MANAGEMENT — 2026-12-07
+
+### 6.1. Review scope and result
+
+A focused cross-catalogue reconciliation was completed for the candidate `TECHNICAL_CONFIGURATION_MANAGEMENT`. The user confirmed the proposed boundaries across the following groups:
+
+1. `SFW-011 SYSTEM_AUTOMATION`, `SFW-013 ACCESS_CONTROL`, `SFW-014 BACKUP_RECOVERY`, `SFW-016 TECHNICAL_MONITORING`.
+2. `SFW-023 EXECUTION_MONITORING`, `SFW-027 EXECUTION_HISTORY_MANAGEMENT`, `SFW-030 RESOURCE_MAINTENANCE_TRACKING`.
+3. `SFW-004 FILE_STORAGE`, `SFW-031 DATABASE_READ`, `SFW-032 DATABASE_WRITE`, `SFW-033 DATABASE_TRANSACTION`.
+4. `PRD-006 PRODUCTION_SETUP`, `PRD-010 PRODUCTION_QUALITY_CONTROL`.
+5. `OPS-002 IDENTITY_MANAGEMENT`, `SFW-013 ACCESS_CONTROL`, `INF-004 SOURCE_VERIFICATION`, `INF-010 PROVENANCE_TRACKING`.
+6. `INT-015 QUALITY_ASSESSMENT`, `OPS-022 WORKFLOW_COORDINATION`, `OPS-027 DECISION_EXECUTION_TRACKING`.
+7. Software development, source/version control, build, testing, release and deployment responsibilities.
+
+No unacceptable duplication was identified in the focused set. The reviewed existing capabilities retain their own subjects and responsibility. The candidate manages technical configuration states, baselines, dependencies, conformance and configuration changes; it does not absorb the execution of general system operations, access enforcement, backup/recovery, technical monitoring, task execution/history, resource maintenance, file/database operations, production setup/quality, identity, information provenance, general quality assessment, workflow coordination, decision-execution tracking or software lifecycle responsibilities.
+
+### 6.2. Confirmed boundary principles
+
+- Configuration-change history is distinct from task/attempt execution history and resource-maintenance records.
+- Configuration of file, database and storage mechanisms is distinct from file persistence, database read/write and transaction operations. It does not confer ownership of stored data or its meaning.
+- Persistent technical equipment configuration is distinct from setup for a particular production order and production-quality control.
+- Validation of an external configuration source is distinct from general source verification and information provenance.
+- Configuration conformance is distinct from general quality assessment, workflow coordination and tracking the execution of decisions.
+- Technical configuration of environments and release parameters is distinct from ownership of software development, testing, build, release and deployment.
+
+### 6.3. Agreed candidate classification
+
+The user confirmed the following provisional classification against Registry Architecture v0.1.3:
+
+| Attribute | Value |
+|---|---|
+| Category | `SOFTWARE` |
+| `capability_domain` | `FUNCTIONAL` |
+| `capability_type` | `COMPOSITE` |
+| Working code | `TECHNICAL_CONFIGURATION_MANAGEMENT` |
+| Catalogue identifier | Not assigned |
+| Active catalogue status | Not added; candidate only |
+
+The candidate is `COMPOSITE` because its common management subject requires decomposition into executable constituent capabilities/bindings before direct executor assignment. The existing `capability_domain` taxonomy contains `FUNCTIONAL`, `ORCHESTRATION`, `GOVERNANCE_SUPPORT` and `INTEGRATION`; no new `TECHNICAL_MANAGEMENT` domain is proposed.
+
+### 6.4. Audit status and limitations
+
+This focused reconciliation is complete for the listed overlap groups. It does not constitute a full standalone-specification review of the 111 active records, nor does it establish implementation, qualification or availability of any resource.
+
+The candidate is not yet an active catalogue record. Its identifier, formal catalogue entry, standalone specification and detailed decomposition remain open and must proceed through CAPABILITY Registry governance. The active catalogue count is therefore unchanged at 111.
+
+**Audit change v1.7.0:** Recorded the user's confirmed focused reconciliation and provisional classification of `TECHNICAL_CONFIGURATION_MANAGEMENT`. Documentation-only; no code or Supabase changes.
