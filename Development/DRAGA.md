@@ -844,7 +844,7 @@ This checkpoint records the current agreed architectural result. It does not app
 
 ## 14. SUPER ORCHESTRA CAPABILITY catalogue reconciliation — TECHNICAL_CONFIGURATION_MANAGEMENT — 2026-12-07
 
-This checkpoint records the completed focused reconciliation of the candidate capability `TECHNICAL_CONFIGURATION_MANAGEMENT` against the relevant existing CAPABILITY records and the current Capability Registry taxonomy.
+This checkpoint records the completed focused reconciliation and the subsequent preparation and publication of two DRAFT documents for the candidate capability.
 
 ### 1. Reconciliation result
 
@@ -868,9 +868,9 @@ The confirmed boundaries include:
 - configuration conformance is distinct from general quality assessment, workflow coordination and tracking execution of decisions;
 - configuration of technical environments and release parameters is distinct from ownership of software development, testing, release and deployment.
 
-### 2. Agreed taxonomy classification
+### 2. Agreed taxonomy classification and candidate identifier
 
-The candidate is provisionally classified against the current Registry Architecture v0.1.3 as follows:
+The candidate is classified against the current Registry Architecture v0.1.3 as follows:
 
 | Attribute | Agreed value |
 |---|---|
@@ -878,28 +878,45 @@ The candidate is provisionally classified against the current Registry Architect
 | `capability_domain` | `FUNCTIONAL` |
 | `capability_type` | `COMPOSITE` |
 | Working code | `TECHNICAL_CONFIGURATION_MANAGEMENT` |
-| Catalogue identifier | Not assigned |
-| Catalogue lifecycle status | Candidate; not yet an active catalogue record |
+| Candidate catalogue identifier | `SFW-034` |
+| Catalogue lifecycle status | DRAFT candidate; not an active catalogue record |
+
+The candidate identifier `SFW-034` was agreed as the proposed next sequential SOFTWARE identifier after `SFW-033`. Its assignment in this working documentation does not activate or add the candidate to the approved catalogue.
 
 The category reflects the technical/software nature of the managed configuration capability, while its scope remains ecosystem-wide and includes physical and digital technological components. The `COMPOSITE` type reflects the need to decompose the common management capability into executable constituent capabilities/bindings before direct executor assignment.
 
 The current Registry Architecture v0.1.3 defines only `FUNCTIONAL`, `ORCHESTRATION`, `GOVERNANCE_SUPPORT` and `INTEGRATION` as `capability_domain` values. No new `TECHNICAL_MANAGEMENT` domain is introduced.
 
-### 3. Status and remaining work
+### 3. Published working documents
+
+Two repository documents were prepared and published in `Development/SUPER_ORCHESTRA/`:
+
+1. `GY-GY_ORCHESTRA_CAPABILITY_CATALOG_ENTRY_SFW-034_TECHNICAL_CONFIGURATION_MANAGEMENT.md` — proposed catalogue entry, DRAFT.
+2. `GY-GY_ORCHESTRA_CAPABILITY_SFW-034_TECHNICAL_CONFIGURATION_MANAGEMENT.md` — standalone architecture specification v0.1.0, DRAFT — ARCHITECTURAL CONTENT AGREED.
+
+The specification defines the purpose, responsibility scope, boundaries, functional areas, authority limitations, external-dependency handling, scalability, interaction contracts and self-assessment at the agreed architectural level. In particular:
+- configuration governance applies established standards but does not establish or approve them;
+- change authorization verifies that required authorizations and approvals exist but does not itself make decisions reserved for an authorized approver;
+- configuration source-of-truth management tracks authoritative sources but does not assign that authority.
+
+Both files were fetched after publication and verified. Their DRAFT status is preserved.
+
+### 4. Status and remaining work
 
 The user has confirmed:
-- the need for a distinct capability;
-- the focused boundary findings above;
-- `SOFTWARE / FUNCTIONAL / COMPOSITE` as its provisional taxonomy classification;
-- proceeding to record this reconciliation in DRAGA and the working catalogue audit.
+- the need for a distinct capability and the focused boundary findings;
+- `SOFTWARE / FUNCTIONAL / COMPOSITE` classification;
+- candidate identifier `SFW-034`;
+- the content of the proposed catalogue entry and 13-section architecture specification;
+- publication of these two DRAFT documents.
 
 This checkpoint does **not**:
-- assign a catalogue ID;
-- add the candidate to the active catalogue of 111 records;
-- approve a final standalone capability specification or its detailed decomposition;
+- add `SFW-034` to the active catalogue of 111 records;
+- promote either document from DRAFT to APPROVED;
+- close the detailed decomposition, binding design or implementation;
 - modify the approved Registry Architecture v0.1.3 taxonomy;
 - authorize code, Supabase, infrastructure, deployment or external-service changes.
 
-The next documentation step is to prepare the formal catalogue candidate/record and standalone specification under the registry's change-governance process. Any later change to the active catalogue must preserve its approval and version history.
+The next work is to reconcile the two DRAFT documents with the documentation inventory and audit register, then separately complete any required review and approval before considering an active-catalogue update.
 
-**Status:** focused catalogue reconciliation COMPLETE; candidate classification AGREED; formal catalogue entry, identifier, standalone specification and implementation remain OPEN.
+**Status:** focused catalogue reconciliation COMPLETE; candidate classification and candidate identifier AGREED; two DRAFT documents PUBLISHED AND VERIFIED; active catalogue inclusion, final approval, detailed decomposition and implementation remain OPEN.
