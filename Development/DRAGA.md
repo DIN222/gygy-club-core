@@ -477,3 +477,131 @@ The review validated Group 8's relationship with all other governance groups:
 **Group 8 review status: CLOSED at the current architectural level, subject to later authoritative catalogue consolidation.**
 
 This checkpoint records the agreed review result. It does not by itself approve every related direction as a standalone procedure, authorize implementation, or authorize changes to other repository files, application code, Supabase, deployment, infrastructure or external services.
+
+
+## 12. SUPER ORCHESTRA CAPABILITY review checkpoint — TECHNICAL_CONFIGURATION_MANAGEMENT — 2026-12-07
+
+A preliminary functional-scope review has confirmed the need for a distinct SUPER ORCHESTRA capability for technical configuration management. The working name is **TECHNICAL_CONFIGURATION_MANAGEMENT**. This is a candidate capability and an agreed preliminary scope, not yet an approved CAPABILITY Catalog record, identifier, standalone specification or implementation requirement.
+
+### 1. Agreed functional purpose
+
+The candidate capability is intended to enable SUPER ORCHESTRA to obtain, understand, compare, validate, track and, where explicitly authorized, prepare and apply changes to the technical configurations of technological components across the GY-GY environment.
+
+The scope is not limited to one technology layer. It includes infrastructure, platforms, applications and software, technical integrations and interfaces, and physical and digital technological components.
+
+### 2. Agreed scope areas
+
+The following functional areas have been accepted for inclusion in the candidate's scope:
+
+**A. Configuration state, inventory and reference models**
+- Configuration Inventory: registration and identification of configuration objects, components, versions, relationships, dependencies and current state.
+- Discovery of newly introduced, removed and replaced components, and reconciliation of discovered objects with the inventory.
+- Configuration versions, version comparison and traceability of the version active at a given time.
+- Configuration Templates: creation, controlled reuse, versioning and compliance checking.
+- Configuration Baselines: approved reference states against which actual configurations and changes are assessed.
+- Configuration parameters, including required and optional values, defaults, environment-specific values, valid ranges, formats and constraints.
+- Reconciliation of configuration information from multiple sources, with source identification and recording of inconsistencies, gaps and unresolved contradictions.
+
+**B. Change control and lifecycle**
+- Reading and comparing actual configurations against approved states, standards, templates and technical requirements.
+- Detection and registration of unauthorized, unrecorded or otherwise non-compliant changes.
+- Configuration drift detection, including gradual divergence from an approved or reference state without a single explicit change event.
+- Preparation, controlled application and post-change verification of authorized configuration changes.
+- Configuration rollback and restoration to an appropriate prior state, subject to applicable authorization and safeguards.
+- Planning changes with regard to permitted windows, technical constraints, dependencies and other scheduled changes.
+- Configuration Change Sets for related changes, including compatibility, ordering, integrity and overall outcome.
+- Batch and staged changes, including per-component verification, stage gates, stop conditions and explicit recording of partial outcomes.
+- Configuration changes associated with component upgrades, replacement, introduction and retirement, while preserving the boundary with technology lifecycle management.
+- External changes made by suppliers or external systems: source identification, reconciliation, detection of unrecorded impact and traceability.
+- Emergency configuration changes with accelerated handling, without bypassing required authority or mandatory safeguards.
+- Policy-based automation only within previously approved rules, trigger conditions, scope limits and permissions.
+
+**C. Dependencies, compatibility and impact**
+- Identification and tracking of dependencies between configuration objects.
+- Identification of affected components and services before a proposed change.
+- Detection of incompatible settings, conflicting requirements and inconsistent configurations.
+- Technical impact assessment, including potential effects on availability, operation and dependent components or services.
+- Compatibility checks for changes, templates, component upgrades, environment transfers and grouped change sets.
+
+**D. Validation, compliance and assurance**
+- Checking configurations against approved standards, templates, baselines and technical requirements.
+- Detection and tracking of deviations, exceptions and non-conformities.
+- Configuration Exceptions: recording rationale, scope, responsible party, conditions, validity period and review requirements; approval remains with the authorized decision-maker.
+- Configuration integrity checks for damage, incompleteness, inconsistency and contradictions between related objects.
+- Pre-production testing in an isolated test environment, with results and acceptance criteria recorded.
+- Post-upgrade and post-replacement checks for lost settings, obsolete parameters, incompatibilities and required adaptations.
+- Technical security configuration checks, including unsafe settings and known vulnerable parameters.
+- Checks of licensing and contractual configuration constraints, without transferring ownership of licensing or supplier contracts.
+- Checks of resource-related configuration parameters, such as CPU, memory, storage, network limits and connection limits.
+- Checks of backup and recovery configurations, without taking over backup or recovery execution.
+- Checks of monitoring, logging and alerting configurations, without taking over technical or execution monitoring.
+- Checks of configuration requirements for network interaction, hardware and devices, endpoints, cloud resources, containers and deployment, APIs and interfaces, databases, identity and authentication systems, and messaging / queue systems.
+
+**E. Sensitive configuration data**
+- Safe handling of secrets and sensitive configuration parameters through appropriate protected mechanisms.
+- Validation of references to secrets and prevention of secret disclosure in configuration histories, versions, logs, reports and diagnostic outputs.
+- The capability does not thereby become the owner of identity governance, access decisions or the general secrets-management system.
+
+**F. Approval, provenance and reporting**
+- Preparation of technical change information for review by authorized decision-makers.
+- Verification that a valid authorization exists and covers the proposed operation before an authorized change is applied.
+- Recording the initiator or originating system, rationale, source, method, approval basis, affected objects, relevant versions and outcome.
+- Reports on configuration state, compliance, deviations, conflicts, drift, versions, changes, dependencies and validation results, with source and currency information.
+
+### 3. Technology coverage confirmed so far
+
+The review explicitly accepted configuration oversight across:
+- infrastructure, platforms, applications and software;
+- technical integrations, APIs and interfaces;
+- hardware, production equipment, peripherals, user endpoints and workstations;
+- cloud platforms and managed cloud services, virtual machines, containers and deployment descriptors;
+- databases;
+- identity and authentication system configurations;
+- messaging brokers, queues, topics and asynchronous interaction settings;
+- network configuration;
+- backup / recovery and monitoring / logging configuration.
+
+The review was interrupted before a separate question about configuration of data and file storage systems was answered. That topic remains OPEN for scope confirmation; it must not be treated as approved merely by inference.
+
+### 4. Responsibility and authority boundaries
+
+The candidate capability is technical and operational in nature. It does not acquire governance or administrative authority.
+
+- It may inspect, compare, detect, report, prepare and track configuration work; it may apply changes only where the relevant authorization and policy explicitly permit it.
+- It does not approve its own changes, exceptions, baselines, standards or templates.
+- It does not replace service-level configuration governance or the wider change-management process.
+- It does not take ownership of the underlying infrastructure, platform, application, database, network, identity, cloud, supplier or production systems.
+- It does not replace risk, security, compliance, capacity / performance, availability / continuity, backup / recovery, monitoring, software lifecycle or technology lifecycle governance.
+- It does not replace the execution history and state-transition ownership of ORCHESTRA's TASK / TASK_STAGE / TASK_OPERATION / TASK_ATTEMPT model or its Transition Contract. Configuration provenance and history must integrate with, not duplicate or bypass, those authoritative mechanisms.
+- Discovery of a component does not make it approved or trusted; detection of a deviation does not itself authorize remediation.
+
+### 5. Relationship to existing CAPABILITY records — validation still required
+
+The scope has not yet been reconciled record by record against the existing CAPABILITY Catalog. In particular, the next review must test for overlap, delegation or composition with relevant existing capabilities, including (without presuming that any one of them fully covers the candidate):
+
+- SFW-010 API_INTEGRATION;
+- SFW-011 SYSTEM_AUTOMATION;
+- SFW-013 ACCESS_CONTROL;
+- SFW-014 BACKUP_RECOVERY;
+- SFW-016 TECHNICAL_MONITORING;
+- SFW-023 EXECUTION_MONITORING;
+- SFW-030 RESOURCE_MAINTENANCE_TRACKING;
+- SFW-031 DATABASE_READ, SFW-032 DATABASE_WRITE and SFW-033 DATABASE_TRANSACTION;
+- INF-007 INFORMATION_EXTRACTION, INF-009 INFORMATION_UPDATE and INF-010 PROVENANCE_TRACKING;
+- INT-011 DOCUMENT_ANALYSIS;
+- other relevant existing software, information, production, governance-support and integration capabilities.
+
+The distinction between a management subject and a SUPER ORCHESTRA capability remains essential: SERVICE CONFIGURATION MANAGEMENT is a service-management subject; TECHNICAL_CONFIGURATION_MANAGEMENT is a candidate functional ability to perform technical configuration work in support of applicable governance.
+
+### 6. Open architectural questions and next work
+
+The following work remains open:
+1. Confirm the scope of configuration management for data and file storage systems.
+2. Complete a record-by-record overlap and boundary review against existing CAPABILITY entries.
+3. Determine whether the agreed scope is best represented as one COMPOSITE capability with a clear decomposition into executable capabilities, or whether any parts have sufficiently independent purpose and responsibility to warrant separate CAPABILITY records.
+4. Confirm the capability domain, type, qualification and any decomposition only after the overlap review.
+5. Prepare a catalogue proposal and specification only after those checks; no identifier or final catalogue record is assigned by this checkpoint.
+
+**Status:** preliminary functional need and broad scope AGREED; capability classification, decomposition, catalogue reconciliation and standalone specification OPEN.
+
+This checkpoint records the decisions reached in the current review. It does not approve a final CAPABILITY record, change the authoritative CAPABILITY architecture or catalogue, authorize code / Supabase / infrastructure changes, or authorize edits to other repository files.
