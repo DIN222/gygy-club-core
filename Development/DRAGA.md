@@ -605,3 +605,238 @@ The following work remains open:
 **Status:** preliminary functional need and broad scope AGREED; capability classification, decomposition, catalogue reconciliation and standalone specification OPEN.
 
 This checkpoint records the decisions reached in the current review. It does not approve a final CAPABILITY record, change the authoritative CAPABILITY architecture or catalogue, authorize code / Supabase / infrastructure changes, or authorize edits to other repository files.
+
+## 13. SUPER ORCHESTRA architectural review checkpoint — TECHNICAL_CONFIGURATION_MANAGEMENT — 2026-12-07
+
+This checkpoint records the completed architectural-scope review and the agreed consolidated formulation of **TECHNICAL_CONFIGURATION_MANAGEMENT**.
+
+It supplements and supersedes the preliminary scope checkpoint in Section 12 where the two differ. Section 12 is retained unchanged as historical evidence of the earlier review stage. In particular, the question left open there concerning data and file storage configuration is resolved at the current scope level: storage configuration is included within the agreed coverage, while ownership of stored data and its business meaning remains with the relevant profile capabilities. This checkpoint does not remove the need for later record-by-record CAPABILITY catalogue reconciliation.
+
+### 1. Architectural status and purpose
+
+**TECHNICAL_CONFIGURATION_MANAGEMENT** is agreed as a common, cross-system management CAPABILITY within SUPER ORCHESTRA. Its purpose is to provide consistent, controlled and traceable management of technical configurations of technological components, systems, services and infrastructure throughout GY-GY.
+
+It provides common configuration-control mechanisms, conformance checks, deviation and conflict detection, technical change-impact assessment, result verification and traceability of significant configuration events.
+
+It does not own the systems whose configurations it oversees and does not replace the profile capabilities responsible for their purpose, content and permissible operation.
+
+**Status boundary:** the functional need and consolidated architectural scope are agreed. This checkpoint does not assign a final catalogue identifier, approve a final catalogue record or standalone executable specification, settle the capability qualification/decomposition, or authorize implementation.
+
+### 2. Scope of application
+
+The common scope extends across the GY-GY technological ecosystem, including:
+
+- Atelier and GY-GY Editor;
+- De-Stress Studio;
+- Lunar Base;
+- OFFICE;
+- participant-facing and communication systems;
+- AI services and external integrations;
+- infrastructure, platforms and production equipment;
+- other technological areas added as GY-GY develops.
+
+Universal coverage does not mean unrestricted access. Access to configuration information and permitted actions remain subject to established authority, responsibility and interaction rules.
+
+### 3. Eleven logical management areas
+
+The candidate CAPABILITY is organized into eleven logical areas. These are parts of one common management subject; their enumeration does not require eleven separate CAPABILITY records or documents.
+
+1. **Configuration Governance** — technical configuration standards, policies, mandatory requirements, allowable deviations, exceptions and conformance.
+2. **Configuration Baseline & Templates** — approved reference states, baselines, reusable templates, their versions and comparison with actual configurations.
+3. **Configuration Items & Inventory** — identification, classification and registration of configuration items, their characteristics, responsible parties, relationships and current state.
+4. **Configuration Dependencies & Compatibility** — technical dependencies, component and version compatibility, interface and schema contracts, backward compatibility and change impact on dependent components.
+5. **Infrastructure & Platform Configuration** — hardware, devices, networks, cloud platforms, containers, deployment foundations, endpoints, system software, infrastructure and infrastructure-as-code configurations.
+6. **Application & Runtime Configuration** — application and service settings, startup and runtime parameters, environment variables, feature flags, presentation settings, scheduled jobs and notifications.
+7. **Data & Integration Configuration** — technical configuration of databases, data and file storage, data exchange and synchronization, APIs, interfaces, Event Bus and API Gateway. This area does not assume ownership of data meaning, content or business rules.
+8. **Security & Access Configuration** — technical configuration of authentication, technical access, secrets, cryptographic mechanisms, certificates, tokens, sessions and technical protection controls. It does not replace information-security governance, participant identity governance or administrative status decisions.
+9. **Operational & Resilience Configuration** — configuration of monitoring, logging, diagnostics, error handling, performance, availability, resilience, recovery mechanisms and technical component state. It does not replace operations, incident/problem management or business continuity governance.
+10. **Configuration Change & Lifecycle Control** — registration, assessment, authorization workflow, execution control, verification, history and lifecycle of configuration changes. It does not assume approval authority or ownership of the lifecycle of the systems and products themselves.
+11. **Development, Testing & Release Configuration** — technical configuration of version control, development, testing, quality assurance, software build and release, and technical license records. It does not replace development, QA, release-management or legal licensing responsibilities.
+
+### 4. Cross-cutting functions
+
+The following functions apply across the relevant configuration areas and do not become separate CAPABILITY records merely by being named:
+
+- **Configuration Audit & Traceability** — traceability of significant configuration events and actions.
+- **Cross-Environment Configuration Consistency** — assessment of justified and unjustified differences between environments and system instances.
+- **Configuration Data Integrity & Currency** — completeness, reliability, consistency and currency of configuration information.
+- **External Configuration Source Validation** — provenance, reliability and policy conformity of external configuration sources.
+- **Configuration Coverage & Ownership** — detection of uncovered components and missing responsibility assignments; assignment itself remains with authorized parties.
+- **Configuration Impact Assessment** — assessment of technical effects of proposed changes.
+- **Post-Change Verification** — verification of actual outcomes after configuration changes.
+- **Configuration Exception Management** — registration and lifecycle control of approved exceptions.
+- **Configuration Readiness Assessment** — assessment of configuration readiness for operational use; final admission remains with the system owner.
+- **Configuration Retirement & Decommissioning Control** — control of configuration aspects of ending component use, without deciding system retirement, deleting data or physically disconnecting equipment.
+- **Configuration Change Path Control** — detection and traceability of changes that bypass the established process.
+- **Automated Configuration Execution Control** — control of automated execution within approved rules, limits and permissions.
+- **Configuration Recovery & Rollback Control** — control of restoration to a prior configuration state, without replacing backup, data restoration or disaster recovery.
+- **Configuration Conflict Management** — detection and tracking of conflicting settings, sources, versions, environments and baselines.
+- **Configuration Documentation Management** — control of technical configuration documentation and its alignment with actual configuration state, not ownership of the document-management system.
+- **Configuration Source of Truth Management** — designation of authoritative sources for configuration information and detection of conflicting sources; this is a logical authority model and does not require one physical database.
+
+These functions share the same subject — technical configurations — and do not warrant separate CAPABILITY status unless a later review establishes a genuinely independent subject, responsibility and architectural significance.
+
+### 5. Configuration lifecycle coverage
+
+The agreed scope covers the complete configuration lifecycle:
+
+1. discovery of a configuration object;
+2. identification and registration;
+3. description and establishment of requirements;
+4. control of actual configuration state;
+5. assessment, authorization and control of changes;
+6. verification of change results;
+7. maintenance of currency, compatibility and history;
+8. control of configuration aspects of retirement and inventory update.
+
+No separate lifecycle stage or additional CAPABILITY is required on the evidence of this review.
+
+### 6. Responsibility and authority model
+
+TECHNICAL_CONFIGURATION_MANAGEMENT is a common GY-GY control capability, not the owner of all managed systems.
+
+- **Profile capability:** remains responsible for its system's purpose, configuration content and permissibility of changes.
+- **TECHNICAL_CONFIGURATION_MANAGEMENT:** provides common technical configuration control, conformance checks, deviation detection and traceability.
+- **Authorized decision-makers:** approve standards, exceptions, significant changes and operational admission within their respective authority.
+- **ORCHESTRA:** coordinates processes and automation but does not appropriate the responsibilities or authority of profile capabilities or authorized decision-makers.
+
+The capability detects and records unapproved, unauthorized or accidental changes, initiates technical checks, routes issues to the responsible system owner and tracks remediation. It does not make administrative, disciplinary or organizational decisions.
+
+### 7. Three levels of permitted action
+
+The capability operates under three authority levels:
+
+1. **Automatic actions:** collection and comparison of configuration information, deviation detection, compatibility checks, registration and recommendations.
+2. **Actions under approved rules:** execution of permitted changes within defined limits, automatic result verification and stopping when conditions are violated.
+3. **Decisions by authorized subjects:** approval of standards, exceptions, significant changes and admission of systems to operation.
+
+Technical ability to perform an action does not itself confer authority to perform it. Automation cannot approve its own changes or expand its own permissions.
+
+### 8. Audit and traceability
+
+The history of significant configuration events must make it possible to establish:
+
+- source and initiator;
+- affected object and configurations;
+- basis for action, such as a rule, request or approval;
+- nature and parameters of the change;
+- executor, whether human or automated;
+- verification results;
+- outcome, errors and deviations;
+- subsequent correction, restoration or cancellation.
+
+The record must support reconstruction of material events and accountability without requiring the capture of every low-level technical detail.
+
+### 9. Technology and vendor independence
+
+The capability must remain independent of any particular provider, platform or technology. It must support:
+
+- a common conceptual model for configuration information;
+- technology-specific adapters;
+- transformation of external formats;
+- common control and traceability principles;
+- connection of new technologies without redesigning the whole capability;
+- provider replacement without loss of the common architectural model.
+
+A provider determines the technical characteristics of its own interface, not GY-GY's architectural rules.
+
+### 10. Unified logical model and capability interaction
+
+The capability must support common logical principles for configuration identifiers, parameters, versions, states and verification results.
+
+Through agreed interfaces and contracts, other capabilities may:
+
+- request configuration information;
+- request conformance checks;
+- obtain dependency and compatibility information;
+- request impact assessment for a proposed change;
+- register configuration changes;
+- obtain verification results and change history;
+- receive reports of detected deviations.
+
+The common logical model does not require one physical database. Profile capabilities retain control over their own subject data and business rules.
+
+### 11. Resilience during external unavailability
+
+During temporary unavailability of external platforms or sources, the capability must support:
+
+- retention of the latest confirmed configuration information;
+- recording of the last confirmation time and currency status;
+- distinction between confirmed and unconfirmed changes;
+- suspension of operations requiring the unavailable source;
+- detection of discrepancies after connectivity returns;
+- subsequent reconciliation and synchronization;
+- preservation of significant events occurring during the unavailable period.
+
+The latest available information must not be treated as current merely because it is the latest information available.
+
+### 12. Scalability and extensibility
+
+The capability must support the addition of technological areas, components, services, configuration types, providers and platforms, as well as evolving requirements and standards, while preserving compatibility with existing configurations.
+
+Expansion of GY-GY must not automatically multiply CAPABILITY records where the existing subject and responsibility already cover the new area.
+
+### 13. Self-assessment and continuous improvement
+
+The capability must assess its own coverage and effectiveness, including:
+
+- configuration coverage;
+- currency and reliability of information;
+- conformance with requirements;
+- number, nature and recurrence of deviations;
+- timeliness of change handling;
+- quality and reliability of checks;
+- completeness of audit history.
+
+Assessment results support identification of systemic weaknesses and improvement proposals. Self-assessment does not authorize the capability to change rules, approve exceptions or expand its authority.
+
+### 14. Architectural boundaries
+
+TECHNICAL_CONFIGURATION_MANAGEMENT does not replace:
+
+- infrastructure and operations management;
+- software development and release management;
+- information-security governance;
+- data and document management;
+- backup and disaster recovery;
+- supplier management;
+- administrative or organizational governance.
+
+It governs technical configurations and interacts with these areas through defined responsibility boundaries and interfaces.
+
+### 15. Position within SUPER ORCHESTRA
+
+TECHNICAL_CONFIGURATION_MANAGEMENT is part of the common management architecture of SUPER ORCHESTRA. It operates under the common architecture, authority model and interaction rules; provides shared configuration-control mechanisms; and interacts with profile capabilities through agreed contracts.
+
+It is not an independent command center over GY-GY systems and has no authority to alter the SUPER ORCHESTRA architecture on its own.
+
+### 16. Consolidated review result
+
+The architectural review has:
+
+- formed eleven logical management areas;
+- identified the cross-cutting functions;
+- checked the complete configuration lifecycle;
+- distinguished responsibilities and authority;
+- established three levels of permitted action;
+- checked auditability, protection against errors and resilience;
+- checked technology independence, scalability and interoperability;
+- reviewed boundaries and overlaps with adjacent management areas;
+- confirmed that storage configuration is within scope at the current architectural level.
+
+No material gap, contradiction or impermissible duplicate ownership was identified in the review performed.
+
+**Preliminary architectural conclusion:** TECHNICAL_CONFIGURATION_MANAGEMENT is justified as one common management CAPABILITY within SUPER ORCHESTRA.
+
+### 17. Remaining validation and status
+
+The following work remains outside this completed scope review:
+
+1. record-by-record reconciliation against the authoritative CAPABILITY catalogue;
+2. determination of capability domain, type, qualification and any executable decomposition;
+3. preparation and approval of the final catalogue record and any standalone specification;
+4. later technical design and implementation, each under its own approval and authorization.
+
+**Status:** architectural purpose, broad scope, logical areas, cross-cutting functions, responsibility boundaries and common requirements AGREED; final catalogue reconciliation, classification, decomposition and implementation remain OPEN.
+
+This checkpoint records the current agreed architectural result. It does not approve every logical area as a separate procedure or CAPABILITY, does not authorize code, Supabase, infrastructure or deployment changes, and does not authorize edits to other repository documents.
