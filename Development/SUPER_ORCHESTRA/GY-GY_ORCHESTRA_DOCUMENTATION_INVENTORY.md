@@ -212,6 +212,7 @@ This inventory does not claim:
 | 1.0.3 | 2026-12-05 | Recorded source-row review of the INTELLIGENCE category |
 | 1.0.4 | 2026-12-05 | Recorded source-row review of the INFORMATION category |
 | 1.0.5 | 2026-12-05 | Recorded source-row review of all 111 active records and clarified remaining specification-level work |
+| 1.7.0 | 2026-12-07 | Indexed the SFW-034 TECHNICAL_CONFIGURATION_MANAGEMENT proposed catalogue entry and standalone architecture specification v0.1.0 as DRAFT documents; recorded candidate ID, classification and repository verification. Active catalogue remains at 111 records; no promotion to APPROVED and no code or Supabase changes. |
 
 
 ## 8. Row-by-row audit progress
