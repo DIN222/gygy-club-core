@@ -822,7 +822,7 @@ The active catalogue remains at 111 records. `SFW-034` is not included in that c
 
 ---
 
-## 7. Focused completeness review and consolidated specification — SFW-034 — 2026-12-07
+## Focused completeness review and consolidated specification — SFW-034 — 2026-12-07
 
 ### 7.1. Completeness review
 
