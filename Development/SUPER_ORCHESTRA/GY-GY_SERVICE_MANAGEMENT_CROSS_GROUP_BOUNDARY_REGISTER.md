@@ -1,11 +1,11 @@
 # GY-GY SERVICE MANAGEMENT — CROSS-GROUP BOUNDARY REGISTER
 
 **Document ID:** SO-SMG-002  
-**Version:** 0.2.0  
+**Version:** 0.3.0  
 **Status:** APPROVED  
 **Approval:** User-confirmed as corresponding to the reviewed requirements  
 **Date:** 2026-12-10  
-**Source:** `Development/DRAGA.md`, approved boundary clarification dated 2026-12-10 and supplemental continuation dated 2026-12-06  
+**Source:** `Development/DRAGA.md`, approved boundary clarifications dated 2026-12-10 and supplemental continuation dated 2026-12-06  
 **Related document:** `GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md`
 
 ## 1. Purpose
@@ -99,20 +99,23 @@ The following pair was examined separately and its responsibility boundary was e
 
 - **SERVICE CHANGE MANAGEMENT / SERVICE CONFIGURATION MANAGEMENT — RESOLVED.** SERVICE CHANGE MANAGEMENT governs the consideration, assessment, authorization and traceability of material changes to the service. SERVICE CONFIGURATION MANAGEMENT governs the actual composition, parameters, state and relationships of service components and the reliability of configuration records. The areas cooperate but retain distinct ownership. The detailed approved boundary is recorded in `Development/DRAGA.md`, Section 16.
 
-The following six candidate pairs remain OPEN BOUNDARY QUESTION:
+The following pair was examined separately and its responsibility boundary was explicitly clarified and approved on 2026-12-10:
 
-1. SERVICE ONBOARDING & OFFBOARDING MANAGEMENT / SERVICE EXIT & TRANSITION MANAGEMENT.
-2. SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT / SERVICE DEPRECATION & SUNSETTING MANAGEMENT.
-3. SERVICE RELEASE & DEPLOYMENT MANAGEMENT / SERVICE TRANSITION MANAGEMENT.
-4. SERVICE CO-CREATION & USER PARTICIPATION MANAGEMENT / SERVICE PARTICIPATION MANAGEMENT.
-5. SERVICE COMPLAINTS & DISPUTE MANAGEMENT / SERVICE DISPUTE RESOLUTION & REDRESS MANAGEMENT.
-6. SERVICE CUSTOMER & USER COMMUNITY MANAGEMENT / SERVICE MEMBERSHIP MANAGEMENT.
+- **SERVICE ONBOARDING & OFFBOARDING MANAGEMENT / SERVICE EXIT & TRANSITION MANAGEMENT — RESOLVED.** ONBOARDING & OFFBOARDING governs the formal inclusion of a service in the ecosystem and its formal exclusion, including readiness and offboarding-condition checks. EXIT & TRANSITION governs the organized ending of service provision and/or transfer of functions, users, data, knowledge and commitments, including receiving-party readiness, continuity and post-transition outcome control. The areas are distinct; EXIT & TRANSITION may occur without OFFBOARDING. The detailed approved boundary is recorded in `Development/DRAGA.md`, Section 17.
+
+The following five candidate pairs remain OPEN BOUNDARY QUESTION:
+
+1. SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT / SERVICE DEPRECATION & SUNSETTING MANAGEMENT.
+2. SERVICE RELEASE & DEPLOYMENT MANAGEMENT / SERVICE TRANSITION MANAGEMENT.
+3. SERVICE CO-CREATION & USER PARTICIPATION MANAGEMENT / SERVICE PARTICIPATION MANAGEMENT.
+4. SERVICE COMPLAINTS & DISPUTE MANAGEMENT / SERVICE DISPUTE RESOLUTION & REDRESS MANAGEMENT.
+5. SERVICE CUSTOMER & USER COMMUNITY MANAGEMENT / SERVICE MEMBERSHIP MANAGEMENT.
 
 The two candidates below were previously examined and approved as distinct responsibilities in the completed Group 3 internal boundary review; they remain resolved and are not part of the residual open list:
 - **SERVICE DELIVERY & FULFILLMENT MANAGEMENT / SERVICE REQUEST & FULFILLMENT MANAGEMENT** — delivery governs the work and result of providing a service; request fulfilment governs the lifecycle of a specific user request. A request may require multiple delivery activities, and a service may be delivered without a separate user request.
 - **SERVICE RECOVERY & RESTORATION MANAGEMENT / SERVICE DEGRADATION & GRACEFUL RECOVERY MANAGEMENT** — recovery/restoration governs recovery in general; graceful degradation governs the specialized handling of an intentionally reduced service mode and gradual return to normal operation.
 
-The six remaining pairs retain OPEN BOUNDARY QUESTION status. Their status is not evidence of duplication and does not require automatic separation into standalone procedures.
+The five remaining pairs retain OPEN BOUNDARY QUESTION status. Their status is not evidence of duplication and does not require automatic separation into standalone procedures.
 
 ## 5. Repeated cross-group subjects and primary placement
 
@@ -146,7 +149,8 @@ The approved review applies the following principles:
 - Internal review of Groups 1–10 is recorded as completed in the source checkpoint.
 - The 25 cross-group comparisons are completed and user-approved.
 - The SERVICE CHANGE MANAGEMENT / SERVICE CONFIGURATION MANAGEMENT boundary question was resolved by explicit user approval on 2026-12-10.
-- Six residual boundary questions listed in §4.2 remain open; two former candidates were resolved in the Group 3 internal boundary review.
+- The SERVICE ONBOARDING & OFFBOARDING MANAGEMENT / SERVICE EXIT & TRANSITION MANAGEMENT boundary question was resolved by explicit user approval on 2026-12-10.
+- Five residual boundary questions listed in §4.2 remain open; two former candidates were resolved in the Group 3 internal boundary review.
 - The consolidated final procedure catalogue is not complete.
 - Final overall completeness review is not complete.
 - Final deduplication and responsibility-boundary reconciliation across the full catalogue remain open.
@@ -156,7 +160,7 @@ This register preserves the approved boundary conclusions. It does not authorize
 
 ## 8. Source and evidence limitations
 
-The original source is the supplemental continuation in `Development/DRAGA.md`, dated 2026-12-06. The SERVICE CHANGE MANAGEMENT / SERVICE CONFIGURATION MANAGEMENT boundary clarification was separately reviewed and explicitly user-approved on 2026-12-10, and is recorded in Section 16 of `Development/DRAGA.md`. DRAGA is a structured extraction of approved discussion outcomes and saved context, not a verbatim transcript of every source conversation.
+The original source is the supplemental continuation in `Development/DRAGA.md`, dated 2026-12-06. The SERVICE CHANGE MANAGEMENT / SERVICE CONFIGURATION MANAGEMENT and SERVICE ONBOARDING & OFFBOARDING MANAGEMENT / SERVICE EXIT & TRANSITION MANAGEMENT boundary clarifications were separately reviewed and explicitly user-approved on 2026-12-10, and are recorded in Sections 16 and 17 respectively of `Development/DRAGA.md`. DRAGA is a structured extraction of approved discussion outcomes and saved context, not a verbatim transcript of every source conversation.
 
 The register therefore records the approved conclusions preserved in that extraction and the subsequent Group 3 closure decision. It does not claim that every underlying procedure has been fully specified or independently audited. Where exact catalogue naming or placement remains uncertain, the issue is explicitly left for reconciliation.
 
