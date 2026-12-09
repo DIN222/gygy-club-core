@@ -1084,3 +1084,89 @@ The relationship with neighbouring governance areas is as follows:
 For offboarding, the required checks include dependent services, obligations to users, the disposition of data and knowledge, and necessary transfers or alternative service arrangements. For a transition, completion is not established merely by sending information or assets: the receiving party's readiness and actual acceptance must be confirmed, followed by oversight that the agreed functions and service are being sustained.
 
 **Review outcome:** Second residual boundary question RESOLVED by explicit user approval on 2026-12-10. The two areas are retained as distinct. The resolution does not by itself complete the final procedure catalogue or overall catalogue reconciliation.
+
+
+## 18. SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT / SERVICE DEPRECATION & SUNSETTING MANAGEMENT boundary resolution — 2026-12-10
+
+The user-approved review of the third residual Service Management cross-group boundary question is complete. The two areas are retained as distinct but closely coordinated responsibilities. The distinction is based on the management subject and lifecycle point: DEPRECATION governs the announced and controlled period leading toward a possible cessation; RETIREMENT governs the authorized and verified final cessation of service provision, in whole or in part.
+
+### 1. SERVICE DEPRECATION & SUNSETTING MANAGEMENT
+
+**Purpose:** Govern the formal announcement, preparation and controlled progression toward the planned cessation of a service or a significant function or independently identifiable part of a service.
+
+**Governed subject:** The deprecation and sunsetting period, including the decision to announce intended cessation, its scope and rationale, notice periods, conditions of continued use, affected users and dependent services, alternatives, planned cessation dates, communications, review of the decision and changes to the announced plan.
+
+**Responsibilities include:**
+- registering the approved intention and rationale to discontinue a service, function or independently identifiable part;
+- defining the scope of the announced deprecation and the functions affected;
+- determining proportionate minimum notice periods, taking account of service criticality, consequences, obligations, dependencies and the availability and readiness of alternatives; no single universal notice period is assumed;
+- organizing timely notice to users, dependent services and other affected stakeholders, including reasons, dates, consequences, conditions of continued use and available alternatives;
+- coordinating announced cessation dates with the readiness and actual availability of a replacement where replacement is planned;
+- ensuring that partial replacement clearly identifies which functions transfer, remain in the existing service or cease without replacement;
+- coordinating dependencies and sequencing between functions so that an announced cessation does not silently undermine retained functions or dependent services;
+- providing for review, extension, suspension or cancellation of the announced sunsetting plan, with reasons and revised communications recorded;
+- maintaining traceability of the deprecation decision, notices, changes, stakeholder communications and current status;
+- supporting an emergency route where ordinary notice is not appropriate because continued provision creates a serious threat to security, ecosystem integrity, users' rights or another critical interest.
+
+DEPRECATION does not itself mean that retirement is inevitable. An announced deprecation may be reconsidered, extended, suspended or cancelled. A service or function may continue, including under restricted use or support conditions, following an authorized review.
+
+**SERVICE DEPRECATION NOTICE / RECORD:** A documented record of the deprecation decision and its history, including the service or function affected, rationale, authority, scope, dates and notice period, affected parties, alternatives, communications, conditions of continued use, subsequent changes, suspension or cancellation, and current outcome/status.
+
+### 2. SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT
+
+**Purpose:** Govern and verify the final cessation of provision of a service, significant function or independently identifiable part, including confirmation that required obligations, dependencies and consequences have been addressed.
+
+**Governed subject:** The authorized final withdrawal of the service or part from active provision and the controlled closure of its service-facing, organizational, contractual, informational and resource-related arrangements.
+
+**Responsibilities include:**
+- confirming the approved scope and basis for full or partial retirement;
+- verifying that obligations have been completed, transferred to identified owners or otherwise lawfully and explicitly resolved;
+- checking impacts on dependent services, users, partners, suppliers and other ecosystem participants;
+- verifying the disposition of personal data, non-personal data, user content, participant-created materials, knowledge, records, evidence and intellectual property, with rights, consents, legal bases and retention requirements respected;
+- verifying the handling of open user requests, incidents, complaints, disputes, claims and investigations, so that they are completed, transferred or otherwise explicitly resolved and are not lost through service closure;
+- checking that users who are expected to move to a replacement have a real opportunity to access and use it; where no replacement exists or it is incomplete, requiring explicit assessment and authorization of the resulting consequences;
+- for partial retirement, verifying the compatibility and continued operation of retained functions, and checking functional, technical and cross-service dependencies and the agreed sequence of cessation;
+- verifying the closure, redirection or accurate notice of former addresses, links, interfaces, request channels and other service entry points, so they do not misleadingly appear to remain active;
+- verifying the disposition of integrations and connections, including APIs, webhooks, data exchanges and automated processes; unused connections are closed, while retained connections have a documented rationale and accountable owner;
+- verifying the disposition of identities, accounts, roles, permissions, service and technical accounts, supplier access, physical assets, equipment, premises, storage media, licences, subscriptions, infrastructure resources and recurring costs;
+- confirming that residual financial, legal, technical and organizational obligations are closed or assigned to named accountable owners with a basis and means of continued control;
+- confirming that the service catalogue and other authoritative service information reflect the actual retired status;
+- verifying that unintended or unauthorized restart is prevented, while any future reactivation requires a separate authorized decision;
+- confirming preparation and transfer of the required archive materials, including service history, material decisions, evidence, logs and records needed for audit, claims, disputes and later reconstruction, subject to access and retention rules;
+- conducting a post-retirement outcome assessment for unresolved user, dependency or ecosystem impacts and ensuring corrective actions are assigned;
+- obtaining the required specialist confirmations and independent verification of completion.
+
+RETIREMENT governs the control and verification of the overall closure. It does not itself perform technical disconnection, data migration or deletion, infrastructure removal, account administration, financial settlement, contract termination, asset disposal, records management, privacy operations, intellectual-property administration or incident/dispute handling. Those activities remain with the respective specialist areas. RETIREMENT verifies that the necessary work has been completed or validly assigned and that evidence is available.
+
+**SERVICE RETIREMENT RECORD:** A mandatory record of the service or part retired, authority and rationale, scope, actions and dates, specialist confirmations, data/knowledge/rights/resource disposition, outstanding matters and accountable owners, verification of actual cessation, post-retirement assessment and final completion decision.
+
+**SERVICE LIFECYCLE CLOSURE SUMMARY:** A consolidated record prepared only when the entire service has ceased. It brings together the service's deprecation records, full and partial retirement records, transfers, decisions, confirmations, residual obligations and final outcome. It does not replace the underlying records. Where only a function or part is retired and the service continues, a stage-completion record is retained and the overall service lifecycle remains open.
+
+### 3. Shared rules and exceptional cases
+
+- Both areas apply to the whole service and to a significant function or independently identifiable part.
+- Partial cessation requires explicit identification of what transfers to a replacement, what remains in the existing service and what ends without replacement.
+- For partial retirement, the retained service must be assessed for continued compatibility and operability. Dependencies and sequencing must be considered; cessation must not silently break retained functions or dependent services.
+- Temporary **SUSPENSION** is distinct from DEPRECATION and RETIREMENT. Suspension does not itself change the service's lifecycle status or constitute final cessation. It must be reviewed through a recorded decision to resume, extend the suspension for a justified period, begin deprecation or proceed to retirement. Indefinite unreviewed suspension is not an acceptable substitute for a lifecycle decision.
+- **SERVICE REPLACEMENT** is distinct from RETIREMENT. A replacement may accompany full or partial retirement but is not mandatory. A proposed alternative must be assessed for functional coverage, readiness, availability, limitations, compatibility and ability to assume the relevant obligations. The existence of a replacement does not by itself prove that users have transitioned or that the old service can be retired.
+- Accepted but unfinished user requests, incidents, complaints, disputes, claims and investigations must not be abandoned by closure. They must be completed, transferred or explicitly resolved, with evidence and accountable ownership preserved.
+- An emergency full or partial cessation may proceed without the ordinary deprecation notice period where continued provision presents a serious threat to security, ecosystem integrity, users' rights or another critical interest. It requires a separately authorized decision, recorded reasons and consequences, appropriate communication as soon as permissible, and subsequent review. Emergency cessation does not remove the need to control obligations, data, evidence, dependencies and closure outcomes.
+- Once retirement has begun, a pause or temporary restoration may be considered where a serious issue with continuity, transition or obligations is discovered. It requires a separate authorized decision; no automatic restart is permitted. The retirement plan and records must be updated before any further action.
+- A RETIREMENT RECORD references the corresponding DEPRECATION NOTICE / RECORD when ordinary deprecation applied. For emergency retirement without prior deprecation, it records the emergency authority and the reason the ordinary deprecation process was bypassed.
+- Deprecation and retirement may be staged independently for different functions, with separate dates, plans, notices and stage-completion evidence. The overall lifecycle closes only when the entire service has ceased.
+- Independent review of a deprecation decision is required before ordinary public announcement where the service is critical or the decision materially affects obligations, a large population, significant dependencies, security or ecosystem integrity. A negative review blocks ordinary announcement until material findings are resolved or a new reasoned authorized decision is made. A separately authorized emergency route remains available.
+- Independent verification of retirement completion is required for critical services and for other services where risk and significance criteria require it. The verifier must be sufficiently independent of the principal executors and authorized to confirm or reject completion.
+
+### 4. Relationship and responsibility boundaries
+
+- **Group 2 — Service design and lifecycle:** retains governance of the overall lifecycle of an individual service, including its definition, establishment, change and ending. DEPRECATION and RETIREMENT specify distinct governance responsibilities for the announced cessation period and the verified final cessation; they do not replace overall service-lifecycle governance.
+- **Group 3 — Service delivery and operation:** retains responsibility for current delivery and operational execution. It performs relevant operational actions and confirms operational facts; it does not thereby own the overall deprecation decision or retirement governance.
+- **SERVICE ONBOARDING & OFFBOARDING MANAGEMENT:** governs formal inclusion in and exclusion from the ecosystem. Offboarding may be required as a consequence of full retirement, but it is not synonymous with deprecation or retirement.
+- **SERVICE EXIT & TRANSITION MANAGEMENT:** governs the organized exit or transfer of functions, users, data, knowledge and commitments and the continuity and acceptance of a transition. It may be required alongside deprecation/retirement but remains distinct; retirement may occur without a replacement or transition.
+- **SERVICE CHANGE MANAGEMENT:** governs assessment and authorization of material service changes. A deprecation or retirement decision may require change governance, but change management does not own the full cessation lifecycle.
+- **SERVICE CONFIGURATION MANAGEMENT:** maintains the actual configuration record; it does not own the decision to retire a service.
+- **SERVICE CATALOG & PORTFOLIO MANAGEMENT:** maintains authoritative catalogue and portfolio information. DEPRECATION and RETIREMENT ensure that the required updates are requested and verified, without taking over catalogue ownership.
+- **SERVICE KNOWLEDGE MANAGEMENT, records, privacy, data, security, identity/access, finance, contracts, supplier and asset-management areas:** retain their specialist responsibilities for knowledge, records, data, rights, access, resources and obligations. DEPRECATION/RETIREMENT coordinate and verify closure dependencies without absorbing those functions.
+- **SERVICE TECHNOLOGY LIFECYCLE MANAGEMENT** governs the lifecycle and retirement of technological components; **SYSTEM DECOMMISSIONING & RETIREMENT MANAGEMENT** governs systems. Neither is automatically equivalent to ending an individual service. A service may retire while some technology or systems remain in use elsewhere, and technology may retire while the service continues on replacement components.
+
+**Review outcome:** Third residual boundary question RESOLVED by explicit user approval on 2026-12-10. SERVICE DEPRECATION & SUNSETTING MANAGEMENT and SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT are retained as distinct, coordinated areas. This is a documentation-level responsibility clarification; it does not by itself complete the final procedure catalogue, overall catalogue reconciliation or technical implementation.
