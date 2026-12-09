@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.8.0  
-**Date:** 2026-12-07  
+**Version:** 1.9.0  
+**Date:** 2026-12-10  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
 **Branch inspected:** `main`  
@@ -333,3 +333,38 @@ The following user-approved boundary register was published on 2026-12-06:
 
 
 **v1.8.0 change:** recorded the completed SFW-034 completeness review and publication of consolidated architecture specification v0.2.0; aligned the proposed catalogue entry and updated DRAGA and CAPABILITY Catalog Audit. The candidate remains DRAFT and outside the active 111-record catalogue. Documentation-only; no code or Supabase changes.
+
+
+---
+
+## 10. Current reconciliation checkpoint — 2026-12-10
+
+This checkpoint supersedes earlier inventory statements where their counts, document versions or boundary-question totals conflict with the current verified repository state. Earlier entries remain as historical change records and are not current status.
+
+### 10.1. Newly indexed approved capability specifications
+
+| Document | Current path | Version/status | Inventory result |
+|---|---|---|---|
+| SFW-011 SYSTEM_AUTOMATION | `Development/SUPER_ORCHESTRA/SFW-011_SYSTEM_AUTOMATION_ARCHITECTURE.md` | v1.0.0; APPROVED; COMPOSITE | Approved standalone architecture specification; technical automation of procedures, distinct from ORCHESTRA task coordination and workflow coordination |
+| SFW-013 ACCESS_CONTROL | `Development/SUPER_ORCHESTRA/SFW-013_ACCESS_CONTROL_ARCHITECTURE.md` | v1.0.0; APPROVED; COMPOSITE | Approved standalone architecture specification; technical authorization and enforcement, not granting or creating organizational rights |
+
+SFW-010 API_INTEGRATION v1.0.0 remains APPROVED; its responsibility is technical API interaction and integration. SFW-011 and SFW-013 do not change the active catalogue total.
+
+### 10.2. Current CAPABILITY audit counters
+
+- Active catalogue: 111 records across six categories; unchanged.
+- Preliminary source-row review: 111/111 complete.
+- Standalone specification reviews: 12 records (SFW-001–SFW-010, plus SFW-011 and SFW-013).
+- Of those 12, six have architecturally approved standalone specifications (SFW-007–SFW-011 and SFW-013); six remain DRAFT (SFW-001–SFW-006).
+- The remaining 99 active records have not yet received the same standalone-specification review layer. This is a specification-review workload indicator, not evidence that 99 catalogue rows have never been examined.
+- SFW-012 remains deprecated and excluded. SFW-034 remains a DRAFT candidate and is not active.
+
+### 10.3. Service Management boundary register — corrected current count
+
+The approved Cross-Group Boundary Register contains 25 completed comparisons. Two former candidate pairs have since been resolved in the Group 3 internal review. **Seven**, not nine, residual boundary questions remain open. The seven are listed in §4.2 of the approved register. Their status is OPEN BOUNDARY QUESTION, not confirmed duplication. The register itself is not being silently rewritten or reclassified by this inventory correction.
+
+### 10.4. Stage 1 audit closeout
+
+The architectural audit conclusion is recorded in `GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_AUDIT_CONCLUSION.md`. Stage 1 is closed at the architectural-audit level. The detailed standalone specification audit for the full CAPABILITY catalogue, final procedure-catalogue consolidation and the seven residual boundary questions remain explicit work for later stages; they are not represented as completed by Stage 1.
+
+**Inventory change v1.9.0:** Reconciled current approved SFW-011/SFW-013 records, corrected current specification-review counters and corrected the residual Service Management boundary count to seven. Historical statements are retained as history, with this checkpoint governing current status. Documentation-only; no code, database or Supabase changes.
