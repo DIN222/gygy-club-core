@@ -1170,3 +1170,119 @@ RETIREMENT governs the control and verification of the overall closure. It does 
 - **SERVICE TECHNOLOGY LIFECYCLE MANAGEMENT** governs the lifecycle and retirement of technological components; **SYSTEM DECOMMISSIONING & RETIREMENT MANAGEMENT** governs systems. Neither is automatically equivalent to ending an individual service. A service may retire while some technology or systems remain in use elsewhere, and technology may retire while the service continues on replacement components.
 
 **Review outcome:** Third residual boundary question RESOLVED by explicit user approval on 2026-12-10. SERVICE DEPRECATION & SUNSETTING MANAGEMENT and SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT are retained as distinct, coordinated areas. This is a documentation-level responsibility clarification; it does not by itself complete the final procedure catalogue, overall catalogue reconciliation or technical implementation.
+
+
+## 19. SERVICE DEPRECATION & SUNSETTING MANAGEMENT / SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT boundary resolution — 2026-12-10
+
+The user-approved review of the third residual Service Management cross-group boundary question is complete. The two areas are retained as distinct, coordinated responsibilities.
+
+### 1. SERVICE DEPRECATION & SUNSETTING MANAGEMENT
+
+**Purpose:** Govern the formal announcement and controlled progression toward the planned cessation of a service or a significant function or independently identifiable part.
+
+**Governed subject:** The announced deprecation period, including rationale, scope, notice, affected users and dependent services, alternatives, continued-use conditions, planned dates, communications, review and changes to the plan.
+
+**Responsibilities include:**
+- recording the approved intention, rationale, authority and scope;
+- setting proportionate notice periods based on criticality, consequences, obligations, dependencies and alternatives;
+- informing users, dependent services and affected stakeholders;
+- coordinating cessation dates with actual readiness of any planned replacement;
+- identifying which functions transfer, remain or cease without replacement;
+- coordinating dependencies and sequencing so retained functions are not silently impaired;
+- reviewing, extending, suspending or cancelling the announced plan and recording reasons and communications;
+- preserving traceability of decisions, notices, changes and current status;
+- supporting a separately authorized emergency route where continued provision creates a serious threat or critical risk.
+
+Deprecation does not make retirement inevitable. It may be reconsidered, extended, suspended or cancelled.
+
+**SERVICE DEPRECATION NOTICE / RECORD** records the affected service or function, rationale, authority, scope, dates and notice period, affected parties, alternatives, communications, continued-use conditions, subsequent changes and current outcome/status.
+
+### 2. SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT
+
+**Purpose:** Govern and verify the final cessation of a service, significant function or independently identifiable part, including confirmation that obligations, dependencies and consequences have been addressed.
+
+**Governed subject:** Authorized final withdrawal from active provision and controlled closure of the related service-facing, organizational, contractual, informational and resource arrangements.
+
+**Responsibilities include:**
+- confirming the approved scope and basis for full or partial retirement;
+- verifying completion, valid transfer or explicit resolution of obligations;
+- checking impacts on users, partners, suppliers, dependent services and ecosystem participants;
+- verifying disposition of personal and non-personal data, user and participant-created content, knowledge, records, evidence and intellectual property under applicable rights, consents, legal bases and retention rules;
+- ensuring open requests, incidents, complaints, disputes, claims and investigations are completed, transferred or otherwise explicitly resolved;
+- checking real readiness and availability of any replacement and explicitly assessing consequences where no adequate replacement exists;
+- checking retained-function operability and functional, technical and cross-service dependencies in partial retirement;
+- verifying closure, redirection or accurate notice of former entry points and service channels;
+- verifying disposition of APIs, webhooks, data exchanges and automated processes;
+- verifying disposition of accounts, roles, permissions, supplier access, physical assets, licences, subscriptions, infrastructure and recurring costs;
+- confirming that residual financial, legal, technical and organizational obligations are closed or assigned to accountable owners;
+- ensuring authoritative service information reflects actual status;
+- preventing unintended restart, with reactivation requiring a separate authorized decision;
+- preserving archive materials, history, evidence, logs and records required for audit or later proceedings;
+- obtaining specialist confirmations and risk-proportionate independent verification.
+
+RETIREMENT coordinates and verifies closure; it does not absorb specialist execution in technical disconnection, data handling, security, identity/access, finance, contracts, records, privacy, intellectual property, incident/dispute handling or asset management.
+
+**SERVICE RETIREMENT RECORD** documents authority, rationale, scope, actions, dates, specialist confirmations, disposition of data/knowledge/rights/resources, outstanding matters and owners, actual cessation and final verification.
+
+**SERVICE LIFECYCLE CLOSURE SUMMARY** is prepared only when the entire service has ceased. It consolidates deprecation and full/partial retirement records, transfers, decisions, confirmations, residual obligations and final outcome without replacing the underlying records. Partial retirement while the service continues produces a stage-completion record; the overall lifecycle remains open.
+
+### 3. Shared rules and responsibility boundaries
+
+- Both areas apply to a whole service or a significant function/independently identifiable part.
+- Partial cessation explicitly distinguishes transferred functions, retained functions and functions ending without replacement.
+- Temporary suspension is distinct from deprecation and retirement; it requires review and a recorded lifecycle decision rather than indefinite unreviewed suspension.
+- Replacement is not mandatory and its existence alone does not establish user transition or retirement readiness.
+- Emergency cessation may bypass ordinary notice only through a separately authorized and documented decision; obligations, dependencies, data, evidence and closure controls remain applicable.
+- Retirement references the corresponding deprecation record where ordinary deprecation applied. Emergency retirement records the authority and reason for bypassing prior deprecation.
+- Different functions may be deprecated and retired in stages with separate plans and evidence. Overall closure occurs only when the whole service has ceased.
+- Independent review before ordinary deprecation announcement is required for critical or materially consequential cases. Material negative findings block ordinary announcement until addressed or a new reasoned decision is made, subject to the authorized emergency route.
+- Independent retirement verification is required for critical services and where risk/significance criteria require it.
+
+**Relationship boundaries:** Group 2 retains overall individual-service lifecycle governance; Group 3 retains ongoing delivery and operational execution. ONBOARDING & OFFBOARDING governs formal ecosystem participation, EXIT & TRANSITION governs organized ending or transfer, CHANGE governs material-change authorization, CONFIGURATION maintains actual configuration records, and CATALOG & PORTFOLIO maintains authoritative catalogue information. Specialist areas retain execution and governance of their respective data, knowledge, rights, access, resources and obligations.
+
+**Review outcome:** Third residual boundary question RESOLVED by explicit user approval on 2026-12-10. This is a documentation-level responsibility clarification, not final catalogue reconciliation or technical implementation.
+
+
+## 20. SERVICE RELEASE & DEPLOYMENT MANAGEMENT / SERVICE TRANSITION MANAGEMENT boundary resolution — 2026-12-10
+
+The user-approved review of the fourth residual Service Management cross-group boundary question is complete. The areas are retained as distinct but coordinated responsibilities.
+
+### 1. SERVICE RELEASE & DEPLOYMENT MANAGEMENT
+
+**Purpose:** Govern preparation of a service release and the controlled deployment and introduction of a service version or change into its target environment.
+
+**Governed subject:** The release package/version or approved service change and its controlled movement into the intended target environment, including release readiness, deployment coordination, technical introduction and confirmation of deployment outcome.
+
+**Responsibilities include:**
+- coordinating preparation and readiness of a release for deployment;
+- confirming that required release information, dependencies and deployment prerequisites are identified;
+- coordinating the controlled introduction of the release into the target environment;
+- maintaining traceability of the release and deployment outcome;
+- coordinating deployment-related verification and the handling/escalation of deployment failure or deviation in conjunction with the responsible technical and operational areas.
+
+This area governs the release/deployment event and its controlled technical introduction. It does not own the broader organizational transition of a service, the transfer of service responsibility, or acceptance of a new operating arrangement.
+
+### 2. SERVICE TRANSITION MANAGEMENT
+
+**Purpose:** Govern the broader transition of a service between lifecycle or operating states and arrangements, ensuring readiness, coordinated transfer and clear acceptance of the resulting responsibilities.
+
+**Governed subject:** A service transition that may include movement between lifecycle states, service-provision models, providers or suppliers, operational teams, technical/infrastructure environments, and responsibility or governance models.
+
+**Responsibilities include:**
+- defining the scope, objectives and intended outcome of the transition;
+- identifying affected parties, dependencies, risks and continuity requirements;
+- assessing readiness of the receiving party before transfer or acceptance;
+- checking personnel and competence, infrastructure, documentation, authority and access, operational/support processes and required resources;
+- coordinating the transition among transferring and receiving parties;
+- documenting the effective handover point and the boundaries of transferred authority, obligations, resources and unfinished work;
+- confirming acceptance and the resulting allocation of responsibility, so that responsibility is not left unassigned or ambiguous.
+
+The approved review established receiving-party readiness and documented responsibility handover as transition controls. A separate proposal to require independently staged transfer of each function/component was not decided in this review and is not recorded as an approved requirement.
+
+### 3. Relationship and responsibility boundaries
+
+A release or deployment may be one activity within a broader service transition, but it does not by itself constitute the transition or prove that the receiving party is ready or has accepted responsibility.
+
+SERVICE RELEASE & DEPLOYMENT MANAGEMENT owns the controlled release/deployment process. SERVICE TRANSITION MANAGEMENT owns the broader transition arrangement, readiness and acceptance of responsibility. Technical deployment execution remains with the relevant technical/operational areas; ongoing service delivery remains with the responsible operational area after the agreed handover.
+
+**Review outcome:** Fourth residual boundary question RESOLVED by explicit user approval on 2026-12-10. The two areas are retained as distinct and coordinated. This is a documentation-level responsibility clarification, not final catalogue reconciliation or technical implementation.
