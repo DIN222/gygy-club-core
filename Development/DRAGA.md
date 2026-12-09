@@ -1019,3 +1019,68 @@ The two areas cooperate throughout the change lifecycle while retaining distinct
 
 **Review outcome:** First residual boundary question RESOLVED by explicit user approval on 2026-12-10. This is a documentation-level responsibility clarification; it does not by itself complete the final procedure catalogue or overall catalogue reconciliation.
 
+
+## 17. SERVICE ONBOARDING & OFFBOARDING MANAGEMENT / SERVICE EXIT & TRANSITION MANAGEMENT boundary resolution — 2026-12-10
+
+The user-approved review of the second residual Service Management cross-group boundary question is complete. The two areas are retained as distinct responsibilities. This clarification supplements the approved Service Management governance group map and preserves the historical accuracy of the 2026-12-07 primary-review checkpoint and the earlier seven-question register.
+
+### 1. SERVICE ONBOARDING & OFFBOARDING MANAGEMENT
+
+**Purpose:** Govern the inclusion of services in the GY-GY ecosystem and their formal exclusion from it, including readiness, compliance with established conditions and fulfilment of necessary obligations.
+
+**Governed subject:** The organizational participation status of a service in the ecosystem, including preparation for onboarding, verification of eligibility and readiness, formal acceptance and registration, oversight of participation conditions, preparation for offboarding, assessment of dependencies and consequences, verification of user and stakeholder obligations, determination of the disposition of data and knowledge and required transitions, and formal exclusion.
+
+**Responsibilities include:**
+- defining conditions for service inclusion and exclusion;
+- organizing onboarding and checking organizational and functional readiness;
+- coordinating required reviews, approvals and confirmations;
+- formally accepting and registering a service in the ecosystem;
+- maintaining its participation status and applicable conditions;
+- organizing offboarding and assessing dependent services and consequences of exclusion;
+- verifying that obligations to users and other participants have been addressed;
+- verifying that the disposition of data, knowledge and necessary transfers has been determined;
+- confirming that exclusion conditions have been met and formally closing the service's participation.
+
+SERVICE ONBOARDING & OFFBOARDING MANAGEMENT governs organizational inclusion and formal exclusion. It does not perform technical connection, data migration, infrastructure disconnection or the execution of functional transfers. Those activities remain with the relevant specialist areas. It does not replace Group 2 service-lifecycle governance or assume responsibility for organizing the exit or transition process, which belongs to SERVICE EXIT & TRANSITION MANAGEMENT.
+
+### 2. SERVICE EXIT & TRANSITION MANAGEMENT
+
+**Purpose:** Govern the organized ending of service provision and/or the transfer of its functions, users, data, knowledge, responsibilities and commitments to another service or provider, preserving continuity of service within agreed limits and controlling the transition outcome.
+
+**Governed subject:** The process of ending all or part of a service's active provision or transitioning to another service or delivery arrangement, including transfer of functions and users, relevant data, knowledge, interaction history and commitments; coordination between transferring and receiving parties; continuity arrangements; confirmation of receiving-party readiness and acceptance; post-transition oversight; and closure of the transition.
+
+**Responsibilities include:**
+- determining the need for and objectives of exit or transition;
+- defining the scope of functions, users, data, knowledge and commitments to be transferred or otherwise addressed;
+- identifying dependencies, risks and consequences of ending or transferring the service;
+- preparing and agreeing the exit or transition plan;
+- coordinating the transferring and receiving parties;
+- verifying the receiving party's readiness and ability to accept the functions and responsibility;
+- organizing the transition with due regard to continuity of service within agreed conditions and actual ecosystem capabilities;
+- overseeing the preservation and lawful transfer or disposition of necessary commitments, data and interaction history, subject to access rights, user consent and retention rules;
+- confirming actual acceptance of transferred functions and responsibility;
+- monitoring service delivery after transition and identifying material transition problems;
+- confirming the agreed outcome and completion of the transition.
+
+SERVICE EXIT & TRANSITION MANAGEMENT governs the organization and control of the overall exit or transition process. It does not execute technical data migration, infrastructure transfer, or development and configuration of the receiving service; nor does it assume ongoing management of that service. It coordinates but does not absorb the distinct responsibilities of SERVICE HANDOFF & TRANSFER MANAGEMENT, which governs transfer of work or responsibility, or SERVICE KNOWLEDGE MANAGEMENT, which governs knowledge lifecycle and transfer.
+
+A transition may occur without OFFBOARDING where a service transfers some or all functions but continues to exist in the ecosystem in a changed role or with a changed set of functions.
+
+### 3. Relationship and responsibility boundaries
+
+The two areas govern different but related subjects:
+- ONBOARDING & OFFBOARDING governs the formal participation status of a service in the ecosystem.
+- EXIT & TRANSITION governs the organized process of ending service provision or transferring functions and related responsibilities.
+
+OFFBOARDING may require an EXIT & TRANSITION process, but the two are not interchangeable. EXIT & TRANSITION may occur independently of OFFBOARDING.
+
+The relationship with neighbouring governance areas is as follows:
+- **Group 2 — Service design and lifecycle:** retains governance of the individual service lifecycle. ONBOARDING & OFFBOARDING governs the service's formal inclusion in and exclusion from the ecosystem; EXIT & TRANSITION governs the organized process of ending or transferring service provision.
+- **Group 3 — Service delivery and operation:** retains responsibility for ongoing delivery and operational execution. EXIT & TRANSITION coordinates the changeover but does not take over ongoing operation.
+- **SERVICE HANDOFF & TRANSFER MANAGEMENT:** retains responsibility for the transfer of specific work or responsibility.
+- **SERVICE KNOWLEDGE MANAGEMENT:** retains responsibility for preserving, preparing, transferring and making necessary knowledge available.
+- **Relevant technical and data-management areas:** retain execution responsibility for technical connection, migration, infrastructure changes, data handling and other specialist work.
+
+For offboarding, the required checks include dependent services, obligations to users, the disposition of data and knowledge, and necessary transfers or alternative service arrangements. For a transition, completion is not established merely by sending information or assets: the receiving party's readiness and actual acceptance must be confirmed, followed by oversight that the agreed functions and service are being sustained.
+
+**Review outcome:** Second residual boundary question RESOLVED by explicit user approval on 2026-12-10. The two areas are retained as distinct. The resolution does not by itself complete the final procedure catalogue or overall catalogue reconciliation.
