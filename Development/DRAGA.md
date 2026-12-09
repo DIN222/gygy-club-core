@@ -965,3 +965,57 @@ This update:
 - does not close detailed decomposition, binding design or implementation.
 
 **Status:** completeness review COMPLETE; consolidated specification v0.2.0 APPROVED BY USER FOR DOCUMENTATION, PUBLISHED AND VERIFIED; DRAGA, CAPABILITY Catalog Audit and Documentation Inventory updated; active-catalogue inclusion and implementation remain OPEN.
+
+## 16. SERVICE CHANGE MANAGEMENT / SERVICE CONFIGURATION MANAGEMENT boundary resolution — 2026-12-10
+
+The user-approved review of the first residual Service Management cross-group boundary question is complete. This clarification supplements the general distinction already recorded in Section 3.C: CHANGE MANAGEMENT and CONFIGURATION MANAGEMENT govern different subjects. It does not reopen or alter the historical 2026-12-07 primary-review checkpoint, which accurately recorded the seven questions open at that time.
+
+### 1. SERVICE CHANGE MANAGEMENT
+
+**Purpose:** Govern the consideration, assessment, authorization and traceability of material changes to an individual service throughout the change lifecycle.
+
+**Governed subject:** Changes to the service itself, including changes to its purpose, objectives, functions, capabilities, behaviour, structure, component composition, conditions and methods of provision, characteristics, limitations, commitments and relevant interactions with dependent services.
+
+**Responsibilities include:**
+- receiving and registering proposed changes and their rationale;
+- assessing the justification, risks, constraints, dependencies and expected consequences of proposed changes;
+- assessing impacts on users, dependent services, resources and existing commitments, without assuming ownership of those subject areas;
+- coordinating related changes that need joint consideration or sequencing;
+- reviewing, approving or rejecting proposed changes;
+- governing emergency changes through an appropriately expedited review and authorization process;
+- providing for withdrawal, suspension or reconsideration of an earlier authorization when circumstances or risks change;
+- identifying and registering changes initiated or performed outside the established change-control process and arranging their appropriate review;
+- maintaining traceability from proposal and rationale through assessment, decision, execution outcome and subsequent evaluation.
+
+SERVICE CHANGE MANAGEMENT governs the change as a management process and decision. It does not perform the technical or operational change itself, nor does it assume responsibility for release execution, deployment, incident resolution or the specialist subject areas affected by the change.
+
+### 2. SERVICE CONFIGURATION MANAGEMENT
+
+**Purpose:** Govern the reliable record and control of the actual composition, parameters, state and relationships of an individual service's components.
+
+**Governed subject:** The actual configuration of the service, including its configuration items, component composition, parameters, relationships, recorded state and configuration history.
+
+**Responsibilities include:**
+- identifying and recording configuration items;
+- maintaining information about component composition, parameters and relationships;
+- maintaining the reliability and currency of configuration records;
+- accounting for changes to the actual configuration;
+- checking the consistency of recorded configuration information with the actual state;
+- preserving configuration history and providing configuration information to support change assessment and governance.
+
+SERVICE CONFIGURATION MANAGEMENT governs the actual configuration state and its records. It does not assume ownership of the overall change process for the service.
+
+### 3. Relationship and responsibility boundary
+
+SERVICE CHANGE MANAGEMENT and SERVICE CONFIGURATION MANAGEMENT govern different but interdependent subjects.
+
+SERVICE CHANGE MANAGEMENT determines whether and under what conditions a material service change may proceed, assesses its consequences and follows its outcome.
+
+SERVICE CONFIGURATION MANAGEMENT provides reliable information about the current configuration and maintains the configuration record as that configuration changes.
+
+A service change may require a configuration change, but a configuration change does not by itself constitute the full governance of a service change. Conversely, authorization of a service change does not replace the responsibility to maintain accurate configuration information.
+
+The two areas cooperate throughout the change lifecycle while retaining distinct ownership and accountability.
+
+**Review outcome:** First residual boundary question RESOLVED by explicit user approval on 2026-12-10. This is a documentation-level responsibility clarification; it does not by itself complete the final procedure catalogue or overall catalogue reconciliation.
+
