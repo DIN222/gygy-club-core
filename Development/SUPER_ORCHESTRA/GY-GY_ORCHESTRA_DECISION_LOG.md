@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 3.0.0  
-**Date:** 2026-12-06  
+**Version:** 3.1.0  
+**Date:** 2026-12-10  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
 
@@ -519,3 +519,33 @@ The register preserves the 25 approved cross-group comparisons, distinguishes bo
 
 **Publication:** `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md`  
 **Decision Log v3.0.0:** Records approval of the cross-group boundary register. Documentation-only; no application-code, database, Supabase or infrastructure changes.
+
+
+---
+
+## Decision — SFW-011 SYSTEM_AUTOMATION
+
+**Date:** 2026-12-10  
+**Status:** USER-APPROVED ARCHITECTURE
+
+The standalone specification `SFW-011_SYSTEM_AUTOMATION_ARCHITECTURE.md` v1.0.0 is an approved COMPOSITE CAPABILITY. It governs automated technical procedures and their lifecycle, readiness, execution, deviations, dependencies, safety, quality and consequences. It does not take over ORCHESTRA TASK lifecycle and routing, organizational workflow coordination, or authority to grant permission for actions. The specification is indexed as approved; no implementation is implied.
+
+## Decision — SFW-013 ACCESS_CONTROL
+
+**Date:** 2026-12-10  
+**Status:** USER-APPROVED ARCHITECTURE
+
+The standalone specification `SFW-013_ACCESS_CONTROL_ARCHITECTURE.md` v1.0.0 is an approved COMPOSITE CAPABILITY. It governs technical authorization and enforcement of established access rules. It does not create or grant rights, establish organizational grounds for access, approve exceptions, or make administrative decisions. The specification is indexed as approved; no implementation is implied.
+
+## Decision — Stage 1 architectural audit conclusion
+
+**Date:** 2026-12-10  
+**Status:** USER-AUTHORIZED DOCUMENTARY CLOSEOUT
+
+The Stage 1 architectural audit is concluded and its result is recorded in `GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_AUDIT_CONCLUSION.md`. The conclusion confirms the established architectural baseline and responsibility boundaries, records known gaps and overlaps, and explicitly carries unresolved matters to later stages.
+
+The approved Service Management Cross-Group Boundary Register contains 25 completed comparisons, two subsequently resolved candidate pairs, and seven residual open boundary questions. These seven are not confirmed duplicates. The final consolidated procedure catalogue and overall catalogue completeness review remain open.
+
+The active CAPABILITY catalogue remains at 111 records. The standalone specification review layer now covers 12 records (SFW-001–SFW-010, SFW-011 and SFW-013); six of these specifications are architecturally approved and six remain DRAFT. SFW-034 remains a DRAFT candidate outside the active catalogue. This does not imply implementation or operational readiness.
+
+**Publication scope:** Documentation-only updates to the inventory, capability audit, decision log and audit conclusion. No application code, database, Supabase, deployment, infrastructure or implementation changes are authorized or performed by this decision.
