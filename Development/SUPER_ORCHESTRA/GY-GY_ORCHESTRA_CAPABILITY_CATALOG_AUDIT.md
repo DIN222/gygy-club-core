@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 1.9.0  
-**Date:** 2026-12-07  
+**Version:** 2.0.0  
+**Date:** 2026-12-10  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
 **Source catalogue:** GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md  
@@ -848,3 +848,42 @@ Authority boundaries remain explicit:
 Both remain candidate documentation. The active catalogue remains at 111 records; SFW-034 is not active.
 
 **Audit change v1.9.0:** Recorded completion of the SFW-034 completeness review, consolidation and publication of specification v0.2.0, and the continued DRAFT/non-active status. Documentation-only; no active catalogue, code or Supabase changes.
+
+
+---
+
+## 8. Current reconciliation checkpoint — 2026-12-10
+
+This checkpoint supersedes earlier progress counters where later approved standalone specifications have changed the review population. Historical entries are retained as the audit trail.
+
+### 8.1. Updated specification-review population
+
+| Measure | Current result |
+|---|---:|
+| Active catalogue records in approved baseline | 111 |
+| Active records examined at source-row level | 111 |
+| Records with standalone specification review | 12 |
+| Architecturally approved standalone specifications among those 12 | 6 |
+| DRAFT standalone specifications among those 12 | 6 |
+| Active records without this standalone-specification review layer | 99 |
+| Active records not examined at source-row level | 0 |
+
+The 12 reviewed records are SFW-001–SFW-010, SFW-011 and SFW-013. The six architecturally approved specifications are SFW-007, SFW-008, SFW-009, SFW-010, SFW-011 and SFW-013. SFW-001–SFW-006 remain DRAFT; the individual open points and qualification/approval conditions in their specifications remain applicable.
+
+SFW-011 SYSTEM_AUTOMATION v1.0.0 and SFW-013 ACCESS_CONTROL v1.0.0 are approved COMPOSITE specifications. Their scope and responsibility boundaries are reflected in their standalone documents. SFW-012 remains deprecated and excluded from the active catalogue.
+
+SFW-034 TECHNICAL_CONFIGURATION_MANAGEMENT remains a DRAFT candidate outside the active catalogue of 111. Its consolidated v0.2.0 specification and proposed catalogue entry do not activate the capability.
+
+### 8.2. Scope boundary of this audit closeout
+
+The closeout of Stage 1 is an architectural audit conclusion. It does not claim that the standalone specification audit of all 111 active records is complete. The remaining 99 records require the later specification-level work allocated to Stage 3, with the appropriate individual decisions and evidence.
+
+Likewise, source-row review completion must not be confused with semantic/qualification approval, and either form of documentation review must not be confused with implementation or operational readiness.
+
+### 8.3. Stage 1 conclusion
+
+The architectural audit has established the current architecture baseline, principal responsibility boundaries, material overlap controls, known gaps and explicit residual questions. Seven Service Management cross-group boundary questions remain open in the approved register; they are not confirmed duplicates. The consolidated final procedure catalogue and full catalogue completeness review remain open and are assigned to later documentary/specification work.
+
+The Stage 1 result is recorded in `GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_AUDIT_CONCLUSION.md`.
+
+**Audit change v2.0.0:** Reconciled the current standalone-specification review count to 12, recognized SFW-011 and SFW-013 as approved, corrected the remaining population to 99, and separated Stage 1 architectural closeout from Stage 3 detailed specification review. Documentation-only; no implementation or Supabase changes.
