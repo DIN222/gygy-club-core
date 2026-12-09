@@ -1,7 +1,7 @@
 # GY-GY SERVICE MANAGEMENT — CROSS-GROUP BOUNDARY REGISTER
 
 **Document ID:** SO-SMG-002  
-**Version:** 0.3.0  
+**Version:** 0.4.0  
 **Status:** APPROVED  
 **Approval:** User-confirmed as corresponding to the reviewed requirements  
 **Date:** 2026-12-10  
@@ -103,13 +103,16 @@ The following pair was examined separately and its responsibility boundary was e
 
 - **SERVICE ONBOARDING & OFFBOARDING MANAGEMENT / SERVICE EXIT & TRANSITION MANAGEMENT — RESOLVED.** ONBOARDING & OFFBOARDING governs the formal inclusion of a service in the ecosystem and its formal exclusion, including readiness and offboarding-condition checks. EXIT & TRANSITION governs the organized ending of service provision and/or transfer of functions, users, data, knowledge and commitments, including receiving-party readiness, continuity and post-transition outcome control. The areas are distinct; EXIT & TRANSITION may occur without OFFBOARDING. The detailed approved boundary is recorded in `Development/DRAGA.md`, Section 17.
 
-The following five candidate pairs remain OPEN BOUNDARY QUESTION:
+The following pair was examined separately and its responsibility boundary was explicitly clarified and approved on 2026-12-10:
 
-1. SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT / SERVICE DEPRECATION & SUNSETTING MANAGEMENT.
-2. SERVICE RELEASE & DEPLOYMENT MANAGEMENT / SERVICE TRANSITION MANAGEMENT.
-3. SERVICE CO-CREATION & USER PARTICIPATION MANAGEMENT / SERVICE PARTICIPATION MANAGEMENT.
-4. SERVICE COMPLAINTS & DISPUTE MANAGEMENT / SERVICE DISPUTE RESOLUTION & REDRESS MANAGEMENT.
-5. SERVICE CUSTOMER & USER COMMUNITY MANAGEMENT / SERVICE MEMBERSHIP MANAGEMENT.
+- **SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT / SERVICE DEPRECATION & SUNSETTING MANAGEMENT — RESOLVED.** DEPRECATION governs the announced and controlled period leading toward a possible cessation, including notice, alternatives, review and changes to the plan. RETIREMENT governs the authorized and verified final cessation of a service or significant part, including obligations, dependencies, data and knowledge, resources, actual cessation and archival evidence. The areas are distinct but coordinated; deprecation may be cancelled, retirement may be partial or emergency, and a replacement is not mandatory. The detailed approved boundary is recorded in `Development/DRAGA.md`, Section 18.
+
+The following four candidate pairs remain OPEN BOUNDARY QUESTION:
+
+1. SERVICE RELEASE & DEPLOYMENT MANAGEMENT / SERVICE TRANSITION MANAGEMENT.
+2. SERVICE CO-CREATION & USER PARTICIPATION MANAGEMENT / SERVICE PARTICIPATION MANAGEMENT.
+3. SERVICE COMPLAINTS & DISPUTE MANAGEMENT / SERVICE DISPUTE RESOLUTION & REDRESS MANAGEMENT.
+4. SERVICE CUSTOMER & USER COMMUNITY MANAGEMENT / SERVICE MEMBERSHIP MANAGEMENT.
 
 The two candidates below were previously examined and approved as distinct responsibilities in the completed Group 3 internal boundary review; they remain resolved and are not part of the residual open list:
 - **SERVICE DELIVERY & FULFILLMENT MANAGEMENT / SERVICE REQUEST & FULFILLMENT MANAGEMENT** — delivery governs the work and result of providing a service; request fulfilment governs the lifecycle of a specific user request. A request may require multiple delivery activities, and a service may be delivered without a separate user request.
@@ -150,7 +153,8 @@ The approved review applies the following principles:
 - The 25 cross-group comparisons are completed and user-approved.
 - The SERVICE CHANGE MANAGEMENT / SERVICE CONFIGURATION MANAGEMENT boundary question was resolved by explicit user approval on 2026-12-10.
 - The SERVICE ONBOARDING & OFFBOARDING MANAGEMENT / SERVICE EXIT & TRANSITION MANAGEMENT boundary question was resolved by explicit user approval on 2026-12-10.
-- Five residual boundary questions listed in §4.2 remain open; two former candidates were resolved in the Group 3 internal boundary review.
+- The SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT / SERVICE DEPRECATION & SUNSETTING MANAGEMENT boundary question was resolved by explicit user approval on 2026-12-10.
+- Four residual boundary questions listed in §4.2 remain open; two former candidates were resolved in the Group 3 internal boundary review.
 - The consolidated final procedure catalogue is not complete.
 - Final overall completeness review is not complete.
 - Final deduplication and responsibility-boundary reconciliation across the full catalogue remain open.
@@ -160,7 +164,7 @@ This register preserves the approved boundary conclusions. It does not authorize
 
 ## 8. Source and evidence limitations
 
-The original source is the supplemental continuation in `Development/DRAGA.md`, dated 2026-12-06. The SERVICE CHANGE MANAGEMENT / SERVICE CONFIGURATION MANAGEMENT and SERVICE ONBOARDING & OFFBOARDING MANAGEMENT / SERVICE EXIT & TRANSITION MANAGEMENT boundary clarifications were separately reviewed and explicitly user-approved on 2026-12-10, and are recorded in Sections 16 and 17 respectively of `Development/DRAGA.md`. DRAGA is a structured extraction of approved discussion outcomes and saved context, not a verbatim transcript of every source conversation.
+The original source is the supplemental continuation in `Development/DRAGA.md`, dated 2026-12-06. The SERVICE CHANGE MANAGEMENT / SERVICE CONFIGURATION MANAGEMENT and SERVICE ONBOARDING & OFFBOARDING MANAGEMENT / SERVICE EXIT & TRANSITION MANAGEMENT boundary clarifications were separately reviewed and explicitly user-approved on 2026-12-10, and are recorded in Sections 16, 17 and 18 respectively of `Development/DRAGA.md`. DRAGA is a structured extraction of approved discussion outcomes and saved context, not a verbatim transcript of every source conversation.
 
 The register therefore records the approved conclusions preserved in that extraction and the subsequent Group 3 closure decision. It does not claim that every underlying procedure has been fully specified or independently audited. Where exact catalogue naming or placement remains uncertain, the issue is explicitly left for reconciliation.
 
