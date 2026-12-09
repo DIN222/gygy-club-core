@@ -107,12 +107,15 @@ The following pair was examined separately and its responsibility boundary was e
 
 - **SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT / SERVICE DEPRECATION & SUNSETTING MANAGEMENT — RESOLVED.** DEPRECATION governs the announced and controlled period leading toward a possible cessation, including notice, alternatives, review and changes to the plan. RETIREMENT governs the authorized and verified final cessation of a service or significant part, including obligations, dependencies, data and knowledge, resources, actual cessation and archival evidence. The areas are distinct but coordinated; deprecation may be cancelled, retirement may be partial or emergency, and a replacement is not mandatory. The detailed approved boundary is recorded in `Development/DRAGA.md`, Section 18.
 
-The following four candidate pairs remain OPEN BOUNDARY QUESTION:
+The following pair was examined separately and its responsibility boundary was explicitly clarified and approved on 2026-12-10:
 
-1. SERVICE RELEASE & DEPLOYMENT MANAGEMENT / SERVICE TRANSITION MANAGEMENT.
-2. SERVICE CO-CREATION & USER PARTICIPATION MANAGEMENT / SERVICE PARTICIPATION MANAGEMENT.
-3. SERVICE COMPLAINTS & DISPUTE MANAGEMENT / SERVICE DISPUTE RESOLUTION & REDRESS MANAGEMENT.
-4. SERVICE CUSTOMER & USER COMMUNITY MANAGEMENT / SERVICE MEMBERSHIP MANAGEMENT.
+- **SERVICE RELEASE & DEPLOYMENT MANAGEMENT / SERVICE TRANSITION MANAGEMENT — RESOLVED.** RELEASE & DEPLOYMENT governs preparation and controlled deployment of a service release/version into its target environment. TRANSITION governs the broader move between lifecycle or operating states and arrangements, including changes in provision model, provider, operational team, environment or responsibility model; it requires receiving-party readiness and documented acceptance/handover of authority, obligations, resources and unfinished work. A deployment may form part of a transition but does not replace it. The detailed approved boundary is recorded in `Development/DRAGA.md`, Section 20.
+
+The following three pairs remain OPEN BOUNDARY QUESTION:
+
+1. SERVICE CO-CREATION & USER PARTICIPATION MANAGEMENT / SERVICE PARTICIPATION MANAGEMENT.
+2. SERVICE COMPLAINTS & DISPUTE MANAGEMENT / SERVICE DISPUTE RESOLUTION & REDRESS MANAGEMENT.
+3. SERVICE CUSTOMER & USER COMMUNITY MANAGEMENT / SERVICE MEMBERSHIP MANAGEMENT.
 
 The two candidates below were previously examined and approved as distinct responsibilities in the completed Group 3 internal boundary review; they remain resolved and are not part of the residual open list:
 - **SERVICE DELIVERY & FULFILLMENT MANAGEMENT / SERVICE REQUEST & FULFILLMENT MANAGEMENT** — delivery governs the work and result of providing a service; request fulfilment governs the lifecycle of a specific user request. A request may require multiple delivery activities, and a service may be delivered without a separate user request.
@@ -154,7 +157,8 @@ The approved review applies the following principles:
 - The SERVICE CHANGE MANAGEMENT / SERVICE CONFIGURATION MANAGEMENT boundary question was resolved by explicit user approval on 2026-12-10.
 - The SERVICE ONBOARDING & OFFBOARDING MANAGEMENT / SERVICE EXIT & TRANSITION MANAGEMENT boundary question was resolved by explicit user approval on 2026-12-10.
 - The SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT / SERVICE DEPRECATION & SUNSETTING MANAGEMENT boundary question was resolved by explicit user approval on 2026-12-10.
-- Four residual boundary questions listed in §4.2 remain open; two former candidates were resolved in the Group 3 internal boundary review.
+- The SERVICE RELEASE & DEPLOYMENT MANAGEMENT / SERVICE TRANSITION MANAGEMENT boundary question was resolved by explicit user approval on 2026-12-10.
+- Three residual boundary questions listed in §4.2 remain open; the fourth residual question (SERVICE RELEASE & DEPLOYMENT MANAGEMENT / SERVICE TRANSITION MANAGEMENT) was resolved on 2026-12-10. Two former candidates were also resolved in the Group 3 internal boundary review.
 - The consolidated final procedure catalogue is not complete.
 - Final overall completeness review is not complete.
 - Final deduplication and responsibility-boundary reconciliation across the full catalogue remain open.
