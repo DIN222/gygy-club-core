@@ -1,7 +1,7 @@
 # GY-GY SERVICE MANAGEMENT — CROSS-GROUP BOUNDARY REGISTER
 
 **Document ID:** SO-SMG-002  
-**Version:** 0.4.0  
+**Version:** 0.5.0  
 **Status:** APPROVED  
 **Approval:** User-confirmed as corresponding to the reviewed requirements  
 **Date:** 2026-12-10  
@@ -16,7 +16,7 @@ It identifies distinctions between related subject areas, clarifies their primar
 
 ## 2. Scope and review basis
 
-The register records 25 cross-group comparisons completed and approved during the review documented in `Development/DRAGA.md`.
+The register records 27 cross-group comparisons completed and approved during the review documented in `Development/DRAGA.md`, including the two service-level comparisons approved on 2026-12-10 and recorded below.
 
 The comparisons are assessed by:
 - the object being governed;
@@ -77,6 +77,12 @@ The conclusions preserve genuine distinctions. They do not imply that every name
 24. **SERVICE DATA GOVERNANCE MANAGEMENT / SERVICE ECOSYSTEM GOVERNANCE MANAGEMENT** — governance of data versus governance of the ecosystem as a whole.
 25. **SERVICE ECOSYSTEM COMPATIBILITY MANAGEMENT (Group 9 candidate) / SERVICE ECOSYSTEM COMPATIBILITY & COHERENCE MANAGEMENT (Group 10)** — one ecosystem-level area is retained in Group 10. Group 9 uses SERVICE INTEROPERABILITY MANAGEMENT for cross-service interaction.
 
+### 3.9. Service validation/acceptance and service monitoring/observability
+
+26. **SERVICE VALIDATION & ACCEPTANCE MANAGEMENT (Group 2) / SOFTWARE TESTING & VERIFICATION MANAGEMENT (#81) and SYSTEM ACCEPTANCE & HANDOVER MANAGEMENT (#94)** — service-level validation and formal acceptance of the service as a whole versus technical/software testing and system-level acceptance/handover. Service acceptance may rely on technical and system evidence but does not replace acceptance of a component or system; component/system acceptance does not itself accept the overall service.
+
+27. **SERVICE MONITORING & OBSERVABILITY MANAGEMENT (Group 3) / OBSERVABILITY & SYSTEM MONITORING MANAGEMENT (#83)** — ongoing service-level observation and correlation of operational signals versus technical/system observability and monitoring. Service-level observability consumes and interprets relevant technical signals; it does not create a duplicate technical monitoring system or transfer technical monitoring ownership.
+
 ## 4. Earlier boundary candidates — reconciliation status
 
 An earlier review recorded 16 potential overlaps. These were candidates for examination, not confirmed duplicates. The later 25-comparison review clarified several of them.
@@ -123,6 +129,15 @@ The two candidates below were previously examined and approved as distinct respo
 
 The five remaining pairs retain OPEN BOUNDARY QUESTION status. Their status is not evidence of duplication and does not require automatic separation into standalone procedures.
 
+### 4.3. Additional service-level boundaries approved on 2026-12-10
+
+The following two service-management areas were reviewed as a completed pair and their primary responsibilities and neighbouring boundaries were explicitly approved:
+
+- **SERVICE VALIDATION & ACCEPTANCE MANAGEMENT — Group 2:** owns validation of the service as a whole against established requirements and criteria, evidence traceability, and the formal acceptance decision. Technical/software testing (#81) and system acceptance/handover (#94) remain distinct. Group 3 supplies operational facts; Group 4 retains formal quality/outcome assessment; Group 5 retains user-experience and relationship responsibilities; Group 7 retains risk, security and mandatory-compliance governance; Group 8 retains technical validation foundations.
+- **SERVICE MONITORING & OBSERVABILITY MANAGEMENT — Group 3:** owns ongoing service-level observation and provision of operational signals. Group 4 retains formal quality/outcome assessment; Group 5 retains user experience and user relationships; Group 7 retains risk/security/compliance governance; Group 8 retains technical telemetry and system observability; Group 9 retains cross-service dependency governance. Service-level observability does not establish a competing technical monitoring system or duplicate #83.
+
+These approvals do not resolve or reduce the three residual open boundary questions in §4.2. They add two completed comparisons to the register; they do not complete the final consolidated procedure catalogue or overall catalogue completeness review.
+
 ## 5. Repeated cross-group subjects and primary placement
 
 The review also confirms the following placement principles:
@@ -153,7 +168,7 @@ The approved review applies the following principles:
 
 - The ten-group working map is completed and approved as a working classification.
 - Internal review of Groups 1–10 is recorded as completed in the source checkpoint.
-- The 25 cross-group comparisons are completed and user-approved.
+- The 27 cross-group comparisons are completed and user-approved.
 - The SERVICE CHANGE MANAGEMENT / SERVICE CONFIGURATION MANAGEMENT boundary question was resolved by explicit user approval on 2026-12-10.
 - The SERVICE ONBOARDING & OFFBOARDING MANAGEMENT / SERVICE EXIT & TRANSITION MANAGEMENT boundary question was resolved by explicit user approval on 2026-12-10.
 - The SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT / SERVICE DEPRECATION & SUNSETTING MANAGEMENT boundary question was resolved by explicit user approval on 2026-12-10.
@@ -168,7 +183,7 @@ This register preserves the approved boundary conclusions. It does not authorize
 
 ## 8. Source and evidence limitations
 
-The original source is the supplemental continuation in `Development/DRAGA.md`, dated 2026-12-06. The SERVICE CHANGE MANAGEMENT / SERVICE CONFIGURATION MANAGEMENT and SERVICE ONBOARDING & OFFBOARDING MANAGEMENT / SERVICE EXIT & TRANSITION MANAGEMENT boundary clarifications were separately reviewed and explicitly user-approved on 2026-12-10, and are recorded in Sections 16, 17 and 18 respectively of `Development/DRAGA.md`. DRAGA is a structured extraction of approved discussion outcomes and saved context, not a verbatim transcript of every source conversation.
+The original source is the supplemental continuation in `Development/DRAGA.md`, dated 2026-12-06. The subsequent boundary clarifications were separately reviewed and explicitly user-approved on 2026-12-10, and are recorded in the corresponding DRAGA sections, including Sections 16–21. DRAGA is a structured extraction of approved discussion outcomes and saved context, not a verbatim transcript of every source conversation.
 
 The register therefore records the approved conclusions preserved in that extraction and the subsequent Group 3 closure decision. It does not claim that every underlying procedure has been fully specified or independently audited. Where exact catalogue naming or placement remains uncertain, the issue is explicitly left for reconciliation.
 
