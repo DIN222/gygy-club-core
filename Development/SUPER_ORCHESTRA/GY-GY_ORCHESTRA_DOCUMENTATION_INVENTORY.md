@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 2.0.0  
+**Version:** 2.1.0  
 **Date:** 2026-12-10  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -25,7 +25,7 @@ This inventory is not evidence that any described mechanism has been implemented
 | SUPER ORCHESTRA Architecture | `Development/SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE.md` | v0.1.0; initial architecture fixation | Exists; intentionally limited in scope |
 | Architecture Document Construction Principles | `Development/SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md` | v0.2.0; APPROVED | User-approved principles for document scope, architectural levels, decision status, boundaries and change control |
 | Service Management & Ecosystem Governance — Group Map | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md` | v0.1.0; APPROVED WORKING MAP | User-approved ten-group thematic classification; final catalogue completeness and deduplication remain open |
-| Service Management — Cross-Group Boundary Register | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md` | v0.5.0; APPROVED | Records 27 user-approved cross-group comparisons; three residual boundary questions and final catalogue reconciliation remain open |
+| Service Management — Cross-Group Boundary Register | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md` | v0.5.0; APPROVED | Records 27 approved cross-group comparisons; all seven residual boundary questions are RESOLVED; final catalogue reconciliation and overall completeness remain open |
 | Service Validation & Acceptance Management | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_VALIDATION_AND_ACCEPTANCE_MANAGEMENT.md` | v1.0.0; APPROVED ARCHITECTURE | Service-level validation, evidence, authority and formal acceptance; distinct from software testing and system acceptance |
 | Service Monitoring & Observability Management | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MONITORING_AND_OBSERVABILITY_MANAGEMENT.md` | v1.0.0; APPROVED ARCHITECTURE | Ongoing service-level monitoring and observability; distinct from technical/system monitoring and formal quality assessment |
 | ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.1.0; DRAFT | Parent specification restored as a draft; field-level schemas remain open |
@@ -361,13 +361,13 @@ SFW-010 API_INTEGRATION v1.0.0 remains APPROVED; its responsibility is technical
 - The remaining 99 active records have not yet received the same standalone-specification review layer. This is a specification-review workload indicator, not evidence that 99 catalogue rows have never been examined.
 - SFW-012 remains deprecated and excluded. SFW-034 remains a DRAFT candidate and is not active.
 
-### 10.3. Service Management boundary register — corrected current count
+### 10.3. Service Management boundary register — current status
 
-The approved Cross-Group Boundary Register contains 25 completed comparisons. Two former candidate pairs have since been resolved in the Group 3 internal review. **Seven**, not nine, residual boundary questions remain open. The seven are listed in §4.2 of the approved register. Their status is OPEN BOUNDARY QUESTION, not confirmed duplication. The register itself is not being silently rewritten or reclassified by this inventory correction.
+The approved Cross-Group Boundary Register records 27 approved cross-group comparisons. All seven residual Service Management boundary questions have subsequently been resolved by explicit user approval and are recorded as RESOLVED in §4.2. The detailed decisions are preserved in DRAGA and the register. The final consolidated procedure catalogue and overall completeness/deduplication review remain open; resolution of the seven pairs does not close those separate work items.
 
-### 10.4. Stage 1 audit closeout
+### 10.4. Stage 1 audit closeout and subsequent work
 
-The architectural audit conclusion is recorded in `GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_AUDIT_CONCLUSION.md`. Stage 1 is closed at the architectural-audit level. The detailed standalone specification audit for the full CAPABILITY catalogue, final procedure-catalogue consolidation and the seven residual boundary questions remain explicit work for later stages; they are not represented as completed by Stage 1.
+The architectural audit conclusion is recorded in `GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_AUDIT_CONCLUSION.md`. Stage 1 remains closed at the architectural-audit level. The audit conclusion preserves the state at the time of its completion and includes a separate post-audit update recording that all seven Service Management boundary questions were subsequently resolved during Stage 2. The detailed standalone specification audit for the full CAPABILITY catalogue and final procedure-catalogue consolidation remain open work.
 
 **Inventory change v1.9.0:** Reconciled current approved SFW-011/SFW-013 records, corrected current specification-review counters and corrected the residual Service Management boundary count to seven. Historical statements are retained as history, with this checkpoint governing current status. Documentation-only; no code, database or Supabase changes.
 
@@ -385,5 +385,10 @@ The approved responsibility allocation is:
 - technical telemetry and system observability — Group 8;
 - cross-service dependency governance — Group 9.
 
-The two new documents describe architectural scope and boundaries only. They do not establish technical implementation or service operational readiness. The three residual open cross-group boundary questions remain open; the final consolidated procedure catalogue and overall completeness review remain unfinished. No application code, database, Supabase, infrastructure or deployment changes were made.
+The two new documents describe architectural scope and boundaries only. They do not establish technical implementation or service operational readiness. All seven residual Service Management cross-group boundary questions have since been resolved and are recorded in DRAGA and the Cross-Group Boundary Register. The final consolidated procedure catalogue and overall completeness review remain unfinished. No application code, database, Supabase, infrastructure or deployment changes were made.
 
+
+
+## 12. Stage 2 synchronization checkpoint — 2026-12-10
+
+**Inventory change v2.1.0 — 2026-12-10:** Corrected the current status of the seven Service Management residual boundary questions. All seven were individually reviewed, explicitly approved and recorded as RESOLVED in DRAGA and the Cross-Group Boundary Register. The Stage 1 audit conclusion remains a historical record and now contains a separate post-audit update. The approved project plan records Stage 2 as IN PROGRESS. The final Service Management procedure catalogue, overall catalogue completeness review, remaining architecture documents/contracts and detailed CAPABILITY specifications remain open in their assigned stages. This checkpoint is documentation-only; no code, database, Supabase, infrastructure or deployment changes were made.
