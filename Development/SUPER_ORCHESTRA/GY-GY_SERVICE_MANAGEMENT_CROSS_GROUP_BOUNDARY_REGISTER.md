@@ -99,7 +99,7 @@ An earlier review recorded 16 potential overlaps. These were candidates for exam
 
 These clarifications do not silently settle every naming or catalogue-placement issue.
 
-### 4.2 Residual open boundary questions
+### 4.2 Earlier residual boundary questions — all resolved on 2026-12-10
 
 The following pair was examined separately and its responsibility boundary was explicitly clarified and approved on 2026-12-10:
 
@@ -117,17 +117,21 @@ The following pair was examined separately and its responsibility boundary was e
 
 - **SERVICE RELEASE & DEPLOYMENT MANAGEMENT / SERVICE TRANSITION MANAGEMENT — RESOLVED.** RELEASE & DEPLOYMENT governs preparation and controlled deployment of a service release/version into its target environment. TRANSITION governs the broader move between lifecycle or operating states and arrangements, including changes in provision model, provider, operational team, environment or responsibility model; it requires receiving-party readiness and documented acceptance/handover of authority, obligations, resources and unfinished work. A deployment may form part of a transition but does not replace it. The detailed approved boundary is recorded in `Development/DRAGA.md`, Section 20.
 
-The following three pairs remain OPEN BOUNDARY QUESTION:
+The following three pairs were subsequently examined separately and their responsibility boundaries were explicitly clarified and approved on 2026-12-10:
 
-1. SERVICE CO-CREATION & USER PARTICIPATION MANAGEMENT / SERVICE PARTICIPATION MANAGEMENT.
-2. SERVICE COMPLAINTS & DISPUTE MANAGEMENT / SERVICE DISPUTE RESOLUTION & REDRESS MANAGEMENT.
-3. SERVICE CUSTOMER & USER COMMUNITY MANAGEMENT / SERVICE MEMBERSHIP MANAGEMENT.
+- **SERVICE CO-CREATION & USER PARTICIPATION MANAGEMENT / SERVICE PARTICIPATION MANAGEMENT — RESOLVED.** CO-CREATION governs user involvement in jointly creating, designing and developing the service itself. PARTICIPATION governs users' involvement in the activities, interaction and governance of an existing service, including discussion, consultation, proposals and participation in designated decision processes. Ordinary feedback is not automatically co-creation; co-creation requires genuine involvement in shaping or developing a solution. Participation does not confer administrative authority or final decision rights. The areas remain distinct and coordinated. The detailed approved boundary is recorded in `Development/DRAGA.md`, Section 23.1.
+
+- **SERVICE COMPLAINTS & DISPUTE MANAGEMENT / SERVICE DISPUTE RESOLUTION & REDRESS MANAGEMENT — RESOLVED.** COMPLAINTS & DISPUTE governs the end-to-end case-handling lifecycle from receipt and registration through examination, referral, outcome recording and closure. DISPUTE RESOLUTION & REDRESS governs substantive dispute resolution and determination of appropriate corrective measures, compensation or restoration of affected interests. Not every complaint is a dispute; a complaint may be resolved without formal dispute resolution. The areas remain distinct and coordinated. The detailed approved boundary is recorded in `Development/DRAGA.md`, Section 23.2.
+
+- **SERVICE CUSTOMER & USER COMMUNITY MANAGEMENT / SERVICE MEMBERSHIP MANAGEMENT — RESOLVED.** CUSTOMER & USER COMMUNITY governs customer/user relationships, community development, communication, engagement and interaction. MEMBERSHIP governs formal membership conditions, admission, rights, obligations, status changes, suspension, termination and membership records. A community may include non-members; a member need not participate actively in the community; ending membership does not automatically end all relationships. Formal membership and sanction decisions remain with the duly authorized administrative body. The areas remain distinct and coordinated. The detailed approved boundary is recorded in `Development/DRAGA.md`, Section 23.3.
+
+All seven residual Service Management cross-group boundary questions have now been reviewed and resolved by explicit user approval. Their resolution preserves distinct responsibilities and does not imply automatic merging or a requirement for separate standalone procedures.
 
 The two candidates below were previously examined and approved as distinct responsibilities in the completed Group 3 internal boundary review; they remain resolved and are not part of the residual open list:
 - **SERVICE DELIVERY & FULFILLMENT MANAGEMENT / SERVICE REQUEST & FULFILLMENT MANAGEMENT** — delivery governs the work and result of providing a service; request fulfilment governs the lifecycle of a specific user request. A request may require multiple delivery activities, and a service may be delivered without a separate user request.
 - **SERVICE RECOVERY & RESTORATION MANAGEMENT / SERVICE DEGRADATION & GRACEFUL RECOVERY MANAGEMENT** — recovery/restoration governs recovery in general; graceful degradation governs the specialized handling of an intentionally reduced service mode and gradual return to normal operation.
 
-The five remaining pairs retain OPEN BOUNDARY QUESTION status. Their status is not evidence of duplication and does not require automatic separation into standalone procedures.
+The seven residual boundary questions are all RESOLVED. Their approved distinctions do not require automatic separation into standalone procedures, and none is treated as a confirmed duplicate.
 
 ### 4.3. Additional service-level boundaries approved on 2026-12-10
 
@@ -136,7 +140,7 @@ The following two service-management areas were reviewed as a completed pair and
 - **SERVICE VALIDATION & ACCEPTANCE MANAGEMENT — Group 2:** owns validation of the service as a whole against established requirements and criteria, evidence traceability, and the formal acceptance decision. Technical/software testing (#81) and system acceptance/handover (#94) remain distinct. Group 3 supplies operational facts; Group 4 retains formal quality/outcome assessment; Group 5 retains user-experience and relationship responsibilities; Group 7 retains risk, security and mandatory-compliance governance; Group 8 retains technical validation foundations.
 - **SERVICE MONITORING & OBSERVABILITY MANAGEMENT — Group 3:** owns ongoing service-level observation and provision of operational signals. Group 4 retains formal quality/outcome assessment; Group 5 retains user experience and user relationships; Group 7 retains risk/security/compliance governance; Group 8 retains technical telemetry and system observability; Group 9 retains cross-service dependency governance. Service-level observability does not establish a competing technical monitoring system or duplicate #83.
 
-These approvals do not resolve or reduce the three residual open boundary questions in §4.2. They add two completed comparisons to the register; they do not complete the final consolidated procedure catalogue or overall catalogue completeness review.
+The two comparisons in this subsection are separate from the seven residual boundary questions in §4.2, all of which were subsequently resolved and are recorded there. These additions do not complete the final consolidated procedure catalogue or overall catalogue completeness review.
 
 ## 5. Repeated cross-group subjects and primary placement
 
@@ -173,7 +177,7 @@ The approved review applies the following principles:
 - The SERVICE ONBOARDING & OFFBOARDING MANAGEMENT / SERVICE EXIT & TRANSITION MANAGEMENT boundary question was resolved by explicit user approval on 2026-12-10.
 - The SERVICE RETIREMENT & DECOMMISSIONING MANAGEMENT / SERVICE DEPRECATION & SUNSETTING MANAGEMENT boundary question was resolved by explicit user approval on 2026-12-10.
 - The SERVICE RELEASE & DEPLOYMENT MANAGEMENT / SERVICE TRANSITION MANAGEMENT boundary question was resolved by explicit user approval on 2026-12-10.
-- Three residual boundary questions listed in §4.2 remain open; the fourth residual question (SERVICE RELEASE & DEPLOYMENT MANAGEMENT / SERVICE TRANSITION MANAGEMENT) was resolved on 2026-12-10. Two former candidates were also resolved in the Group 3 internal boundary review.
+- All seven residual Service Management cross-group boundary questions listed in §4.2 were resolved by explicit user approval on 2026-12-10; no residual question in this set remains open. Two former candidates were also resolved in the Group 3 internal boundary review.
 - The consolidated final procedure catalogue is not complete.
 - Final overall completeness review is not complete.
 - Final deduplication and responsibility-boundary reconciliation across the full catalogue remain open.
@@ -183,7 +187,7 @@ This register preserves the approved boundary conclusions. It does not authorize
 
 ## 8. Source and evidence limitations
 
-The original source is the supplemental continuation in `Development/DRAGA.md`, dated 2026-12-06. The subsequent boundary clarifications were separately reviewed and explicitly user-approved on 2026-12-10, and are recorded in the corresponding DRAGA sections, including Sections 16–21. DRAGA is a structured extraction of approved discussion outcomes and saved context, not a verbatim transcript of every source conversation.
+The original source is the supplemental continuation in `Development/DRAGA.md`, dated 2026-12-06. The subsequent boundary clarifications were separately reviewed and explicitly user-approved on 2026-12-10, and are recorded in the corresponding DRAGA sections, including Sections 16–23. DRAGA is a structured extraction of approved discussion outcomes and saved context, not a verbatim transcript of every source conversation.
 
 The register therefore records the approved conclusions preserved in that extraction and the subsequent Group 3 closure decision. It does not claim that every underlying procedure has been fully specified or independently audited. Where exact catalogue naming or placement remains uncertain, the issue is explicitly left for reconciliation.
 
