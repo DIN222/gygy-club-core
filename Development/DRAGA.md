@@ -1411,22 +1411,52 @@ The approved boundary also recognizes that a single event may be both a SECURITY
 
 No GitHub, Supabase, code, infrastructure or deployment changes were authorized by the document approval itself.
 
-### 22.3 G7-003 SERVICE FRAUD & ABUSE PREVENTION MANAGEMENT — current work
+### 22.3 G7-003 SERVICE FRAUD & ABUSE PREVENTION MANAGEMENT
 
-**Working version:** v0.1.0  
-**Status:** IN PROGRESS.
+**Version:** v0.1.0  
+**Status:** APPROVED ARCHITECTURE BASELINE — explicitly approved by the user on 2026-12-10.
 
-**Section 1 — Purpose:** APPROVED by the user on 2026-12-10.
+All 12 sections of the consolidated document were approved:
 
-The approved purpose establishes a common architectural foundation for preventing, identifying, assessing and managing fraud, abuse and deliberate misuse of the GY-GY Club ecosystem. It covers fraudulent activities, manipulation of services and processes, misuse of accounts and authority, exploitation of operational weaknesses, deceptive interactions and other intentional abuse that may harm participants, the Club, its resources or operations. It applies across digital services, participant interactions, administrative activities, production processes, external integrations and automated operations.
+1. Purpose.
+2. Scope of Application.
+3. Fraud & Abuse Prevention Objectives.
+4. Fraud & Abuse Prevention Principles.
+5. Responsibility Model.
+6. Core Requirements.
+7. Expected Outcomes.
+8. Architectural Boundaries & Limitations.
+9. Completeness Criteria.
+10. Architectural Interdependencies.
+11. Fraud, Abuse, AI & Automated Operations.
+12. Cross-Domain Coordination & Responsibility Boundaries.
 
-The agreed boundary is that this area governs fraud and abuse, while SECURITY protects systems and resources from security threats and PRIVACY governs restrictions on personal data processing used for fraud and abuse prevention.
+The approved architecture establishes a common foundation for preventing, identifying, assessing and managing fraud, abuse and deliberate misuse across the GY-GY Club ecosystem. Its scope includes participant accounts and identity; roles, permissions and authority; services and transactions; participant interactions and communications; content and publications; production and resources; external providers and partners; automated systems and AI agents; organizational and operational processes; and the fraud and abuse lifecycle.
 
-**Section 2 — Scope of Application:** a ten-area draft has been presented but has NOT yet been approved. It covers participant accounts and identity; roles, permissions and authority; services and transactions; participant interactions and communications; content and publications; production and resources; external providers and partners; automated systems and AI agents; organizational and operational processes; and the fraud/abuse lifecycle. Retain as a proposal pending explicit user approval; do not treat it as an approved architectural decision.
+The approved objectives cover prevention, early identification, risk assessment, participant protection, protection of Club resources, service and operational integrity, responsible use of authority, effective response, recurrence prevention and ecosystem trust.
+
+The approved principles include prevention first, proportionality, fairness and impartiality, evidence-based assessment, accountability, least privilege and separation of duties, privacy and data protection, transparency and explainability, human oversight and responsible automation, and continuous improvement.
+
+The responsibility model preserves the following boundaries:
+- **FRAUD & ABUSE PREVENTION** governs prevention and examination of fraudulent conduct and intentional abuse.
+- **SECURITY** protects systems, infrastructure, accounts and resources against security threats.
+- **PRIVACY** governs lawful and appropriate personal data processing, individual rights and privacy obligations during prevention and examination.
+- **OFFICE** retains administrative authority for participant statuses and sanctions within its established competence.
+- **Service Owners** may apply preventive measures, conduct preliminary operational assessments, collect facts and refer cases, but do not thereby acquire OFFICE authority.
+- **AI and automated systems** may identify signals, analyse information and recommend measures, but do not acquire independent administrative authority.
+
+Three clarifications from the final consistency review were incorporated into the approved document:
+1. Service Owners' preliminary assessment and fact-gathering do not transfer administrative decision-making or sanction authority from OFFICE.
+2. Assessment of facts and preparation of case materials do not, by themselves, establish guilt or prove a violation.
+3. Ordinary errors, conflicts and service-quality issues are not automatically fraud or abuse. Where examination reveals indicators of intentional fraud or abuse, that aspect is also handled under FRAUD & ABUSE PREVENTION while the original process retains its own responsibility.
+
+The architecture also establishes coordinated handling across security, privacy, risk, incident and problem management, identity and access, transactions and finance, content and knowledge, third parties, AI governance and administrative governance. AI-assisted detection and automation remain subject to human accountability, controlled authority, privacy and security requirements, and traceability.
+
+No separate architecture area was created for ordinary errors, general service-quality issues or automated detection alone. The document preserves the distinction between suspicion, evidence-based assessment and an authorized administrative decision.
 
 ### 22.4 Consolidation and workflow status
 
 - G7-001 and G7-002 are approved architectural baselines but remain to be consolidated into their authoritative standalone documents in `Development/SUPER_ORCHESTRA/`.
-- G7-003 is still being developed section by section; only its Purpose is approved at this checkpoint.
+- G7-003 v0.1.0 is an approved architectural baseline covering all 12 sections; its authoritative standalone document in `Development/SUPER_ORCHESTRA/` remains to be prepared.
 - This DRAGA entry records extracted approved knowledge and the current open state. It does not mark the Group 7 document set complete.
 - Approval of architectural content does not authorize changes to GitHub, Supabase, code, infrastructure or deployment beyond the explicit permission for this DRAGA update.
