@@ -1457,6 +1457,58 @@ No separate architecture area was created for ordinary errors, general service-q
 ### 22.4 Consolidation and workflow status
 
 - G7-001 and G7-002 are approved architectural baselines but remain to be consolidated into their authoritative standalone documents in `Development/SUPER_ORCHESTRA/`.
-- G7-003 v0.1.0 is an approved architectural baseline covering all 12 sections; its authoritative standalone document in `Development/SUPER_ORCHESTRA/` remains to be prepared.
+- G7-003 v0.1.0 is an approved architectural baseline covering all 12 sections; its authoritative standalone document has been created and verified in Development/SUPER_ORCHESTRA/GY-GY_SERVICE_FRAUD_AND_ABUSE_PREVENTION_MANAGEMENT.md.
 - This DRAGA entry records extracted approved knowledge and the current open state. It does not mark the Group 7 document set complete.
 - Approval of architectural content does not authorize changes to GitHub, Supabase, code, infrastructure or deployment beyond the explicit permission for this DRAGA update.
+
+
+### 22.5 G7-004 SERVICE SAFETY MANAGEMENT
+
+**Version:** v0.1.0  
+**Status:** APPROVED ARCHITECTURE BASELINE — explicitly approved by the user on 2026-12-10 after completion of all 12 sections and a final consistency review.
+
+All 12 sections of the consolidated document were approved:
+
+1. Purpose.
+2. Scope of Application.
+3. Safety Objectives.
+4. Safety Principles.
+5. Responsibility Model.
+6. Core Requirements.
+7. Expected Outcomes.
+8. Architectural Boundaries & Limitations.
+9. Completeness Criteria.
+10. Architectural Interdependencies.
+11. Safety, AI & Automated Operations.
+12. Cross-Domain Coordination & Responsibility Boundaries.
+
+The approved architecture establishes the common foundation for protecting people from harm and preventing unsafe conditions arising from Club services, activities, facilities, equipment and production processes. Its scope includes participant and personnel safety; premises and workplace conditions; equipment and machinery; production and operational processes, including DTF printing and embroidery equipment; fire and emergency safety; hazardous materials; events and activities; external providers and contractors; and the safety risk and incident lifecycle.
+
+The approved objectives cover prevention of harm, hazard identification, risk assessment, safe operating conditions, protection of people, emergency preparedness, regulatory compliance, incident management, external safety coordination and continuous safety improvement.
+
+The approved principles include Safety First, Prevention Before Reaction, Proportionality, Risk-Based Decision Making, Clear Responsibility & Accountability, Competence & Awareness, Safe Design & Operation, Incident Transparency & Learning, Human Oversight and Continuous Improvement.
+
+The responsibility model assigns governance and operational responsibilities to Club Governance, OFFICE, Service Owners, operational and production teams, facilities/equipment responsible persons, participants and personnel, external providers and contractors, and competent safety specialists. AI and automated systems may support hazard identification and analysis but do not assume human accountability or independently approve safety-critical operations.
+
+The approved boundaries preserve the following distinctions:
+- **SAFETY** governs protection of people and prevention of physical harm.
+- **SECURITY** governs protection of information, systems, accounts and resources.
+- **Physical & Environmental Security** governs physical protection of facilities, equipment and infrastructure; SAFETY governs their safe condition and use.
+- **PRIVACY** governs lawful personal data processing and individuals' privacy rights.
+- **FRAUD & ABUSE PREVENTION** governs prevention and examination of fraud and intentional abuse; SAFETY participates where such conduct creates risks to people.
+- Medical care, professional diagnosis, statutory permits, certifications and specialist determinations remain with the relevant competent professionals and authorities.
+
+The approved architecture requires hazard identification and registration; risk assessment and treatment; safe facilities and workplace conditions; equipment and machinery safety; operational and production safety controls; competence and awareness; emergency preparedness and response; incident and near-miss management; external provider safety; compliance and assurance; corrective and preventive action; safety-aware change management; and appropriate safety records and evidence.
+
+AI and automation may assist with hazard identification, risk analysis, monitoring and escalation. Safety-critical actions require appropriate human oversight and confirmation. Automation does not remove the accountability of people, process owners or the organization.
+
+The final consistency review found no critical contradictions, material responsibility gaps or duplicative architecture requiring additional standalone areas. Cross-domain incidents remain coordinated while each domain retains accountability for its own subject matter.
+
+### 22.6 Group 7 document-set status after G7-004 approval
+
+- G7-001 SERVICE SECURITY MANAGEMENT v0.1.4 — APPROVED ARCHITECTURE BASELINE; standalone authoritative consolidation remains pending.
+- G7-002 SERVICE PRIVACY & PERSONAL DATA PROTECTION MANAGEMENT v0.1.0 — APPROVED ARCHITECTURE BASELINE; standalone authoritative consolidation remains pending.
+- G7-003 SERVICE FRAUD & ABUSE PREVENTION MANAGEMENT v0.1.0 — APPROVED ARCHITECTURE BASELINE; standalone document created and verified in Development/SUPER_ORCHESTRA/.
+- G7-004 SERVICE SAFETY MANAGEMENT v0.1.0 — APPROVED ARCHITECTURE BASELINE; this DRAGA entry records the approved content pending creation of its standalone authoritative document.
+
+The Group 7 architecture set now has four approved baselines. This does not by itself complete their authoritative document consolidation or authorize functional specification, technical design, implementation, testing, or deployment. No code, database, Supabase, infrastructure or deployment changes are included in this checkpoint.
