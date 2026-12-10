@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 3.1.0  
+**Version:** 3.2.0  
 **Date:** 2026-12-10  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -549,3 +549,34 @@ The approved Service Management Cross-Group Boundary Register contains 25 comple
 The active CAPABILITY catalogue remains at 111 records. The standalone specification review layer now covers 12 records (SFW-001–SFW-010, SFW-011 and SFW-013); six of these specifications are architecturally approved and six remain DRAFT. SFW-034 remains a DRAFT candidate outside the active catalogue. This does not imply implementation or operational readiness.
 
 **Publication scope:** Documentation-only updates to the inventory, capability audit, decision log and audit conclusion. No application code, database, Supabase, deployment, infrastructure or implementation changes are authorized or performed by this decision.
+
+
+## 21. User-approved service-management architecture pair 5 — validation/acceptance and monitoring/observability
+
+**Date:** 2026-12-10  
+**Status:** USER-APPROVED ARCHITECTURE AND RESPONSIBILITY BOUNDARIES
+
+The user approved the architectural scope and responsibility allocation for two related service-management areas:
+
+1. **SERVICE VALIDATION & ACCEPTANCE MANAGEMENT — Group 2:** service-level validation against established requirements and criteria; functional and non-functional conformity; risk-proportionate and change-related validation; evidence traceability; sufficiently independent acceptance authority; formal acceptance, conditional acceptance, rejection and deferment; permitted exceptions; dispute escalation; post-acceptance review; and revocation/withdrawal where the basis for acceptance fails.
+2. **SERVICE MONITORING & OBSERVABILITY MANAGEMENT — Group 3:** service health and operational observation; user-facing and quality signals as inputs; anomaly, trend and alert governance; dependency correlation; historical analysis, baselines and reporting; observability data quality and coverage; capability, continuity and external-provider observation; security, audit and continual improvement.
+
+The user-approved boundaries preserve:
+- Group 4 ownership of formal service-quality and outcome assessment;
+- Group 5 ownership of user experience, user relationships and interaction;
+- Group 7 ownership of risk, security and mandatory compliance governance;
+- Group 8 ownership of technical telemetry and system observability;
+- Group 9 ownership of cross-service dependency governance;
+- the distinction from #81 SOFTWARE TESTING & VERIFICATION MANAGEMENT, #83 OBSERVABILITY & SYSTEM MONITORING MANAGEMENT and #94 SYSTEM ACCEPTANCE & HANDOVER MANAGEMENT.
+
+Service acceptance is not a substitute for technical/software or system acceptance. Service-level observability is not a duplicate technical monitoring system. Operational signals and user feedback are inputs to their authorized assessment areas, not automatic incident or quality decisions.
+
+The two architecture documents are published in `Development/SUPER_ORCHESTRA/`:
+- `GY-GY_SERVICE_VALIDATION_AND_ACCEPTANCE_MANAGEMENT.md` v1.0.0;
+- `GY-GY_SERVICE_MONITORING_AND_OBSERVABILITY_MANAGEMENT.md` v1.0.0.
+
+The Cross-Group Boundary Register is updated to v0.5.0 and records 27 completed approved comparisons. Three residual boundary questions remain open. The final consolidated procedure catalogue and overall catalogue completeness review remain open.
+
+This is an architectural documentation decision only. It does not create new numbered CAPABILITY catalogue records, claim that any service has passed validation or is operationally monitored, or authorize implementation, code, database, Supabase, infrastructure or deployment changes.
+
+**Decision Log v3.2.0:** Records approval of pair 5 architecture and boundaries. Documentation-only; no implementation changes.
