@@ -337,14 +337,14 @@ The following five areas were approved in the continuation after the previously 
 The review of the ten thematic groups is complete. Group 3 is CLOSED, and its reviewed result is recorded in the repository.
 
 - Ten-group thematic map and governance levels: [GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md](./SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md).
-- Twenty-five approved cross-group comparisons and seven residual open boundary questions: [GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md](./SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md).
+- Twenty-seven approved cross-group comparisons and the seven separately resolved Service Management boundary questions: [GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md](./SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md).
 - Architecture completeness and document-construction principles, including DRAGA extraction and cleanup: [GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md](./SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md).
 
 **Current status**
 - Internal review of all ten thematic groups completed.
 - Group 3 completeness review CLOSED after review through direction 178.
-- Twenty-five cross-group comparisons approved.
-- Seven residual boundary questions remain OPEN; they are not confirmed duplicates.
+- Twenty-seven cross-group comparisons recorded as approved.
+- All seven residual Service Management cross-group boundary questions have now been reviewed and resolved by explicit user approval on 2026-12-10. The approved boundaries preserve distinct responsibilities and do not imply automatic merging or a requirement for separate standalone procedures.
 
 The detailed group map, comparison conclusions and open-pair descriptions are maintained in the authoritative documents linked above and are not duplicated in DRAGA.
 
@@ -1512,3 +1512,93 @@ The final consistency review found no critical contradictions, material responsi
 - G7-004 SERVICE SAFETY MANAGEMENT v0.1.0 — APPROVED ARCHITECTURE BASELINE; this DRAGA entry records the approved content pending creation of its standalone authoritative document.
 
 The Group 7 architecture set now has four approved baselines. This does not by itself complete their authoritative document consolidation or authorize functional specification, technical design, implementation, testing, or deployment. No code, database, Supabase, infrastructure or deployment changes are included in this checkpoint.
+
+
+## 23. SERVICE MANAGEMENT residual cross-group boundary resolutions — 2026-12-10
+
+The three remaining questions in the SERVICE MANAGEMENT CROSS-GROUP BOUNDARY REGISTER were reviewed individually and explicitly approved by the user on 2026-12-10. All seven residual boundary questions are now resolved. The following three decisions complete that set; they preserve separate responsibilities where the governed object and decision focus differ.
+
+### 23.1 SERVICE CO-CREATION & USER PARTICIPATION MANAGEMENT / SERVICE PARTICIPATION MANAGEMENT
+
+**SERVICE CO-CREATION & USER PARTICIPATION MANAGEMENT**
+
+**Governed subject:** user involvement in jointly creating, designing and developing the service itself.
+
+Responsibilities include gathering and shaping user ideas, jointly identifying needs, involving users in service design and improvement, testing concepts and proposed solutions with users, and recognizing contributions and authorship where applicable.
+
+**SERVICE PARTICIPATION MANAGEMENT**
+
+**Governed subject:** users' participation in the activities, interactions and governance of an existing service.
+
+Responsibilities include defining participation conditions and channels; coordinating participation; supporting user involvement in service activities; and providing mechanisms for discussion, consultation, proposals and participation in designated decision processes.
+
+**Approved responsibility boundary**
+
+- CO-CREATION governs joint work that helps form or develop the service and its solutions.
+- PARTICIPATION governs involvement in the operation, activities, interaction and governance of an existing service.
+- Ordinary user feedback does not automatically constitute co-creation. CO-CREATION applies where users genuinely participate in shaping or developing a solution.
+- Participation in governance does not, by itself, confer administrative authority or final decision-making rights. Those remain with the duly authorized governance body or person.
+
+The areas are distinct but coordinated. A user may participate in a service without co-creating it; co-creation may occur as a defined activity within a broader participation relationship.
+
+**Review outcome:** Fifth residual boundary question RESOLVED by explicit user approval on 2026-12-10.
+
+### 23.2 SERVICE COMPLAINTS & DISPUTE MANAGEMENT / SERVICE DISPUTE RESOLUTION & REDRESS MANAGEMENT
+
+**SERVICE COMPLAINTS & DISPUTE MANAGEMENT**
+
+**Governed subject:** the end-to-end handling process for complaints and disputes, from receipt to examination, referral and closure.
+
+Responsibilities include receiving and registering complaints and disputes; classifying them and assigning responsibility; collecting facts and supporting materials; communicating with the parties; monitoring handling progress and time limits; referring matters for substantive resolution where required; recording outcomes; and closing the case.
+
+**SERVICE DISPUTE RESOLUTION & REDRESS MANAGEMENT**
+
+**Governed subject:** substantive resolution of a dispute and determination of appropriate means to remedy or restore affected interests.
+
+Responsibilities include examining the positions of the parties; determining a reasoned resolution; identifying proportionate corrective measures, compensation or restoration where appropriate; and monitoring implementation of the agreed or authorized remedy.
+
+**Approved responsibility boundary**
+
+- COMPLAINTS & DISPUTE MANAGEMENT owns the case-handling lifecycle and its traceability.
+- DISPUTE RESOLUTION & REDRESS MANAGEMENT owns the substantive resolution of disputes and the determination of appropriate redress.
+- Not every complaint constitutes a dispute. A complaint may be examined and resolved without a formal dispute-resolution process.
+- The existence of a complaint or dispute does not itself establish fault or liability. Applicable evidence, fairness and decision-authority requirements remain in force.
+
+The areas are distinct but coordinated. A case may involve both, while the complaint-handling process retains ownership of the case lifecycle.
+
+**Review outcome:** Sixth residual boundary question RESOLVED by explicit user approval on 2026-12-10.
+
+### 23.3 SERVICE CUSTOMER & USER COMMUNITY MANAGEMENT / SERVICE MEMBERSHIP MANAGEMENT
+
+**SERVICE CUSTOMER & USER COMMUNITY MANAGEMENT**
+
+**Governed subject:** relationships with customers and users and the development and interaction of the community around a service.
+
+Responsibilities include community communication and engagement; supporting interaction among users and with service representatives; community initiatives and collective feedback; and relationships with prospective, current and former users.
+
+**SERVICE MEMBERSHIP MANAGEMENT**
+
+**Governed subject:** formal membership status in a service or ecosystem and its lifecycle.
+
+Responsibilities include membership conditions and eligibility; admission and registration; membership rights and obligations; membership categories where applicable; status confirmation and change; suspension and termination; and records of current and former members.
+
+**Approved responsibility boundary**
+
+- CUSTOMER & USER COMMUNITY MANAGEMENT governs relationships, communication, engagement and community interaction.
+- MEMBERSHIP MANAGEMENT governs formal membership status and its associated rights, obligations and lifecycle.
+- A community may include people who do not hold formal membership.
+- A member need not participate actively in the community.
+- Termination of membership does not automatically terminate all relationships or community interaction.
+- Formal administrative decisions concerning membership status and sanctions remain with the duly authorized administrative body; community participation does not confer that authority.
+
+The areas are distinct but coordinated. Community relationships and formal membership status may overlap in practice but are not interchangeable management subjects.
+
+**Review outcome:** Seventh residual boundary question RESOLVED by explicit user approval on 2026-12-10.
+
+### 23.4 Consolidated outcome
+
+- All seven residual Service Management cross-group boundary questions have been individually reviewed and resolved.
+- The seven pairs retain distinct, coordinated responsibilities; none is declared a duplicate solely because of related terminology or shared workflows.
+- The decisions clarify architectural responsibility boundaries. They do not automatically merge, rename, delete or reclassify catalogue entries.
+- The decisions do not by themselves approve standalone functional specifications, technical design, implementation or deployment.
+- No application code, database, Supabase, infrastructure or deployment changes are included.
