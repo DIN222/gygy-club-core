@@ -1346,3 +1346,87 @@ The two approved documents are:
 The Cross-Group Boundary Register is updated to v0.5.0 with 27 completed comparisons. The three residual open boundary questions remain open. No new numbered CAPABILITY catalogue records are created by this pair. The final consolidated procedure catalogue and overall catalogue completeness review remain open.
 
 **Status:** ARCHITECTURAL SCOPE AND RESPONSIBILITY BOUNDARIES APPROVED; documentation published; functional specifications, technical design, implementation and operational validation remain separate future work. No code, database, Supabase, infrastructure or deployment changes are authorized or performed by this checkpoint.
+
+
+## 22. Group 7 architecture documents — approved knowledge awaiting authoritative consolidation — 2026-12-10
+
+This checkpoint records the approved architectural outcomes from the Group 7 document work. It does not replace the standalone architecture documents and does not authorize implementation.
+
+### 22.1 G7-001 SERVICE SECURITY MANAGEMENT
+
+**Version:** v0.1.4  
+**Status:** APPROVED ARCHITECTURE BASELINE — explicitly approved by the user on 2026-12-10.
+
+The document establishes the common security architecture for the GY-GY Club ecosystem. Its approved scope covers participants and accounts, data and digital assets, applications and AI services, server/cloud/network infrastructure, devices and production equipment, providers and integrations, administrative/production/automated processes, and the full resource lifecycle.
+
+The approved architecture includes:
+- eight security objectives: confidentiality, integrity, availability, access and authority control, threat and vulnerability prevention, detection and response, resilience and recovery, traceability and accountability;
+- ten security principles, including Security by Design, Defense in Depth, Least Privilege, Zero Trust, Secure Defaults, Separation of Duties, Continuous Security, Risk-Based Security, Human Oversight, and Traceability & Accountability;
+- the established boundaries with PRIVACY, FRAUD & ABUSE PREVENTION, SAFETY, Governance, Risk Management and Continuity Management;
+- the approved responsibility model, preserving OFFICE administrative authority and assigning security responsibilities without relieving service/resource owners of their duties;
+- the approved 24 SECURITY directions, retaining their original approved numbering and order, with Cloud Security Management as direction 24;
+- explicit coverage of AI security across Application & Software Security, Data Security, Identity & Access Security, and Third-Party & Supply Chain Security;
+- OT and Industrial Control Systems are not a separate direction; they are covered within the relevant existing security directions, including infrastructure/network, endpoint/device, application/software, physical/environmental security and security architecture. Production equipment such as DTF printers and embroidery machines is included according to its connectivity, function and production role;
+- explicit separation between Physical & Environmental Security (protection of facilities, equipment and infrastructure) and SAFETY (protection of people and safe physical processes);
+- coordinated handling where one event is both a security incident and a personal data breach, without merging SECURITY and PRIVACY responsibilities.
+
+No GitHub, Supabase, code, infrastructure or deployment changes were authorized by the document approval itself.
+
+### 22.2 G7-002 SERVICE PRIVACY & PERSONAL DATA PROTECTION MANAGEMENT
+
+**Version:** v0.1.0  
+**Status:** APPROVED ARCHITECTURE BASELINE — explicitly approved by the user on 2026-12-10.
+
+All 13 sections of the consolidated document were approved:
+1. Purpose.
+2. Scope of Application.
+3. Responsibility Boundaries.
+4. Privacy & Personal Data Protection Objectives.
+5. Privacy & Personal Data Protection Principles.
+6. Responsibility Model.
+7. Core Privacy & Personal Data Protection Requirements.
+8. Expected Architectural Outcomes.
+9. Architectural Boundaries & Limitations.
+10. Architectural Completeness Criteria.
+11. Architectural Interdependencies.
+12. AI, Automated Processing & External Services Privacy.
+13. Cross-Domain Coordination & Responsibility Boundaries.
+
+The approved architecture covers the full personal data lifecycle and the processing of personal data across Club services, participants, communications, content, orders, administration, external providers, integrations, AI services and automated agents.
+
+The approved principles include lawfulness, fairness and transparency; purpose limitation; data minimization; accuracy; storage limitation; privacy by design and by default; respect for individual rights; controlled processing and sharing; and accountability.
+
+Responsibility boundaries are explicit:
+- PRIVACY governs requirements specific to lawful and appropriate personal data processing and individuals' privacy.
+- SECURITY provides technical and organizational safeguards; it does not take over privacy obligations.
+- DATA GOVERNANCE retains general data ownership, quality, classification and lifecycle governance.
+- OFFICE retains its assigned administrative authority.
+- Service/process owners retain responsibility within their services and processes.
+- External providers remain accountable within their assigned roles and obligations.
+- AI systems and agents may support analysis but do not automatically acquire authority or accountability for critical decisions concerning people.
+
+The document requires a lawful basis to be identified for each relevant processing activity; it does not prescribe one universal basis for all Club services. Use of AI, automation or external providers does not remove privacy requirements or accountability.
+
+The approved boundary also recognizes that a single event may be both a SECURITY incident and a personal data breach: SECURITY manages security response; PRIVACY manages personal-data consequences, individual rights and related obligations.
+
+No GitHub, Supabase, code, infrastructure or deployment changes were authorized by the document approval itself.
+
+### 22.3 G7-003 SERVICE FRAUD & ABUSE PREVENTION MANAGEMENT — current work
+
+**Working version:** v0.1.0  
+**Status:** IN PROGRESS.
+
+**Section 1 — Purpose:** APPROVED by the user on 2026-12-10.
+
+The approved purpose establishes a common architectural foundation for preventing, identifying, assessing and managing fraud, abuse and deliberate misuse of the GY-GY Club ecosystem. It covers fraudulent activities, manipulation of services and processes, misuse of accounts and authority, exploitation of operational weaknesses, deceptive interactions and other intentional abuse that may harm participants, the Club, its resources or operations. It applies across digital services, participant interactions, administrative activities, production processes, external integrations and automated operations.
+
+The agreed boundary is that this area governs fraud and abuse, while SECURITY protects systems and resources from security threats and PRIVACY governs restrictions on personal data processing used for fraud and abuse prevention.
+
+**Section 2 — Scope of Application:** a ten-area draft has been presented but has NOT yet been approved. It covers participant accounts and identity; roles, permissions and authority; services and transactions; participant interactions and communications; content and publications; production and resources; external providers and partners; automated systems and AI agents; organizational and operational processes; and the fraud/abuse lifecycle. Retain as a proposal pending explicit user approval; do not treat it as an approved architectural decision.
+
+### 22.4 Consolidation and workflow status
+
+- G7-001 and G7-002 are approved architectural baselines but remain to be consolidated into their authoritative standalone documents in `Development/SUPER_ORCHESTRA/`.
+- G7-003 is still being developed section by section; only its Purpose is approved at this checkpoint.
+- This DRAGA entry records extracted approved knowledge and the current open state. It does not mark the Group 7 document set complete.
+- Approval of architectural content does not authorize changes to GitHub, Supabase, code, infrastructure or deployment beyond the explicit permission for this DRAGA update.
