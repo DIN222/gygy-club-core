@@ -175,7 +175,7 @@ The architecture is sufficiently defined at the current level to proceed to Stag
 
 ## 10. Explicit exclusions
 
-This conclusion does not assert or authorize:
+This conclusion records the Stage 1 audit result as it stood when this document was finalized. It does not assert or authorize:
 
 - completion of all 111 standalone CAPABILITY specifications;
 - final resolution of the seven open Service Management boundary questions;
@@ -186,6 +186,28 @@ This conclusion does not assert or authorize:
 - changes to application code, database, Supabase, infrastructure or external services.
 
 Those activities remain governed by their respective stages and separate approvals.
+
+## 11. Post-audit Stage 2 status update — 2026-12-10
+
+This section records subsequent work completed after the Stage 1 audit conclusion. It does not rewrite the historical findings or completion state of Stage 1.
+
+### 11.1 Service Management cross-group questions
+
+All seven residual Service Management cross-group boundary questions listed in §6 were subsequently reviewed individually and resolved by explicit user approval on 2026-12-10. The approved decisions preserve distinct, coordinated responsibilities and do not infer duplication from similar terminology or shared workflows.
+
+The authoritative detailed records are:
+- `Development/DRAGA.md`, Sections 16–18 and 20 for the first four pairs, and Sections 23.1–23.3 for the final three pairs;
+- `GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md`, §4.2.
+
+The seven questions are therefore no longer open work. Their resolution does not complete the final consolidated Service Management procedure catalogue or the overall catalogue completeness review.
+
+### 11.2 Current stage allocation
+
+- Stage 1 — architectural audit: COMPLETED; historical audit conclusion retained.
+- Stage 2 — completion and reconciliation of architecture documents: IN PROGRESS.
+- Stage 3 — detailed CAPABILITY and functional specifications: subsequent stage; not declared complete by the boundary decisions.
+
+The remaining architecture-document work and catalogue/specification workload continue under the approved project plan and current Documentation Inventory.
 
 ---
 
