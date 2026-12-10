@@ -1,43 +1,50 @@
 # GY-GY ORCHESTRA — TASK MANAGEMENT SPECIFICATION
 
 **Document ID:** `ORC-001`  
-**Version:** `0.1.0`  
-**Date:** `2026-12-05`  
-**Status:** `DRAFT — RECONSTRUCTED ARCHITECTURAL BASELINE`  
-**Parent architecture:** `GY-GY_ORCHESTRA_ARCHITECTURE.md`  
-**Normative lifecycle contract:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.0
-
-> This document restores the missing parent specification referenced by Transition Contract v0.2.0. It consolidates the recoverable ORC-001 task-management model. It is a design document, not a database schema or implementation claim. Details not established by the approved Transition Contract remain explicitly open.
+**Version:** `0.2.0`  
+**Date:** `2026-12-10`  
+**Status:** `APPROVED ARCHITECTURAL DOCUMENT`  
+**Parent architecture:** `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.4.0  
+**Normative lifecycle contract:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.0  
+**Related architecture:** `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.3
 
 ---
 
 ## 1. Purpose
 
-ORC-001 defines the task-management domain of GY-GY ORCHESTRA: registration and coordination of tasks, decomposition into executable stages and operations, tracking of execution attempts, preservation of history and results, delivery to the requesting system, and collection of feedback.
+ORC-001 defines the task-management domain of GY-GY ORCHESTRA.
 
-ORCHESTRA is the owner of its task lifecycle and maintains its own task-management storage. Functional systems submit requests and receive statuses/results, but do not independently change ORCHESTRA task states.
+It establishes the architectural basis for registration and coordination of tasks, decomposition into executable stages and operations, tracking of execution attempts, preservation of task history and results, delivery to requesting systems, and collection of feedback.
+
+ORCHESTRA owns the logical lifecycle of its tasks and maintains its own task-management storage. Functional systems may submit requests and receive statuses and results, but do not independently change ORCHESTRA task lifecycle states.
 
 ## 2. Scope and responsibility
 
 ORC-001 is responsible for:
-- registering an incoming task and its originating context;
+
+- registering incoming tasks and preserving their originating context;
 - maintaining the task hierarchy and execution dependencies;
 - coordinating task stages and operations;
 - tracking execution attempts and their outcomes;
-- preserving an immutable history of significant lifecycle events;
+- preserving the authoritative history of core task lifecycle events;
 - associating task inputs, outputs and supporting artifacts;
-- recording delivery of results to the requesting system;
+- recording delivery of results to requesting or consuming systems;
 - recording feedback relevant to task quality and subsequent improvement;
-- supporting pause, resume, cancellation, recovery and traceability under the Transition Contract.
+- supporting pause, resume, cancellation, recovery and traceability in accordance with the Transition Contract;
+- preserving the relationship between task-specific decisions and the authoritative information used to make them.
 
-ORC-001 does not itself define:
-- how a capability is classified or described (CAPABILITY REGISTRY);
-- what resources exist or how they are qualified (RESOURCE REGISTRY / Capability Registry);
-- how external information sources are catalogued (SOURCE REGISTRY);
-- which provider or executor is selected for a specific operation;
-- the internal implementation of a capability;
-- the business lifecycle of orders, payments, production jobs or other records owned by club systems;
-- the final database technology or physical schema.
+ORC-001 does not itself define or replace:
+
+- how capabilities are classified, described or governed;
+- what resources and resource instances exist or how they are governed;
+- how capability bindings and their instances are established and maintained;
+- how qualifications, availability, constraints, permissions and other registry-controlled information are administered;
+- how external information sources are catalogued and governed;
+- the internal implementation of a capability or external service;
+- the business lifecycle of orders, payments, production jobs or other records owned by functional Club systems;
+- the final database technology, physical schema or implementation architecture.
+
+ORCHESTRA makes task-specific execution decisions using authoritative information supplied by the relevant registries. ORC-001 records those decisions and their relationship to the task; it does not become the owner of the underlying registry information.
 
 ## 3. Core execution hierarchy
 
@@ -45,146 +52,246 @@ The core execution hierarchy is:
 
 `TASK → TASK_STAGE → TASK_OPERATION → TASK_ATTEMPT`
 
-Each level has its own identity, state, lifecycle and history. A parent entity coordinates or aggregates its children but does not erase their individual execution facts.
+Each level has its own identity, state, lifecycle and associated history.
+
+A parent entity coordinates or aggregates its children but does not erase, replace or retrospectively rewrite their individual execution facts.
 
 ### 3.1 TASK
 
-TASK represents the complete logical request accepted by ORCHESTRA. It preserves the originating request, requester/context, task intent, requirements, acceptance criteria, current coordination state and final outcome.
+TASK represents the complete logical request accepted by ORCHESTRA.
 
-A TASK may be decomposed into one or more TASK_STAGE records. The decomposition and execution plan may evolve while preserving the original request and significant decision history.
+It preserves the originating request, requester and context, task intent, requirements, acceptance criteria, current coordination state and final outcome.
+
+A TASK may be decomposed into one or more TASK_STAGE records. Its decomposition and execution plan may evolve while preserving the original request and significant decision history.
 
 ### 3.2 TASK_STAGE
 
-TASK_STAGE represents a logical phase or bounded part of a task. It may contain one or more TASK_OPERATION records and expresses dependencies, sequencing or parallelizable work.
+TASK_STAGE represents a logical phase or bounded part of a task.
+
+It may contain one or more TASK_OPERATION records and expresses dependencies, sequencing or parallelizable work.
 
 A stage is a coordination level; it is not itself an executor or capability.
 
 ### 3.3 TASK_OPERATION
 
-TASK_OPERATION represents a specific executable unit assigned to a capability and an eligible execution binding/resource under a concrete execution contract.
+TASK_OPERATION represents a specific executable unit assigned through ORCHESTRA's execution decision process to a capability and an eligible execution binding or resource under a concrete execution context.
 
-An operation may have one or more attempts according to the retry and uncertainty rules of the Transition Contract. An operation is not equivalent to a provider request: technical retries internal to an API interaction do not automatically create a new ORCHESTRA attempt.
+An operation may have one or more attempts according to the retry and uncertainty rules of the Transition Contract.
+
+An operation is not equivalent to a provider request: technical retries internal to an API interaction do not automatically create a new ORCHESTRA attempt.
 
 ### 3.4 TASK_ATTEMPT
 
-TASK_ATTEMPT represents one concrete attempt to execute an operation. It captures the actual execution conditions and the outcome evidence for that attempt.
+TASK_ATTEMPT represents one concrete attempt to execute an operation.
 
-A new attempt is not created merely because configuration or registry data changes after a command has been sent. The prior attempt's actual outcome must be established or handled under the `OUTCOME_UNKNOWN` rules before a repeat is considered.
+It captures the execution conditions applicable to that attempt and the outcome evidence associated with it.
 
-The attempt's execution-condition snapshot is immutable once the execution command has been sent, except for permitted outcome refinement through the event history and the explicit state transitions defined by the Transition Contract.
+A new attempt is not created merely because configuration or registry data changes after an execution command has been sent. The prior attempt's actual outcome must be established or handled under the Transition Contract's uncertainty rules before a repeat is considered.
+
+The attempt's execution-condition snapshot is immutable in accordance with the Capability Registry architecture and the Transition Contract. Permitted outcome refinement is recorded through additional events and evidence; it does not rewrite the original snapshot or historical facts.
 
 ## 4. Supporting records
 
-The recoverable ORC-001 model also identifies supporting records. Their detailed field-level schemas remain open.
+The ORC-001 model includes supporting records that complement the four core execution entities.
+
+Their detailed field-level schemas, relationships and specific lifecycle requirements remain subject to subsequent design.
 
 ### 4.1 TASK_EVENT
 
-TASK_EVENT records significant events in the task lifecycle, including state transitions, routing decisions, clarifications, execution decisions, errors, recovery actions, result confirmations and other traceable facts.
+TASK_EVENT records significant lifecycle events for the four core execution entities:
 
-The event history is append-oriented and must not be rewritten to make later knowledge appear as if it were known earlier.
+- TASK;
+- TASK_STAGE;
+- TASK_OPERATION;
+- TASK_ATTEMPT.
+
+It provides the unified append-only event history required by the Transition Contract.
+
+Each event identifies the affected core entity and its relationship to the parent TASK.
+
+Entity-specific histories are logical views of this common event history; they are not separate authoritative event stores.
+
+The event history must preserve the order and meaning of recorded facts. Later knowledge, corrections, late results and additional evidence must be represented by new events rather than by rewriting historical records.
+
+The detailed event structure and transition requirements are governed by the approved Transition Contract.
 
 ### 4.2 TASK_ARTIFACT
 
-TASK_ARTIFACT associates files, data objects, references or other material with a task, stage, operation or attempt. It records the artifact's role in the execution context and its relationship to the relevant task entity.
+TASK_ARTIFACT associates files, data objects, references or other material with a task, stage, operation or attempt.
 
-The authoritative storage and retention of an artifact remain with the designated storage system; the task record may hold a controlled reference rather than duplicate the artifact.
+It records the artifact's role in the execution context and its relationship to the relevant task entity.
+
+The authoritative storage and retention of an artifact remain with the designated storage system. The task record may hold a controlled reference rather than duplicate the artifact.
 
 ### 4.3 TASK_DELIVERY
 
-TASK_DELIVERY records the hand-off of a result to the requesting or consuming system, including the target, delivery status and relevant confirmation/error evidence.
+TASK_DELIVERY records the hand-off of a result to the requesting or consuming system, including the target, delivery status and relevant confirmation or error evidence.
 
 Delivery is distinct from successful execution: an operation may succeed while result delivery remains pending or fails.
 
 ### 4.4 TASK_FEEDBACK
 
-TASK_FEEDBACK records feedback received about a task, result or delivery. Feedback may originate from a user, a functional system or an authorized evaluation mechanism.
+TASK_FEEDBACK records feedback received about a task, result or delivery.
 
-Feedback is evidence for assessment and learning; it does not retroactively rewrite the original execution history or automatically change governance decisions.
+Feedback may originate from a user, a functional system or an authorized evaluation mechanism.
+
+Feedback is evidence for assessment and learning. It does not retroactively rewrite the original execution history or automatically change governance decisions.
+
+### 4.5 Supporting record history
+
+Supporting records may maintain their own lifecycle information and history where required by their purpose.
+
+Their relationship to the core task lifecycle must remain traceable through explicit references to the relevant TASK, TASK_STAGE, TASK_OPERATION or TASK_ATTEMPT.
+
+Where a supporting-record event affects or explains a core lifecycle event, the relevant relationship must be reflected in the unified TASK_EVENT history in accordance with the approved Transition Contract.
+
+The detailed event structures and history requirements for supporting records remain separate design matters. They must not create competing authoritative histories or independently alter the lifecycle states of the four core execution entities.
 
 ## 5. Lifecycle authority and state transitions
 
-ORCHESTRA is the sole owner of ORCHESTRA TASK lifecycle state changes. External systems may submit requests, commands, facts, results and feedback through defined interfaces, but do not directly mutate lifecycle state.
+ORCHESTRA is the sole owner of ORCHESTRA TASK lifecycle state changes.
 
-The detailed state lists, transition matrices, initiator permissions, invariants, cancellation, pause/resume, idempotency, concurrency and late-result rules are defined by the normative `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.0.
+External systems may submit requests, commands, facts, results and feedback through defined interfaces, but do not directly mutate lifecycle state.
 
-This document does not reproduce or override those matrices. In case of conflict, the approved Transition Contract governs state transitions until a formally approved successor replaces it.
+The detailed state lists, transition matrices, initiator permissions, invariants, cancellation, pause and resume, idempotency, concurrency and late-result rules are defined by the normative `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.0.
+
+This specification does not reproduce or override those rules.
+
+In case of conflict, the approved Transition Contract governs lifecycle state transitions until a formally approved successor replaces it.
 
 ## 6. Execution and registry relationship
 
-The task-management flow consumes information from the registries but does not own those registries.
+ORCHESTRA coordinates task execution by using authoritative information from the relevant registries and making task-specific execution decisions.
 
-1. TASK is registered from a request received through the Club Block or another authorized entry point.
-2. ORCHESTRA analyses the task and determines required capabilities.
-3. Task decomposition and execution planning define the stages and operations.
-4. Capability/resource matching identifies eligible execution options.
-5. The selected binding, resource instance, constraints, permissions and execution conditions are checked.
-6. The execution snapshot is recorded before the external command is sent.
-7. The attempt is executed and observed.
-8. The result is assessed and associated with the operation/task.
-9. The result is delivered to the requesting system.
-10. Significant events and permitted feedback are preserved.
+The registries remain authoritative within their respective domains, including capability definitions, resources, resource instances, bindings, qualifications, availability, constraints, permissions and other governed information.
 
-The exact field-level contract between ORC-001 and the registries remains a separate design task.
+ORCHESTRA evaluates the applicable registry information in the context of a particular TASK or TASK_OPERATION. On that basis, it determines the required execution capability, evaluates eligible execution options, selects resources or bindings and determines the execution route.
+
+ORC-001 records the resulting task-specific decisions, their rationale and the relevant registry references or versions needed for traceability.
+
+ORC-001 does not administer, modify or override registry records, and does not replace the governance or lifecycle responsibilities of the registries.
+
+The detailed matching process and the authoritative information requirements remain governed by the relevant registry architectures. Exact field-level integration contracts between ORC-001 and the registries remain separate design matters.
+
+The task-management flow therefore covers, at the architectural level:
+
+- registration and understanding of the incoming task;
+- task decomposition and execution planning;
+- task-specific evaluation of authoritative registry information;
+- execution selection and recording of the decision;
+- preservation of the execution context and applicable snapshot;
+- execution observation and outcome assessment;
+- result association and delivery;
+- preservation of significant events and relevant feedback.
 
 ## 7. Error, uncertainty and recovery
 
-A technical timeout is not proof that an external operation failed. Where the outcome cannot be established, the attempt/operation must remain subject to the Transition Contract's uncertainty rules.
+A technical timeout is not proof that an external operation failed.
 
-Pause, resume and cancellation are controlled lifecycle operations, not simple UI flags. A cancellation request is not proof that an external execution has physically stopped. Late valid evidence may refine the relevant attempt without reopening a terminal parent task or operation where the Transition Contract prohibits it.
+Where the outcome cannot be established, the attempt and operation remain subject to the Transition Contract's uncertainty rules.
+
+Pause, resume and cancellation are controlled lifecycle operations, not simple UI flags.
+
+A cancellation request is not proof that an external execution has physically stopped. Late valid evidence may refine the relevant attempt without reopening a terminal parent task or operation where the Transition Contract prohibits it.
 
 Recovery must preserve the original task identity and history. It must not silently duplicate an operation or create an unsafe repeat.
+
+The rules for `PAUSED`, `CANCEL_REQUESTED`, `CANCELLED`, `OUTCOME_UNKNOWN`, late results and repeat attempts are governed by the Transition Contract and must not be redefined by ORC-001.
 
 ## 8. Traceability requirements
 
 The task-management model must allow an authorized reviewer to reconstruct:
+
 - the originating request and relevant clarifications;
 - the requirements and acceptance criteria used;
 - task decomposition and significant plan changes;
 - capability and resource selection decisions and their reasons;
+- the authoritative registry information and relevant versions or references used for those decisions;
 - the binding and execution conditions used by each attempt;
 - significant execution parameters and technical outcomes;
 - errors, uncertainty, pause, resume, cancellation and recovery events;
 - produced artifacts and result assessment;
 - delivery attempts and confirmations;
-- feedback associated with the task/result.
+- feedback associated with the task or result.
 
 Sensitive payloads and secrets must not be copied into general event records. References and controlled evidence should be used where appropriate.
 
+Traceability must preserve the distinction between the authoritative information held by registries, task-specific decisions made by ORCHESTRA and execution facts recorded by the task lifecycle.
+
 ## 9. Storage and implementation boundary
 
-ORCHESTRA has its own task storage and owns the logical lifecycle of its tasks. The concrete database, physical schema, transaction strategy, event delivery mechanism, retention/archival policy, access-control implementation and recovery infrastructure remain open technical decisions.
+ORCHESTRA has its own task-management storage and owns the logical lifecycle of its tasks.
+
+The consistent registration of core lifecycle state changes and their corresponding authoritative TASK_EVENT records is mandatory and must comply with the atomicity and consistency requirements of §9 of the approved Transition Contract.
+
+Technical mechanisms for achieving this requirement are determined during technical design. External event delivery and acknowledgement may be handled separately, provided that they do not compromise the integrity and traceability of authoritative task state and event history.
+
+The concrete database, physical schema, transaction strategy, event delivery mechanism, retention and archival policy, access-control implementation and recovery infrastructure remain open technical decisions.
 
 Approval of this specification would not by itself authorize a Supabase migration, schema change, code deployment or modification of live systems.
 
 ## 10. Open design decisions
 
+The following matters remain open for subsequent functional specification and technical design:
+
 1. Final field-level schemas and key relationships for TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT.
-2. Detailed schemas for TASK_EVENT, TASK_ARTIFACT, TASK_DELIVERY and TASK_FEEDBACK.
-3. Exact request/response contracts between ORCHESTRA and each functional system.
+2. Detailed schemas and relationships for TASK_EVENT, TASK_ARTIFACT, TASK_DELIVERY and TASK_FEEDBACK.
+3. Exact request and response contracts between ORCHESTRA and each functional system.
 4. Physical storage, transaction and event-delivery architecture.
 5. Retention, archival, privacy and deletion rules for task data and artifacts.
-6. Access control and authorization model for human, system and external initiators.
+6. Access-control and authorization model for human, system and external initiators.
 7. Exact mapping between task states and user-facing status messages.
-8. Formal integration of RESOURCE_ASSIGNMENT, RESOURCE/CAPABILITY snapshots and execution evidence.
+8. Formal integration of RESOURCE_ASSIGNMENT, RESOURCE and CAPABILITY snapshots, and execution evidence.
 9. Recovery procedures and operational monitoring requirements.
 
-## 11. Consistency and approval status
+These open decisions do not suspend or weaken the architectural requirements already established in this specification and the approved Transition Contract.
 
-This draft is intended to complement, not replace:
+## 11. Architectural scope and subsequent design stages
+
+This specification establishes the architectural purpose, scope, responsibilities, core entities, supporting records, lifecycle authority, registry boundaries and essential traceability requirements of ORC-001.
+
+It does not prematurely prescribe:
+
+- detailed operational workflows or every possible execution scenario;
+- physical database structures or implementation schemas;
+- API definitions and integration payloads;
+- access-control implementation details;
+- user-interface layouts or state-to-screen mappings;
+- operational procedures and monitoring configurations;
+- specific database, infrastructure or event-delivery technologies.
+
+These matters are to be developed in the appropriate subsequent stages.
+
+Functional specifications must define the required observable behavior within the architectural boundaries established here and by the Transition Contract.
+
+Technical design must define implementation mechanisms without weakening or contradicting those requirements.
+
+Deferral of a design decision does not mean that the corresponding architectural responsibility or requirement is optional.
+
+## 12. Consistency and approval status
+
+This specification is intended to complement, not replace:
+
 - `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.4.0;
 - `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.0;
 - `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.3.
 
-The transition rules are referenced as normative. The task-management parent specification remains DRAFT pending review of the complete entity model and supporting records.
+The Transition Contract is normative for the lifecycle of TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT.
 
-**Architecture status:** DRAFT.  
+The Capability Registry architecture remains authoritative for its registry domains and for the execution information and snapshot requirements defined there.
+
+ORC-001 records task-specific decisions and coordinates execution; it does not replace either document's authority.
+
+This consolidated revision was reviewed and approved as an architectural document on 2026-12-10.
+
+**Architecture status:** APPROVED.  
 **Implementation status:** not asserted.  
-**Database/Supabase changes:** none.
+**Database/Supabase changes:** none.  
+**GitHub changes:** document revision only.
 
----
-
-## 12. Revision history
+## 13. Revision history
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1.0 | 2026-12-05 | Reconstructed parent specification for ORC-001; restored core hierarchy, supporting records, lifecycle ownership, traceability and open implementation decisions |
+| 0.1.0 | 2026-12-05 | Reconstructed parent specification for ORC-001; restored core hierarchy, supporting records, lifecycle ownership, traceability and open implementation decisions. |
+| 0.2.0 | 2026-12-10 | Consolidated and approved architectural revision: clarified unified TASK_EVENT history for the four core entities; defined supporting-record history boundaries; clarified registry ownership and task-specific execution decisions; aligned atomicity requirements with Transition Contract §9; preserved deferred design decisions. |
