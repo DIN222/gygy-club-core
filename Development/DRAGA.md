@@ -1286,3 +1286,63 @@ A release or deployment may be one activity within a broader service transition,
 SERVICE RELEASE & DEPLOYMENT MANAGEMENT owns the controlled release/deployment process. SERVICE TRANSITION MANAGEMENT owns the broader transition arrangement, readiness and acceptance of responsibility. Technical deployment execution remains with the relevant technical/operational areas; ongoing service delivery remains with the responsible operational area after the agreed handover.
 
 **Review outcome:** Fourth residual boundary question RESOLVED by explicit user approval on 2026-12-10. The two areas are retained as distinct and coordinated. This is a documentation-level responsibility clarification, not final catalogue reconciliation or technical implementation.
+
+
+## 21. SERVICE VALIDATION & ACCEPTANCE MANAGEMENT / SERVICE MONITORING & OBSERVABILITY MANAGEMENT — 2026-12-10
+
+The user-approved architectural review of the fifth service-management pair is complete. Both areas are retained as distinct service-level responsibilities with explicit boundaries to neighbouring groups and existing technical/system catalogue entries.
+
+### 1. SERVICE VALIDATION & ACCEPTANCE MANAGEMENT — Group 2
+
+**Purpose:** Govern validation of an individual service against established requirements and criteria and the formal, evidence-based decision on its acceptance.
+
+The approved architectural scope covers:
+- requirements, acceptance criteria and traceability from requirements through checks and evidence to the decision;
+- functional and applicable non-functional validation;
+- risk-proportionate validation without lowering mandatory safety, security or compliance requirements;
+- validation during material change and after correction;
+- sufficiently independent acceptance authority and explicit decision accountability;
+- ACCEPTANCE, CONDITIONAL ACCEPTANCE, REJECTION and DEFERMENT as distinct decision outcomes;
+- controlled exceptions/waivers within permitted limits;
+- evidence integrity, sufficiency and traceability;
+- dispute recording and escalation to an authorized decision level;
+- post-acceptance review and revocation/withdrawal where the basis for acceptance is no longer valid;
+- coherent governance of the acceptance lifecycle without creating duplicate procedures for its constituent stages.
+
+**Boundary:** Group 2 owns service-level validation and formal acceptance of the service as a whole. It does not replace #81 SOFTWARE TESTING & VERIFICATION MANAGEMENT or #94 SYSTEM ACCEPTANCE & HANDOVER MANAGEMENT. Group 3 supplies operational facts; Group 4 retains formal quality/outcome assessment; Group 5 retains user experience and relationship responsibilities; Group 7 retains risk, security and mandatory compliance governance; Group 8 retains technical validation foundations.
+
+### 2. SERVICE MONITORING & OBSERVABILITY MANAGEMENT — Group 3
+
+**Purpose:** Govern continuous observation of an individual service's condition, operation, behaviour and service-level signals, including collection, analysis, interpretation and presentation of operational information.
+
+The approved architectural scope covers:
+- service health/status and relevant technical/operational observations;
+- user experience, service-quality and user-feedback signals as inputs, preserving the distinction between subjective feedback and objective measurements;
+- anomaly and trend detection, alerts, notifications and escalation;
+- dependency observation and correlation;
+- historical analysis, baselines, thresholds and reporting;
+- observability data quality, reliability, coverage and blind-spot identification;
+- monitoring/observability governance, capability, resources and continuous improvement;
+- continuity and security of observability itself;
+- external provider and third-party observability, including limitations of independent observation;
+- periodic and trigger-based audit of monitoring and observability effectiveness.
+
+**Boundary:** Group 3 owns ongoing service-level monitoring and observability. It does not replace #83 OBSERVABILITY & SYSTEM MONITORING MANAGEMENT or establish a duplicate technical monitoring system. Group 4 retains formal service-quality/outcome assessment; Group 5 retains user experience and user relationships; Group 7 retains risk/security/compliance governance; Group 8 retains technical telemetry and system observability; Group 9 retains cross-service dependency governance.
+
+### 3. Consolidated responsibility allocation
+
+- **Group 2:** service-level validation and formal acceptance.
+- **Group 3:** ongoing service-level monitoring and observability.
+- **Group 4:** formal service-quality and outcome assessment.
+- **Group 5:** user experience, user relationships and interaction.
+- **Group 7:** risk, security and mandatory compliance governance.
+- **Group 8:** technical telemetry, technical validation foundations and system observability.
+- **Group 9:** cross-service dependency governance.
+
+The two approved documents are:
+- `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_VALIDATION_AND_ACCEPTANCE_MANAGEMENT.md` v1.0.0;
+- `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MONITORING_AND_OBSERVABILITY_MANAGEMENT.md` v1.0.0.
+
+The Cross-Group Boundary Register is updated to v0.5.0 with 27 completed comparisons. The three residual open boundary questions remain open. No new numbered CAPABILITY catalogue records are created by this pair. The final consolidated procedure catalogue and overall catalogue completeness review remain open.
+
+**Status:** ARCHITECTURAL SCOPE AND RESPONSIBILITY BOUNDARIES APPROVED; documentation published; functional specifications, technical design, implementation and operational validation remain separate future work. No code, database, Supabase, infrastructure or deployment changes are authorized or performed by this checkpoint.
