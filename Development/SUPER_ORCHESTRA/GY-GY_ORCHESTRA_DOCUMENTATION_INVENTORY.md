@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 1.9.0  
+**Version:** 2.0.0  
 **Date:** 2026-12-10  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -23,14 +23,16 @@ This inventory is not evidence that any described mechanism has been implemented
 | Capability Registry Architecture | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` | v0.1.3; APPROVED BASELINE — OPEN POINTS REMAIN | Exists in unified folder; user-approved baseline; open points remain in §20.3 |
 | Transition Contract | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` | v0.2.0; APPROVED | Exists in unified folder; approved transition rules for TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT |
 | SUPER ORCHESTRA Architecture | `Development/SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE.md` | v0.1.0; initial architecture fixation | Exists; intentionally limited in scope |
-| Architecture Document Construction Principles | `Development/SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md` | v0.1.0; APPROVED | User-approved principles for document scope, architectural levels, decision status, boundaries and change control |
+| Architecture Document Construction Principles | `Development/SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md` | v0.2.0; APPROVED | User-approved principles for document scope, architectural levels, decision status, boundaries and change control |
 | Service Management & Ecosystem Governance — Group Map | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md` | v0.1.0; APPROVED WORKING MAP | User-approved ten-group thematic classification; final catalogue completeness and deduplication remain open |
-| Service Management — Cross-Group Boundary Register | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md` | v0.1.0; APPROVED | Records 25 user-approved cross-group comparisons; nine residual boundary questions and final catalogue reconciliation remain open |
+| Service Management — Cross-Group Boundary Register | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md` | v0.5.0; APPROVED | Records 27 user-approved cross-group comparisons; three residual boundary questions and final catalogue reconciliation remain open |
+| Service Validation & Acceptance Management | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_VALIDATION_AND_ACCEPTANCE_MANAGEMENT.md` | v1.0.0; APPROVED ARCHITECTURE | Service-level validation, evidence, authority and formal acceptance; distinct from software testing and system acceptance |
+| Service Monitoring & Observability Management | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MONITORING_AND_OBSERVABILITY_MANAGEMENT.md` | v1.0.0; APPROVED ARCHITECTURE | Ongoing service-level monitoring and observability; distinct from technical/system monitoring and formal quality assessment |
 | ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.1.0; DRAFT | Parent specification restored as a draft; field-level schemas remain open |
 | SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Separate source responsibility formalized as a draft |
 | RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Responsibility separation drafted; must be reconciled with Resource chapters in Capability Registry to prevent duplicate sources of truth |
 | SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v2.5.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, boundaries, artifact/result/error contracts, resolver and authorization principles, risk governance, reviewer selection/handoff, evidence IMPACT/UNCERTAINTY/FRESHNESS and OFFICE-governed freshness-policy impact/coverage/detection-latency principles confirmed; detailed schemas, thresholds, resolver protocol and TASK/ATTEMPT mapping remain open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
-| Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v2.8.0; WORKING RECORD — DRAFT | Records approved baselines and user-confirmed decisions, including evidence assessment and OFFICE-governed freshness policy, impact map, continuous coverage and detection-latency principles |
+| Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v3.2.0; WORKING RECORD — DRAFT | Records approved baselines and user-confirmed decisions, including evidence assessment and OFFICE-governed freshness policy, impact map, continuous coverage and detection-latency principles |
 
 | CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v1.8.0; IN PROGRESS — source-row pass complete; SFW-001–010 detailed review recorded | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 101 still require detailed qualification/specification review; SFW-001's confirmed risk governance, reviewer handoff, evidence assessment and freshness-policy impact/coverage principles are recorded |
 | Capability Catalog Source v0.1.0 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md` | RECOVERED SOURCE; NOT A NEW BASELINE | Full row-by-row catalogue recovered from the user-supplied original v0.1.0; reconciliation required against approved v0.1.3 |
@@ -368,3 +370,20 @@ The approved Cross-Group Boundary Register contains 25 completed comparisons. Tw
 The architectural audit conclusion is recorded in `GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_AUDIT_CONCLUSION.md`. Stage 1 is closed at the architectural-audit level. The detailed standalone specification audit for the full CAPABILITY catalogue, final procedure-catalogue consolidation and the seven residual boundary questions remain explicit work for later stages; they are not represented as completed by Stage 1.
 
 **Inventory change v1.9.0:** Reconciled current approved SFW-011/SFW-013 records, corrected current specification-review counters and corrected the residual Service Management boundary count to seven. Historical statements are retained as history, with this checkpoint governing current status. Documentation-only; no code, database or Supabase changes.
+
+
+## 11. Service-management pair 5 documentation checkpoint
+
+**Inventory change v2.0.0 — 2026-12-10:** Added and verified the approved architectural documents for SERVICE VALIDATION & ACCEPTANCE MANAGEMENT and SERVICE MONITORING & OBSERVABILITY MANAGEMENT. Updated the Service Management Cross-Group Boundary Register to v0.5.0 with 27 completed user-approved comparisons and three remaining open boundary questions. Updated the Architectural Decision Log to v3.2.0 and recorded the corresponding DRAGA checkpoint.
+
+The approved responsibility allocation is:
+- service-level validation and formal acceptance — Group 2;
+- ongoing service-level monitoring and observability — Group 3;
+- formal quality and outcomes — Group 4;
+- user experience and user relationships — Group 5;
+- risk, security and mandatory compliance — Group 7;
+- technical telemetry and system observability — Group 8;
+- cross-service dependency governance — Group 9.
+
+The two new documents describe architectural scope and boundaries only. They do not establish technical implementation or service operational readiness. The three residual open cross-group boundary questions remain open; the final consolidated procedure catalogue and overall completeness review remain unfinished. No application code, database, Supabase, infrastructure or deployment changes were made.
+
