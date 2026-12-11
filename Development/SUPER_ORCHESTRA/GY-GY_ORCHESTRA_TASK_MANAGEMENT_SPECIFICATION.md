@@ -1,12 +1,12 @@
 # GY-GY ORCHESTRA — TASK MANAGEMENT SPECIFICATION
 
 **Document ID:** `ORC-001`  
-**Version:** `0.2.0`  
-**Date:** `2026-12-10`  
+**Version:** `0.2.1`  
+**Date:** `2026-12-12`  
 **Status:** `APPROVED ARCHITECTURAL DOCUMENT`  
 **Parent architecture:** `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.4.0  
 **Normative lifecycle contract:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.0  
-**Related architecture:** `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.3
+**Related architecture:** `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.4
 
 ---
 
@@ -31,7 +31,8 @@ ORC-001 is responsible for:
 - recording delivery of results to requesting or consuming systems;
 - recording feedback relevant to task quality and subsequent improvement;
 - supporting pause, resume, cancellation, recovery and traceability in accordance with the Transition Contract;
-- preserving the relationship between task-specific decisions and the authoritative information used to make them.
+- preserving the relationship between task-specific decisions and the authoritative information used to make them;
+- owning RESOURCE_ASSIGNMENT as the task-specific record of assigning a selected resource or resource instance to a TASK, TASK_STAGE or TASK_OPERATION, including its decision basis, lifecycle and history.
 
 ORC-001 does not itself define or replace:
 
@@ -39,12 +40,14 @@ ORC-001 does not itself define or replace:
 - what resources and resource instances exist or how they are governed;
 - how capability bindings and their instances are established and maintained;
 - how qualifications, availability, constraints, permissions and other registry-controlled information are administered;
+- the normative identity, profile, configuration or lifecycle of RESOURCE and RESOURCE_INSTANCE records;
+- the normative definition or lifecycle of CAPABILITY_BINDING and BINDING_INSTANCE records.
 - how external information sources are catalogued and governed;
 - the internal implementation of a capability or external service;
 - the business lifecycle of orders, payments, production jobs or other records owned by functional Club systems;
 - the final database technology, physical schema or implementation architecture.
 
-ORCHESTRA makes task-specific execution decisions using authoritative information supplied by the relevant registries. ORC-001 records those decisions and their relationship to the task; it does not become the owner of the underlying registry information.
+ORCHESTRA makes task-specific execution decisions using authoritative information supplied by the relevant registries. ORC-001 records those decisions and their relationship to the task; it does not become the owner of the underlying registry information. RESOURCE_ASSIGNMENT is owned by ORCHESTRA / ORC-001: it records the task-specific assignment of a selected resource or resource instance to a TASK, TASK_STAGE or TASK_OPERATION. This ownership includes the assignment decision, its lifecycle, cancellation semantics and history, but does not transfer ownership of RESOURCE, RESOURCE_INSTANCE, CAPABILITY_BINDING, BINDING_INSTANCE, QUALIFICATION or AVAILABILITY facts from their authoritative registries.
 
 ## 3. Core execution hierarchy
 
@@ -167,11 +170,13 @@ The registries remain authoritative within their respective domains, including c
 
 ORCHESTRA evaluates the applicable registry information in the context of a particular TASK or TASK_OPERATION. On that basis, it determines the required execution capability, evaluates eligible execution options, selects resources or bindings and determines the execution route.
 
-ORC-001 records the resulting task-specific decisions, their rationale and the relevant registry references or versions needed for traceability.
+ORC-001 records the resulting task-specific decisions, their rationale and the relevant registry references or versions needed for traceability. Where a resource or resource instance is selected for a concrete task execution object, ORC-001 creates and maintains the corresponding RESOURCE_ASSIGNMENT record and its task-specific history.
+
+RESOURCE_ASSIGNMENT does not establish or alter the underlying resource identity, capability binding, qualification or availability. Before assignment, ORCHESTRA evaluates the authoritative facts supplied by the registries: RESOURCE REGISTRY is authoritative for RESOURCE and RESOURCE_INSTANCE facts and their qualification/availability confirmations; CAPABILITY REGISTRY is authoritative for CAPABILITY, CAPABILITY_BINDING and BINDING_INSTANCE and for binding-level qualification/applicability information. The assignment decision and record remain owned by ORC-001.
 
 ORC-001 does not administer, modify or override registry records, and does not replace the governance or lifecycle responsibilities of the registries.
 
-The detailed matching process and the authoritative information requirements remain governed by the relevant registry architectures. Exact field-level integration contracts between ORC-001 and the registries remain separate design matters.
+The detailed matching process and the authoritative information requirements remain governed by the relevant registry architectures. Exact field-level integration contracts between ORC-001 and the registries remain separate design matters. RESOURCE_ASSIGNMENT is an ORC-001 task-management record; the registries provide the authoritative facts consumed by the assignment decision.
 
 The task-management flow therefore covers, at the architectural level:
 
@@ -241,7 +246,7 @@ The following matters remain open for subsequent functional specification and te
 5. Retention, archival, privacy and deletion rules for task data and artifacts.
 6. Access-control and authorization model for human, system and external initiators.
 7. Exact mapping between task states and user-facing status messages.
-8. Formal integration of RESOURCE_ASSIGNMENT, RESOURCE and CAPABILITY snapshots, and execution evidence.
+8. Detailed field-level schema, relationships, versioning and lifecycle transition contract for RESOURCE_ASSIGNMENT, including its integration with RESOURCE / RESOURCE_INSTANCE, CAPABILITY_BINDING / BINDING_INSTANCE snapshots and execution evidence. Normative ownership of RESOURCE_ASSIGNMENT by ORC-001 is established by this architecture and is not an open decision.
 9. Recovery procedures and operational monitoring requirements.
 
 These open decisions do not suspend or weaken the architectural requirements already established in this specification and the approved Transition Contract.
@@ -274,15 +279,16 @@ This specification is intended to complement, not replace:
 
 - `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.4.0;
 - `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.0;
-- `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.3.
+- `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.4.
+- `GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` v0.2.0.
 
 The Transition Contract is normative for the lifecycle of TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT.
 
-The Capability Registry architecture remains authoritative for its registry domains and for the execution information and snapshot requirements defined there.
+The Capability Registry architecture v0.1.4 remains authoritative for CAPABILITY, CAPABILITY_BINDING and BINDING_INSTANCE, including binding-level execution information and snapshot requirements. The Resource Registry architecture v0.2.0 remains authoritative for RESOURCE and RESOURCE_INSTANCE. ORC-001 is authoritative for task-specific RESOURCE_ASSIGNMENT records and their history.
 
 ORC-001 records task-specific decisions and coordinates execution; it does not replace either document's authority.
 
-This consolidated revision was reviewed and approved as an architectural document on 2026-12-10.
+This consolidated revision was reviewed and approved as an architectural document on 2026-12-10. Revision 0.2.1 records the subsequently agreed registry ownership boundaries and explicitly assigns RESOURCE_ASSIGNMENT to ORCHESTRA / ORC-001; it does not alter the normative lifecycle rules in the Transition Contract.
 
 **Architecture status:** APPROVED.  
 **Implementation status:** not asserted.  
@@ -295,3 +301,4 @@ This consolidated revision was reviewed and approved as an architectural documen
 |---|---|---|
 | 0.1.0 | 2026-12-05 | Reconstructed parent specification for ORC-001; restored core hierarchy, supporting records, lifecycle ownership, traceability and open implementation decisions. |
 | 0.2.0 | 2026-12-10 | Consolidated and approved architectural revision: clarified unified TASK_EVENT history for the four core entities; defined supporting-record history boundaries; clarified registry ownership and task-specific execution decisions; aligned atomicity requirements with Transition Contract §9; preserved deferred design decisions. |
+| 0.2.1 | 2026-12-12 | Reconciled registry ownership boundaries with CAPABILITY REGISTRY v0.1.4 and RESOURCE REGISTRY v0.2.0; explicitly assigned RESOURCE_ASSIGNMENT ownership, task-specific lifecycle and history to ORCHESTRA / ORC-001; retained field-level schema and detailed lifecycle contract as deferred design work; no change to Transition Contract v0.2.0. |
