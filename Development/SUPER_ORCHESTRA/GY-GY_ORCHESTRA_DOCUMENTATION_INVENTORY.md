@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 2.9.0  
+**Version:** 3.0.0  
 **Date:** 2026-12-12  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -29,7 +29,7 @@ This inventory is not evidence that any described mechanism has been implemented
 | Service Management Catalogue Reconciliation — Groups 1–2 | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CATALOGUE_RECONCILIATION_GROUPS_1_2.md` | v0.1.0; USER-APPROVED WORKING RECONCILIATION RESULT | Records the user-approved working classification of six Group 1 and twelve Group 2 responsibility subjects; preserves source-title reconciliation caveats; does not complete the final catalogue |
 | Service Management Catalogue Reconciliation — Groups 3–4 | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CATALOGUE_RECONCILIATION_GROUPS_3_4.md` | v0.1.0; USER-APPROVED WORKING RECONCILIATION RESULT | Records the previously approved architectural closure of Group 3 without reopening its review, preserves source-title limitations, and records six user-approved Group 4 responsibility subjects and boundaries |
 | Service Management Consolidated Catalogue | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CONSOLIDATED_CATALOGUE.md` | v0.1.0; USER-APPROVED WORKING CONSOLIDATED CATALOGUE | Consolidates the 11 preserved historical source entries 95–100 and 171–175; records the treatment of source 96 and governance/group relationships; does not claim exhaustive coverage of every thematic subject or full catalogue completion |
-| Service Management Architecture Catalogue | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_ARCHITECTURE_CATALOGUE.md` | v0.1.0; USER-APPROVED ARCHITECTURE CATALOGUE — CONSOLIDATED BASELINE | SO-SMG-003; consolidates the approved ten-group architecture, responsibility boundaries and known evidence limitations; preserves historical source IDs and distinguishes confirmed structure from incomplete thematic catalogues; does not close Stage 2 or approve functional specifications/implementation |
+| Service Management Architecture Catalogue | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_ARCHITECTURE_CATALOGUE.md` | v0.1.1; USER-APPROVED ARCHITECTURE CATALOGUE — CONSOLIDATED BASELINE | SO-SMG-003; consolidates the approved ten-group architecture, responsibility boundaries and known evidence limitations; preserves historical source IDs and distinguishes confirmed structure from incomplete thematic catalogues; does not close Stage 2 or approve functional specifications/implementation |
 | G7-001 SERVICE SECURITY MANAGEMENT | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_SECURITY_MANAGEMENT.md` | v0.1.4; APPROVED ARCHITECTURE BASELINE | Standalone document exists in target folder; approved 24-direction security architecture, including explicit OT/ICS coverage within existing directions |
 | G7-002 SERVICE PRIVACY & PERSONAL DATA PROTECTION MANAGEMENT | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_PRIVACY_AND_PERSONAL_DATA_PROTECTION_MANAGEMENT.md` | v0.1.0; APPROVED ARCHITECTURE BASELINE | Standalone document exists in target folder; approved privacy and personal-data protection architecture and cross-domain boundaries |
 | G7-003 SERVICE FRAUD & ABUSE PREVENTION MANAGEMENT | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_FRAUD_AND_ABUSE_PREVENTION_MANAGEMENT.md` | v0.1.0; APPROVED ARCHITECTURE BASELINE | Standalone document exists in target folder; approved fraud and abuse prevention architecture |
@@ -490,3 +490,12 @@ A read-only repository check confirmed that all four approved Group 7 architectu
 The three documents G7-001, G7-002 and G7-004 were not missing files and have not been recreated or rewritten. Their prior "pending standalone consolidation" statements in the historical DRAGA checkpoint §22.2/§22.6 are superseded by this verified repository state. G7-003 was already recorded as standalone and approved.
 
 This checkpoint corrects the inventory's earlier incomplete status description. It does not change the approved architectural content, versions or approval dates of the four Group 7 documents. It confirms documentation publication only; functional specifications, detailed technical design, implementation, operational validation and deployment remain separate work.
+
+
+## 21. Group 7 status correction and Service Management catalogue revision — 2026-12-12
+
+The Service Management Architecture Catalogue was revised to v0.1.1 after repository verification established that all four approved Group 7 architecture documents (G7-001 through G7-004) already existed as standalone files in `Development/SUPER_ORCHESTRA/`. The prior statement that G7-001, G7-002 and G7-004 were awaiting standalone publication was corrected. No Group 7 document content or version was changed.
+
+The Group 7 standalone architecture-document publication status is COMPLETE for G7-001 through G7-004. This is a documentation publication result only; functional specifications, detailed technical design, implementation, testing and operational validation remain separate work. The historical DRAGA checkpoint §22 is retained and its pending-publication statements are superseded by DRAGA §25.
+
+No code, database, Supabase, infrastructure, external service or deployment changes were made.
