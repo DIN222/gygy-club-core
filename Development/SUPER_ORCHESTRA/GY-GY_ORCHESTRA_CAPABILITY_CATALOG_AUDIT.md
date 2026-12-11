@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 2.0.0  
-**Date:** 2026-12-10  
+**Version:** 2.2.0  
+**Date:** 2026-12-11  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
 **Source catalogue:** GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md  
@@ -975,3 +975,170 @@ These are open specification/contract questions, not evidence that six new capab
 - Documentation-only change. No application code, Supabase schema/data, active catalogue membership or production workflow was changed.
 
 **Audit change v2.1.0 — 2026-12-11:** Added the user-confirmed preliminary production responsibility review, the production-chain relationship map, cross-catalogue reconciliation of five production questions, and the post-DTF transfer/finishing boundary question. The audit remains IN PROGRESS — PARTIAL AUDIT. No implementation or Supabase changes.
+
+
+---
+
+## 10. PRD-011 production execution responsibility and cross-catalogue boundary review — 2026-12-11
+
+### 10.1. Review status and evidence boundary
+
+A detailed preliminary architectural review of PRD-011 PRODUCTION_ORDER_EXECUTION was completed through iterative user-confirmed decisions. The review examined the execution lifecycle, readiness conditions, operation coordination, partial execution, retries, deviations, resource dependencies, evidence/history, results, and interfaces with related production, operational, software, human and intelligence capabilities.
+
+The boundaries in this section are user-confirmed architectural working decisions. They refine §9.2 and §9.4 for PRD-011. They do **not** constitute a standalone functional specification, final ATOMIC/COMPOSITE qualification, implementation approval, production readiness, or authorization to change application code or Supabase.
+
+### 10.2. PRD-011 responsibility and ownership
+
+PRD-011 owns the coordination and factual record of execution of an authorized production task/order. Atelier remains the owner of the production order. OPS-013 ORDER_MANAGEMENT owns the order lifecycle. ORCHESTRA is not the owner of the production order.
+
+PRD-011 includes:
+- receiving an authorized production task with an unambiguous identifier and required production information;
+- checking execution readiness without taking over the owner's authorization responsibility;
+- coordinating the approved production route, its required operations, dependencies and permitted parallel branches;
+- dispatching work to the applicable specialized production capabilities and receiving their results/statuses;
+- recording execution progress, pauses, blocks, deviations, delays and inability to continue;
+- coordinating permitted resumption and separately authorized changes to the production route;
+- coordinating partial execution by product, unit or batch where the route allows it;
+- tracking repeat attempts while preserving the identity and history of prior attempts;
+- confirming the factual completion of required production operations and transmitting production results/statuses to Atelier and OPS-013.
+
+PRD-011 does not perform or absorb the specialized operations PRD-001–PRD-010, does not own the commercial/administrative lifecycle of the order, and does not make decisions reserved to Atelier or other authorized human/management roles.
+
+### 10.3. Entry conditions, route and execution coordination
+
+Execution may start only when the production task:
+1. has been authorized by the order owner;
+2. has an unambiguous identifier;
+3. contains the production requirements necessary for the applicable work;
+4. has an established execution route, or a permitted procedure for forming that route; and
+5. has no unresolved blocking condition.
+
+PRD-011 checks readiness; it does not authorize the order on behalf of Atelier.
+
+PRD-011 coordinates operations according to the approved route. The route need not contain every PRD capability; it includes only operations applicable to the product/order. Independent branches may run in parallel where the approved route permits, resources are available and dependencies are explicit. PRD-011 waits for required branches before coordinating dependent/combined work.
+
+A route change requires a recorded reason and authorization by the competent person/role (for example, Atelier within its authority). ORCHESTRA may analyze and propose an alternative but cannot approve or apply the change independently. A newly authorized route is versioned; completed operations remain recorded, and unaffected work may continue only where the new route permits.
+
+### 10.4. Execution states, results and completion
+
+The production execution states are:
+- `NOT_STARTED`
+- `IN_PROGRESS`
+- `PAUSED`
+- `BLOCKED`
+- `COMPLETED`
+- `FAILED`
+- `CANCELLED`
+
+PRD-011 owns the production meaning and coordination of these execution states. Technical task-state transitions remain subject to SFW-022 TASK_STATE_MANAGEMENT and the approved Transition Contract; the production status of an order must not be confused with the technical state of a TASK.
+
+A pause records its reason, time, initiator and conditions for resumption. Resumption requires the cause to be addressed and the relevant conditions rechecked. A block remains until the obstacle is removed or an authorized decision is made. Neither state silently changes the approved route.
+
+Execution state and execution outcome are separate:
+- `SUCCESS`
+- `SUCCESS_WITH_DEVIATION`
+- `FAILED`
+
+SUCCESS_WITH_DEVIATION is permissible only for deviations that do not block completion and are accepted under an authorized procedure. PRD-011 records facts and applies the authorized outcome; it does not independently waive requirements or declare a product acceptable.
+
+Completion requires all mandatory operations and applicable order parts to be confirmed, no unresolved blocking condition, and the required results/deviations to be recorded and transmitted. Completion of PRD-011 does not itself mean product acceptance, commercial/order closure, inventory write-off or any other administrative disposition.
+
+Partial units/batches may have their own execution statuses and completion evidence. The overall order execution is not complete until all mandatory parts are complete.
+
+### 10.5. Deviations, retries, approvals and history
+
+PRD-011 records deviations in the categories:
+- `TECHNICAL`
+- `MATERIAL`
+- `PROCESS`
+- `RESOURCE`
+
+It identifies affected operations and routes the information to the responsible capabilities/roles. It does not infer fault, declare scrap, authorize rework or cancel the order automatically.
+
+A failed attempt is retained as a separate attempt with its own identifier and a link to the original task/order. A repeat is allowed only under the applicable authorization. Prior attempts and their results are not deleted or overwritten. PRD-011 coordinates the production-level repeat; SFW-024 coordinates the technical retry/recovery mechanism and must comply with the Transition Contract, including unresolved/unknown external outcomes.
+
+The execution history includes, as applicable:
+- original task and its version;
+- approved route and route versions;
+- operations, dependencies, performers and resources;
+- start, pause, block, resumption and completion events;
+- deviations, delays, repeat attempts and their outcomes;
+- production confirmations, evidence and handoffs;
+- recommendations and consequential decisions.
+
+Historical records are not silently rewritten or removed. Corrections are separate events identifying author, time and reason. Each record must be traceable to the Atelier order, task/version, product/unit/batch/component, route version, operation/specialized capability, performer/resource, attempt, result, deviation and evidence as applicable.
+
+### 10.6. Resource and technical dependencies
+
+PRD-011 considers the availability and constraints of equipment, materials, performers and other resources, records shortages/constraints and passes the relevant needs or events to the responsible capabilities. It does not own resources or their lifecycle.
+
+- OPS-023 RESOURCE_SCHEDULING owns scheduling and allocation of resource load; PRD-011 consumes availability/schedule information and reports execution changes or demand. Schedule changes do not silently rewrite an approved production route.
+- PRD-012 PRODUCTION_CAPACITY_ASSESSMENT assesses capacity/productivity/constraints; PRD-011 uses assessments and provides actual load/delay/constraint information. PRD-012 does not execute or schedule the order.
+- SFW-020 RESOURCE_SELECTION selects eligible resources; PRD-011 supplies operation requirements and uses the selection result. Selection does not change the production route or technology.
+- SFW-030 RESOURCE_MAINTENANCE_TRACKING tracks maintenance, faults and service constraints; PRD-011 reports encountered faults and does not certify equipment readiness or return it to service.
+- SFW-034 TECHNICAL_CONFIGURATION_MANAGEMENT owns persistent technical configuration; PRD-011 considers confirmed technical state but does not change configuration. PRD-006 owns job-specific production setup/parameters.
+- PRD-005 MATERIAL_PREPARATION prepares materials for a particular job; PRD-011 checks readiness and reports shortages/unsuitability.
+- OPS-024 INVENTORY_MANAGEMENT owns stock, movements and write-off; PRD-011 provides factual consumption data but does not change stock balances or authorize write-off.
+- OPS-025 SUPPLY_MANAGEMENT owns replenishment and supply; PRD-011 reports shortages and production impact. Material receipt alone does not establish production readiness; PRD-005 preparation still applies.
+
+### 10.7. Confirmed cross-catalogue responsibility boundaries
+
+| Related capability | Confirmed boundary with PRD-011 |
+|---|---|
+| PRD-001 PRINT_FILE_PREPARATION | Prepares the print file and provides its identifier/version. PRD-011 links the prepared artifact to the order/task and coordinates its use; it does not edit or prepare the file. |
+| PRD-002 PRINT_TECHNICAL_VALIDATION | Validates print-specific technical suitability. PRD-011 checks/uses the required validation result before the relevant print operation; it does not validate the file itself. |
+| PRD-003 DTF_PRINTING | Performs DTF printing and produces printed DTF material. PRD-011 coordinates this operation and receives result, consumption and deviation facts; successful printing does not complete the product/order. |
+| PRD-004 EMBROIDERY_PRODUCTION | Performs embroidery. PRD-011 coordinates it as a route operation and receives its result, consumption and deviations. |
+| PRD-005 MATERIAL_PREPARATION | Prepares job-specific materials. PRD-011 consumes readiness information and reports material obstacles. |
+| PRD-006 PRODUCTION_SETUP | Establishes job-specific process setup/parameters. PRD-011 checks readiness and coordinates start; it does not set process parameters. |
+| PRD-007 PHYSICAL_PRODUCTION | Performs physical manufacturing operations outside DTF printing and embroidery, including DTF transfer to the product and subsequent physical finishing where applicable. PRD-011 coordinates these operations and receives results, consumption and deviations. |
+| PRD-008 PRODUCT_ASSEMBLY | Assembles/compiles components. PRD-011 coordinates assembly in the route and uses its result; assembly completion alone does not complete the order. |
+| PRD-009 PRODUCT_INSPECTION | Inspects the particular product and provides PASS, PASS_WITH_DEVIATION, FAIL or INCONCLUSIVE. PRD-011 records/uses the conclusion but does not alter it or replace the inspector. |
+| PRD-010 PRODUCTION_QUALITY_CONTROL | Controls production-process parameters and quality. PRD-011 considers reported process deviations/risks; it does not set quality criteria or replace process control. |
+| PRD-012 PRODUCTION_CAPACITY_ASSESSMENT | Assesses production capacity. PRD-011 uses the assessment and returns actual execution/load information; it does not perform capacity assessment. |
+| OPS-013 ORDER_MANAGEMENT | Owns the order lifecycle. PRD-011 owns factual production execution. Execution completion does not automatically close the order; order-status changes do not rewrite execution history. |
+| OPS-022 WORKFLOW_COORDINATION | Coordinates cross-functional club workflows. It may consume production events but does not manage individual production operations; PRD-011 does not own general club workflows. |
+| OPS-023 RESOURCE_SCHEDULING | Owns resource scheduling/load planning. PRD-011 uses availability and reports production demand/delays; it does not own the general schedule. |
+| SFW-019 EXECUTION_PLANNING | Technically plans task execution order/dependencies. PRD-011 supplies production stages, mandatory operations and constraints; technical planning does not authorize a production-route change. |
+| SFW-020 RESOURCE_SELECTION | Technically selects eligible resources. PRD-011 defines operation-specific resource needs and uses the selection result; selection does not alter production technology/route. |
+| SFW-021 EXECUTION_ROUTING | Provides technical routing to execution capabilities/resources. PRD-011 determines the next production operation under the approved route; technical routing must not silently change production requirements. |
+| SFW-022 TASK_STATE_MANAGEMENT | Manages technical TASK states and valid transitions under the Transition Contract. PRD-011 defines production execution meaning; production order status and technical TASK state remain distinct. |
+| SFW-023 EXECUTION_MONITORING | Monitors technical execution/attempt progress, errors, hangs and missing responses. PRD-011 monitors production progress and uses these signals; technical monitoring does not determine product quality or order completion. |
+| SFW-024 RETRY_AND_RECOVERY_COORDINATION | Coordinates technical retry/recovery. PRD-011 identifies production need for a repeat; the repeat still requires applicable production authorization. SFW-024 does not decide rework, remake or scrap. |
+| SFW-026 RESULT_VALIDATION_COORDINATION | Coordinates technical validation of results/data. PRD-011 owns completeness and production meaning of execution evidence; technical validity alone does not prove that the operation occurred. |
+| SFW-027 EXECUTION_HISTORY_MANAGEMENT | Provides technical execution-history management/persistence. PRD-011 supplies production facts; history management does not decide production meaning or order disposition. |
+| SFW-029 EVENT_DELIVERY_MANAGEMENT | Delivers and acknowledges inter-system events technically. PRD-011 originates production events; OPS-012 NOTIFICATION_DELIVERY handles participant notifications. Delivery failure does not erase the production event or undo completed work. |
+| SFW-030 RESOURCE_MAINTENANCE_TRACKING | Tracks resource maintenance/fault/service status. PRD-011 reports production-observed problems and uses readiness information; it does not authorize return to service. |
+| SFW-034 TECHNICAL_CONFIGURATION_MANAGEMENT | Owns persistent technical configuration. PRD-011 consumes confirmed configuration/state; PRD-006 remains responsible for job-specific setup. |
+| HUM-006 QUALITY_INSPECTION | Provides professional human quality assessment when required. PRD-011 records/uses the conclusion but does not replace professional judgment. |
+| HUM-009 APPROVAL | Provides approval within delegated authority. PRD-011 waits for required approval and records/uses the decision; it does not approve matters reserved to an authorized person. |
+| HUM-010 MANAGEMENT_DECISION | Provides management decisions within authority. PRD-011 supplies production facts and coordinates execution in light of the decision; it does not decide order disposition, write-off, changes to obligations or sanctions. |
+| INT-018 DECISION_SUPPORT | Analyses options, consequences and risks and provides decision support. PRD-011 may use recommendations but cannot treat them as authorization. |
+| ORCHESTRA | Analyses progress, delays, deviations, resource load and risks and may recommend route/sequence/resource alternatives. It does not start, pause, cancel or independently alter production execution or approved requirements. PRD-011 remains the production-execution coordinator. |
+
+### 10.8. Production events, technical delivery and status exchange
+
+PRD-011 forms domain production events, including execution start, pause, block, resumption, completion and critical deviations. SFW-029 provides technical inter-system event delivery and acknowledgement. OPS-012 delivers participant-facing notifications under the applicable notification rules. OPS-013 uses production results/statuses for order lifecycle management; OPS-022 may use them as inputs to broader cross-functional workflows.
+
+The production event, its technical delivery, a participant notification and an order-lifecycle status are distinct records/responsibilities. A delivery error must not erase or reverse the underlying production fact. Event channels, frequency, retry/idempotency and detailed payload contracts remain for the relevant functional specifications.
+
+### 10.9. Reconciliation of earlier open production questions
+
+The detailed review resolves or narrows the following earlier audit questions:
+
+1. **Post-DTF operations:** the boundary is now clarified at the architectural level. PRD-003 ends with printed DTF material; PRD-007 includes transfer onto the product and subsequent applicable physical finishing. The exact operation/equipment list remains for PRD-007 functional specification. This supersedes the unresolved boundary wording in §9.5 and narrows open question 6 in §9.6.
+2. **Production/order status ownership:** PRD-011 owns execution facts/statuses; OPS-013 owns order lifecycle; SFW-029 transports inter-system events; OPS-012 delivers participant notifications; OPS-022 coordinates wider club workflows. Detailed payloads and authoritative fields remain for interface specifications.
+3. **Capacity/scheduling/resource boundaries:** PRD-012 assessment, OPS-023 scheduling, SFW-020 selection, SFW-030 maintenance tracking, OPS-024 inventory and OPS-025 supply are separate responsibilities. Their detailed data contracts remain open.
+4. **Retry/rework boundary:** PRD-011 identifies and coordinates production repeats only after applicable authorization; SFW-024 coordinates technical retries/recovery. The competent role and evidence required for each type of rework/disposition must be detailed in the relevant Atelier/approval procedures; no automatic AI or technical retry authorization is implied.
+5. **Inspection/process quality:** PRD-009 product inspection, PRD-010 process quality control and HUM-006 professional human assessment remain distinct. PRD-011 consumes their findings without changing their conclusions.
+
+### 10.10. Audit conclusion and limits
+
+- PRD-011's preliminary responsibility, lifecycle and cross-catalogue boundaries have been user-confirmed.
+- The production-execution owner (PRD-011), order-lifecycle owner (OPS-013), broad workflow coordinator (OPS-022), technical event-delivery mechanism (SFW-029) and participant notification function (OPS-012) are distinct.
+- Specialized production capabilities remain owners of their respective operations; PRD-011 coordinates the order-level execution and does not absorb them.
+- No new CAPABILITY or merger is justified by this review on the evidence considered.
+- Detailed interface contracts, exact event payloads, complete PRD-007 operation/equipment inventory, delegated approval matrix and standalone functional specifications remain future work.
+- This review does not change active catalogue membership, approve standalone specifications or assert implementation/operational readiness.
+
+**Audit change v2.2.0 — 2026-12-11:** Added the user-confirmed detailed PRD-011 responsibility review and cross-catalogue boundary matrix; clarified production execution versus order lifecycle, general workflow, technical event delivery and participant notifications; and resolved the PRD-003/PRD-007 post-DTF transfer boundary at the architectural level. Documentation-only; no application code, Supabase schema/data or active catalogue membership changed.
