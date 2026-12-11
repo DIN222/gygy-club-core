@@ -1,7 +1,7 @@
 # GY-GY SERVICE MANAGEMENT — ARCHITECTURE CATALOGUE
 
 **Document ID:** SO-SMG-003  
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Date:** 2026-12-12  
 **Status:** USER-APPROVED ARCHITECTURE CATALOGUE — CONSOLIDATED BASELINE  
 **Work stage:** Stage 2 — Completion of Architecture Documents  
@@ -196,7 +196,7 @@ Key distinctions:
 - Fraud & Abuse Prevention addresses fraud and deliberate misuse.
 - Safety addresses protection of people from harm.
 
-**Documentation status:** standalone-document consolidation is not complete for G7-001, G7-002 and G7-004. G7-003 has a standalone approved architecture document. Approval of the four architectural foundations must not be represented as proof that all four standalone documents have been completed and published.
+**Documentation status:** all four approved Group 7 architecture documents G7-001 through G7-004 have been verified as standalone files in `Development/SUPER_ORCHESTRA/`. Their publication is complete at the architecture-document level. This does not imply completion of functional specifications, detailed technical design or implementation.
 
 ### Group 8 — Knowledge, Data and Technology
 
@@ -313,7 +313,7 @@ The complete approved comparisons remain in **GY-GY_SERVICE_MANAGEMENT_CROSS_GRO
 3. Group 3 is architecturally closed at its approved review level; missing historical source titles for directions 101–105 must not be reconstructed by inference.
 4. Group 4 has an approved working result of six responsibility subjects.
 5. Groups 5, 6, 9 and 10 have approved thematic scopes and responsibility boundaries, but complete final subject counts have not been established in the available approved checkpoints.
-6. Group 7 has four approved architectural foundations; standalone-document consolidation remains incomplete for three of them.
+6. Group 7 has four approved architectural foundations, and all four standalone architecture documents are now present and verified in the target folder. Functional specifications and later technical work remain open.
 7. Group 8 is architecturally closed with three blocks and ten responsibility subjects.
 8. The eleven historical source entries in §4 do not constitute a complete reconstruction of DRAGA entries 1–100 or a full one-to-one mapping of every source entry to Groups 1–10.
 9. No missing historical source titles, identifiers or final counts may be invented to make the catalogue appear complete.
@@ -345,3 +345,12 @@ Further functional specification work belongs to Stage 3; detailed technical des
 ---
 
 **Change-control note:** This is a documentation-only architecture catalogue. Its publication does not authorize application-code, database, Supabase, infrastructure, external-service or deployment changes.
+
+
+---
+
+## Revision note — v0.1.1 — 2026-12-12
+
+Corrected the Group 7 documentation status after a repository verification confirmed that G7-001, G7-002 and G7-004 were already present as standalone approved documents alongside G7-003. No Group 7 architectural content or approved document versions were changed. The correction removes the obsolete statement that three standalone documents were still awaiting publication.
+
+Group 7 standalone architecture-document publication is complete for G7-001 through G7-004. Functional specifications, detailed technical design, implementation and operational validation remain separate future work.
