@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 2.4.0  
+**Version:** 2.5.0  
 **Date:** 2026-12-11  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -1284,3 +1284,102 @@ No additional standalone PRD-007 responsibility, catalogue merger or new CAPABIL
 - This review does not change active catalogue membership, approve a standalone functional specification or assert implementation/operational readiness.
 
 **Audit change v2.4.0 — 2026-12-11:** Added the user-confirmed architectural PRD-007 physical-production responsibility review and cross-catalogue boundaries, including the DTF print/transfer distinction, embroidery exclusion, production-stage interfaces, operational/resource/technical services, human decision authority and ORCHESTRA limits. Documentation-only; no application code, Supabase schema/data or active catalogue membership changed.
+
+
+---
+
+## 13. PRD-008 product assembly and cross-catalogue boundary review — 2026-12-11
+
+### 13.1. Review status and evidence boundary
+
+The architectural cross-catalogue review of PRD-008 PRODUCT_ASSEMBLY was completed through user-confirmed responsibility boundaries and a final scan against the source catalogue and the existing audit findings.
+
+The decisions in this section are user-confirmed architectural working boundaries. They do **not** constitute a standalone functional specification, final ATOMIC/COMPOSITE qualification, implementation approval, production readiness, or authorization to change application code or Supabase.
+
+### 13.2. PRD-008 responsibility
+
+PRD-008 performs the direct technological assembly of prepared/manufactured components into intermediate or finished products. Its responsibility includes assembly execution and factual recording of the composition, operations, states, results, deviations, resources, participants and evidence associated with each assembled item.
+
+The reviewed scope includes:
+- checking completeness, identity, compatibility and eligibility of components before use;
+- joining and assembling components in sequential, parallel, staged, batch, distributed-site and partial-assembly arrangements where the approved technology permits;
+- recording the actual bill of materials, component quantities, substitutions, removals, returns, losses, provenance, batches and individual component identities;
+- preserving product, subassembly, kit and batch identities and their relationships;
+- executing approved assembly instructions, configurations and individual routes, with version traceability;
+- recording operation-level performers, handovers, work time, equipment, tools, fixtures, actual technological parameters, environmental conditions and relevant calibration status;
+- recording defects, damage, nonconformities, intermediate checks, functional tests, measurements and documentary evidence;
+- supporting pause, resume, cancellation, disassembly, reassembly, rework execution where authorized, and transfer of unfinished work while preserving the complete history and responsibility chain;
+- observing applicable safety, qualification, ESD, cleanliness, hazardous-material, storage, transport, preparation, shelf-life, resource-life, compatibility and other approved technological restrictions;
+- recording applicable software/firmware and electronic-component versions, markings, packaging and post-assembly protection, and maintenance/disassembly-relevant assembly details;
+- supporting prototypes, experimental builds, customer-specific approved configurations, reference-sample comparisons and regulated traceability where applicable.
+
+These are architectural scope findings, not a complete list of operations, equipment, data fields, validation rules or detailed process steps. Specific scenarios are to be addressed when they arise during functional specification and implementation, rather than by continuing to expand this audit with hypothetical cases.
+
+### 13.3. Confirmed production-stage boundaries
+
+| Related capability | Confirmed boundary with PRD-008 |
+|---|---|
+| PRD-003 DTF_PRINTING | PRD-003 produces printed DTF material. PRD-007 performs physical transfer/finishing where applicable. PRD-008 uses prepared components/products in subsequent assembly and does not duplicate printing or transfer. |
+| PRD-004 EMBROIDERY_PRODUCTION | PRD-004 owns specialized embroidery operations. PRD-008 uses completed embroidered components/products where required and does not perform embroidery in place of PRD-004. |
+| PRD-005 MATERIAL_PREPARATION | PRD-005 prepares materials/components for the specific production task and confirms readiness. PRD-008 checks completeness/compatibility for assembly, uses the components and reports shortages or unsuitability. |
+| PRD-006 PRODUCTION_SETUP | PRD-006 establishes job-specific production setup, parameters and conditions. PRD-008 performs assembly under the approved setup and reports a need for change; it does not change approved parameters independently. |
+| PRD-007 PHYSICAL_PRODUCTION | PRD-007 manufactures physical components and performs its defined physical operations. PRD-008 joins/assembles manufactured components into intermediate or finished products. Neither capability absorbs the other's operation. |
+| PRD-009 PRODUCT_INSPECTION | PRD-008 performs and records assembly. PRD-009 independently inspects the product against applicable criteria and records the inspection outcome. Assembly completion or an in-process check does not replace independent product inspection. |
+| PRD-010 PRODUCTION_QUALITY_CONTROL | PRD-010 controls production-process parameters and quality. PRD-008 performs assembly and supplies actual process/operation data; it does not replace process quality control. |
+| PRD-011 PRODUCTION_ORDER_EXECUTION | PRD-011 coordinates execution of the authorized production task/route. PRD-008 performs assembly operations and returns actual states, results, labor/resource facts, deviations and blocks. Assembly completion does not close the production order. |
+| PRD-012 PRODUCTION_CAPACITY_ASSESSMENT | PRD-012 assesses production capacity, productivity and constraints. PRD-008 supplies actual assembly duration, resource loading, component consumption, throughput and constraint facts; it does not assess overall capacity. |
+
+### 13.4. Confirmed operational, resource, inventory and technical boundaries
+
+| Related capability | Confirmed boundary with PRD-008 |
+|---|---|
+| OPS-023 RESOURCE_SCHEDULING | OPS-023 schedules work and allocates people/resources. PRD-008 performs assigned assembly and reports actual progress, labor, downtime, delays and schedule-impacting facts. |
+| SFW-020 RESOURCE_SELECTION | SFW-020 selects eligible components/resources against requirements. PRD-008 verifies component completeness/compatibility before use and reports mismatches; it does not own task-specific resource selection. |
+| SFW-030 RESOURCE_MAINTENANCE_TRACKING | SFW-030 tracks maintenance, faults, repairs and service state. PRD-008 reports equipment faults/downtime and their assembly impact and observes availability restrictions; it does not manage maintenance. |
+| SFW-034 TECHNICAL_CONFIGURATION_MANAGEMENT | SFW-034 owns persistent technical configurations of equipment/tools. PRD-008 uses the applicable configuration and reports discrepancies; it does not independently change persistent configuration. Job-specific parameters remain with PRD-006. |
+| OPS-024 INVENTORY_MANAGEMENT | OPS-024 owns stock balances, movements, reservations and inventory accounting. PRD-008 records actual component use, returns and losses and supplies those facts to inventory management; it does not perform stock accounting or authorize write-off. |
+| OPS-025 SUPPLY_MANAGEMENT | OPS-025 manages suppliers, procurement/supply orders, delivery timing and supply risks. PRD-008 reports component needs, shortages and assembly impact; it does not manage suppliers or procurement. |
+| OPS-013 ORDER_MANAGEMENT | OPS-013 owns the order lifecycle and order status/closure. PRD-008 supplies assembly results, states, delays, deviations and cancellation facts. Assembly completion does not automatically close an order, and order-status changes do not rewrite assembly history. |
+| OPS-022 WORKFLOW_COORDINATION | OPS-022 coordinates broader workflows and transitions. PRD-008 owns the technological content and execution of assembly operations and reports results, blocks and deviations; workflow coordination does not define assembly technology. |
+| SFW-029 EVENT_DELIVERY_MANAGEMENT | PRD-008 originates factual domain events about assembly. SFW-029 technically delivers/acknowledges inter-system events and handles delivery errors/retries; it does not own the assembly meaning of events. |
+| OPS-012 NOTIFICATION_DELIVERY | PRD-008 supplies facts that may require attention. OPS-012 determines recipients/channels and delivers participant notifications; notification delivery is distinct from assembly execution and inter-system event transport. |
+
+### 13.5. Confirmed orchestration, execution-support and human-decision boundaries
+
+| Related capability | Confirmed boundary with PRD-008 |
+|---|---|
+| SFW-019 EXECUTION_PLANNING | SFW-019 technically plans execution order/dependencies. PRD-008 defines and performs the assembly technology and operations; technical planning does not replace that domain responsibility. |
+| SFW-021 EXECUTION_ROUTING | SFW-021 technically organizes the execution route. PRD-008 performs the approved assembly operations and reports when continuation or route change is needed; it does not independently change the approved route. |
+| SFW-022 TASK_STATE_MANAGEMENT | SFW-022 manages technical TASK states. PRD-008 supplies domain-specific assembly states such as stages, blocks, pause, resume, completion and cancellation. |
+| SFW-023 EXECUTION_MONITORING | SFW-023 monitors technical execution progress. PRD-008 supplies factual assembly progress, deviations, delays and issues; technical monitoring does not determine the assembly result. |
+| SFW-024 RETRY_AND_RECOVERY_COORDINATION | SFW-024 coordinates technical retries/recovery. PRD-008 assesses the factual possibility of continuing and performs repeat assembly operations only with the required authorization. A technical retry is not itself a decision to rework or rebuild. |
+| SFW-026 RESULT_VALIDATION_COORDINATION | SFW-026 coordinates technical result validation. PRD-008 supplies assembly facts and does not replace PRD-009 inspection or PRD-010 process quality control. |
+| SFW-027 EXECUTION_HISTORY_MANAGEMENT | SFW-027 manages technical execution history. PRD-008 originates the domain records of assembly operations, components, substitutions, deviations and results; history management does not determine their production meaning. |
+| INT-015 QUALITY_ASSESSMENT | INT-015 may intellectually assess quality patterns/signals. PRD-008 supplies factual assembly data; intellectual assessment does not replace inspection or process quality control. |
+| INT-018 DECISION_SUPPORT | INT-018 prepares analysis and decision material. PRD-008 provides facts and executes only authorized decisions; analytical recommendations are not authorization. |
+| HUM-006 QUALITY_INSPECTION | PRD-008 records assembly facts and technical issues. HUM-006 provides professional human assessment where required; an expert recommendation is not automatically an administrative decision. |
+| HUM-009 APPROVAL | HUM-009 provides approval by authorized persons. PRD-008 waits for required approval and executes only the approved variant; it does not expand its own authority. |
+| HUM-010 GOVERNANCE_DECISION | HUM-010 provides authorized management decisions, including disposition decisions where applicable. PRD-008 records the situation and executes an authorized action within its remit; it does not independently decide rework, repeat assembly, substitution, write-off or disposal. |
+| ORCHESTRA | ORCHESTRA analyses requests, selects/coordinates capabilities and may propose routes or changes. PRD-008 owns the technological execution of assembly and returns factual results. ORCHESTRA does not own the assembly/order and does not approve reserved human decisions. |
+
+### 13.6. Additional boundary scan and findings
+
+The review also considered technical task decomposition, state, monitoring, recovery, validation and history functions; resource selection and maintenance; inventory and supply; human expertise, approval and governance; quality assessment and decision support; and ORCHESTRA coordination.
+
+The confirmed relationships are interfaces between distinct responsibilities. They do not justify merging PRD-008 with these capabilities or adding a new standalone CAPABILITY on the evidence reviewed.
+
+The specific assembly scenarios confirmed during the review include, among others, traceability of individual components and batches; versioned instructions/configurations; parallel and multi-site work; transfer of unfinished work; approved customer-specific and prototype builds; electronic/software components; regulated records; limited-life and recovered components; special storage/handling, cleanliness, ESD and safety requirements; intermediate tests; identification/marking; packaging; maintainability; automation; and operation-level measurements/evidence. This breadth is an architectural coverage record, not a mandate to implement every scenario in every context.
+
+### 13.7. Audit conclusion, open items and limits
+
+- PRD-008's architectural responsibility for direct technological product assembly has been user-confirmed.
+- The boundary between component manufacture, material preparation, job setup, assembly, product inspection, process quality control and production-order coordination is explicit.
+- Operational scheduling, resource selection, maintenance, persistent technical configuration, inventory, supply, order lifecycle, workflow coordination, event delivery and participant notification remain separate responsibilities.
+- Technical execution support, intellectual assessment, human expertise, approval and governance decisions do not transfer assembly ownership or grant PRD-008 additional decision authority.
+- No new CAPABILITY or merger is justified by the evidence reviewed.
+- Final ATOMIC/COMPOSITE qualification remains open.
+- Detailed operation/equipment inventory, internal decomposition, data/event contracts, technology-specific rules and detailed validation/blocking logic remain for the future functional specification and implementation design.
+- Additional specific requirements are to be considered when they arise; this audit will not be expanded indefinitely with hypothetical cases.
+- This review does not approve a standalone functional specification, change active catalogue membership, or assert implementation/operational readiness.
+
+**Audit change v2.5.0 — 2026-12-11:** Added the user-approved architectural PRD-008 PRODUCT_ASSEMBLY responsibility review, confirmed cross-catalogue boundaries, audit conclusion and future-work limits. Documentation-only; no application code, Supabase schema/data or active catalogue membership changed.
