@@ -167,3 +167,51 @@ These are boundary controls, not new catalogue entries or automatic standalone-d
 - No new procedure areas, CAPABILITIES or implementation requirements are created by this correction.
 - No change is made to the approved closure of Groups 3 or 8.
 - The next catalogue activity remains consolidation of confirmed Service Management ownership and boundaries, not another full-table reconstruction.
+
+
+## 11. Confirmed reconciliation decisions — 2026-12-12
+
+The following decisions were explicitly confirmed during the catalogue reconciliation and supersede any earlier wording that marked these placements as provisional.
+
+### 11.1 Source entry 95 — PRODUCT & SERVICE MANAGEMENT
+
+- **Primary Group:** Group 1 — Service Strategy and Governance.
+- **Related Group 2 responsibility:** service design and lifecycle.
+- **Related Group 4 responsibility:** assessment of service quality, outcomes and value.
+- Keep source entry 95 as one coherent source area. Do not split it into separate procedures solely to mirror the related group responsibilities.
+- Cross-group relationships do not create duplicate ownership.
+
+### 11.2 Source entry 99 — SERVICE CONSUMPTION & USAGE MANAGEMENT
+
+- **Primary Group:** Group 5 — Users and Interaction.
+- **Related Group 3 responsibility:** actual service delivery and operational fulfilment.
+- **Related Group 4 responsibility:** assessment of usage outcomes and effectiveness.
+- Keep source entry 99 as one coherent area. Its user-oriented consumption and usage scope is distinct from service delivery and fulfilment.
+
+### 11.3 Source entry 96 — SERVICE CATALOG & PORTFOLIO MANAGEMENT
+
+- Preserve the exact historical source title and source ID 96 as one combined source entry.
+- In the consolidated thematic catalogue, represent the two distinct Group 1 subjects separately:
+  1. SERVICE PORTFOLIO MANAGEMENT.
+  2. SERVICE CATALOG MANAGEMENT.
+- Both subjects belong to Group 1 — Service Strategy and Governance.
+- Record both as derived catalogue subjects linked to source entry 96. Do not silently rename, delete or overwrite the historical source entry.
+- This representation reflects the already approved internal structure of Group 1; it does not create two additional historical DRAGA source entries.
+
+### 11.4 Confirmed placement status for the Service Management source set
+
+| Source ID | Exact source title | Confirmed primary group | Status |
+|---:|---|---|---|
+| 95 | PRODUCT & SERVICE MANAGEMENT | Group 1 | Confirmed; related responsibilities in Groups 2 and 4 |
+| 96 | SERVICE CATALOG & PORTFOLIO MANAGEMENT | Group 1 | Confirmed; represented by two distinct thematic subjects while preserving one source entry |
+| 97 | SERVICE REQUEST MANAGEMENT | Group 3 | Confirmed |
+| 98 | SERVICE DELIVERY & FULFILLMENT MANAGEMENT | Group 3 | Confirmed |
+| 99 | SERVICE CONSUMPTION & USAGE MANAGEMENT | Group 5 | Confirmed; related responsibilities in Groups 3 and 4 |
+| 100 | SERVICE EXPERIENCE & SATISFACTION MANAGEMENT | Group 5 | Confirmed |
+| 171 | SERVICE CROSS-SERVICE DEPENDENCY & IMPACT MANAGEMENT | Group 9 | Confirmed |
+| 172 | SERVICE ECOSYSTEM GOVERNANCE MANAGEMENT | Group 10 | Confirmed |
+| 173 | SERVICE ECOSYSTEM PERFORMANCE & VALUE MANAGEMENT | Group 10 | Confirmed |
+| 174 | SERVICE ECOSYSTEM EVOLUTION & DEVELOPMENT MANAGEMENT | Group 10 | Confirmed |
+| 175 | SERVICE ECOSYSTEM MATURITY & READINESS MANAGEMENT | Group 10 | Confirmed |
+
+These decisions complete the current placement discussion for entries 95–100 and 171–175. They do not by themselves complete the entire Stage 2 architecture-document work or authorize implementation changes.
