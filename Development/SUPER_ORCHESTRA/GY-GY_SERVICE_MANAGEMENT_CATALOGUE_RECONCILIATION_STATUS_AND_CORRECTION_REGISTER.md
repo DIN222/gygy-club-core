@@ -1,0 +1,122 @@
+# GY-GY SERVICE MANAGEMENT — CATALOGUE RECONCILIATION STATUS & CORRECTION REGISTER
+
+**Version:** 0.1.0  
+**Date:** 2026-12-12  
+**Status:** WORKING CHECKPOINT — NOT THE FINAL CONSOLIDATED CATALOGUE  
+**Work stage:** Stage 2 — Completion of Architecture Documents  
+**Repository:** `DIN222/gygy-club-core`  
+**Location:** `Development/SUPER_ORCHESTRA/`
+
+---
+
+## 1. Purpose
+
+This checkpoint preserves the current reconciliation result and prevents repeated reconstruction of the same 105-entry working tables.
+
+It records:
+- the authoritative source classification of DRAGA entries 1–100;
+- the distinction between the parent framework and the Service Management Group Map;
+- the currently established Service Management source entries 95–100 and additional entries 171–175;
+- the limitations of the provisional 1–94 placement exercise;
+- the correction method to be used from this point forward.
+
+This is not approval of every provisional row previously discussed, and it is not the final consolidated catalogue.
+
+## 2. Authoritative source classification
+
+The preserved source `Development/DRAGA.md`, §3.A, explicitly states that the 100 original procedure areas were approved as part of the **ARCHIVE DISASTER RECOVERY KNOWLEDGE GOVERNANCE framework**.
+
+The source divides those 100 entries into six thematic blocks:
+
+| Source block | IDs | Source theme |
+|---|---:|---|
+| A | 1–20 | Incidents, risks, continuity, resilience and recovery |
+| B | 21–45 | Architecture, quality, governance, accountability and organizational subjects |
+| C | 46–61 | Security |
+| D | 62–76 | Data and information governance |
+| E | 77–94 | Workflow, software, operations, infrastructure and lifecycle |
+| F | 95–100 | Service Management |
+
+Therefore, entries 1–100 share the parent framework. Entries 1–94 must not be automatically reassigned to Service Management Groups 1–10 merely because their subjects may relate to services or technology.
+
+The source's §3.B separately defines the six Service Management areas 95–100. Section §3.C states that the original review did not complete final catalogue deduplication or definitive one-to-one mapping to the ten groups.
+
+## 3. Service Management entries 95–100
+
+The following six source entries are explicitly identified in DRAGA §3.A, block F, as Service Management areas. Their definitions and boundaries are described in §3.B.
+
+| Source ID | Exact source title | Working primary placement | Reconciliation note |
+|---:|---|---|---|
+| 95 | PRODUCT & SERVICE MANAGEMENT | Group 1 — provisional pending final boundary confirmation | Product/service purpose, value, development and governance may relate to several lifecycle and outcome subjects. Do not treat this placement as a complete one-to-one mapping. |
+| 96 | SERVICE CATALOG & PORTFOLIO MANAGEMENT | Group 1 | Preserve the combined historical source title. Group 1's separate catalogue and portfolio responsibility subjects do not authorize silent alteration of the source title. |
+| 97 | SERVICE REQUEST MANAGEMENT | Group 3 | Receipt, review and fulfilment of standard service requests. |
+| 98 | SERVICE DELIVERY & FULFILLMENT MANAGEMENT | Group 3 | Actual service provision and fulfilment of service obligations. |
+| 99 | SERVICE CONSUMPTION & USAGE MANAGEMENT | Group 5 — provisional pending final boundary confirmation | Focuses on how users consume and use a service, including conditions and barriers. Keep distinct from delivery and fulfilment. |
+| 100 | SERVICE EXPERIENCE & SATISFACTION MANAGEMENT | Group 5 | User experience, satisfaction, expectations, unmet needs and perceived value. |
+
+The working placements above are reconciliation guidance, not a declaration that each source entry must become a standalone procedure, document or CAPABILITY. Any unresolved placement must remain explicit until the consolidated catalogue is approved.
+
+## 4. Additional approved Service Management areas 171–175
+
+DRAGA §4 records five additional areas approved specifically as Service Management subjects:
+
+| Source ID | Exact source title | Primary group |
+|---:|---|---|
+| 171 | SERVICE CROSS-SERVICE DEPENDENCY & IMPACT MANAGEMENT | Group 9 |
+| 172 | SERVICE ECOSYSTEM GOVERNANCE MANAGEMENT | Group 10 |
+| 173 | SERVICE ECOSYSTEM PERFORMANCE & VALUE MANAGEMENT | Group 10 |
+| 174 | SERVICE ECOSYSTEM EVOLUTION & DEVELOPMENT MANAGEMENT | Group 10 |
+| 175 | SERVICE ECOSYSTEM MATURITY & READINESS MANAGEMENT | Group 10 |
+
+These placements follow the approved distinction between individual-service, cross-service and ecosystem governance. The historical numbering 171–175 is retained as source numbering; it is not represented as a globally validated sequential catalogue identifier.
+
+## 5. Treatment of entries 1–94
+
+Entries 1–94 remain within the parent **ARCHIVE DISASTER RECOVERY KNOWLEDGE GOVERNANCE framework**, in source blocks A–E.
+
+The previous working tables for entries 1–94 included suggested Architectural Ownership, Governance Level, Primary Group and Related Groups. Those assignments were exploratory and were not individually validated against the source definitions and approved group boundaries. They must not be promoted wholesale into an approved catalogue.
+
+This checkpoint does **not** require those tables to be rebuilt. Instead:
+
+1. Preserve the existing working analysis as an audit trail.
+2. Do not assume that a technical subject automatically belongs to Group 8.
+3. Do not assume that a general or control subject automatically has System-wide governance.
+4. Do not assign a Primary Group merely because a related group can be identified.
+5. Where a specific conflict with DRAGA, the Group Map or the Boundary Register is demonstrated, record that individual correction only.
+6. Where no Service Management ownership is established, retain the parent-framework classification and leave the Service Management Primary Group unassigned.
+
+## 6. Governing architectural distinctions
+
+The following rules apply to the remaining consolidation:
+
+- **Parent framework is not the same as thematic group.** ARCHIVE DISASTER RECOVERY KNOWLEDGE GOVERNANCE is the source framework for entries 1–100; Groups 1–10 are the Service Management thematic map.
+- **Architectural Ownership is not Primary Group.** The framework or architecture responsible for a subject must not be inferred from its thematic relationship to a group.
+- **Governance Level is not a technical label.** Technical describes the subject matter; it does not by itself establish System-wide, Individual Service, Cross-Service or Ecosystem governance.
+- **Related Groups do not create duplicate ownership.** Record cross-group relationships without cloning procedures or responsibilities.
+- **Preserve approved closures.** Group 3 and Group 8 remain closed at their approved architectural review level unless substantive new evidence warrants reopening.
+- **Preserve source evidence.** Do not invent missing historical titles for entries 101–105 or reconstruct unavailable source material by inference.
+- **No automatic implementation consequence.** A catalogue entry does not by itself require a standalone document, procedure, CAPABILITY, code change or database object.
+
+## 7. Governing sources
+
+- `Development/DRAGA.md`, §§3.A–3.C, §4 and §§5–7.
+- `GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md` — approved working map of ten groups.
+- `GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md` v0.5.0 — approved cross-group boundary decisions.
+- `GY-GY_SERVICE_MANAGEMENT_CATALOGUE_RECONCILIATION_GROUPS_1_2.md` v0.1.0.
+- `GY-GY_SERVICE_MANAGEMENT_CATALOGUE_RECONCILIATION_GROUPS_3_4.md` v0.1.0.
+
+## 8. Next work — no reconstruction cycle
+
+The next activity is a **targeted correction pass**, not another full-table rewrite:
+
+1. Retain the current 1–100 working analysis without rebuilding it.
+2. Check only specific rows where a concrete contradiction with an authoritative source or approved boundary is identified.
+3. Record each correction with the source evidence and reason.
+4. Complete the remaining Group 5–10 reconciliation checkpoints as applicable.
+5. Produce one consolidated Service Management catalogue only after the targeted corrections and required group checkpoints are complete.
+
+No change to the approved nine-stage project plan is made by this checkpoint. Stage 2 remains in progress.
+
+## 9. Authorization boundary
+
+This document records an architectural working result only. It does not authorize changes to application code, Supabase, deployment, infrastructure, external services or operational configuration.
