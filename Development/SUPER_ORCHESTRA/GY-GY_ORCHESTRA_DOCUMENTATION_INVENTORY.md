@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 2.7.0  
+**Version:** 2.8.0  
 **Date:** 2026-12-12  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -29,6 +29,7 @@ This inventory is not evidence that any described mechanism has been implemented
 | Service Management Catalogue Reconciliation — Groups 1–2 | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CATALOGUE_RECONCILIATION_GROUPS_1_2.md` | v0.1.0; USER-APPROVED WORKING RECONCILIATION RESULT | Records the user-approved working classification of six Group 1 and twelve Group 2 responsibility subjects; preserves source-title reconciliation caveats; does not complete the final catalogue |
 | Service Management Catalogue Reconciliation — Groups 3–4 | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CATALOGUE_RECONCILIATION_GROUPS_3_4.md` | v0.1.0; USER-APPROVED WORKING RECONCILIATION RESULT | Records the previously approved architectural closure of Group 3 without reopening its review, preserves source-title limitations, and records six user-approved Group 4 responsibility subjects and boundaries |
 | Service Management Consolidated Catalogue | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CONSOLIDATED_CATALOGUE.md` | v0.1.0; USER-APPROVED WORKING CONSOLIDATED CATALOGUE | Consolidates the 11 preserved historical source entries 95–100 and 171–175; records the treatment of source 96 and governance/group relationships; does not claim exhaustive coverage of every thematic subject or full catalogue completion |
+| Service Management Architecture Catalogue | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_ARCHITECTURE_CATALOGUE.md` | v0.1.0; USER-APPROVED ARCHITECTURE CATALOGUE — CONSOLIDATED BASELINE | SO-SMG-003; consolidates the approved ten-group architecture, responsibility boundaries and known evidence limitations; preserves historical source IDs and distinguishes confirmed structure from incomplete thematic catalogues; does not close Stage 2 or approve functional specifications/implementation |
 | Service Validation & Acceptance Management | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_VALIDATION_AND_ACCEPTANCE_MANAGEMENT.md` | v1.0.0; APPROVED ARCHITECTURE | Service-level validation, evidence, authority and formal acceptance; distinct from software testing and system acceptance |
 | Service Monitoring & Observability Management | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MONITORING_AND_OBSERVABILITY_MANAGEMENT.md` | v1.0.0; APPROVED ARCHITECTURE | Ongoing service-level monitoring and observability; distinct from technical/system monitoring and formal quality assessment |
 | ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.2.1; APPROVED ARCHITECTURAL DOCUMENT | Current repository revision; parent task-management architecture approved; detailed field-level contracts remain deferred to later design work |
@@ -460,3 +461,12 @@ This update changes only the documentation inventory. No other architecture docu
 - SOURCE REGISTRY ownership is described precisely: it owns SOURCE identity/profile/lifecycle, the SOURCE-to-SOURCE MATERIAL relationship and source-provenance metadata. Digital assets, files, copies, versions and storage remain governed by GY-GY COMMON DATA ARCHITECTURE.
 - Capability Registry v0.1.4 is described as the current repository revision, while preserving the document's explicit closing-note statement that v0.1.3 remains the user-approved baseline. No separate user approval of v0.1.4 is inferred; its header/closing-note status distinction remains visible.
 - This is an inventory-only synchronization. No architecture source document, code, database, Supabase, infrastructure, deployment or running system was changed.
+
+
+## 19. Service Management architecture catalogue publication — 2026-12-12
+
+**Inventory change v2.8.0 — 2026-12-12:** Published and verified `GY-GY_SERVICE_MANAGEMENT_ARCHITECTURE_CATALOGUE.md` v0.1.0 (Document ID `SO-SMG-003`) in `Development/SUPER_ORCHESTRA/` after the user's explicit approval. The catalogue consolidates the approved ten-group Service Management and Service Ecosystem Governance architecture, the three governance levels, confirmed responsibility boundaries, preserved historical source entries 95–100 and 171–175, and known evidence/completeness limitations.
+
+The catalogue distinguishes confirmed working responsibility structures from thematic areas whose final standalone subject counts have not been established. It preserves the previously approved Group 3 closure and Group 8 structure, and records that standalone-document consolidation remains incomplete for G7-001, G7-002 and G7-004. It does not claim that every group has an exhaustive procedure catalogue, does not complete functional specifications, does not close Stage 2, and does not authorize technical design or implementation.
+
+The new document uses the unique identifier `SO-SMG-003`; existing identifiers `SO-SMG-001` and `SO-SMG-002` remain unchanged. This inventory update indexes the new catalogue only. No other architecture document, application code, database, Supabase, infrastructure, deployment or running system was changed.
