@@ -2,7 +2,7 @@
 
 **Версия:** 0.1.5  
 **Дата:** 2026-12-12  
-**Статус:** APPROVED BASELINE — OPEN POINTS REMAIN  
+**Статус:** USER-CONFIRMED ARCHITECTURAL AMENDMENT — OPEN POINTS REMAIN  
 **Назначение:** архитектурная спецификация реестра исполнительных возможностей GY-GY ORCHESTRA
 
 ---
