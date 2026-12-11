@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 2.5.0  
+**Version:** 2.6.0  
 **Date:** 2026-12-12  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -20,7 +20,7 @@ This inventory is not evidence that any described mechanism has been implemented
 | Document | Current path | Observed version/status | Inventory result |
 |---|---|---|---|
 | ORCHESTRA Architecture | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_ARCHITECTURE.md` | v0.4.0; APPROVED baseline | Exists in unified folder; user-approved baseline; metadata aligned with approval |
-| Capability Registry Architecture | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` | v0.1.4; APPROVED BASELINE — OPEN POINTS REMAIN | Exists in unified folder; normative ownership of CAPABILITY, CAPABILITY_BINDING and BINDING_INSTANCE is assigned to this registry; open design points remain in §20.3 |
+| Capability Registry Architecture | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` | v0.1.4; CURRENT REPOSITORY REVISION — BASELINE STATUS QUALIFIED IN DOCUMENT | Current repository revision. Its header says APPROVED BASELINE — OPEN POINTS REMAIN, while its closing note retains v0.1.3 as the user-approved baseline and describes v0.1.4 as responsibility/audit synchronization; do not infer separate user approval of v0.1.4. Open points remain in §20.3 |
 | Transition Contract | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` | v0.2.0; APPROVED | Exists in unified folder; approved transition rules for TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT |
 | SUPER ORCHESTRA Architecture | `Development/SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE.md` | v0.1.0; initial architecture fixation | Exists; intentionally limited in scope |
 | Architecture Document Construction Principles | `Development/SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md` | v0.2.0; APPROVED | User-approved principles for document scope, architectural levels, decision status, boundaries and change control |
@@ -31,7 +31,7 @@ This inventory is not evidence that any described mechanism has been implemented
 | Service Management Consolidated Catalogue | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CONSOLIDATED_CATALOGUE.md` | v0.1.0; USER-APPROVED WORKING CONSOLIDATED CATALOGUE | Consolidates the 11 preserved historical source entries 95–100 and 171–175; records the treatment of source 96 and governance/group relationships; does not claim exhaustive coverage of every thematic subject or full catalogue completion |
 | Service Validation & Acceptance Management | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_VALIDATION_AND_ACCEPTANCE_MANAGEMENT.md` | v1.0.0; APPROVED ARCHITECTURE | Service-level validation, evidence, authority and formal acceptance; distinct from software testing and system acceptance |
 | Service Monitoring & Observability Management | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MONITORING_AND_OBSERVABILITY_MANAGEMENT.md` | v1.0.0; APPROVED ARCHITECTURE | Ongoing service-level monitoring and observability; distinct from technical/system monitoring and formal quality assessment |
-| ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.2.0; APPROVED ARCHITECTURE | Parent task-management architecture approved; detailed field-level contracts remain deferred to later design work |
+| ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.2.1; APPROVED ARCHITECTURAL DOCUMENT | Current repository revision; parent task-management architecture approved; detailed field-level contracts remain deferred to later design work |
 | SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v1.0.0; APPROVED ARCHITECTURE | Approved architecture for SOURCE identity, classification, provenance, quality, rights, lifecycle and governance; detailed implementation contracts remain separate |
 | RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.2.0; RESPONSIBILITY ALLOCATION AGREED — DETAILED DESIGN OPEN | Normative ownership of RESOURCE and RESOURCE_INSTANCE is assigned to this registry; CAPABILITY_BINDING / BINDING_INSTANCE remain in Capability Registry; RESOURCE_ASSIGNMENT belongs to ORCHESTRA / ORC-001 |
 | SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v2.5.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, boundaries, artifact/result/error contracts, resolver and authorization principles, risk governance, reviewer selection/handoff, evidence IMPACT/UNCERTAINTY/FRESHNESS and OFFICE-governed freshness-policy impact/coverage/detection-latency principles confirmed; detailed schemas, thresholds, resolver protocol and TASK/ATTEMPT mapping remain open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
@@ -56,8 +56,8 @@ This inventory is not evidence that any described mechanism has been implemented
 | SFW-004 FILE_STORAGE | Standalone DRAFT created | Confirm COMPOSITE qualification and functional decomposition |
 | SFW-005 DATA_TRANSFORMATION | Standalone DRAFT created | Confirm COMPOSITE qualification and functional decomposition |
 | SFW-006 DATA_VALIDATION | Standalone DRAFT created | Complete detailed review and verify final acceptance/qualification |
-| ORC-001 TASK MANAGEMENT SPECIFICATION | Standalone v0.2.0 APPROVED ARCHITECTURE | Parent entity hierarchy, lifecycle ownership and supporting-record boundaries approved; field-level contracts remain for later design work |
-| RESOURCE REGISTRY specification | Standalone responsibility-separation DRAFT created; resource entities remain extensively described in Capability Registry Architecture | Reconcile the two drafts and establish one authoritative source of truth before approving either boundary |
+| ORC-001 TASK MANAGEMENT SPECIFICATION | Standalone v0.2.1 APPROVED ARCHITECTURAL DOCUMENT | Parent entity hierarchy, lifecycle ownership and supporting-record boundaries approved; field-level contracts remain for later design work |
+| RESOURCE REGISTRY specification | Standalone architecture v0.2.0; responsibility allocation agreed, detailed design open | Preserve the agreed normative ownership of RESOURCE and RESOURCE_INSTANCE in Resource Registry; do not reopen registry-boundary reconciliation. Complete field-level schemas, lifecycle matrices and detailed contracts in the appropriate later design stage |
 | SOURCE REGISTRY specification | Standalone DRAFT created | Review taxonomy, lifecycle, evidence and provenance model |
 | Complete CAPABILITY catalogue | Full row-by-row catalogue source v0.1.0 has now been recovered and preserved in a standalone repository file | Source recovered and preserved; complete semantic reconciliation against all standalone capability documents remains open |
 | CAPABILITY_BINDING / BINDING_INSTANCE | Their model is described in Registry Architecture; no standalone data contract was found | Preserve the two-entity model; formal field-level schema and lifecycle contract remain open |
@@ -65,7 +65,7 @@ This inventory is not evidence that any described mechanism has been implemented
 
 ## 4. Capability catalogue facts already recorded
 
-The user-supplied v0.1.0 source and the current approved Capability Registry Architecture v0.1.4 record the following active catalogue counts:
+The user-supplied v0.1.0 source and the current repository revision of Capability Registry Architecture v0.1.4 record the following active catalogue counts:
 
 | Category | Active records |
 |---|---:|
@@ -103,10 +103,10 @@ Known boundary rules:
 
 ## 6. Important architecture dependencies and consistency issues
 
-1. Transition Contract v0.2.0 names `GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` as its parent. ORC-001 v0.2.0 is now present and approved as the parent architectural specification; field-level contracts remain deferred to later design work.
+1. Transition Contract v0.2.0 names `GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` as its parent. ORC-001 v0.2.1 is the current approved architectural document in the repository; field-level contracts remain deferred to later design work.
 2. ORCHESTRA Architecture v0.4.0, Capability Registry Architecture v0.1.4 and Transition Contract v0.2.0 have been consolidated into `Development/SUPER_ORCHESTRA/`. The superseded copies were removed after the target copies were fetched and verified.
 3. SFW-010's explicit registry path reference was updated to `Development/SUPER_ORCHESTRA/`; SFW-007–SFW-009 did not contain that old full path. A final check of all 20 indexed documents found no active references to the superseded path; historical mentions remain only in this inventory and the decision log.
-4. Capability Registry v0.1.3 was the prior approved baseline; v0.1.4 records the agreed normative ownership allocation and synchronized audit status. Its §20.3 open points remain open. Repository metadata has been aligned to APPROVED BASELINE — OPEN POINTS REMAIN; the open points in §20.3 are not treated as closed.
+4. Capability Registry v0.1.3 remains the revision explicitly identified in the document's closing note as the user-approved baseline. The current repository revision v0.1.4 records the agreed normative ownership allocation and synchronized audit status; although its header says APPROVED BASELINE — OPEN POINTS REMAIN, the closing note does not claim separate user approval of v0.1.4. Its §20.3 open points remain open.
 5. ORCHESTRA Architecture v0.4.0 was accepted by the user as the current baseline. Repository metadata and revision history have been aligned to APPROVED.
 6. SUPER ORCHESTRA v0.1.0 is intentionally an initial high-level fixation, not a complete platform architecture.
 
@@ -117,7 +117,7 @@ The current approved architecture documents establish the following non-overlapp
 | Object / responsibility | Normative owner |
 |---|---|
 | SOURCE identity, classification, source profile and SOURCE lifecycle | SOURCE REGISTRY |
-| SOURCE MATERIAL and source provenance/evidence relationships | SOURCE REGISTRY, subject to the specific evidence-object boundaries defined by related architecture |
+| SOURCE identity, SOURCE profile/lifecycle, SOURCE↔SOURCE MATERIAL relationship and source provenance metadata | SOURCE REGISTRY; digital assets, files, copies, versions and storage are governed by GY-GY COMMON DATA ARCHITECTURE |
 | RESOURCE and RESOURCE_INSTANCE identity, profiles, roles, state and lifecycle | RESOURCE REGISTRY |
 | CAPABILITY, CAPABILITY_BINDING and BINDING_INSTANCE | CAPABILITY REGISTRY |
 | RESOURCE_ASSIGNMENT in the context of a concrete task execution | ORCHESTRA / ORC-001 |
@@ -128,7 +128,7 @@ This allocation is an architectural responsibility boundary. It does not by itse
 
 ### 7.1 Recover and formalize
 - Close the remaining SFW-001 detailed serialization/reference-resolution protocol; then continue sequential review and individual decisions for SFW-002–SFW-006. Do not promote a proposal to APPROVED without evidence.
-- ORC-001 v0.2.0 architectural review is complete and approved; retain field-level schema, serialization and detailed contract work for the appropriate later design stage.
+- ORC-001 v0.2.1 is the current approved architectural document; retain field-level schema, serialization and detailed contract work for the appropriate later design stage.
 - SOURCE REGISTRY v1.0.0 is an approved architecture; retain its explicitly open questions and defer detailed schemas, integration contracts and implementation design to their assigned stages.
 - Preserve the agreed normative ownership boundary: RESOURCE / RESOURCE_INSTANCE — Resource Registry; CAPABILITY / CAPABILITY_BINDING / BINDING_INSTANCE — Capability Registry; RESOURCE_ASSIGNMENT — ORCHESTRA / ORC-001. Keep field-level schemas, lifecycle matrices and detailed contracts in the later design stage.
 
@@ -440,3 +440,14 @@ The two new documents describe architectural scope and boundaries only. They do 
 Detailed field-level schemas, lifecycle transition matrices, serialization, integration contracts, the deeper semantic review of the 111 CAPABILITY records and remaining standalone capability specifications are not declared complete by this synchronization. They remain assigned to the appropriate subsequent design/specification work.
 
 This update changes only the documentation inventory. No other architecture document, application code, database, Supabase, infrastructure, deployment or running system was changed.
+
+
+## 17. Architecture consistency review corrections — 2026-12-12
+
+**Inventory change v2.6.0 — 2026-12-12:** Recorded the targeted documentation corrections following the cross-document consistency review:
+
+- ORC-001 is indexed as v0.2.1, the current approved architectural document in the repository. Earlier v0.2.0 references remain only where they describe historical versions.
+- The RESOURCE REGISTRY worklist no longer treats registry-boundary reconciliation as pending. Normative ownership of RESOURCE and RESOURCE_INSTANCE is agreed; detailed schemas, lifecycle matrices and contracts remain open for the later design stage.
+- SOURCE REGISTRY ownership is described precisely: it owns SOURCE identity/profile/lifecycle, the SOURCE-to-SOURCE MATERIAL relationship and source-provenance metadata. Digital assets, files, copies, versions and storage remain governed by GY-GY COMMON DATA ARCHITECTURE.
+- Capability Registry v0.1.4 is described as the current repository revision, while preserving the document's explicit closing-note statement that v0.1.3 remains the user-approved baseline. No separate user approval of v0.1.4 is inferred; its header/closing-note status distinction remains visible.
+- This is an inventory-only synchronization. No architecture source document, code, database, Supabase, infrastructure, deployment or running system was changed.
