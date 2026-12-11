@@ -887,3 +887,91 @@ The architectural audit has established the current architecture baseline, princ
 The Stage 1 result is recorded in `GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_AUDIT_CONCLUSION.md`.
 
 **Audit change v2.0.0:** Reconciled the current standalone-specification review count to 12, recognized SFW-011 and SFW-013 as approved, corrected the remaining population to 99, and separated Stage 1 architectural closeout from Stage 3 detailed specification review. Documentation-only; no implementation or Supabase changes.
+
+---
+
+## 9. Production capability responsibility review and cross-catalogue reconciliation — 2026-12-11
+
+### 9.1. Review status and evidence boundary
+
+A focused responsibility review was completed in discussion with the user for PRD-001–PRD-009 and PRD-011–PRD-012. PRD-010 was not re-opened because it had been reviewed previously. The review considered the input to each capability, its principal operation, its immediate result and its boundaries with adjacent capabilities.
+
+The user confirmed the preliminary responsibility boundaries recorded below. These confirmations are architectural working decisions for the audit. They do **not** constitute approval of standalone functional specifications, ATOMIC/COMPOSITE qualification, implementation, changes to Supabase, or operational readiness.
+
+The review also compared the production questions with existing capabilities in the SOFTWARE, INTELLIGENCE, INFORMATION, HUMAN and CLUB_OPERATIONAL groups. The findings below identify likely responsibility owners and remaining contract questions; they do not claim that the relevant standalone specifications have already been completed.
+
+### 9.2. User-confirmed preliminary responsibility boundaries
+
+| ID | Input / prerequisites | Principal responsibility | Immediate result | Explicit boundary |
+|---|---|---|---|---|
+| PRD-001 PRINT_FILE_PREPARATION | Original design or file | Prepare design/file content and representation for a specified print process | Prepared file for technical validation | Does not certify technical print readiness; that is PRD-002 |
+| PRD-002 PRINT_TECHNICAL_VALIDATION | Prepared print file and applicable technical requirements | Check print-specific requirements, including dimensions, resolution, colour/profile and process constraints | Technical conformity result or list of nonconformities | Does not edit the design or perform printing |
+| PRD-003 DTF_PRINTING | Technically suitable file, required materials and production task | Perform the DTF printing operation | Printed DTF material | Does not own the entire finished-product lifecycle or automatically include subsequent transfer/finishing |
+| PRD-004 EMBROIDERY_PRODUCTION | Prepared embroidery file, materials and production task | Perform the embroidery operation | Embroidered component or product | Does not own material preparation or the entire production cycle |
+| PRD-005 MATERIAL_PREPARATION | Production task, material specification and required materials | Select, check completeness/suitability and prepare materials for the particular job | Materials prepared for production | Does not perform inventory accounting, procurement or production setup |
+| PRD-006 PRODUCTION_SETUP | Production task, prepared materials, product parameters and process requirements | Prepare the particular production process, work area and job-specific equipment parameters | Production process ready to start | Distinct from persistent technical configuration/maintenance and from manufacturing itself |
+| PRD-007 PHYSICAL_PRODUCTION | Production task, materials and prepared process | Perform independent physical-manufacturing operations outside the DTF-printing and embroidery operations assigned to PRD-003 and PRD-004 | Manufactured physical component or product | Exact operation list remains open; it must not duplicate PRD-003/004 |
+| PRD-008 PRODUCT_ASSEMBLY | Manufactured components, materials and product/assembly specification | Join and assemble components into an intermediate or finished product | Assembled product | Does not manufacture the components or inspect the finished product |
+| PRD-009 PRODUCT_INSPECTION | Physical product and inspection criteria | Inspect the particular product and record findings | Inspection record, nonconformities and inspection status | Does not control production-process parameters or itself perform defect correction |
+| PRD-011 PRODUCTION_ORDER_EXECUTION | Authorized production order/task | Execute the production work and record progress/results/deviations | Production results and execution information/status | Does not own the order lifecycle or make commercial/administrative decisions; Atelier retains production-order ownership |
+| PRD-012 PRODUCTION_CAPACITY_ASSESSMENT | Resource, throughput, availability and constraint data for a planning period | Assess production capacity and constraints | Capacity assessment and identified constraints | Does not schedule resources, select a specific resource or perform maintenance |
+
+PRD-010 PRODUCTION_QUALITY_CONTROL remains a previously reviewed capability: its subject is production-process parameters and quality, distinct from PRD-009 inspection of a particular product. This section does not replace or silently revise its earlier review.
+
+### 9.3. Production-chain relationship map
+
+The following is a functional relationship map, not a mandatory linear workflow for every order:
+
+1. Print-file path: PRD-001 preparation → PRD-002 print-specific technical validation → PRD-003 DTF printing.
+2. Job preparation: PRD-005 material preparation and PRD-006 production setup support the applicable production operation.
+3. Production methods: PRD-003 DTF printing, PRD-004 embroidery and PRD-007 other defined physical-manufacturing operations are distinct production responsibilities.
+4. Product completion: output from applicable production operations may proceed to PRD-008 assembly → PRD-009 product inspection.
+5. Cross-cutting production functions: PRD-010 controls process quality; PRD-011 executes the production work described by an order; PRD-012 assesses production capacity.
+
+Not every product requires every operation. In particular, a DTF-only or embroidery-only job must not be forced through unrelated production stages merely because they appear in this map.
+
+### 9.4. Cross-catalogue reconciliation of five production questions
+
+The following existing capabilities were identified as relevant. No new top-level capability is proposed on the current evidence.
+
+| Question | Existing capability relationships | Preliminary conclusion / remaining contract |
+|---|---|---|
+| Rework and repeat production after a defect | PRD-009, PRD-011, OPS-013, OPS-022, SFW-024 | No separate retry capability is justified yet. Define who authorizes rework, how it is represented in the production order, and how an execution retry is coordinated. SFW-024 must not make the domain decision to rework a product. |
+| Decision to repair, remake or reject a product | HUM-001, HUM-006, HUM-009, HUM-010, INT-018, with PRD-009 findings | Preserve separation between expert review, human quality judgment, delegated approval, governance decision and AI decision support. The competent technical/operational authority for disposition remains to be specified; HUM-010 is not automatically the owner of every technical disposition. |
+| Relationship between product inspection and process quality control | PRD-009, PRD-010, INT-015, HUM-006, SFW-026, SFW-027 | No new capability is indicated. Define how product-level findings and process-level control results are correlated, assessed and retained. SFW-026 coordinates result validation; it does not replace domain-specific inspection/control. |
+| Production status and order ownership | PRD-011, OPS-013, OPS-022, SFW-023, SFW-027, SFW-029 | No separate status-transfer capability is indicated. Define the status/result exchange contract and authoritative source for each status. Atelier retains production-order ownership; ORCHESTRA does not become the order owner. |
+| Capacity assessment and scheduling | PRD-012, OPS-023, SFW-020, SFW-030, OPS-024, OPS-025 | Existing boundaries are sufficient at catalogue level: assess capacity, schedule load, select an eligible resource, track maintenance, manage inventory and manage supply are distinct responsibilities. Define PRD-012 inputs/output and its handoff to OPS-023. |
+
+### 9.5. Additional boundary question: DTF transfer and finishing
+
+The review identified a specific unresolved production boundary after PRD-003:
+
+- PRD-003 is responsible for DTF printing and its immediate output: printed DTF material.
+- Transfer of the image onto a garment/product, heat pressing and subsequent physical finishing are not automatically included merely because DTF printing has occurred.
+- PRD-007 may be the appropriate existing capability for independent physical operations outside DTF printing and embroidery, but its exact scope has not yet been agreed.
+- The relationship to PRD-008 assembly and PRD-009 inspection must be defined where those operations apply.
+
+No new capability is proposed at this point. The next review should identify which post-print operations actually occur in the GY-GY production model and determine whether they belong within PRD-007 or another already existing capability.
+
+### 9.6. Consolidated open questions for the next specification work
+
+1. **Rework authorization:** who authorizes repair, repeat production or remanufacture after an inspection/control finding, and how is that authorization recorded in the order?
+2. **Product disposition:** which competent role/authority decides repair, remake, conditional acceptance or rejection, and what evidence/approval is required?
+3. **Quality correlation:** how are PRD-009 product inspection findings linked to PRD-010 process-control records and any INT-015/HUM-006 assessment?
+4. **Order status contract:** which production events and statuses does PRD-011 report to Atelier/OPS-013, and which system is authoritative for each status?
+5. **Capacity handoff:** what inputs, time horizon, assumptions and output structure does PRD-012 provide to OPS-023?
+6. **Post-DTF operations:** which operations follow DTF printing (transfer, heat pressing, finishing, preparation for assembly/inspection), and which existing capability owns each one?
+
+These are open specification/contract questions, not evidence that six new capabilities are missing.
+
+### 9.7. Audit conclusion and limits
+
+- The preliminary responsibility boundaries for the reviewed PRD records are user-confirmed as recorded in §9.2.
+- The production group has a coherent preliminary responsibility map; no basis to merge the reviewed capabilities was identified.
+- The cross-catalogue check found existing candidate owners for the five previously identified production questions. No new capability is justified on the current evidence.
+- PRD-007's operation list remains open, especially the post-DTF transfer/finishing boundary.
+- PRD-007 and PRD-011 require particular care during standalone functional-specification work.
+- This is not a full standalone-specification audit of PRD-001–PRD-012, does not determine ATOMIC/COMPOSITE qualification, and does not close the full 111-record audit.
+- Documentation-only change. No application code, Supabase schema/data, active catalogue membership or production workflow was changed.
+
+**Audit change v2.1.0 — 2026-12-11:** Added the user-confirmed preliminary production responsibility review, the production-chain relationship map, cross-catalogue reconciliation of five production questions, and the post-DTF transfer/finishing boundary question. The audit remains IN PROGRESS — PARTIAL AUDIT. No implementation or Supabase changes.
