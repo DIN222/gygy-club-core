@@ -1,11 +1,11 @@
 # GY-GY ORCHESTRA — RESOURCE REGISTRY ARCHITECTURE
 
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Date:** 2026-12-05  
 **Status:** DRAFT — RESPONSIBILITY SEPARATION  
-**Related document:** `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.3
+**Related document:** `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.4
 
-> This document separates the RESOURCE responsibility from CAPABILITY at the architectural level. The existing Capability Registry Architecture already contains substantial RESOURCE, RESOURCE_INSTANCE, CAPABILITY_BINDING and BINDING_INSTANCE material. This draft does not supersede that content; the authoritative split and field-level schemas require a controlled reconciliation.
+> This document defines the RESOURCE and RESOURCE_INSTANCE responsibility boundary. CAPABILITY_BINDING and BINDING_INSTANCE remain normatively owned by CAPABILITY REGISTRY. This document does not redefine their contracts. Field-level schemas and lifecycle transition matrices remain future design work.
 
 ---
 
@@ -25,6 +25,20 @@ The registry allows ORCHESTRA to identify:
 - which historical execution facts must remain traceable.
 
 RESOURCE does not itself describe the capability being performed. That responsibility belongs to CAPABILITY REGISTRY.
+
+### 1.1. Normative ownership and registry boundary
+
+RESOURCE REGISTRY is the sole normative source for RESOURCE and RESOURCE_INSTANCE identity, profiles, provider/owner/operator/maintainer facts, configuration, state and lifecycle.
+
+CAPABILITY REGISTRY is the sole normative source for CAPABILITY, CAPABILITY_BINDING and BINDING_INSTANCE, including the capability provision contract, INTERNAL / EXTERNAL classification and binding-level lifecycle.
+
+The cross-registry responsibilities are:
+
+- QUALIFICATION: CAPABILITY REGISTRY defines qualification requirements and criteria; RESOURCE REGISTRY maintains qualification confirmations for RESOURCE and RESOURCE_INSTANCE; binding-level qualification is maintained in the CAPABILITY REGISTRY context.
+- AVAILABILITY: RESOURCE REGISTRY maintains availability facts for RESOURCE and RESOURCE_INSTANCE; CAPABILITY REGISTRY maintains binding-level applicability and restrictions. ORCHESTRA evaluates all required levels together for a specific execution.
+- RESOURCE_ASSIGNMENT: owned by ORCHESTRA / ORC-001. RESOURCE REGISTRY supplies resource and instance facts; CAPABILITY REGISTRY supplies capability and binding facts. ORC-001 owns the task-specific assignment decision, its lifecycle and history.
+
+References or read-only indexes in another registry do not create a second normative owner. No registry may silently redefine another registry's entity contract.
 
 ## 2. RESOURCE and CAPABILITY
 
@@ -94,19 +108,17 @@ Each RESOURCE_INSTANCE belongs to one logical RESOURCE.
 
 ## 5. RESOURCE_ASSIGNMENT
 
-RESOURCE_ASSIGNMENT records the assignment of a resource to a TASK, TASK_STAGE or TASK_OPERATION for a defined period and purpose.
+RESOURCE_ASSIGNMENT records the assignment of a resource to a TASK, TASK_STAGE or TASK_OPERATION for a defined period and purpose. Its normative ownership belongs to ORCHESTRA / ORC-001, not RESOURCE REGISTRY.
 
-Assignment is not the same as resource identity or capability binding. It must identify the target execution object, assigned resource/instance, assignment period, initiating authority and basis for the assignment.
+Assignment is not the same as resource identity or capability binding. ORC-001 owns the task-specific assignment decision, lifecycle, cancellation semantics and history. The assignment process must use current facts from RESOURCE REGISTRY and capability/binding facts from CAPABILITY REGISTRY, and check instance state, qualification, availability, constraints and permissions.
 
-The assignment process must check the relevant capability binding, instance state, qualification, availability, constraints and permissions.
-
-The exact field-level contract and assignment lifecycle remain open.
+This section defines the boundary only. The exact field-level contract and assignment lifecycle remain open design work under ORC-001. RESOURCE REGISTRY may expose assignment references or resource-use history where required, but such references do not transfer ownership of RESOURCE_ASSIGNMENT to this registry.
 
 ## 6. CAPABILITY_BINDING boundary
 
 CAPABILITY_BINDING is the relationship between a CAPABILITY and a RESOURCE that describes how the resource provides that capability.
 
-The current Capability Registry Architecture defines CAPABILITY_BINDING and BINDING_INSTANCE. This Resource Registry draft does not redefine their schema.
+The CAPABILITY REGISTRY is the sole normative owner of CAPABILITY_BINDING and BINDING_INSTANCE, including their schemas, execution contracts and lifecycles. RESOURCE REGISTRY does not redefine these entities; it exposes the RESOURCE and RESOURCE_INSTANCE identities to which their references resolve.
 
 The conceptual relationship is:
 
@@ -118,18 +130,15 @@ The conceptual relationship is:
 
 `RESOURCE / RESOURCE_INSTANCE → RESOURCE_ASSIGNMENT → TASK execution`
 
-The exact cardinality, ownership and placement of these records must be reconciled in the Capability Registry and Resource Registry specifications before implementation.
+Normative ownership is fixed as follows: CAPABILITY, CAPABILITY_BINDING and BINDING_INSTANCE belong to CAPABILITY REGISTRY; RESOURCE and RESOURCE_INSTANCE belong to RESOURCE REGISTRY; RESOURCE_ASSIGNMENT belongs to ORCHESTRA / ORC-001. Relationship cardinalities and field-level contracts remain to be designed, but do not reopen this ownership allocation.
 
 ## 7. Lifecycle and state separation
 
-Independent lifecycles are required for:
-- RESOURCE;
-- RESOURCE_INSTANCE;
-- CAPABILITY_BINDING;
-- BINDING_INSTANCE;
-- RESOURCE_ASSIGNMENT;
-- QUALIFICATION;
-- AVAILABILITY.
+Independent lifecycles are required, with normative ownership separated as follows:
+- RESOURCE and RESOURCE_INSTANCE — RESOURCE REGISTRY;
+- CAPABILITY_BINDING and BINDING_INSTANCE — CAPABILITY REGISTRY;
+- RESOURCE_ASSIGNMENT — ORCHESTRA / ORC-001;
+- QUALIFICATION and AVAILABILITY — maintained by the owning registry for the relevant entity level, under the cross-registry responsibility rules in §1.1.
 
 A positive state at one level must not automatically override a negative or unavailable state at another level.
 
@@ -175,8 +184,8 @@ Historical task snapshots must remain interpretable even when the current resour
 2. Formal resource categories, profile-specific fields and stable identifier policy.
 3. RESOURCE and RESOURCE_INSTANCE lifecycle states and transition authority.
 4. RESOURCE_ASSIGNMENT schema, lifecycle and cancellation semantics.
-5. Ownership split between Resource Registry and Capability Registry for CAPABILITY_BINDING and BINDING_INSTANCE.
-6. Qualification and availability contracts at resource, instance, binding and binding-instance levels.
+5. Detailed cross-registry qualification and availability contracts at resource, instance, binding and binding-instance levels, consistent with the agreed ownership allocation in §1.1.
+6. Resource and instance eligibility facts and their versioning when consumed by ORC-001 assignment decisions.
 7. Identity and privacy contract for HUMAN resources.
 8. Equipment/production-unit composition and assignment rules.
 9. Resource version/configuration snapshot requirements.
@@ -184,9 +193,11 @@ Historical task snapshots must remain interpretable even when the current resour
 
 ## 12. Approval and implementation status
 
-This document is a draft responsibility separation. It does not replace the corresponding chapters in Capability Registry Architecture v0.1.3 until the two documents are reconciled and a single source of truth is approved.
+The responsibility allocation between RESOURCE REGISTRY, CAPABILITY REGISTRY and ORCHESTRA / ORC-001 has been reconciled at the architectural level and confirmed by the user on 2026-12-12. This document is the normative architecture for RESOURCE and RESOURCE_INSTANCE only. It does not redefine the normative entities owned by CAPABILITY REGISTRY or ORC-001.
 
-**Architecture status:** DRAFT.  
+The document remains subject to further architectural and design review for field-level schemas, lifecycle transitions, qualification/availability contracts, identity/privacy details and resource composition.
+
+**Architecture status:** RESPONSIBILITY ALLOCATION AGREED — DETAILED DESIGN OPEN.  
 **Implementation status:** not asserted.  
 **Database/Supabase changes:** none.
 
@@ -197,3 +208,4 @@ This document is a draft responsibility separation. It does not replace the corr
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-12-05 | Initial Resource Registry responsibility-separation draft |
+| 0.2.0 | 2026-12-12 | Reconciled normative ownership: RESOURCE / RESOURCE_INSTANCE in this registry; CAPABILITY_BINDING / BINDING_INSTANCE in Capability Registry; RESOURCE_ASSIGNMENT in ORCHESTRA / ORC-001; qualification and availability responsibilities clarified |
