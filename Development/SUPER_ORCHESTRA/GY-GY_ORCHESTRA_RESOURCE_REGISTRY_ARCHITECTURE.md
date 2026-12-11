@@ -1,9 +1,9 @@
 # GY-GY ORCHESTRA — RESOURCE REGISTRY ARCHITECTURE
 
-**Version:** 0.2.0  
+**Version:** 0.3.0  
 **Date:** 2026-12-12  
-**Status:** DRAFT — RESPONSIBILITY ALLOCATION AGREED  
-**Related document:** `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.4
+**Status:** APPROVED ARCHITECTURAL BASELINE — DETAILED DESIGN OPEN  
+**Related document:** `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.5
 
 > This document defines the RESOURCE and RESOURCE_INSTANCE responsibility boundary. CAPABILITY_BINDING and BINDING_INSTANCE remain normatively owned by CAPABILITY REGISTRY. This document does not redefine their contracts. Field-level schemas and lifecycle transition matrices remain future design work.
 
@@ -195,9 +195,9 @@ Historical task snapshots must remain interpretable even when the current resour
 
 The responsibility allocation between RESOURCE REGISTRY, CAPABILITY REGISTRY and ORCHESTRA / ORC-001 has been reconciled at the architectural level and confirmed by the user on 2026-12-12. This document is the normative architecture for RESOURCE and RESOURCE_INSTANCE only. It does not redefine the normative entities owned by CAPABILITY REGISTRY or ORC-001.
 
-The document remains subject to further architectural and design review for field-level schemas, lifecycle transitions, qualification/availability contracts, identity/privacy details and resource composition.
+The architectural responsibility boundary and entity ownership defined by this document are approved. Field-level schemas, lifecycle transitions, qualification/availability contracts, identity/privacy details and resource composition remain open for subsequent detailed design.
 
-**Architecture status:** RESPONSIBILITY ALLOCATION AGREED — DETAILED DESIGN OPEN.  
+**Architecture status:** APPROVED ARCHITECTURAL BASELINE — DETAILED DESIGN OPEN.  
 **Implementation status:** not asserted.  
 **Database/Supabase changes:** none.
 
@@ -209,3 +209,4 @@ The document remains subject to further architectural and design review for fiel
 |---|---|---|
 | 0.1.0 | 2026-12-05 | Initial Resource Registry responsibility-separation draft |
 | 0.2.0 | 2026-12-12 | Reconciled normative ownership: RESOURCE / RESOURCE_INSTANCE in this registry; CAPABILITY_BINDING / BINDING_INSTANCE in Capability Registry; RESOURCE_ASSIGNMENT in ORCHESTRA / ORC-001; qualification and availability responsibilities clarified |
+| 0.3.0 | 2026-12-12 | Approved the architectural baseline for RESOURCE and RESOURCE_INSTANCE; confirmed registry ownership boundaries and retained detailed schemas, lifecycle matrices and technical contracts as future design work |
