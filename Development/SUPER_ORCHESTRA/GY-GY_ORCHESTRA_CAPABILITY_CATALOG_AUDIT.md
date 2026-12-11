@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 2.3.0  
+**Version:** 2.4.0  
 **Date:** 2026-12-11  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -1193,3 +1193,94 @@ The detailed data contracts, calculation methods, forecast horizons, units of me
 - This review does not change active catalogue membership, approve a standalone specification or assert implementation/operational readiness.
 
 **Audit change v2.3.0 — 2026-12-11:** Added the user-confirmed preliminary PRD-012 production-capacity responsibility review and six cross-catalogue boundaries. Documentation-only; no application code, Supabase schema/data or active catalogue membership changed.
+
+---
+
+## 12. PRD-007 physical production and cross-catalogue boundary review — 2026-12-11
+
+### 12.1. Review status and evidence boundary
+
+The architectural cross-catalogue review of PRD-007 PHYSICAL_PRODUCTION was completed through user-confirmed responsibility boundaries. The review considered specialized production capabilities, adjacent production stages, order/workflow coordination, resource and technical services, inventory and supply, human review/approval/decision functions, intelligence capabilities and ORCHESTRA.
+
+The decisions in this section are user-confirmed architectural working boundaries. They do **not** constitute a standalone functional specification, final ATOMIC/COMPOSITE qualification, implementation approval, production readiness, or authorization to change application code or Supabase.
+
+### 12.2. PRD-007 responsibility
+
+PRD-007 performs physical manufacturing operations that are not themselves the specialized DTF-printing operation owned by PRD-003 or the embroidery-production operation owned by PRD-004. Its scope includes transferring printed DTF material onto a product and applicable subsequent physical processing/finishing, as well as other independent physical manufacturing operations within its defined remit.
+
+PRD-003 ends with production of the printed DTF material. PRD-007 owns the subsequent physical transfer onto the product and applicable physical finishing. PRD-004 owns embroidery operations; PRD-007 must not duplicate those operations, although it may perform distinct physical operations before or after embroidery when the approved production route requires them.
+
+The exact operation and equipment inventory, operation parameters, evidence requirements and internal decomposition remain for the future PRD-007 functional specification. The source catalogue and this architectural review do not establish that inventory.
+
+### 12.3. Confirmed production-stage boundaries
+
+| Related capability | Confirmed boundary with PRD-007 |
+|---|---|
+| PRD-003 DTF_PRINTING | PRD-003 performs DTF printing and produces printed DTF material. PRD-007 transfers that material onto the product and performs applicable subsequent physical finishing. The printing operation and the physical transfer/finishing operation are distinct. |
+| PRD-004 EMBROIDERY_PRODUCTION | PRD-004 owns specialized embroidery production. PRD-007 does not duplicate embroidery, but may perform other distinct physical operations before or after it where the production route requires them. |
+| PRD-005 MATERIAL_PREPARATION | PRD-005 prepares materials for a specific production job. PRD-007 uses prepared materials, records actual use/consumption and reports shortages or unsuitability. Preparation and physical use are separate responsibilities. |
+| PRD-006 PRODUCTION_SETUP | PRD-006 prepares the production process and establishes job-specific setup/parameters. PRD-007 performs the operation using the applicable approved setup; it does not own job setup or persistent equipment configuration. |
+| PRD-008 PRODUCT_ASSEMBLY | PRD-007 manufactures physical components and performs its defined physical operations. PRD-008 joins or assembles already manufactured components into an intermediate or finished product. PRD-007 does not absorb assembly; PRD-008 does not manufacture components in place of PRD-007. |
+| PRD-009 PRODUCT_INSPECTION | PRD-007 performs and records the physical operation and its factual result. PRD-009 inspects the product against applicable criteria and records the inspection outcome. Production execution does not constitute product inspection or determine its outcome. |
+| PRD-010 PRODUCTION_QUALITY_CONTROL | PRD-007 performs the operation. PRD-010 controls production-process parameters and quality against the applicable controls. PRD-007 does not replace process quality control or independently decide disposition of a deviation. |
+| PRD-011 PRODUCTION_ORDER_EXECUTION | PRD-011 coordinates execution of the authorized production task/route. PRD-007 performs the physical manufacturing operations assigned within that task and returns factual results, states, material consumption and deviations. Coordination of the order execution and technological performance of the operation remain distinct. |
+| PRD-012 PRODUCTION_CAPACITY_ASSESSMENT | PRD-012 assesses available production capacity, productivity and constraints. PRD-007 provides actual operation duration, equipment loading, resource consumption and encountered constraints as operational facts. PRD-012 uses relevant facts to refine assessments; PRD-007 does not assess overall capacity. |
+
+### 12.4. Confirmed operational, resource and technical boundaries
+
+| Related capability | Confirmed boundary with PRD-007 |
+|---|---|
+| OPS-023 RESOURCE_SCHEDULING | OPS-023 plans schedules and allocates resource load. PRD-007 performs assigned operations and reports actual starts, completions, delays and needs for schedule adjustment. PRD-007 does not own resource scheduling. |
+| SFW-020 RESOURCE_SELECTION | SFW-020 selects eligible equipment and other resources for an operation. PRD-007 uses assigned resources and reports their observed suitability or mismatch. Reporting a mismatch does not make PRD-007 the resource-selection function. |
+| SFW-030 RESOURCE_MAINTENANCE_TRACKING | SFW-030 tracks maintenance, faults, repairs and service status. PRD-007 reports faults, downtime and production impact and uses equipment availability/restriction information. PRD-007 does not manage maintenance or repair. |
+| SFW-034 TECHNICAL_CONFIGURATION_MANAGEMENT | SFW-034 owns persistent technical configuration, including settings, versions, dependencies and component state. PRD-007 uses the applicable current configuration and reports discrepancies; it does not independently change persistent configuration. PRD-006 remains responsible for job-specific setup/parameters. |
+| OPS-024 INVENTORY_MANAGEMENT | OPS-024 owns stock balances, movements, reservations and inventory accounting. PRD-007 records actual material use/consumption and discrepancies and provides those facts to inventory management. Production use does not itself constitute stock accounting or authorize write-off. |
+| OPS-025 SUPPLY_MANAGEMENT | OPS-025 manages suppliers, procurement/supply orders, delivery timing and supply risks. PRD-007 reports material needs, shortages and production impact and uses available materials. It does not manage procurement or suppliers. |
+| OPS-013 ORDER_MANAGEMENT | OPS-013 owns the order lifecycle, statuses, changes, confirmations and closure. PRD-007 performs physical operations within the production task and supplies results/deviations. Completion of a PRD-007 operation does not automatically complete or close the order. |
+| OPS-022 WORKFLOW_COORDINATION | OPS-022 coordinates broader cross-functional club workflows and stage transitions. PRD-007 performs the assigned physical operation and reports results, blocks and deviations. Workflow coordination does not determine manufacturing technology or replace the operation. |
+| SFW-029 EVENT_DELIVERY_MANAGEMENT | PRD-007 originates factual domain events about operation start/completion, results, deviations and faults. SFW-029 technically delivers and acknowledges inter-system events, handling delivery errors/retries as specified. It does not alter the production meaning of an event. |
+| OPS-012 NOTIFICATION_DELIVERY | PRD-007 supplies production facts that may require participant attention. OPS-012 determines recipients/channels and delivers participant notifications. Participant notification delivery is distinct from inter-system event transport and from production execution. |
+
+### 12.5. Confirmed human, intelligence and orchestration boundaries
+
+| Related capability | Confirmed boundary with PRD-007 |
+|---|---|
+| HUM-006 QUALITY_INSPECTION | PRD-007 records operation facts and deviations. HUM-006 provides professional human assessment where required. Human expert judgment does not replace physical execution, and production execution does not replace expert assessment. |
+| HUM-009 APPROVAL | PRD-007 acts within received permissions and approved requirements. HUM-009 provides formal approval by an authorized person. Where approval is required for a change or further action, PRD-007 waits for that approval and does not expand its own authority. |
+| HUM-010 GOVERNANCE_DECISION | PRD-007 records factual results, deviations and technical constraints. HUM-010 provides authorized management decisions, including decisions concerning rework, repeat manufacture or write-off where applicable. PRD-007 does not make such decisions automatically and only executes an authorized action within its remit. |
+| INT-015 QUALITY_ASSESSMENT | INT-015 may provide an intellectual assessment against supplied criteria. It does not perform physical production or replace the distinct product-inspection, process-control or human-review responsibilities. |
+| INT-018 DECISION_SUPPORT | INT-018 structures alternatives, arguments and consequences for a human decision. Its recommendations are not authorization for PRD-007 to change technology, rework, repeat manufacture or disposition. |
+| SFW-019 EXECUTION_PLANNING | SFW-019 determines technical execution order/dependencies. It does not define the manufacturing technology or authorize a change to the approved production route. |
+| SFW-021 EXECUTION_ROUTING | SFW-021 provides technical execution routing to capabilities/resources. Routing does not alter PRD-007's approved operation requirements or transfer its production responsibility. |
+| SFW-022 TASK_STATE_MANAGEMENT | SFW-022 manages technical TASK states under the approved Transition Contract. Technical task state is distinct from the production meaning/result of a PRD-007 operation. |
+| SFW-023 EXECUTION_MONITORING | SFW-023 monitors technical execution/attempt progress. PRD-007 supplies and interprets production-operation facts; technical monitoring does not determine physical product quality or disposition. |
+| SFW-024 RETRY_AND_RECOVERY_COORDINATION | SFW-024 coordinates technical retries/recovery under the Transition Contract. It does not authorize production rework or repeat manufacture. PRD-007 identifies factual production needs; applicable human/production authorization remains required. |
+| SFW-026 RESULT_VALIDATION_COORDINATION | SFW-026 coordinates result validation. It does not replace domain-specific product inspection (PRD-009), process quality control (PRD-010) or professional human assessment (HUM-006). |
+| SFW-027 EXECUTION_HISTORY_MANAGEMENT | SFW-027 manages durable technical execution history. PRD-007 supplies production facts; history management preserves records but does not determine their production meaning or disposition. |
+| ORCHESTRA | ORCHESTRA analyses requests, selects/coordinates capabilities and may recommend routes, resources or changes within its authority. PRD-007 performs the physical operations and returns factual results. ORCHESTRA does not own the production order, approve reserved human decisions or replace PRD-007's technological responsibility. |
+
+### 12.6. Additional boundary scan and findings
+
+The source-row and architecture review also considered adjacent capabilities whose responsibilities can participate in the same end-to-end process without becoming part of PRD-007:
+
+- SFW-018 TASK_DECOMPOSITION identifies constituent operations/stages; SFW-019 plans execution order/dependencies; SFW-020 selects eligible resources; SFW-021 routes execution. These are separate orchestration decisions, not physical manufacturing.
+- SFW-022 TASK_STATE_MANAGEMENT, SFW-023 EXECUTION_MONITORING and SFW-027 EXECUTION_HISTORY_MANAGEMENT manage technical task state, live progress and durable history respectively. They do not own the physical production result.
+- SFW-024 RETRY_AND_RECOVERY_COORDINATION coordinates technical retry/recovery and cannot independently authorize production rework or repeat manufacture.
+- SFW-026 RESULT_VALIDATION_COORDINATION coordinates validation but does not replace domain-specific inspection, process control or human assessment.
+- INT-015 QUALITY_ASSESSMENT and INT-018 DECISION_SUPPORT can contribute assessments or decision material, but neither has production execution or human governance authority.
+
+No additional standalone PRD-007 responsibility, catalogue merger or new CAPABILITY is justified by the evidence reviewed. These relationships are interfaces between distinct responsibilities, not reasons to enlarge PRD-007.
+
+### 12.7. Audit conclusion and limits
+
+- PRD-007's architectural responsibility for physical manufacturing operations outside specialized DTF printing and embroidery has been user-confirmed.
+- The boundary between PRD-003 DTF printing and PRD-007 DTF transfer/physical finishing has been clarified.
+- PRD-004 remains the specialized embroidery capability; PRD-007 does not duplicate embroidery.
+- Preparation, setup, assembly, inspection, process quality control and order execution remain distinct production responsibilities.
+- Scheduling, resource selection, maintenance, persistent technical configuration, inventory, supply, order lifecycle, workflow coordination, event delivery and participant notification remain separate.
+- Human expert assessment, approval and governance decisions remain outside PRD-007's authority. AI assessment, decision support and ORCHESTRA coordination do not grant production or governance authority.
+- No new CAPABILITY or merger is justified by this review on the evidence considered.
+- The exact physical-operation/equipment inventory and internal decomposition remain for the future functional specification. The suggested COMPOSITE qualification has **not** been finally approved by the user.
+- This review does not change active catalogue membership, approve a standalone functional specification or assert implementation/operational readiness.
+
+**Audit change v2.4.0 — 2026-12-11:** Added the user-confirmed architectural PRD-007 physical-production responsibility review and cross-catalogue boundaries, including the DTF print/transfer distinction, embroidery exclusion, production-stage interfaces, operational/resource/technical services, human decision authority and ORCHESTRA limits. Documentation-only; no application code, Supabase schema/data or active catalogue membership changed.
