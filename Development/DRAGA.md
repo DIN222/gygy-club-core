@@ -1656,12 +1656,164 @@ The approved consolidation distinguishes the following levels and does not prese
 
 A characteristic, method, organizational arrangement or application context does not become a separate CAPABILITY merely because it has a distinct name or can be discussed independently.
 
-### 24.4 Consolidation progress and limits
+### 24.4 Block 2 — DATA ASSESSMENT & PROFILING
 
-- Block 1 — REQUIREMENTS & QUALITY CRITERIA: **APPROVED**.
-- Blocks 2–7: remain subject to the ongoing user-approved consolidation review; they must not be marked approved by implication.
-- Inter-system and cross-functional relationships: a separate section of the resulting structure, not an eighth functional block.
-- The complete DATA QUALITY functional structure has not yet been finalized.
-- This checkpoint does not approve a final standalone DATA QUALITY MANAGEMENT architecture specification, functional specification, technical design, implementation or deployment.
+**Status:** APPROVED by explicit user approval on 2026-12-11.
+
+**Purpose:** establish the actual state of data, identify its quality characteristics, compare assessment results with the established criteria, and determine fitness for intended use.
+
+Approved composition:
+
+- **DATA PROFILING** — examination of data structure, content and characteristics.
+- **DATA QUALITY MEASUREMENT** — measurement of actual data quality.
+- **DATA QUALITY COMPARABILITY** — comparability of quality assessments and results.
+- **DATA QUALITY BENCHMARKING** — comparison against reference values and established benchmarks.
+- **DATA QUALITY SOURCE ASSESSMENT** — assessment of data quality by source and origin.
+- **DATA QUALITY DATASET ASSESSMENT** — assessment of the quality of datasets.
+- **DATA QUALITY FITNESS FOR USE** — assessment of suitability for intended use.
+- **DATA QUALITY INTERPRETABILITY** — assessment of whether data can be interpreted correctly.
+- **DATA QUALITY SEMANTIC QUALITY** — assessment of semantic correctness and unambiguity.
+- **DATA QUALITY GEOSPATIAL & MULTIMODAL ASSESSMENT** — assessment of geospatial and multimodal data quality.
+
+**Boundary:** defining requirements and thresholds belongs to Block 1; management and remediation of identified issues belongs to Block 4. This block assesses the actual state and suitability of data.
+
+### 24.5 Block 3 — CONTROL & OBSERVABILITY
+
+**Status:** APPROVED by explicit user approval on 2026-12-11.
+
+**Purpose:** detect deviations, changes and deterioration in data quality in a timely manner, maintain observability, and provide information for decisions.
+
+Approved composition:
+
+- **DATA QUALITY MONITORING** — ongoing observation of data quality.
+- **DATA QUALITY CONTROL** — control of compliance with established requirements.
+- **CONTINUOUS DATA QUALITY VALIDATION** — ongoing validation of correctness.
+- **DATA QUALITY ANOMALY DETECTION** — detection of anomalies.
+- **DATA QUALITY ALERTING & NOTIFICATION** — alerts and notifications about deviations.
+- **DATA QUALITY TREND MONITORING** — monitoring quality trends and changes over time.
+- **DATA QUALITY DRIFT DETECTION** — detection of changes in data and process characteristics.
+- **DATA QUALITY OBSERVABILITY** — observability of data-quality state.
+- **DATA QUALITY TRACEABILITY** — traceability of control results and events.
+- **DATA QUALITY CONTROL REPORTING** — reporting of control results.
+
+**Boundary:** this block covers control, observation and detection. Root-cause analysis and remediation are handled in the relevant other blocks.
+
+### 24.6 Block 4 — ISSUE & REMEDIATION MANAGEMENT
+
+**Status:** APPROVED by explicit user approval on 2026-12-11.
+
+**Purpose:** organize identification, registration, analysis, prioritization and remediation of data-quality problems, including restoration of the required state.
+
+Approved composition:
+
+- **DATA QUALITY ISSUE MANAGEMENT** — management of data-quality issues.
+- **DATA QUALITY DEFECT MANAGEMENT** — management of data defects.
+- **DATA QUALITY ERROR MANAGEMENT** — management of data errors.
+- **DATA CLEANSING** — data cleansing.
+- **DATA CORRECTION** — correction of data.
+- **DATA REMEDIATION** — remediation of the causes and effects of quality problems.
+- **ROOT CAUSE ANALYSIS** — analysis of root causes.
+- **IMPACT ANALYSIS** — assessment of the impact of quality problems.
+- **DATA QUALITY ESCALATION** — escalation of significant quality problems.
+- **DATA QUALITY RECOVERY** — restoration of data quality after failures or degradation.
+
+**Boundary:** monitoring and detection of deviations belong to Block 3; this block governs the handling and remediation of identified problems.
+
+### 24.7 Block 5 — QUALITY ASSURANCE & DATA ACCEPTANCE
+
+**Status:** APPROVED by explicit user approval on 2026-12-11.
+
+**Purpose:** provide justified confirmation that data meet established requirements and organize their acceptance, rejection or release for use.
+
+Approved composition:
+
+- **DATA QUALITY ASSURANCE** — assurance of data quality.
+- **DATA QUALITY VERIFICATION** — verification of compliance with established requirements.
+- **DATA QUALITY VALIDATION** — confirmation of correctness and suitability.
+- **DATASET ACCEPTANCE** — acceptance of datasets.
+- **DATA QUALITY ACCEPTANCE CRITERIA** — acceptance criteria.
+- **DATA QUALITY REJECTION** — rejection of data that do not meet requirements.
+- **DATA QUALITY CERTIFICATION** — confirmation of compliance with established requirements.
+- **DATA QUALITY ATTESTATION** — formal attestation of data-quality status.
+- **DATA QUALITY EVIDENCE MANAGEMENT** — management of quality evidence.
+- **DATA QUALITY RELEASE APPROVAL** — approval to use or release data following assessment.
+
+**Boundary:** measurement and assessment of actual quality belong to Block 2; ongoing control belongs to Block 3; formal assurance, acceptance and release decisions belong to this block.
+
+### 24.8 Block 6 — DEVELOPMENT & PERFORMANCE
+
+**Status:** APPROVED by explicit user approval on 2026-12-11.
+
+**Purpose:** develop the data-quality management system, assess its effectiveness, identify opportunities for improvement and increase process efficiency.
+
+Approved composition:
+
+- **DATA QUALITY IMPROVEMENT** — improvement of data quality.
+- **CONTINUOUS DATA QUALITY IMPROVEMENT** — continuous improvement of data quality.
+- **DATA QUALITY OPTIMIZATION** — optimization of quality-assurance processes.
+- **DATA QUALITY MATURITY ASSESSMENT** — assessment of data-quality management maturity.
+- **DATA QUALITY PERFORMANCE MANAGEMENT** — management of performance and effectiveness.
+- **DATA QUALITY KPI MANAGEMENT** — management of key quality indicators.
+- **DATA QUALITY COST MANAGEMENT** — management of costs associated with data quality.
+- **DATA QUALITY VALUE ASSESSMENT** — assessment of the value and benefits of quality improvement.
+- **DATA QUALITY PREDICTION** — prediction of data-quality state.
+- **DATA QUALITY EXPERIMENTATION** — experimentation and evaluation of improvement approaches.
+
+**Boundary:** remediation of specific identified issues belongs to Block 4; this block addresses systematic and forward-looking improvement.
+
+### 24.9 Block 7 — ORGANIZATION & ENABLEMENT
+
+**Status:** APPROVED by explicit user approval on 2026-12-11.
+
+**Purpose:** provide the organizational, human, technological and resource conditions required for sustainable DATA QUALITY MANAGEMENT activity.
+
+Approved composition:
+
+- **DATA QUALITY OWNERSHIP** — subject-specific responsibility for data quality.
+- **DATA QUALITY STEWARDSHIP** — stewardship and practical support of data quality.
+- **DATA QUALITY ORGANIZATIONAL MODEL** — organizational model for data-quality activity.
+- **DATA QUALITY ROLES & RESPONSIBILITIES** — participant roles and responsibilities.
+- **DATA QUALITY COMPETENCY MANAGEMENT** — management of competencies.
+- **DATA QUALITY TRAINING & AWARENESS** — training and awareness.
+- **DATA QUALITY TOOLING** — provision and management of tools.
+- **DATA QUALITY AUTOMATION** — automation of data-quality activity.
+- **DATA QUALITY WORKFLOW MANAGEMENT** — organization of workflows.
+- **DATA QUALITY RESOURCE MANAGEMENT** — provision and management of required resources.
+
+**Responsibility boundary with DATA GOVERNANCE**
+
+This block concerns the organization of practical DATA QUALITY MANAGEMENT activity. DATA GOVERNANCE retains authority over governance policies, rules, decision rights and the assignment of governance accountability. Inclusion of organizational activity here does not transfer those governance powers.
+
+### 24.10 Inter-system and Cross-functional Relationships
+
+Inter-system and cross-functional relationships form a separate architectural section. They are not an eighth functional block and are not counted as internal DATA QUALITY MANAGEMENT functions.
+
+This section addresses the relationships and responsibility boundaries between DATA QUALITY MANAGEMENT and other relevant architectural areas, including DATA GOVERNANCE and other DATA MANAGEMENT capabilities, as well as applicable security, privacy and service-management functions.
+
+The existence of a relationship or dependency does not, by itself, merge responsibilities, create a duplicate capability or transfer decision authority. Each area retains responsibility for its own governed subject.
+
+### 24.11 Consolidated outcome, classification and limits
+
+The user-approved internal functional structure of DATA QUALITY MANAGEMENT consists of **seven functional blocks**:
+
+1. REQUIREMENTS & QUALITY CRITERIA.
+2. DATA ASSESSMENT & PROFILING.
+3. CONTROL & OBSERVABILITY.
+4. ISSUE & REMEDIATION MANAGEMENT.
+5. QUALITY ASSURANCE & DATA ACCEPTANCE.
+6. DEVELOPMENT & PERFORMANCE.
+7. ORGANIZATION & ENABLEMENT.
+
+The following consolidation principle was explicitly approved:
+
+The seven blocks form the internal functional structure of one DATA QUALITY MANAGEMENT area. Their constituent elements do not automatically become independent CAPABILITIES. An independent CAPABILITY requires its own governed subject, distinguishable responsibility and material architectural significance.
+
+The structural classification continues to distinguish functional components from quality characteristics, methods and mechanisms, organizational arrangements, application contexts and cross-functional relationships. A separate name or the ability to discuss an element independently is not sufficient grounds for creating a separate CAPABILITY.
+
+The boundary with DATA GOVERNANCE remains in force: DATA QUALITY MANAGEMENT defines and applies subject-specific quality requirements and organizes practical quality activity; DATA GOVERNANCE retains governance authority for policies, rules, decision rights, accountability and authorization of exceptions.
+
+**Consolidation status:** all seven functional blocks and the overall structural principle are APPROVED by explicit user approval on 2026-12-11. The separate inter-system and cross-functional relationship section is retained outside the seven blocks.
+
+This checkpoint records the approved architectural audit and structural consolidation. It does not by itself constitute approval of a final standalone DATA QUALITY MANAGEMENT architecture document, functional specifications, technical design, implementation, testing, production deployment or operational acceptance.
 
 No application code, database, Supabase, infrastructure or deployment changes are included in this documentation update.
