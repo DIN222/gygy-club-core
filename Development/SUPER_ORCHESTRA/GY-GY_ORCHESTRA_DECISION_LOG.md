@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 3.3.0  
+**Version:** 3.4.0  
 **Date:** 2026-12-11  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
@@ -20,7 +20,7 @@ This log records significant architectural decisions and their evidence status. 
 | ORCHESTRA task ownership | ORCHESTRA owns its task lifecycle and uses its own task storage; external systems submit facts/results but do not directly mutate ORCHESTRA states | Architectural decision recorded 2026-12-04 |
 | Task hierarchy | TASK → TASK_STAGE → TASK_OPERATION → TASK_ATTEMPT | Basis of ORC-001 and approved Transition Contract |
 | Transition Contract | `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.0 | APPROVED in repository, dated 2026-12-05 |
-| Capability Registry baseline | `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.3 | User-approved baseline; open points remain in §20.3 |
+| Capability Registry baseline | `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.5 | v0.1.3 remains the historical baseline explicitly designated as user-approved; v0.1.5 records the user-confirmed §20.3 architectural amendment |
 | SUPER ORCHESTRA relationship | SUPER ORCHESTRA is a higher-level platform; ORCHESTRA is its first independent functional component; GY-GY Club is the first practical user | Initial architecture fixation v0.1.0 |
 
 ## 2. Capability decisions
@@ -59,7 +59,8 @@ SFW-002–SFW-006 remain DRAFT and their qualification/approval decisions remain
 - The unified documentation destination is `Development/SUPER_ORCHESTRA/`.
 - ORCHESTRA Architecture v0.4.0, Capability Registry Architecture v0.1.3 and Transition Contract v0.2.0 were consolidated into this folder. Superseded copies in `Development/ORCHESTRA/` were removed after the target copies were verified.
 - SFW-001–SFW-006, ORC-001 Task Management, Resource Registry and Source Registry standalone drafts were created in the unified folder.
-- The Resource Registry draft must be reconciled with the resource chapters already in Capability Registry Architecture. A single authoritative source of truth must be chosen before approval.
+- The normative responsibility boundary between RESOURCE REGISTRY and CAPABILITY REGISTRY is agreed: RESOURCE / RESOURCE_INSTANCE belong to RESOURCE REGISTRY; CAPABILITY / CAPABILITY_BINDING / BINDING_INSTANCE belong to CAPABILITY REGISTRY; task-specific RESOURCE_ASSIGNMENT belongs to ORCHESTRA / ORC-001.
+- RESOURCE REGISTRY v0.3.0 is the approved architectural baseline for RESOURCE and RESOURCE_INSTANCE. Detailed schemas, lifecycle matrices and technical contracts remain open for subsequent design.
 
 ## 5. Recovered source and discrepancy record
 
@@ -71,19 +72,20 @@ SFW-002–SFW-006 remain DRAFT and their qualification/approval decisions remain
 
 ## 6. Open decisions and unresolved design work
 
-1. Complete the detailed specification-level semantic audit for the 101 records without reviewed standalone specifications; validate purpose, qualification, boundaries, overlaps and approval evidence against v0.1.3.
-2. Finalize the concrete SFW-001 artifact-reference resolution/serialization contract; then continue sequential review of SFW-002–SFW-006, confirming their scope, qualification and approval evidence individually.
-3. ORC-001 Task Management Specification v0.2.0 has been architecturally reviewed and approved against Transition Contract v0.2.0. Detailed field-level schemas and serialization contracts remain deferred to later design work.
-4. Reconcile Resource Registry and Capability Registry responsibility boundaries.
-5. Finalize Source Registry taxonomy, lifecycle, evidence and provenance model.
-6. Define formal lifecycle state machines for RESOURCE, RESOURCE_INSTANCE, CAPABILITY_BINDING, BINDING_INSTANCE, QUALIFICATION and AVAILABILITY.
-7. Define immutable TASK_ATTEMPT execution snapshot fields.
-8. Define EVIDENCE / EXECUTION_EVIDENCE and RESULT_ASSESSMENT contracts.
-9. Define RESOURCE_ASSIGNMENT and combined/hybrid execution contracts.
-10. Finalize HUMAN identity links and privacy rules with the Club identity architecture.
-11. Validate INTERNAL / EXTERNAL classification against concrete execution contracts.
-12. Define CONSTRAINT scope, precedence, exception and override rules.
-13. Define system-specific integration contracts and delivery/feedback flows.
+1. Complete the detailed specification-level semantic audit for the 101 CAPABILITY records without reviewed standalone specifications. This is Stage 3 functional-specification work, not an outstanding Stage 2 architecture-boundary decision.
+2. Finalize the concrete SFW-001 artifact-reference resolution/serialization contract; continue sequential review of SFW-002–SFW-006, confirming scope, qualification and approval evidence individually.
+3. ORC-001 Task Management Specification v0.2.1 is the current approved architectural document, reviewed against Transition Contract v0.2.0. Detailed field-level schemas and serialization contracts remain deferred to later design work.
+4. Finalize Source Registry taxonomy, lifecycle, evidence and provenance details in the appropriate subsequent specification/design work; SOURCE REGISTRY v1.0.0 remains the approved architecture baseline.
+5. Define formal lifecycle state machines for RESOURCE, RESOURCE_INSTANCE, CAPABILITY_BINDING, BINDING_INSTANCE, QUALIFICATION and AVAILABILITY within their respective registry ownership boundaries.
+6. Define immutable TASK_ATTEMPT execution snapshot fields.
+7. Define EVIDENCE / EXECUTION_EVIDENCE and RESULT_ASSESSMENT contracts.
+8. Define RESOURCE_ASSIGNMENT and combined/hybrid execution contracts under ORCHESTRA / ORC-001 ownership.
+9. Finalize HUMAN identity links and privacy rules with the Club identity architecture.
+10. Validate INTERNAL / EXTERNAL classification against concrete execution contracts.
+11. Define CONSTRAINT scope, precedence, exception and override rules.
+12. Define system-specific integration contracts and delivery/feedback flows.
+
+The normative ownership allocation across SOURCE REGISTRY, RESOURCE REGISTRY, CAPABILITY REGISTRY and ORCHESTRA / ORC-001 is agreed and is not an open decision. Detailed design items above do not reopen that allocation.
 
 ---
 
@@ -104,6 +106,7 @@ SFW-002–SFW-006 remain DRAFT and their qualification/approval decisions remain
 | 1.1.0 | 2026-12-05 | Recorded the user's confirmation that logical artifact_ref validity and temporary access-mechanism lifetime are independent concepts; temporary access expiry does not imply object deletion or artifact_ref invalidity |
 | 3.2.0 | 2026-12-10 | Recorded approval of Service Management architecture pair 5 and its cross-group boundaries |
 | 3.3.0 | 2026-12-11 | Synchronized ORC-001 status: v0.2.0 architectural review is approved; field-level contracts remain deferred. Recorded the consolidated PRD-001–PRD-012 responsibility confirmation without implying implementation or completion of all catalogue specifications |
+| 3.4.0 | 2026-12-12 | Recorded user-confirmed normative ownership across SOURCE, RESOURCE and CAPABILITY registries and ORCHESTRA / ORC-001; updated current architecture statuses and separated Stage 3 capability review from Stage 2 architecture closure |
 
 
 ## Detailed CAPABILITY specification review — SFW-001–SFW-006
@@ -594,3 +597,29 @@ The user confirmed the consolidated inputs, principal operations, results and re
 This confirmation consolidates the production-group responsibility review. It does not approve detailed functional specifications, change capability qualification or active catalogue membership, or imply implementation/operational readiness. Specific edge cases remain to be addressed when they arise.
 
 **Decision Log v3.3.0:** Records the confirmed production responsibility consolidation and synchronization of ORC-001 approval status. Documentation-only; no implementation changes.
+
+
+## 23. User-confirmed normative ownership allocation across registries
+
+**Date:** 2026-12-12  
+**Status:** USER-CONFIRMED ARCHITECTURAL RESPONSIBILITY ALLOCATION
+
+The user confirmed the following normative ownership boundaries:
+
+- SOURCE identity, profile/lifecycle, SOURCE-to-SOURCE MATERIAL relationship and source-provenance metadata — SOURCE REGISTRY.
+- Digital assets, files, copies, versions and storage — GY-GY COMMON DATA ARCHITECTURE.
+- RESOURCE and RESOURCE_INSTANCE — RESOURCE REGISTRY.
+- CAPABILITY, CAPABILITY_BINDING and BINDING_INSTANCE — CAPABILITY REGISTRY.
+- RESOURCE_ASSIGNMENT for a concrete task execution — ORCHESTRA / ORC-001.
+
+QUALIFICATION and AVAILABILITY remain independent dimensions with responsibility allocated by entity level:
+- CAPABILITY REGISTRY defines capability/binding qualification requirements and binding-level qualification.
+- RESOURCE REGISTRY records qualification confirmations for RESOURCE and RESOURCE_INSTANCE.
+- RESOURCE REGISTRY owns availability facts for RESOURCE and RESOURCE_INSTANCE.
+- CAPABILITY REGISTRY owns applicability and constraints for CAPABILITY_BINDING and BINDING_INSTANCE.
+
+ORCHESTRA assigns resources but does not become the authoritative owner of registry data. TASK_ATTEMPT execution snapshots preserve the facts used for a particular attempt; subsequent registry changes do not rewrite historical snapshots. Registries do not independently cancel, resume or restart ORCHESTRA tasks.
+
+This decision records architectural responsibility only. It does not approve field-level schemas, lifecycle state machines, implementation, database/Supabase changes or deployment.
+
+**Decision Log v3.4.0:** Records the user-confirmed registry ownership allocation and synchronization of current architecture/document statuses. Documentation-only; no implementation changes.
