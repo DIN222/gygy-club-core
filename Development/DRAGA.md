@@ -1602,3 +1602,66 @@ The areas are distinct but coordinated. Community relationships and formal membe
 - The decisions clarify architectural responsibility boundaries. They do not automatically merge, rename, delete or reclassify catalogue entries.
 - The decisions do not by themselves approve standalone functional specifications, technical design, implementation or deployment.
 - No application code, database, Supabase, infrastructure or deployment changes are included.
+
+## 24. DATA QUALITY MANAGEMENT — functional structure consolidation
+
+### 24.1 Scope and working status
+
+The user-approved review of DATA QUALITY MANAGEMENT has moved from the examination of possible functions and overlaps to consolidation of its internal functional structure.
+
+**DATA QUALITY MANAGEMENT** remains the existing approved data-management area recorded as item 66 in the approved procedure register. This consolidation does not create a new CAPABILITY, change the register numbering, or establish that every internal function requires a standalone document or capability record.
+
+The review distinguishes:
+- functional areas and activities within DATA QUALITY MANAGEMENT;
+- quality characteristics and criteria;
+- methods and mechanisms used to assess or control quality;
+- organizational and operational arrangements;
+- contexts in which quality requirements are applied;
+- relationships and responsibility boundaries with other areas.
+
+The seven functional blocks are internal parts of one DATA QUALITY MANAGEMENT area. Cross-system and cross-functional relationships are documented separately and are not treated as an eighth functional block.
+
+### 24.2 Block 1 — REQUIREMENTS & QUALITY CRITERIA
+
+**Status:** APPROVED by explicit user approval on 2026-12-11.
+
+**Purpose:** establish the requirements, characteristics, measurable criteria and acceptable limits by which the quality of data is defined and assessed.
+
+The approved composition includes:
+
+- **DATA QUALITY RULES** — requirements governing the quality of data.
+- **DATA QUALITY DIMENSIONS** — the dimensions and characteristics by which quality is described and assessed.
+- **Quality characteristics**, including ACCURACY, COMPLETENESS, VALIDITY, UNIQUENESS, CONSISTENCY and other applicable characteristics identified by the DATA QUALITY review.
+- **DATA QUALITY THRESHOLDS** — threshold values or limits used to assess whether quality requirements are met.
+- **DATA QUALITY BASELINE** — the established reference level against which quality may be assessed.
+- **DATA QUALITY TARGET** — the intended quality level or result.
+- **DATA QUALITY SLA / SLO / SLI** — data-quality-specific obligations, objectives and indicators. General service-level governance remains within SERVICE LEVEL MANAGEMENT.
+- **DATA QUALITY EXCEPTION** — within this block, the criteria and conditions defining an acceptable deviation from established data-quality requirements. Governance of authorization, decision rights and approval of exceptions remains outside this block.
+
+**Responsibility boundary with DATA GOVERNANCE**
+
+DATA QUALITY MANAGEMENT defines and applies the subject-specific quality requirements and criteria. DATA GOVERNANCE retains the governance authority for approval and ownership of data rules and policies, assignment of decision rights and accountability, and the applicable process for agreeing or authorizing exceptions.
+
+The inclusion of a requirement or criterion in this block does not transfer governance authority to DATA QUALITY MANAGEMENT.
+
+### 24.3 Structural classification principle
+
+The approved consolidation distinguishes the following levels and does not present them as equivalent functions:
+
+1. **Functional components** — activities performed to assess, control, maintain or improve data quality.
+2. **Quality characteristics and dimensions** — properties by which data quality is described and evaluated.
+3. **Methods and mechanisms** — ways of measuring, checking, detecting, analysing or reporting quality.
+4. **Organizational and operational arrangements** — allocation and coordination of work, resources and responsibilities.
+5. **Application contexts** — data types, architectures, domains, technologies or operating modes in which the same quality requirements apply.
+
+A characteristic, method, organizational arrangement or application context does not become a separate CAPABILITY merely because it has a distinct name or can be discussed independently.
+
+### 24.4 Consolidation progress and limits
+
+- Block 1 — REQUIREMENTS & QUALITY CRITERIA: **APPROVED**.
+- Blocks 2–7: remain subject to the ongoing user-approved consolidation review; they must not be marked approved by implication.
+- Inter-system and cross-functional relationships: a separate section of the resulting structure, not an eighth functional block.
+- The complete DATA QUALITY functional structure has not yet been finalized.
+- This checkpoint does not approve a final standalone DATA QUALITY MANAGEMENT architecture specification, functional specification, technical design, implementation or deployment.
+
+No application code, database, Supabase, infrastructure or deployment changes are included in this documentation update.
