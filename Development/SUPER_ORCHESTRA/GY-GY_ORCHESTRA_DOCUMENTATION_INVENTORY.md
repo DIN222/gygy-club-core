@@ -112,11 +112,10 @@ Known boundary rules:
 
 ## 6.1. Normative registry ownership — reconciled 2026-12-12
 
-The current approved architecture documents establish the following non-overlapping normative ownership:
+The current architecture documents and approved responsibility decisions establish the following non-overlapping normative ownership:
 
 | Object / responsibility | Normative owner |
 |---|---|
-| SOURCE identity, classification, source profile and SOURCE lifecycle | SOURCE REGISTRY |
 | SOURCE identity, SOURCE profile/lifecycle, SOURCE↔SOURCE MATERIAL relationship and source provenance metadata | SOURCE REGISTRY; digital assets, files, copies, versions and storage are governed by GY-GY COMMON DATA ARCHITECTURE |
 | RESOURCE and RESOURCE_INSTANCE identity, profiles, roles, state and lifecycle | RESOURCE REGISTRY |
 | CAPABILITY, CAPABILITY_BINDING and BINDING_INSTANCE | CAPABILITY REGISTRY |
