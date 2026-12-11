@@ -1383,3 +1383,83 @@ The specific assembly scenarios confirmed during the review include, among other
 - This review does not approve a standalone functional specification, change active catalogue membership, or assert implementation/operational readiness.
 
 **Audit change v2.5.0 — 2026-12-11:** Added the user-approved architectural PRD-008 PRODUCT_ASSEMBLY responsibility review, confirmed cross-catalogue boundaries, audit conclusion and future-work limits. Documentation-only; no application code, Supabase schema/data or active catalogue membership changed.
+
+---
+
+## 14. PRD-009 product inspection and cross-catalogue boundary review — 2026-12-11
+
+### 14.1. Review status and evidence boundary
+
+The architectural cross-catalogue review of PRD-009 PRODUCT_INSPECTION was completed through user-confirmed responsibility boundaries and a bounded review of adjacent production and supporting capabilities.
+
+The decisions in this section are user-confirmed architectural working boundaries. They do **not** constitute a standalone functional specification, final ATOMIC/COMPOSITE qualification, implementation approval, production readiness, or authorization to change application code or Supabase.
+
+### 14.2. PRD-009 responsibility
+
+PRD-009 independently inspects finished products against approved requirements and acceptance criteria, records inspection results and nonconformities, and retains supporting evidence.
+
+The reviewed scope includes:
+- visual, functional, measurement-based and instrumented checks where required by the approved acceptance criteria;
+- sampling, 100% inspection and multi-stage inspection;
+- inspection of finished products, individual assemblies/components and product batches, with every result linked to the inspected object;
+- re-inspection after defects have been addressed;
+- traceability of the applicable acceptance-criteria and inspection-method versions, measurement instruments and their calibration status at the time of inspection;
+- recording inspection conditions that may affect result validity, such as temperature, lighting, humidity, product position or measurement conditions;
+- identification and classification of nonconformities, including severity, defect nature and location, affected quantity, and potential impact on safety and product suitability;
+- independent findings by multiple specialists, recording disagreements and referring disputed results for additional expert review;
+- retaining photographs, video, measurement records, documents, electronic records and other evidence linked to the relevant product, defect and inspection result;
+- recording who performed and confirmed an inspection, when it occurred, which method and criteria were used, and which changes or subsequent inspections followed;
+- producing a distinct overall inspection conclusion.
+
+These are architectural scope findings, not a complete list of inspection methods, defect codes, sampling rules, forms, data fields or detailed process steps. Specific scenarios are to be addressed when they arise during functional specification and implementation, rather than by continuing to expand this audit with hypothetical cases.
+
+### 14.3. Inspection outcomes and decision authority
+
+PRD-009 records the inspection conclusion using distinct outcomes:
+- `CONFORMING` — the inspected product meets the applicable acceptance criteria;
+- `NON_CONFORMING` — one or more nonconformities have been identified;
+- `ADDITIONAL_INSPECTION_REQUIRED` — the available evidence is insufficient for a supported conclusion and further inspection is required.
+
+The inspection conclusion describes the result of the inspection. It does not itself authorize use, release, repair, rework, repeat production, write-off or disposal.
+
+PRD-009 identifies and classifies nonconformities but does not decide their disposition. Such decisions remain with the appropriate CAPABILITY and authorized human decision-makers. Multiple expert opinions and disagreements must remain traceable; they are not silently averaged or automatically resolved by selecting one opinion.
+
+### 14.4. Confirmed production-stage boundaries
+
+| Related capability | Confirmed boundary with PRD-009 |
+|---|---|
+| PRD-003 DTF_PRINTING | PRD-003 produces printed DTF material. It does not inspect the finished product as a substitute for PRD-009. |
+| PRD-004 EMBROIDERY_PRODUCTION | PRD-004 performs specialized embroidery operations. PRD-009 may inspect the resulting embroidery as part of the finished product against applicable criteria; inspection does not become embroidery production. |
+| PRD-005 MATERIAL_PREPARATION | PRD-005 prepares materials/components and confirms their readiness for production. PRD-009 inspects the finished product against its acceptance criteria, not the preparation process. |
+| PRD-006 PRODUCTION_SETUP | PRD-006 establishes job-specific setup, parameters and conditions. PRD-009 verifies the finished product against approved requirements and criteria; it does not set or alter production parameters. |
+| PRD-007 PHYSICAL_PRODUCTION | PRD-007 performs physical manufacturing operations. Its operational checks do not replace independent inspection of the finished product by PRD-009. |
+| PRD-008 PRODUCT_ASSEMBLY | PRD-008 performs and records assembly. Assembly completion and intermediate checks do not replace independent product inspection by PRD-009. |
+| PRD-010 PRODUCTION_QUALITY_CONTROL | PRD-010 controls production-process parameters and process quality. PRD-009 inspects the finished product. Product inspection does not replace process control, and process control does not by itself establish that each inspected finished product meets its acceptance criteria. |
+| PRD-011 PRODUCTION_ORDER_EXECUTION | PRD-011 coordinates execution of the production task/route. PRD-009 supplies inspection outcomes; an inspection result does not itself close the production order. |
+| PRD-012 PRODUCTION_CAPACITY_ASSESSMENT | PRD-012 assesses production capacity and constraints. PRD-009 supplies inspection-result and nonconformity facts where relevant; it does not assess production capacity. |
+
+### 14.5. Confirmed supporting-capability and governance boundaries
+
+- **SFW-026 RESULT_VALIDATION_COORDINATION** may coordinate technical validation activities, but does not replace domain-specific product inspection or own the inspection criteria and product-level conclusion.
+- **SFW-027 EXECUTION_HISTORY_MANAGEMENT** preserves technical execution history. PRD-009 originates the domain-specific inspection records and conclusions; technical history management does not determine their inspection meaning.
+- **INT-015 QUALITY_ASSESSMENT** may analyse quality signals or patterns, but does not replace physical/functional product inspection or issue an authoritative acceptance decision.
+- **INT-018 DECISION_SUPPORT** may prepare analysis and alternatives concerning nonconformities, but its recommendations are not authorization to release, repair, rework, repeat manufacture, write off or dispose of a product.
+- **HUM-006 QUALITY_INSPECTION** provides professional human assessment where applicable. Its expert opinion is recorded as such and does not automatically become an administrative or disposition decision.
+- **HUM-009 APPROVAL** provides approval by authorized persons where required. PRD-009 records inspection facts and outcomes; it does not assume the approval authority.
+- **HUM-010 GOVERNANCE_DECISION** retains authorized governance/disposition decisions. PRD-009 does not independently decide the further fate of a nonconforming product.
+- **ORCHESTRA** may coordinate capabilities and present evidence or recommendations. It does not own product inspection, override expert disagreement or make reserved human acceptance/disposition decisions.
+
+### 14.6. Audit conclusion, open items and limits
+
+- PRD-009's independent responsibility for inspection of finished products against approved requirements and acceptance criteria has been user-confirmed.
+- The distinction between physical production, assembly, product inspection and production-process quality control is explicit.
+- The inspection scope includes applicable visual, functional, measurement-based and instrumented checks; sampling and 100% inspection; multi-stage and repeat inspection; and inspection at product, component/assembly and batch levels.
+- Inspection criteria, methods, instrument calibration status, relevant inspection conditions, performers, confirmations, evidence, nonconformities, expert disagreements and subsequent inspections are subject to traceability.
+- PRD-009 records inspection outcomes and nonconformities but does not authorize product disposition or replace human approval/governance.
+- No new CAPABILITY or merger is justified by the evidence reviewed.
+- Final ATOMIC/COMPOSITE qualification remains open.
+- Detailed inspection procedures, sampling plans, defect taxonomies, data/event contracts, forms, validation rules and special cases remain for the future functional specification and implementation design.
+- Additional specific requirements are to be considered when they arise; this audit will not be expanded indefinitely with hypothetical cases.
+- This review does not approve a standalone functional specification, change active catalogue membership, or assert implementation/operational readiness.
+
+**Audit change v2.6.0 — 2026-12-11:** Added the user-confirmed architectural PRD-009 PRODUCT_INSPECTION responsibility review, inspection outcomes, decision-authority limits and cross-catalogue boundaries. Documentation-only; no application code, Supabase schema/data or active catalogue membership changed.
