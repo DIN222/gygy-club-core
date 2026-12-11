@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 2.2.0  
+**Version:** 2.3.0  
 **Date:** 2026-12-11  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -1142,3 +1142,54 @@ The detailed review resolves or narrows the following earlier audit questions:
 - This review does not change active catalogue membership, approve standalone specifications or assert implementation/operational readiness.
 
 **Audit change v2.2.0 — 2026-12-11:** Added the user-confirmed detailed PRD-011 responsibility review and cross-catalogue boundary matrix; clarified production execution versus order lifecycle, general workflow, technical event delivery and participant notifications; and resolved the PRD-003/PRD-007 post-DTF transfer boundary at the architectural level. Documentation-only; no application code, Supabase schema/data or active catalogue membership changed.
+
+
+---
+
+## 11. PRD-012 production capacity assessment and cross-catalogue boundary review — 2026-12-11
+
+### 11.1. Review status and evidence boundary
+
+A preliminary architectural review of PRD-012 PRODUCTION_CAPACITY_ASSESSMENT was completed through user-confirmed cross-catalogue boundary decisions. The review examined its relationship with resource scheduling, resource selection, maintenance tracking, production execution, inventory management and supply management.
+
+The boundaries in this section are user-confirmed architectural working decisions. They do **not** constitute a standalone functional specification, final ATOMIC/COMPOSITE qualification, implementation approval, production readiness, or authorization to change application code or Supabase.
+
+### 11.2. PRD-012 responsibility
+
+PRD-012 assesses production capacity: available production capability/productivity and the constraints that affect the volume or rate of work that can be performed. Its assessment may address current and prospective capacity and must account for relevant equipment, material and workforce/resource constraints.
+
+PRD-012 provides capacity assessments, constraints and expected productivity information to capabilities that plan or execute work. It may use actual loading, execution duration, operational constraints, equipment status, stock availability and expected supply information to refine its assessments.
+
+PRD-012 does not schedule individual orders, select specific resources, manage equipment maintenance, execute production orders, manage inventory or arrange procurement/supply.
+
+### 11.3. Confirmed cross-catalogue responsibility boundaries
+
+| Related capability | Confirmed boundary with PRD-012 |
+|---|---|
+| OPS-023 RESOURCE_SCHEDULING | PRD-012 assesses available capacity, productivity and constraints. OPS-023 plans schedules and allocates resource load against deadlines, priorities and availability. OPS-023 uses PRD-012 assessments and may return actual loading information to refine them. PRD-012 does not assign time slots or allocate orders/resources; OPS-023 does not replace capacity assessment. |
+| SFW-020 RESOURCE_SELECTION | PRD-012 provides capacity and constraint information. SFW-020 selects specific eligible resources for a task using requirements, characteristics and availability. PRD-012 does not choose particular equipment or performers; SFW-020 does not calculate overall production capacity. |
+| SFW-030 RESOURCE_MAINTENANCE_TRACKING | SFW-030 tracks maintenance, faults, repairs and equipment service status, and provides downtime, restrictions and restored-availability information. PRD-012 uses those facts when assessing available capacity. PRD-012 does not manage maintenance or repairs; SFW-030 does not assess overall production capacity. |
+| PRD-011 PRODUCTION_ORDER_EXECUTION | PRD-012 assesses potential production capacity and constraints; PRD-011 executes a specific authorized production task and records actual results. PRD-011 may provide actual loading, duration and operation-result information to refine PRD-012 assessments. PRD-012 does not manage order execution; PRD-011 does not assess overall production capacity. |
+| OPS-024 INVENTORY_MANAGEMENT | OPS-024 owns stock accounting, balances, reservations and material movements, and provides facts about available materials and stock constraints. PRD-012 uses those facts when assessing realizable production capacity. PRD-012 does not manage stock or reservations; OPS-024 does not calculate production capacity. |
+| OPS-025 SUPPLY_MANAGEMENT | OPS-025 manages procurement/supply needs, suppliers, supply orders and their fulfilment, and provides expected deliveries, timing and supply risks. PRD-012 uses this information to assess prospective capacity as well as current capacity. PRD-012 does not organize procurement or deliveries; OPS-025 does not calculate production capacity. |
+
+### 11.4. Information exchange and responsibility integrity
+
+The reviewed relationships are information exchanges between distinct responsibilities, not transfers of ownership:
+- scheduling and actual loading information may refine capacity assessments;
+- resource eligibility/selection remains separate from capacity estimation;
+- maintenance and service facts inform capacity without transferring maintenance responsibility;
+- production execution supplies actual operational facts without transferring execution ownership;
+- stock and supply information inform material-constrained and prospective capacity without transferring inventory or procurement responsibility.
+
+The detailed data contracts, calculation methods, forecast horizons, units of measure, confidence/uncertainty representation, update triggers and reconciliation rules remain for subsequent functional and technical design.
+
+### 11.5. Audit conclusion and limits
+
+- PRD-012's preliminary responsibility as the production-capacity assessment capability and the six cross-catalogue boundaries above have been user-confirmed.
+- Capacity assessment remains distinct from scheduling, resource selection, maintenance tracking, production execution, inventory management and supply management.
+- No new CAPABILITY or merger is justified by this review on the evidence considered.
+- Detailed assessment methodology, data contracts, forecast rules, treatment of uncertainty and standalone functional specification remain future work.
+- This review does not change active catalogue membership, approve a standalone specification or assert implementation/operational readiness.
+
+**Audit change v2.3.0 — 2026-12-11:** Added the user-confirmed preliminary PRD-012 production-capacity responsibility review and six cross-catalogue boundaries. Documentation-only; no application code, Supabase schema/data or active catalogue membership changed.
