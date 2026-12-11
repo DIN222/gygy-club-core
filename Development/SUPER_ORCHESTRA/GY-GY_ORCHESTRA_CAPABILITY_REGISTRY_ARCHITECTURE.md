@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — CAPABILITY REGISTRY ARCHITECTURE
 
 **Версия:** 0.1.4  
-**Дата:** 2026-12-05  
+**Дата:** 2026-12-12  
 **Статус:** APPROVED BASELINE — OPEN POINTS REMAIN  
 **Назначение:** архитектурная спецификация реестра исполнительных возможностей GY-GY ORCHESTRA
 
