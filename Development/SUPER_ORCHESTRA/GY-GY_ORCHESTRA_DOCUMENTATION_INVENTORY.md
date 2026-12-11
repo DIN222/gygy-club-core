@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 2.2.0  
-**Date:** 2026-12-11  
+**Version:** 2.3.0  
+**Date:** 2026-12-12  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
 **Branch inspected:** `main`  
@@ -26,6 +26,7 @@ This inventory is not evidence that any described mechanism has been implemented
 | Architecture Document Construction Principles | `Development/SUPER_ORCHESTRA/GY-GY_SUPER_ORCHESTRA_ARCHITECTURE_DOCUMENT_CONSTRUCTION_PRINCIPLES.md` | v0.2.0; APPROVED | User-approved principles for document scope, architectural levels, decision status, boundaries and change control |
 | Service Management & Ecosystem Governance — Group Map | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_ECOSYSTEM_GOVERNANCE_GROUP_MAP.md` | v0.1.0; APPROVED WORKING MAP | User-approved ten-group thematic classification; final catalogue completeness and deduplication remain open |
 | Service Management — Cross-Group Boundary Register | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md` | v0.5.0; APPROVED | Records 27 approved cross-group comparisons; all seven residual boundary questions are RESOLVED; final catalogue reconciliation and overall completeness remain open |
+| Service Management Catalogue Reconciliation — Groups 1–2 | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CATALOGUE_RECONCILIATION_GROUPS_1_2.md` | v0.1.0; USER-APPROVED WORKING RECONCILIATION RESULT | Records the user-approved working classification of six Group 1 and twelve Group 2 responsibility subjects; preserves source-title reconciliation caveats; does not complete the final catalogue |
 | Service Validation & Acceptance Management | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_VALIDATION_AND_ACCEPTANCE_MANAGEMENT.md` | v1.0.0; APPROVED ARCHITECTURE | Service-level validation, evidence, authority and formal acceptance; distinct from software testing and system acceptance |
 | Service Monitoring & Observability Management | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MONITORING_AND_OBSERVABILITY_MANAGEMENT.md` | v1.0.0; APPROVED ARCHITECTURE | Ongoing service-level monitoring and observability; distinct from technical/system monitoring and formal quality assessment |
 | ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.2.0; APPROVED ARCHITECTURE | Parent task-management architecture approved; detailed field-level contracts remain deferred to later design work |
@@ -397,3 +398,8 @@ The two new documents describe architectural scope and boundaries only. They do 
 ## 13. Stage 2 architecture synchronization checkpoint — 2026-12-11
 
 **Inventory change v2.2.0 — 2026-12-11:** Synchronized the inventory with the approved ORC-001 Task Management Specification v0.2.0 and the current Capability Catalog Audit v2.9.0. ORC-001 is no longer listed as a DRAFT awaiting architectural review; its field-level contracts remain deferred. The catalogue status distinguishes the completed preliminary source-row review of all 111 active records from the deeper specification-level review and qualification work still open for 101 records. The inventory also reflects the completed consolidated responsibility review for PRD-001–PRD-012. Historical entries retain their original dates and are not rewritten as if they had been current at the time. Documentation-only; no code, database, Supabase, infrastructure or deployment changes were made.
+
+
+## 14. Service Management catalogue reconciliation checkpoint — Groups 1–2 — 2026-12-12
+
+**Inventory change v2.3.0 — 2026-12-12:** Published `GY-GY_SERVICE_MANAGEMENT_CATALOGUE_RECONCILIATION_GROUPS_1_2.md` v0.1.0 after the user's explicit approval. The document records six responsibility subjects in Group 1 and twelve in Group 2 as a user-approved working reconciliation result. It preserves the historical combined source title `SERVICE CATALOG & PORTFOLIO MANAGEMENT` and explicitly leaves its final catalogue representation for source-row reconciliation. This checkpoint does not complete the consolidated Service Management catalogue, authorize deletion/merger/renaming/renumbering of historical entries, or imply functional specifications or implementation. Group 3 remains closed at its approved review level. Documentation-only; no code, database, Supabase, infrastructure or deployment changes were made.
