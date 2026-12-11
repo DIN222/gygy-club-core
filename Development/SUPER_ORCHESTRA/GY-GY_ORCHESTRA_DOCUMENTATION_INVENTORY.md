@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 2.1.0  
-**Date:** 2026-12-10  
+**Version:** 2.2.0  
+**Date:** 2026-12-11  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
 **Branch inspected:** `main`  
@@ -28,13 +28,13 @@ This inventory is not evidence that any described mechanism has been implemented
 | Service Management — Cross-Group Boundary Register | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MANAGEMENT_CROSS_GROUP_BOUNDARY_REGISTER.md` | v0.5.0; APPROVED | Records 27 approved cross-group comparisons; all seven residual boundary questions are RESOLVED; final catalogue reconciliation and overall completeness remain open |
 | Service Validation & Acceptance Management | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_VALIDATION_AND_ACCEPTANCE_MANAGEMENT.md` | v1.0.0; APPROVED ARCHITECTURE | Service-level validation, evidence, authority and formal acceptance; distinct from software testing and system acceptance |
 | Service Monitoring & Observability Management | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MONITORING_AND_OBSERVABILITY_MANAGEMENT.md` | v1.0.0; APPROVED ARCHITECTURE | Ongoing service-level monitoring and observability; distinct from technical/system monitoring and formal quality assessment |
-| ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.1.0; DRAFT | Parent specification restored as a draft; field-level schemas remain open |
+| ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.2.0; APPROVED ARCHITECTURE | Parent task-management architecture approved; detailed field-level contracts remain deferred to later design work |
 | SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Separate source responsibility formalized as a draft |
 | RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.1.0; DRAFT | Responsibility separation drafted; must be reconciled with Resource chapters in Capability Registry to prevent duplicate sources of truth |
 | SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v2.5.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, boundaries, artifact/result/error contracts, resolver and authorization principles, risk governance, reviewer selection/handoff, evidence IMPACT/UNCERTAINTY/FRESHNESS and OFFICE-governed freshness-policy impact/coverage/detection-latency principles confirmed; detailed schemas, thresholds, resolver protocol and TASK/ATTEMPT mapping remain open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
 | Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v3.2.0; WORKING RECORD — DRAFT | Records approved baselines and user-confirmed decisions, including evidence assessment and OFFICE-governed freshness policy, impact map, continuous coverage and detection-latency principles |
 
-| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v1.8.0; IN PROGRESS — source-row pass complete; SFW-001–010 detailed review recorded | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 101 still require detailed qualification/specification review; SFW-001's confirmed risk governance, reviewer handoff, evidence assessment and freshness-policy impact/coverage principles are recorded |
+| CAPABILITY CATALOG ROW-BY-ROW AUDIT | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_AUDIT.md` | v2.9.0; IN PROGRESS — source-row pass complete; consolidated PRD-001–PRD-012 responsibility review recorded | All 111 active records reviewed at source-row level; 10 received standalone-specification review; 4 standalone specifications architecturally approved and 6 reconstructed drafts; 101 records still require deeper specification-level review and/or qualification confirmation |
 | Capability Catalog Source v0.1.0 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_CATALOG_SOURCE_v0.1.0.md` | RECOVERED SOURCE; NOT A NEW BASELINE | Full row-by-row catalogue recovered from the user-supplied original v0.1.0; reconciliation required against approved v0.1.3 |
 | SFW-007 COMPUTATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-007_COMPUTATION.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
 | SFW-008 IMAGE_PROCESSING | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-008_IMAGE_PROCESSING.md` | v1.0.0; ARCHITECTURALLY APPROVED | Exists |
@@ -53,7 +53,7 @@ This inventory is not evidence that any described mechanism has been implemented
 | SFW-004 FILE_STORAGE | Standalone DRAFT created | Confirm COMPOSITE qualification and functional decomposition |
 | SFW-005 DATA_TRANSFORMATION | Standalone DRAFT created | Confirm COMPOSITE qualification and functional decomposition |
 | SFW-006 DATA_VALIDATION | Standalone DRAFT created | Complete detailed review and verify final acceptance/qualification |
-| ORC-001 TASK MANAGEMENT SPECIFICATION | Standalone DRAFT created | Review entity hierarchy and supporting records; finalize field-level contracts only after separate design work |
+| ORC-001 TASK MANAGEMENT SPECIFICATION | Standalone v0.2.0 APPROVED ARCHITECTURE | Parent entity hierarchy, lifecycle ownership and supporting-record boundaries approved; field-level contracts remain for later design work |
 | RESOURCE REGISTRY specification | Standalone responsibility-separation DRAFT created; resource entities remain extensively described in Capability Registry Architecture | Reconcile the two drafts and establish one authoritative source of truth before approving either boundary |
 | SOURCE REGISTRY specification | Standalone DRAFT created | Review taxonomy, lifecycle, evidence and provenance model |
 | Complete CAPABILITY catalogue | Full row-by-row catalogue source v0.1.0 has now been recovered and preserved in a standalone repository file | Source recovered and preserved; complete semantic reconciliation against all standalone capability documents remains open |
@@ -100,7 +100,7 @@ Known boundary rules:
 
 ## 6. Important architecture dependencies and consistency issues
 
-1. Transition Contract v0.2.0 names `GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` as its parent. The missing parent file has now been restored as ORC-001 v0.1.0 DRAFT; the parent-child relationship is present, but the draft still requires architectural review.
+1. Transition Contract v0.2.0 names `GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` as its parent. ORC-001 v0.2.0 is now present and approved as the parent architectural specification; field-level contracts remain deferred to later design work.
 2. ORCHESTRA Architecture v0.4.0, Capability Registry Architecture v0.1.3 and Transition Contract v0.2.0 have been consolidated into `Development/SUPER_ORCHESTRA/`. The superseded copies were removed after the target copies were fetched and verified.
 3. SFW-010's explicit registry path reference was updated to `Development/SUPER_ORCHESTRA/`; SFW-007–SFW-009 did not contain that old full path. A final check of all 20 indexed documents found no active references to the superseded path; historical mentions remain only in this inventory and the decision log.
 4. Capability Registry v0.1.3 was approved by the user as the baseline. Repository metadata has been aligned to APPROVED BASELINE — OPEN POINTS REMAIN; the open points in §20.3 are not treated as closed.
@@ -111,7 +111,7 @@ Known boundary rules:
 
 ### 7.1 Recover and formalize
 - Close the remaining SFW-001 detailed serialization/reference-resolution protocol; then continue sequential review and individual decisions for SFW-002–SFW-006. Do not promote a proposal to APPROVED without evidence.
-- Review the restored ORC-001 parent task-management DRAFT against Transition Contract v0.2.0.
+- ORC-001 v0.2.0 architectural review is complete and approved; retain field-level schema, serialization and detailed contract work for the appropriate later design stage.
 - Review the SOURCE REGISTRY DRAFT.
 - Reconcile the RESOURCE REGISTRY DRAFT with the resource chapters already in Capability Registry and choose one authoritative model.
 
@@ -392,3 +392,8 @@ The two new documents describe architectural scope and boundaries only. They do 
 ## 12. Stage 2 synchronization checkpoint — 2026-12-10
 
 **Inventory change v2.1.0 — 2026-12-10:** Corrected the current status of the seven Service Management residual boundary questions. All seven were individually reviewed, explicitly approved and recorded as RESOLVED in DRAGA and the Cross-Group Boundary Register. The Stage 1 audit conclusion remains a historical record and now contains a separate post-audit update. The approved project plan records Stage 2 as IN PROGRESS. The final Service Management procedure catalogue, overall catalogue completeness review, remaining architecture documents/contracts and detailed CAPABILITY specifications remain open in their assigned stages. This checkpoint is documentation-only; no code, database, Supabase, infrastructure or deployment changes were made.
+
+
+## 13. Stage 2 architecture synchronization checkpoint — 2026-12-11
+
+**Inventory change v2.2.0 — 2026-12-11:** Synchronized the inventory with the approved ORC-001 Task Management Specification v0.2.0 and the current Capability Catalog Audit v2.9.0. ORC-001 is no longer listed as a DRAFT awaiting architectural review; its field-level contracts remain deferred. The catalogue status distinguishes the completed preliminary source-row review of all 111 active records from the deeper specification-level review and qualification work still open for 101 records. The inventory also reflects the completed consolidated responsibility review for PRD-001–PRD-012. Historical entries retain their original dates and are not rewritten as if they had been current at the time. Documentation-only; no code, database, Supabase, infrastructure or deployment changes were made.
