@@ -1562,3 +1562,53 @@ Independent findings and disagreements between controllers must remain traceable
 **Audit change v2.7.0 — 2026-12-11:** Added the user-confirmed architectural PRD-010 PRODUCTION_QUALITY_CONTROL responsibility review, process-assessment scope, decision-authority limits and cross-catalogue boundaries. Documentation-only; no application code, Supabase schema/data or active catalogue membership changed.
 
 **Audit change v2.8.0 — 2026-12-11:** Corrected the PRD-011 cross-catalogue reference to PRD-009 inspection outcomes in §10.7 to use the authoritative outcomes defined in §14.3: `CONFORMING`, `NON_CONFORMING` and `ADDITIONAL_INSPECTION_REQUIRED`. Documentation-only; no application code, Supabase schema/data or active catalogue membership changed.
+
+## 16. Consolidated production capability responsibility confirmation — PRD-001 to PRD-012 — 2026-12-11
+
+### 16.1. Review status and evidence boundary
+
+The user completed a bounded, consolidated confirmation of the inputs, principal operation, result and responsibility boundaries for all twelve production capabilities, PRD-001 through PRD-012. The confirmation follows the earlier row-level and cross-capability reviews and the detailed production reviews already recorded in §§9–15.
+
+This section records the agreed architectural responsibility summary. It does not replace the more detailed findings in the preceding sections, constitute a functional specification, finalize ATOMIC/COMPOSITE qualification, authorize implementation, or assert operational readiness.
+
+### 16.2. Confirmed responsibility summary
+
+| Capability | Input and principal responsibility | Result | Confirmed boundary |
+|---|---|---|---|
+| PRD-001 PRINT_FILE_PREPARATION | An existing print file; prepare it for a specified production process. | A file prepared for that process. | PRD-002 checks technical suitability; SFW-008 processes image data; SFW-002 converts formats; SFW-034 manages persistent equipment/software/environment configuration. PRD-001 does not change permanent equipment configuration. |
+| PRD-002 PRINT_TECHNICAL_VALIDATION | A prepared print file and target-process requirements; determine technical suitability. | A technical suitability result and identified issues. | Validation does not replace PRD-001 file preparation. |
+| PRD-003 DTF_PRINTING | A file that has undergone the required preparation and technical checks; perform DTF printing. | Printed DTF material. | PRD-003 ends with production of the printed material; PRD-007 performs transfer to the product and subsequent physical operations. |
+| PRD-004 EMBROIDERY_PRODUCTION | A prepared embroidery file, required materials and a production task; perform embroidery. | An embroidered component or product. | Material preparation belongs to PRD-005; job-specific production setup belongs to PRD-006; PRD-004 does not own the entire production cycle. |
+| PRD-005 MATERIAL_PREPARATION | A production task, material specification and required resources; select, check completeness and suitability, and prepare materials/components for that task. | Prepared materials, confirmed readiness or identified deficiencies. | Does not perform procurement, inventory accounting or production-process setup. |
+| PRD-006 PRODUCTION_SETUP | A production task, product requirements, equipment, materials and technological parameters; establish job-specific equipment settings, working parameters and production conditions. | A production process prepared for execution. | Does not perform production, replace material preparation, or change persistent equipment configuration. |
+| PRD-007 PHYSICAL_PRODUCTION | An authorized production task, prepared materials, equipment and a prepared process; perform physical manufacturing, including DTF transfer and required subsequent physical operations. | A physically manufactured product or component for the next production stage. | Does not replace specialized embroidery (PRD-004), assembly (PRD-008), inspection (PRD-009) or execution coordination (PRD-011). |
+| PRD-008 PRODUCT_ASSEMBLY | Manufactured components, materials and assembly requirements; join and assemble components. | An assembled intermediate or finished product with the assembly result recorded. | Does not replace component production, material preparation or finished-product inspection. |
+| PRD-009 PRODUCT_INSPECTION | A finished or intermediate product, approved requirements and acceptance criteria; independently inspect and record findings. | `CONFORMING`, `NON_CONFORMING` or `ADDITIONAL_INSPECTION_REQUIRED`. | Does not manufacture or assemble, control the production process, or decide product disposition. |
+| PRD-010 PRODUCTION_QUALITY_CONTROL | A production process, technological requirements, control parameters and equipment data; control process parameters and quality and record deviations. | Process assessment and deviation information; preliminary statuses discussed: `WITHIN_LIMITS`, `DEVIATION_DETECTED`, `CRITICAL_DEVIATION`, `CONTROL_INCOMPLETE`. | Does not inspect the finished product instead of PRD-009, perform production, or independently authorize stopping or continuing production. |
+| PRD-011 PRODUCTION_ORDER_EXECUTION | An authorized production task, execution route, plan, available resources and required production data; coordinate and track task execution, including pauses, blocks, errors and cancellation. | Execution status and task outcome, as detailed in §10. | Does not perform specialized production operations, inspect products, replace process quality control or assume reserved human decision authority. |
+| PRD-012 PRODUCTION_CAPACITY_ASSESSMENT | Production tasks and information about equipment, personnel, materials, resource availability and actual productivity; assess available capacity, throughput, utilization and constraints. | Capacity assessment, identified constraints and planning input. | Does not schedule work or allocate resources (OPS-023), coordinate task execution (PRD-011), or perform production. |
+
+### 16.3. Consolidated responsibility chain
+
+The confirmed boundaries preserve distinct responsibilities across the production lifecycle:
+
+- file preparation (PRD-001) is separate from technical validation (PRD-002);
+- DTF printing (PRD-003) is separate from transfer and other physical manufacturing operations (PRD-007);
+- embroidery production (PRD-004), material preparation (PRD-005) and job-specific production setup (PRD-006) remain distinct;
+- physical production (PRD-007) is separate from product assembly (PRD-008);
+- finished-product inspection (PRD-009) is separate from production-process quality control (PRD-010);
+- production-order execution coordination (PRD-011) is separate from the domain operations it coordinates;
+- capacity assessment (PRD-012) is separate from scheduling/resource allocation (OPS-023).
+
+A single production task may invoke several of these capabilities in sequence or in coordination. That does not merge their ownership or responsibility boundaries.
+
+### 16.4. Audit conclusion and limits
+
+- The user confirmed the consolidated input, principal operation, result and responsibility boundary summary for PRD-001 through PRD-012.
+- The confirmation is consistent with the previously recorded detailed reviews and cross-capability boundaries; it does not supersede their more specific findings.
+- No new CAPABILITY, merger or expansion of the production capability set is introduced by this confirmation.
+- Detailed procedures, data/event contracts, validation rules, exception handling and implementation decisions remain for the later functional-specification and technical-design stages.
+- Specific additional cases are to be considered when they arise; this bounded review is not to be extended with hypothetical scenarios.
+- This confirmation does not finalize qualification, approve standalone functional specifications, change active catalogue membership, or assert implementation/operational readiness.
+
+**Audit change v2.9.0 — 2026-12-11:** Added the user-confirmed consolidated responsibility summary for PRD-001–PRD-012, including inputs, principal operations, results and boundaries. Documentation-only; no application code, Supabase schema/data or active catalogue membership changed.
