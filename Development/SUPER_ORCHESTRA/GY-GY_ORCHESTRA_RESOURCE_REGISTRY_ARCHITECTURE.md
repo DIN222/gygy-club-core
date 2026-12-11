@@ -1,8 +1,8 @@
 # GY-GY ORCHESTRA — RESOURCE REGISTRY ARCHITECTURE
 
 **Version:** 0.2.0  
-**Date:** 2026-12-05  
-**Status:** DRAFT — RESPONSIBILITY SEPARATION  
+**Date:** 2026-12-12  
+**Status:** DRAFT — RESPONSIBILITY ALLOCATION AGREED  
 **Related document:** `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.4
 
 > This document defines the RESOURCE and RESOURCE_INSTANCE responsibility boundary. CAPABILITY_BINDING and BINDING_INSTANCE remain normatively owned by CAPABILITY REGISTRY. This document does not redefine their contracts. Field-level schemas and lifecycle transition matrices remain future design work.
