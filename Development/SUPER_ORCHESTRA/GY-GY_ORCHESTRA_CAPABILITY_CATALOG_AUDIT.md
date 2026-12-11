@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 2.6.0  
+**Version:** 2.7.0  
 **Date:** 2026-12-11  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -1463,3 +1463,100 @@ PRD-009 identifies and classifies nonconformities but does not decide their disp
 - This review does not approve a standalone functional specification, change active catalogue membership, or assert implementation/operational readiness.
 
 **Audit change v2.6.0 — 2026-12-11:** Added the user-confirmed architectural PRD-009 PRODUCT_INSPECTION responsibility review, inspection outcomes, decision-authority limits and cross-catalogue boundaries. Documentation-only; no application code, Supabase schema/data or active catalogue membership changed.
+
+---
+
+## 15. PRD-010 production quality control and cross-catalogue boundary review — 2026-12-11
+
+### 15.1. Review status and evidence boundary
+
+The architectural cross-catalogue review of PRD-010 PRODUCTION_QUALITY_CONTROL was completed through user-confirmed responsibility boundaries and a bounded review of adjacent production and supporting capabilities.
+
+The decisions in this section are user-confirmed architectural working boundaries. They do **not** constitute a standalone functional specification, final ATOMIC/COMPOSITE qualification, implementation approval, production readiness, or authorization to change application code or Supabase.
+
+### 15.2. PRD-010 responsibility
+
+PRD-010 controls production-process parameters and process quality during production. It detects, classifies and records deviations from applicable technological requirements and control criteria.
+
+The confirmed scope includes:
+
+- control of continuous parameters, such as temperature, pressure, speed and time;
+- control of discrete checkpoints, such as correct setup, operation sequence, presence of required components and compliance with technological conditions;
+- real-time monitoring, periodic checks and checks at predefined control points, depending on the process and its requirements;
+- recording actual parameter values, applicable normative values and permissible ranges, measurement/check time, data source and control instruments;
+- receiving data automatically from equipment and sensors, as well as accepting manually entered control results, while preserving data provenance;
+- detecting deviations and generating warnings or signals that intervention may be required;
+- classifying deviations by severity, duration, frequency, scale, recurrence and potential impact on safety, quality and product suitability;
+- tracking corrective actions in the context of quality control, including assigned actions, responsible persons, deadlines, execution status and subsequent control results;
+- analysing trends and recurring deviations, identifying systematic problems and deterioration in process stability, and comparing results across production tasks, batches and periods;
+- preserving the history of control activities, findings, signals, subsequent checks and their results without overwriting previous records;
+- linking control records to the relevant equipment, production task, batch, product, component, operation and performer, as applicable;
+- preserving the versions of technological requirements, norms, control plans and methods applicable at the time of each check;
+- supporting independent findings by multiple controllers, recording disagreements and referring disputed cases for additional review;
+- retaining supporting evidence, including photographs, video, measurement protocols, equipment logs, documents and electronic records;
+- producing an overall assessment of the production-process condition.
+
+These are architectural scope findings, not a complete list of parameters, measurement methods, defect codes, control plans, data fields or detailed process steps.
+
+### 15.3. Process assessment and decision authority
+
+The following preliminary process-assessment statuses were discussed:
+
+- `WITHIN_LIMITS` — monitored parameters are within applicable limits;
+- `DEVIATION_DETECTED` — a deviation has been detected;
+- `CRITICAL_DEVIATION` — a critical deviation has been detected;
+- `CONTROL_INCOMPLETE` — the required control has not been completed or is insufficient.
+
+These statuses describe the production-process control result. They do not constitute permission to continue production, release a product or accept a finished product.
+
+PRD-010 detects and reports deviations but does not independently decide to stop production, change technological parameters or methods, authorize continuation, or determine product disposition.
+
+Corrective-action tracking does not transfer ownership of corrective-action execution or root-cause elimination to PRD-010. Those responsibilities remain with the appropriate CAPABILITY and authorized decision-makers.
+
+Independent findings and disagreements between controllers must remain traceable. Different conclusions must not be automatically averaged or silently resolved by selecting one of them.
+
+### 15.4. Confirmed production-stage boundaries
+
+| Related capability | Confirmed boundary with PRD-010 |
+|---|---|
+| PRD-003 DTF_PRINTING | PRD-003 performs DTF printing operations. PRD-010 controls relevant production-process parameters and quality; it does not perform printing. |
+| PRD-004 EMBROIDERY_PRODUCTION | PRD-004 performs embroidery operations. PRD-010 controls relevant process parameters and quality; it does not perform embroidery. |
+| PRD-005 MATERIAL_PREPARATION | PRD-005 prepares materials and components. PRD-010 controls production-process quality and does not replace material preparation or readiness confirmation. |
+| PRD-006 PRODUCTION_SETUP | PRD-006 establishes job-specific production setup, parameters and conditions. PRD-010 checks compliance with applicable requirements and records deviations; it does not independently redefine approved setup parameters. |
+| PRD-007 PHYSICAL_PRODUCTION | PRD-007 performs physical manufacturing operations. PRD-010 controls the quality and parameters of those operations; control does not become physical production. |
+| PRD-008 PRODUCT_ASSEMBLY | PRD-008 performs and records assembly operations and supplies actual operation/process data. PRD-010 controls process quality; assembly completion and operational checks do not replace process quality control. |
+| PRD-009 PRODUCT_INSPECTION | PRD-010 controls the production process and its parameters. PRD-009 independently inspects finished products against approved acceptance criteria. Process control does not replace finished-product inspection, and product inspection does not replace process control. |
+| PRD-011 PRODUCTION_ORDER_EXECUTION | PRD-011 coordinates execution of the authorized production task and route. PRD-010 supplies process-control results, deviations and warnings; it does not own production-order execution or closure. |
+| PRD-012 PRODUCTION_CAPACITY_ASSESSMENT | PRD-012 assesses production capacity and constraints. PRD-010 supplies process-quality and deviation data where relevant; it does not assess overall production capacity. |
+
+### 15.5. Confirmed supporting-capability and governance boundaries
+
+- **SFW-016 TECHNICAL_MONITORING** monitors technical health and system/resource conditions. PRD-010 owns the production-domain meaning of process-quality parameters and deviations; technical monitoring does not replace production quality control.
+- **SFW-023 EXECUTION_MONITORING** monitors technical execution progress and state. PRD-010 records production-process control results; execution monitoring does not determine process quality.
+- **SFW-027 EXECUTION_HISTORY_MANAGEMENT** manages technical execution history. PRD-010 originates domain-specific process-control records and assessments; history management does not determine their production-quality meaning.
+- **SFW-030 RESOURCE_MAINTENANCE_TRACKING** tracks equipment maintenance, faults and service state. PRD-010 may record process deviations associated with equipment conditions, but does not manage maintenance or repairs.
+- **SFW-034 TECHNICAL_CONFIGURATION_MANAGEMENT** owns persistent technical configurations of equipment and systems. PRD-010 checks process compliance against applicable requirements and reports discrepancies; it does not independently change persistent technical configuration.
+- **INT-015 QUALITY_ASSESSMENT** may analyse quality signals and patterns. PRD-010 provides factual process-control results; intellectual quality assessment does not replace production control.
+- **INT-018 DECISION_SUPPORT** may prepare analysis and recommendations concerning deviations. Its recommendations do not authorize production stoppage, parameter changes, continuation or product release.
+- **HUM-006 QUALITY_INSPECTION** provides professional human assessment where applicable. Independent human findings remain attributable to their authors and do not automatically become administrative decisions.
+- **HUM-009 APPROVAL** provides approval by authorized persons where required. PRD-010 records control facts and assessments but does not assume approval authority.
+- **HUM-010 GOVERNANCE_DECISION** retains authorized management and disposition decisions. PRD-010 does not independently make reserved production or product-disposition decisions.
+- **ORCHESTRA** may coordinate capabilities, route control information and present warnings or recommendations. It does not own production quality control and does not make reserved human decisions.
+
+### 15.6. Audit conclusion, open items and limits
+
+- PRD-010's responsibility for controlling production-process parameters and quality during production has been user-confirmed.
+- The scope includes continuous parameters and discrete checkpoints, with real-time, periodic and predefined-checkpoint control modes.
+- Automatic equipment/sensor data and manually entered results are both supported, with provenance preserved.
+- Deviations are detected, classified and reported; PRD-010 does not independently authorize production stoppage, continuation or technological changes.
+- Corrective actions are tracked from the quality-control perspective, without transferring ownership of their execution or root-cause elimination to PRD-010.
+- Trend analysis, recurring-deviation analysis and process-stability assessment are within the confirmed scope.
+- Control records, source data, applicable requirement versions, evidence, independent findings and subsequent checks are subject to traceability.
+- The distinction between production-process quality control and independent finished-product inspection by PRD-009 is explicit.
+- No new CAPABILITY or merger is justified by the evidence reviewed.
+- Final ATOMIC/COMPOSITE qualification remains open.
+- Detailed control procedures, parameter catalogues, thresholds, sampling rules, corrective-action workflows, data/event contracts, forms and special cases remain for the future functional specification and implementation design.
+- Additional specific requirements are to be considered when they arise; this audit will not be expanded indefinitely with hypothetical cases.
+- This review does not approve a standalone functional specification, change active catalogue membership, or assert implementation/operational readiness.
+
+**Audit change v2.7.0 — 2026-12-11:** Added the user-confirmed architectural PRD-010 PRODUCTION_QUALITY_CONTROL responsibility review, process-assessment scope, decision-authority limits and cross-catalogue boundaries. Documentation-only; no application code, Supabase schema/data or active catalogue membership changed.
