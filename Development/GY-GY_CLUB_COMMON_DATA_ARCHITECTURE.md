@@ -2696,6 +2696,183 @@ The functional allocation of these matters is described in §14.18. Their detail
 Data quality must be maintained continuously, not repaired only when a problem becomes visible.
 
 Changes must be controlled, historical integrity must be respected, and the growth of GY-GY Club must not create uncontrolled duplication or loss of information.
+### 14.18. DATA QUALITY MANAGEMENT — FUNCTIONAL STRUCTURE
+
+#### 14.18.1. Purpose and architectural position
+
+DATA QUALITY MANAGEMENT is the functional area responsible for defining and applying data-quality requirements, assessing the actual state and suitability of data, controlling and observing quality, managing identified quality problems, assuring and accepting data, improving quality performance, and organizing the resources and responsibilities required for this activity.
+
+Its internal functional structure consists of seven functional blocks. These blocks are parts of one DATA QUALITY MANAGEMENT area; they are not, by themselves, seven separate CAPABILITIES or separate architectural systems.
+
+The structure consolidates and organizes the data-quality responsibilities already established in this section. It does not replace the common principles, domain ownership, validation, lifecycle, correction, monitoring, AI-assistance, migration or change-governance requirements in §§14.1–14.17. Those provisions remain applicable and should be interpreted consistently with the functional allocation below.
+
+#### 14.18.2. Block 1 — REQUIREMENTS & QUALITY CRITERIA
+
+**Purpose:** establish the requirements, characteristics, measurable criteria and acceptable limits by which data quality is defined and assessed.
+
+Functional composition:
+
+- **DATA QUALITY RULES** — requirements governing the quality of data.
+- **DATA QUALITY DIMENSIONS** — dimensions and characteristics by which quality is described and assessed.
+- **Quality characteristics** — including ACCURACY, COMPLETENESS, VALIDITY, UNIQUENESS, CONSISTENCY and other applicable characteristics.
+- **DATA QUALITY THRESHOLDS** — threshold values or limits used to assess whether quality requirements are met.
+- **DATA QUALITY BASELINE** — the established reference level against which quality may be assessed.
+- **DATA QUALITY TARGET** — the intended quality level or result.
+- **DATA QUALITY SLA / SLO / SLI** — data-quality-specific obligations, objectives and indicators. General service-level governance remains within SERVICE LEVEL MANAGEMENT.
+- **DATA QUALITY EXCEPTION** — criteria and conditions defining an acceptable deviation from established data-quality requirements.
+
+**Boundary with DATA GOVERNANCE:** DATA QUALITY MANAGEMENT defines and applies subject-specific quality requirements and criteria. DATA GOVERNANCE retains authority for approval and ownership of data rules and policies, assignment of decision rights and accountability, and the applicable process for agreeing or authorizing exceptions. Inclusion of a requirement or criterion in this block does not transfer governance authority to DATA QUALITY MANAGEMENT.
+
+#### 14.18.3. Block 2 — DATA ASSESSMENT & PROFILING
+
+**Purpose:** establish the actual state of data, identify its quality characteristics, compare assessment results with established criteria, and determine fitness for intended use.
+
+Functional composition:
+
+- **DATA PROFILING** — examination of data structure, content and characteristics.
+- **DATA QUALITY MEASUREMENT** — measurement of actual data quality.
+- **DATA QUALITY COMPARABILITY** — comparability of quality assessments and results.
+- **DATA QUALITY BENCHMARKING** — comparison against reference values and established benchmarks.
+- **DATA QUALITY SOURCE ASSESSMENT** — assessment of data quality by source and origin.
+- **DATA QUALITY DATASET ASSESSMENT** — assessment of the quality of datasets.
+- **DATA QUALITY FITNESS FOR USE** — assessment of suitability for intended use.
+- **DATA QUALITY INTERPRETABILITY** — assessment of whether data can be interpreted correctly.
+- **DATA QUALITY SEMANTIC QUALITY** — assessment of semantic correctness and unambiguity.
+- **DATA QUALITY GEOSPATIAL & MULTIMODAL ASSESSMENT** — assessment of geospatial and multimodal data quality.
+
+**Boundary:** defining requirements and thresholds belongs to Block 1; management and remediation of identified issues belongs to Block 4. This block assesses the actual state and suitability of data. The quality dimensions already described in §14.4 provide characteristics for this assessment.
+
+#### 14.18.4. Block 3 — CONTROL & OBSERVABILITY
+
+**Purpose:** detect deviations, changes and deterioration in data quality in a timely manner, maintain observability, and provide information for decisions.
+
+Functional composition:
+
+- **DATA QUALITY MONITORING** — ongoing observation of data quality.
+- **DATA QUALITY CONTROL** — control of compliance with established requirements.
+- **CONTINUOUS DATA QUALITY VALIDATION** — ongoing validation of correctness.
+- **DATA QUALITY ANOMALY DETECTION** — detection of anomalies.
+- **DATA QUALITY ALERTING & NOTIFICATION** — alerts and notifications about deviations.
+- **DATA QUALITY TREND MONITORING** — monitoring quality trends and changes over time.
+- **DATA QUALITY DRIFT DETECTION** — detection of changes in data and process characteristics.
+- **DATA QUALITY OBSERVABILITY** — observability of data-quality state.
+- **DATA QUALITY TRACEABILITY** — traceability of control results and events.
+- **DATA QUALITY CONTROL REPORTING** — reporting of control results.
+
+**Boundary:** this block covers control, observation and detection. Root-cause analysis and remediation are handled in Block 4. The general monitoring principles in §14.11 remain applicable.
+
+#### 14.18.5. Block 4 — ISSUE & REMEDIATION MANAGEMENT
+
+**Purpose:** organize identification, registration, analysis, prioritization and remediation of data-quality problems, including restoration of the required state.
+
+Functional composition:
+
+- **DATA QUALITY ISSUE MANAGEMENT** — management of data-quality issues.
+- **DATA QUALITY DEFECT MANAGEMENT** — management of data defects.
+- **DATA QUALITY ERROR MANAGEMENT** — management of data errors.
+- **DATA CLEANSING** — data cleansing.
+- **DATA CORRECTION** — correction of data.
+- **DATA REMEDIATION** — remediation of the causes and effects of quality problems.
+- **ROOT CAUSE ANALYSIS** — analysis of root causes.
+- **IMPACT ANALYSIS** — assessment of the impact of quality problems.
+- **DATA QUALITY ESCALATION** — escalation of significant quality problems.
+- **DATA QUALITY RECOVERY** — restoration of data quality after failures or degradation.
+
+**Boundary:** monitoring and detection of deviations belong to Block 3; this block governs the handling and remediation of identified problems. Correction and historical-integrity requirements in §14.7 remain applicable.
+
+#### 14.18.6. Block 5 — QUALITY ASSURANCE & DATA ACCEPTANCE
+
+**Purpose:** provide justified confirmation that data meet established requirements and organize their acceptance, rejection or release for use.
+
+Functional composition:
+
+- **DATA QUALITY ASSURANCE** — assurance of data quality.
+- **DATA QUALITY VERIFICATION** — verification of compliance with established requirements.
+- **DATA QUALITY VALIDATION** — confirmation of correctness and suitability.
+- **DATASET ACCEPTANCE** — acceptance of datasets.
+- **DATA QUALITY ACCEPTANCE CRITERIA** — acceptance criteria.
+- **DATA QUALITY REJECTION** — rejection of data that do not meet requirements.
+- **DATA QUALITY CERTIFICATION** — confirmation of compliance with established requirements.
+- **DATA QUALITY ATTESTATION** — formal attestation of data-quality status.
+- **DATA QUALITY EVIDENCE MANAGEMENT** — management of quality evidence.
+- **DATA QUALITY RELEASE APPROVAL** — approval to use or release data following assessment.
+
+**Boundary:** measurement and assessment of actual quality belong to Block 2; ongoing control belongs to Block 3; formal assurance, acceptance and release decisions belong to this block. Acceptance and release must also respect the owning domain's authority and applicable governance requirements.
+
+#### 14.18.7. Block 6 — DEVELOPMENT & PERFORMANCE
+
+**Purpose:** develop the data-quality management system, assess its effectiveness, identify opportunities for improvement and increase process efficiency.
+
+Functional composition:
+
+- **DATA QUALITY IMPROVEMENT** — improvement of data quality.
+- **CONTINUOUS DATA QUALITY IMPROVEMENT** — continuous improvement of data quality.
+- **DATA QUALITY OPTIMIZATION** — optimization of quality-assurance processes.
+- **DATA QUALITY MATURITY ASSESSMENT** — assessment of data-quality management maturity.
+- **DATA QUALITY PERFORMANCE MANAGEMENT** — management of performance and effectiveness.
+- **DATA QUALITY KPI MANAGEMENT** — management of key quality indicators.
+- **DATA QUALITY COST MANAGEMENT** — management of costs associated with data quality.
+- **DATA QUALITY VALUE ASSESSMENT** — assessment of the value and benefits of quality improvement.
+- **DATA QUALITY PREDICTION** — prediction of data-quality state.
+- **DATA QUALITY EXPERIMENTATION** — experimentation and evaluation of improvement approaches.
+
+**Boundary:** remediation of specific identified issues belongs to Block 4; this block addresses systematic and forward-looking improvement.
+
+#### 14.18.8. Block 7 — ORGANIZATION & ENABLEMENT
+
+**Purpose:** provide the organizational, human, technological and resource conditions required for sustainable DATA QUALITY MANAGEMENT activity.
+
+Functional composition:
+
+- **DATA QUALITY OWNERSHIP** — subject-specific responsibility for data quality.
+- **DATA QUALITY STEWARDSHIP** — stewardship and practical support of data quality.
+- **DATA QUALITY ORGANIZATIONAL MODEL** — organizational model for data-quality activity.
+- **DATA QUALITY ROLES & RESPONSIBILITIES** — participant roles and responsibilities.
+- **DATA QUALITY COMPETENCY MANAGEMENT** — management of competencies.
+- **DATA QUALITY TRAINING & AWARENESS** — training and awareness.
+- **DATA QUALITY TOOLING** — provision and management of tools.
+- **DATA QUALITY AUTOMATION** — automation of data-quality activity.
+- **DATA QUALITY WORKFLOW MANAGEMENT** — organization of workflows.
+- **DATA QUALITY RESOURCE MANAGEMENT** — provision and management of required resources.
+
+**Boundary with DATA GOVERNANCE:** this block concerns the organization of practical DATA QUALITY MANAGEMENT activity. DATA GOVERNANCE retains authority over governance policies, rules, decision rights and the assignment of governance accountability. Inclusion of organizational activity here does not transfer those governance powers. Domain ownership remains with the owning domain as established in §14.3.
+
+#### 14.18.9. Inter-system and Cross-functional Relationships
+
+Inter-system and cross-functional relationships form a separate architectural aspect of DATA QUALITY MANAGEMENT. They are not an eighth functional block and are not counted as internal DATA QUALITY MANAGEMENT functions.
+
+These relationships include, as applicable:
+
+- **DATA GOVERNANCE** — governance policies, rules, decision rights, accountability and authorization of exceptions.
+- **Other DATA MANAGEMENT areas** — domain data ownership, metadata, master and reference data, models and schemas, databases, storage, processing, integration, retention, backup, analytics and other relevant data responsibilities.
+- **DATA SECURITY, PRIVACY & COMPLIANCE** — protection, permitted processing, privacy obligations, compliance evidence and related controls.
+- **SERVICE MANAGEMENT** — shared service-level, incident, problem, change, configuration, monitoring and improvement mechanisms where applicable.
+- **Functional system owners** — authoritative domain records, domain-specific quality rules, validation and correction within their areas.
+- **OFFICE and authorized operational oversight** — review and oversight within expressly assigned authority, without becoming the default owner of every data category.
+
+The existence of a relationship or dependency does not merge responsibilities, create a duplicate capability or transfer decision authority. Each area retains responsibility for its own governed subject. Shared mechanisms should be reused rather than independently duplicated.
+
+#### 14.18.10. Structural classification and architectural limits
+
+The seven blocks form the internal functional structure of one DATA QUALITY MANAGEMENT area. Their constituent elements do not automatically become independent CAPABILITIES.
+
+The architecture distinguishes:
+
+1. **Functional components** — activities performed to assess, control, maintain or improve data quality.
+2. **Quality characteristics and dimensions** — properties by which data quality is described and evaluated.
+3. **Methods and mechanisms** — ways of measuring, checking, detecting, analysing or reporting quality.
+4. **Organizational and operational arrangements** — allocation and coordination of work, resources and responsibilities.
+5. **Application contexts** — data types, architectures, domains, technologies or operating modes in which quality requirements apply.
+6. **Inter-system and cross-functional relationships** — dependencies and responsibility boundaries with other architectural areas.
+
+A characteristic, method, organizational arrangement, application context or relationship does not become a separate CAPABILITY merely because it has a distinct name or can be discussed independently.
+
+An independent CAPABILITY requires its own governed subject, distinguishable responsibility and material architectural significance.
+
+This functional structure establishes architectural allocation only. It does not, by itself, define detailed procedures, technical controls, data schemas, automated workflows, measurable thresholds, implementation choices or operational acceptance criteria. Those matters belong to subsequent approved design stages.
+
+
+
 # 15. DATA SECURITY, PRIVACY & COMPLIANCE ARCHITECTURE
 
 ### 15.1. Purpose and Scope
@@ -4998,179 +5175,3 @@ Its purpose is to ensure that:
 5. The supplied heading for Section 18 began with “## 8.” although all subsection numbers and the document structure identify it as Section 18; the assembled heading uses “# 18.” to preserve the approved 19-section numbering.
 6. Section 18.7 and Section 18.11 contain references to an earlier numbering/title sequence. Under the currently approved outline, Section 14 is DATA GOVERNANCE, QUALITY & LIFECYCLE MANAGEMENT, Section 15 is DATA SECURITY, PRIVACY & COMPLIANCE ARCHITECTURE, and Section 16 is DATA ARCHITECTURE IMPLEMENTATION & MIGRATION STRATEGY. The supplied references have been preserved unchanged and must be reconciled separately, not silently corrected.
 7. No GitHub upload, commit, push, database change, SQL migration, Storage migration, application-code change, trigger/function change, or production modification is authorized by this working document.
-
-### 14.18. DATA QUALITY MANAGEMENT — FUNCTIONAL STRUCTURE
-
-#### 14.18.1. Purpose and architectural position
-
-DATA QUALITY MANAGEMENT is the functional area responsible for defining and applying data-quality requirements, assessing the actual state and suitability of data, controlling and observing quality, managing identified quality problems, assuring and accepting data, improving quality performance, and organizing the resources and responsibilities required for this activity.
-
-Its internal functional structure consists of seven functional blocks. These blocks are parts of one DATA QUALITY MANAGEMENT area; they are not, by themselves, seven separate CAPABILITIES or separate architectural systems.
-
-The structure consolidates and organizes the data-quality responsibilities already established in this section. It does not replace the common principles, domain ownership, validation, lifecycle, correction, monitoring, AI-assistance, migration or change-governance requirements in §§14.1–14.17. Those provisions remain applicable and should be interpreted consistently with the functional allocation below.
-
-#### 14.18.2. Block 1 — REQUIREMENTS & QUALITY CRITERIA
-
-**Purpose:** establish the requirements, characteristics, measurable criteria and acceptable limits by which data quality is defined and assessed.
-
-Functional composition:
-
-- **DATA QUALITY RULES** — requirements governing the quality of data.
-- **DATA QUALITY DIMENSIONS** — dimensions and characteristics by which quality is described and assessed.
-- **Quality characteristics** — including ACCURACY, COMPLETENESS, VALIDITY, UNIQUENESS, CONSISTENCY and other applicable characteristics.
-- **DATA QUALITY THRESHOLDS** — threshold values or limits used to assess whether quality requirements are met.
-- **DATA QUALITY BASELINE** — the established reference level against which quality may be assessed.
-- **DATA QUALITY TARGET** — the intended quality level or result.
-- **DATA QUALITY SLA / SLO / SLI** — data-quality-specific obligations, objectives and indicators. General service-level governance remains within SERVICE LEVEL MANAGEMENT.
-- **DATA QUALITY EXCEPTION** — criteria and conditions defining an acceptable deviation from established data-quality requirements.
-
-**Boundary with DATA GOVERNANCE:** DATA QUALITY MANAGEMENT defines and applies subject-specific quality requirements and criteria. DATA GOVERNANCE retains authority for approval and ownership of data rules and policies, assignment of decision rights and accountability, and the applicable process for agreeing or authorizing exceptions. Inclusion of a requirement or criterion in this block does not transfer governance authority to DATA QUALITY MANAGEMENT.
-
-#### 14.18.3. Block 2 — DATA ASSESSMENT & PROFILING
-
-**Purpose:** establish the actual state of data, identify its quality characteristics, compare assessment results with established criteria, and determine fitness for intended use.
-
-Functional composition:
-
-- **DATA PROFILING** — examination of data structure, content and characteristics.
-- **DATA QUALITY MEASUREMENT** — measurement of actual data quality.
-- **DATA QUALITY COMPARABILITY** — comparability of quality assessments and results.
-- **DATA QUALITY BENCHMARKING** — comparison against reference values and established benchmarks.
-- **DATA QUALITY SOURCE ASSESSMENT** — assessment of data quality by source and origin.
-- **DATA QUALITY DATASET ASSESSMENT** — assessment of the quality of datasets.
-- **DATA QUALITY FITNESS FOR USE** — assessment of suitability for intended use.
-- **DATA QUALITY INTERPRETABILITY** — assessment of whether data can be interpreted correctly.
-- **DATA QUALITY SEMANTIC QUALITY** — assessment of semantic correctness and unambiguity.
-- **DATA QUALITY GEOSPATIAL & MULTIMODAL ASSESSMENT** — assessment of geospatial and multimodal data quality.
-
-**Boundary:** defining requirements and thresholds belongs to Block 1; management and remediation of identified issues belongs to Block 4. This block assesses the actual state and suitability of data. The quality dimensions already described in §14.4 provide characteristics for this assessment.
-
-#### 14.18.4. Block 3 — CONTROL & OBSERVABILITY
-
-**Purpose:** detect deviations, changes and deterioration in data quality in a timely manner, maintain observability, and provide information for decisions.
-
-Functional composition:
-
-- **DATA QUALITY MONITORING** — ongoing observation of data quality.
-- **DATA QUALITY CONTROL** — control of compliance with established requirements.
-- **CONTINUOUS DATA QUALITY VALIDATION** — ongoing validation of correctness.
-- **DATA QUALITY ANOMALY DETECTION** — detection of anomalies.
-- **DATA QUALITY ALERTING & NOTIFICATION** — alerts and notifications about deviations.
-- **DATA QUALITY TREND MONITORING** — monitoring quality trends and changes over time.
-- **DATA QUALITY DRIFT DETECTION** — detection of changes in data and process characteristics.
-- **DATA QUALITY OBSERVABILITY** — observability of data-quality state.
-- **DATA QUALITY TRACEABILITY** — traceability of control results and events.
-- **DATA QUALITY CONTROL REPORTING** — reporting of control results.
-
-**Boundary:** this block covers control, observation and detection. Root-cause analysis and remediation are handled in Block 4. The general monitoring principles in §14.11 remain applicable.
-
-#### 14.18.5. Block 4 — ISSUE & REMEDIATION MANAGEMENT
-
-**Purpose:** organize identification, registration, analysis, prioritization and remediation of data-quality problems, including restoration of the required state.
-
-Functional composition:
-
-- **DATA QUALITY ISSUE MANAGEMENT** — management of data-quality issues.
-- **DATA QUALITY DEFECT MANAGEMENT** — management of data defects.
-- **DATA QUALITY ERROR MANAGEMENT** — management of data errors.
-- **DATA CLEANSING** — data cleansing.
-- **DATA CORRECTION** — correction of data.
-- **DATA REMEDIATION** — remediation of the causes and effects of quality problems.
-- **ROOT CAUSE ANALYSIS** — analysis of root causes.
-- **IMPACT ANALYSIS** — assessment of the impact of quality problems.
-- **DATA QUALITY ESCALATION** — escalation of significant quality problems.
-- **DATA QUALITY RECOVERY** — restoration of data quality after failures or degradation.
-
-**Boundary:** monitoring and detection of deviations belong to Block 3; this block governs the handling and remediation of identified problems. Correction and historical-integrity requirements in §14.7 remain applicable.
-
-#### 14.18.6. Block 5 — QUALITY ASSURANCE & DATA ACCEPTANCE
-
-**Purpose:** provide justified confirmation that data meet established requirements and organize their acceptance, rejection or release for use.
-
-Functional composition:
-
-- **DATA QUALITY ASSURANCE** — assurance of data quality.
-- **DATA QUALITY VERIFICATION** — verification of compliance with established requirements.
-- **DATA QUALITY VALIDATION** — confirmation of correctness and suitability.
-- **DATASET ACCEPTANCE** — acceptance of datasets.
-- **DATA QUALITY ACCEPTANCE CRITERIA** — acceptance criteria.
-- **DATA QUALITY REJECTION** — rejection of data that do not meet requirements.
-- **DATA QUALITY CERTIFICATION** — confirmation of compliance with established requirements.
-- **DATA QUALITY ATTESTATION** — formal attestation of data-quality status.
-- **DATA QUALITY EVIDENCE MANAGEMENT** — management of quality evidence.
-- **DATA QUALITY RELEASE APPROVAL** — approval to use or release data following assessment.
-
-**Boundary:** measurement and assessment of actual quality belong to Block 2; ongoing control belongs to Block 3; formal assurance, acceptance and release decisions belong to this block. Acceptance and release must also respect the owning domain's authority and applicable governance requirements.
-
-#### 14.18.7. Block 6 — DEVELOPMENT & PERFORMANCE
-
-**Purpose:** develop the data-quality management system, assess its effectiveness, identify opportunities for improvement and increase process efficiency.
-
-Functional composition:
-
-- **DATA QUALITY IMPROVEMENT** — improvement of data quality.
-- **CONTINUOUS DATA QUALITY IMPROVEMENT** — continuous improvement of data quality.
-- **DATA QUALITY OPTIMIZATION** — optimization of quality-assurance processes.
-- **DATA QUALITY MATURITY ASSESSMENT** — assessment of data-quality management maturity.
-- **DATA QUALITY PERFORMANCE MANAGEMENT** — management of performance and effectiveness.
-- **DATA QUALITY KPI MANAGEMENT** — management of key quality indicators.
-- **DATA QUALITY COST MANAGEMENT** — management of costs associated with data quality.
-- **DATA QUALITY VALUE ASSESSMENT** — assessment of the value and benefits of quality improvement.
-- **DATA QUALITY PREDICTION** — prediction of data-quality state.
-- **DATA QUALITY EXPERIMENTATION** — experimentation and evaluation of improvement approaches.
-
-**Boundary:** remediation of specific identified issues belongs to Block 4; this block addresses systematic and forward-looking improvement.
-
-#### 14.18.8. Block 7 — ORGANIZATION & ENABLEMENT
-
-**Purpose:** provide the organizational, human, technological and resource conditions required for sustainable DATA QUALITY MANAGEMENT activity.
-
-Functional composition:
-
-- **DATA QUALITY OWNERSHIP** — subject-specific responsibility for data quality.
-- **DATA QUALITY STEWARDSHIP** — stewardship and practical support of data quality.
-- **DATA QUALITY ORGANIZATIONAL MODEL** — organizational model for data-quality activity.
-- **DATA QUALITY ROLES & RESPONSIBILITIES** — participant roles and responsibilities.
-- **DATA QUALITY COMPETENCY MANAGEMENT** — management of competencies.
-- **DATA QUALITY TRAINING & AWARENESS** — training and awareness.
-- **DATA QUALITY TOOLING** — provision and management of tools.
-- **DATA QUALITY AUTOMATION** — automation of data-quality activity.
-- **DATA QUALITY WORKFLOW MANAGEMENT** — organization of workflows.
-- **DATA QUALITY RESOURCE MANAGEMENT** — provision and management of required resources.
-
-**Boundary with DATA GOVERNANCE:** this block concerns the organization of practical DATA QUALITY MANAGEMENT activity. DATA GOVERNANCE retains authority over governance policies, rules, decision rights and the assignment of governance accountability. Inclusion of organizational activity here does not transfer those governance powers. Domain ownership remains with the owning domain as established in §14.3.
-
-#### 14.18.9. Inter-system and Cross-functional Relationships
-
-Inter-system and cross-functional relationships form a separate architectural aspect of DATA QUALITY MANAGEMENT. They are not an eighth functional block and are not counted as internal DATA QUALITY MANAGEMENT functions.
-
-These relationships include, as applicable:
-
-- **DATA GOVERNANCE** — governance policies, rules, decision rights, accountability and authorization of exceptions.
-- **Other DATA MANAGEMENT areas** — domain data ownership, metadata, master and reference data, models and schemas, databases, storage, processing, integration, retention, backup, analytics and other relevant data responsibilities.
-- **DATA SECURITY, PRIVACY & COMPLIANCE** — protection, permitted processing, privacy obligations, compliance evidence and related controls.
-- **SERVICE MANAGEMENT** — shared service-level, incident, problem, change, configuration, monitoring and improvement mechanisms where applicable.
-- **Functional system owners** — authoritative domain records, domain-specific quality rules, validation and correction within their areas.
-- **OFFICE and authorized operational oversight** — review and oversight within expressly assigned authority, without becoming the default owner of every data category.
-
-The existence of a relationship or dependency does not merge responsibilities, create a duplicate capability or transfer decision authority. Each area retains responsibility for its own governed subject. Shared mechanisms should be reused rather than independently duplicated.
-
-#### 14.18.10. Structural classification and architectural limits
-
-The seven blocks form the internal functional structure of one DATA QUALITY MANAGEMENT area. Their constituent elements do not automatically become independent CAPABILITIES.
-
-The architecture distinguishes:
-
-1. **Functional components** — activities performed to assess, control, maintain or improve data quality.
-2. **Quality characteristics and dimensions** — properties by which data quality is described and evaluated.
-3. **Methods and mechanisms** — ways of measuring, checking, detecting, analysing or reporting quality.
-4. **Organizational and operational arrangements** — allocation and coordination of work, resources and responsibilities.
-5. **Application contexts** — data types, architectures, domains, technologies or operating modes in which quality requirements apply.
-6. **Inter-system and cross-functional relationships** — dependencies and responsibility boundaries with other architectural areas.
-
-A characteristic, method, organizational arrangement, application context or relationship does not become a separate CAPABILITY merely because it has a distinct name or can be discussed independently.
-
-An independent CAPABILITY requires its own governed subject, distinguishable responsibility and material architectural significance.
-
-This functional structure establishes architectural allocation only. It does not, by itself, define detailed procedures, technical controls, data schemas, automated workflows, measurable thresholds, implementation choices or operational acceptance criteria. Those matters belong to subsequent approved design stages.
-
