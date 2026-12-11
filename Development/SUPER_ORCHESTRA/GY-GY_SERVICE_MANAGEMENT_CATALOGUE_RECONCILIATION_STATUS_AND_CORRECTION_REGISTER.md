@@ -120,3 +120,50 @@ No change to the approved nine-stage project plan is made by this checkpoint. St
 ## 9. Authorization boundary
 
 This document records an architectural working result only. It does not authorize changes to application code, Supabase, deployment, infrastructure, external services or operational configuration.
+
+
+## 10. Targeted correction findings — 2026-12-12
+
+The comparison of the provisional 1–100 tables with DRAGA §3.A–§3.C, the approved Group Map and the approved Boundary Register confirms the following correction to the interpretation of the earlier tables. This is a targeted correction; the tables are not being reconstructed.
+
+### 10.1 Entries 1–94 — remove unsupported Primary Group assignments
+
+**Correction:** Do not treat the provisional Primary Group assignments for source entries 1–94 as approved Service Management ownership.
+
+**Evidence:** DRAGA §3.A explicitly places all 100 original entries within the ARCHIVE DISASTER RECOVERY KNOWLEDGE GOVERNANCE framework and identifies only entries 95–100 as block F, Service Management. DRAGA §3.C explicitly states that the primary review did not establish a definitive one-to-one mapping of all 100 entries to the ten groups. The Group Map §1–2 defines the ten groups as a thematic map for service-management and service-ecosystem governance, not as a universal classification for every subject in the parent framework.
+
+**Treatment:**
+- Retain the source ID, exact title and A–E source block for entries 1–94.
+- Retain the parent-framework ownership as the source-level architectural classification.
+- Leave Service Management Primary Group unassigned unless an authoritative source or an explicitly approved boundary decision establishes that the governed subject is a Service Management responsibility.
+- Preserve justified relationships to Groups 1–10 as Related Groups where the relationship is supported; a related group is not an ownership assignment.
+- Do not infer System-wide governance merely from a general, technical, security, control or cross-cutting subject.
+
+This correction supersedes any earlier provisional wording that presented a Group 1–10 placement for entries 1–94 as settled ownership. It does not erase the earlier analysis or require the 1–94 tables to be rewritten.
+
+### 10.2 Architectural Ownership labels in the provisional tables
+
+For entries 1–94, labels such as “SUPER ORCHESTRA / Technical Security”, “SUPER ORCHESTRA / Data Governance” or “SUPER ORCHESTRA / Technical Operations” must not replace the source-level parent-framework classification unless a separate authoritative architecture document establishes that ownership.
+
+Such labels may be retained as descriptive relationships or candidate implementation domains, but they are not established by the DRAGA source register alone.
+
+### 10.3 Explicit boundary controls to preserve
+
+The following existing distinctions are directly supported and must be retained during final consolidation:
+
+- **#83 OBSERVABILITY & SYSTEM MONITORING MANAGEMENT / SERVICE MONITORING & OBSERVABILITY MANAGEMENT:** technical/system observability remains distinct from service-level operational monitoring. The approved Boundary Register comparison 27 governs this distinction.
+- **#81 SOFTWARE TESTING & VERIFICATION MANAGEMENT and #94 SYSTEM ACCEPTANCE & HANDOVER MANAGEMENT / SERVICE VALIDATION & ACCEPTANCE MANAGEMENT:** technical/software and system acceptance evidence does not replace acceptance of the service as a whole. The approved Boundary Register comparison 26 governs this distinction.
+- **#74 DATA INTEGRATION & EXCHANGE MANAGEMENT, #75 API & INTERFACE MANAGEMENT and #76 EVENT & MESSAGE MANAGEMENT / Group 9:** technical integration mechanisms remain distinct from cross-service interaction and coordination. Group Map §5 and Boundary Register comparison 9 govern this distinction.
+- **#45 PRIVACY & PERSONAL DATA PROTECTION MANAGEMENT and #46–61 security subjects / Groups 7 and 8:** protective obligations and security governance remain distinct from technical mechanisms and foundations. Group Map §5, boundary anchor 3, governs this distinction.
+- **#23 QUALITY MANAGEMENT and #24 PERFORMANCE MEASUREMENT & REPORTING:** do not collapse quality, performance management and measurement-system governance into one responsibility. Boundary Register comparison 13 confirms the distinction between SERVICE PERFORMANCE MANAGEMENT and SERVICE METRICS & INDICATORS MANAGEMENT; exact source-entry placement remains subject to governed-object review.
+
+These are boundary controls, not new catalogue entries or automatic standalone-document requirements.
+
+### 10.4 Status after targeted correction
+
+- The earlier 1–100 working tables remain preserved as analysis history.
+- Entries 1–94 are not approved as one-to-one Service Management group assignments.
+- Entries 95–100 and 171–175 remain the Service Management source areas to reconcile directly against the ten-group map.
+- No new procedure areas, CAPABILITIES or implementation requirements are created by this correction.
+- No change is made to the approved closure of Groups 3 or 8.
+- The next catalogue activity remains consolidation of confirmed Service Management ownership and boundaries, not another full-table reconstruction.
