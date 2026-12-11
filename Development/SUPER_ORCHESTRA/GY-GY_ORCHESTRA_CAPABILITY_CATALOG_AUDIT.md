@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — CAPABILITY CATALOG ROW-BY-ROW AUDIT
 
-**Version:** 2.7.0  
+**Version:** 2.8.0  
 **Date:** 2026-12-11  
 **Status:** IN PROGRESS — PARTIAL AUDIT  
 **Baseline:** CAPABILITY REGISTRY ARCHITECTURE v0.1.3 (APPROVED BASELINE)  
@@ -1093,7 +1093,7 @@ PRD-011 considers the availability and constraints of equipment, materials, perf
 | PRD-006 PRODUCTION_SETUP | Establishes job-specific process setup/parameters. PRD-011 checks readiness and coordinates start; it does not set process parameters. |
 | PRD-007 PHYSICAL_PRODUCTION | Performs physical manufacturing operations outside DTF printing and embroidery, including DTF transfer to the product and subsequent physical finishing where applicable. PRD-011 coordinates these operations and receives results, consumption and deviations. |
 | PRD-008 PRODUCT_ASSEMBLY | Assembles/compiles components. PRD-011 coordinates assembly in the route and uses its result; assembly completion alone does not complete the order. |
-| PRD-009 PRODUCT_INSPECTION | Inspects the particular product and provides PASS, PASS_WITH_DEVIATION, FAIL or INCONCLUSIVE. PRD-011 records/uses the conclusion but does not alter it or replace the inspector. |
+| PRD-009 PRODUCT_INSPECTION | Inspects the particular product and provides `CONFORMING`, `NON_CONFORMING` or `ADDITIONAL_INSPECTION_REQUIRED`. PRD-011 records and uses the inspection conclusion but does not alter it or replace the inspector. |
 | PRD-010 PRODUCTION_QUALITY_CONTROL | Controls production-process parameters and quality. PRD-011 considers reported process deviations/risks; it does not set quality criteria or replace process control. |
 | PRD-012 PRODUCTION_CAPACITY_ASSESSMENT | Assesses production capacity. PRD-011 uses the assessment and returns actual execution/load information; it does not perform capacity assessment. |
 | OPS-013 ORDER_MANAGEMENT | Owns the order lifecycle. PRD-011 owns factual production execution. Execution completion does not automatically close the order; order-status changes do not rewrite execution history. |
@@ -1560,3 +1560,5 @@ Independent findings and disagreements between controllers must remain traceable
 - This review does not approve a standalone functional specification, change active catalogue membership, or assert implementation/operational readiness.
 
 **Audit change v2.7.0 — 2026-12-11:** Added the user-confirmed architectural PRD-010 PRODUCTION_QUALITY_CONTROL responsibility review, process-assessment scope, decision-authority limits and cross-catalogue boundaries. Documentation-only; no application code, Supabase schema/data or active catalogue membership changed.
+
+**Audit change v2.8.0 — 2026-12-11:** Corrected the PRD-011 cross-catalogue reference to PRD-009 inspection outcomes in §10.7 to use the authoritative outcomes defined in §14.3: `CONFORMING`, `NON_CONFORMING` and `ADDITIONAL_INSPECTION_REQUIRED`. Documentation-only; no application code, Supabase schema/data or active catalogue membership changed.
