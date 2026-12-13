@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 3.4.0  
-**Date:** 2026-12-12  
+**Version:** 3.5.0  
+**Date:** 2026-12-13  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
 
@@ -13,10 +13,10 @@ This log records significant architectural decisions and their evidence status. 
 
 | Decision | Recorded outcome | Evidence/status |
 |---|---|---|
-| ORCHESTRA architecture baseline | `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.4.0 is the accepted current ORCHESTRA architecture | User acceptance recorded 2026-12-04; repository metadata aligned to APPROVED |
-| ORCHESTRA scope | ORCHESTRA is a club-wide, provider-independent intellectual infrastructure; Atelier is the first practical user, not its only domain | Included in approved v0.4.0 |
-| ORCHESTRA and INTELLIGENCE CORE | Separate but coordinated responsibilities; neither replaces the other | Included in approved v0.4.0 |
-| Human authority | AI analyzes and recommends; club governance decisions remain with authorized people/systems | Included in approved v0.4.0 |
+| ORCHESTRA architecture baseline | `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.5.1 is the current approved ORCHESTRA architecture; it supersedes v0.4.0 | User approval and repository publication recorded 2026-12-13; v0.4.0 retained as historical baseline |
+| ORCHESTRA scope | ORCHESTRA is the Club's universal system for bidirectional interaction with the external environment; intellectual processing, coordination, resource provision and Club integration are supporting directions | Approved in v0.5.1 on 2026-12-13 |
+| ORCHESTRA and INTELLIGENCE CORE | Separate but coordinated responsibilities; neither replaces the other | Preserved and explicitly represented in approved v0.5.1 |
+| Human authority | AI analyzes and recommends; Club governance decisions and legally/financially significant commitments remain with authorized people/systems or delegated mechanisms | Preserved and expanded in approved v0.5.1 |
 | ORCHESTRA task ownership | ORCHESTRA owns its task lifecycle and uses its own task storage; external systems submit facts/results but do not directly mutate ORCHESTRA states | Architectural decision recorded 2026-12-04 |
 | Task hierarchy | TASK → TASK_STAGE → TASK_OPERATION → TASK_ATTEMPT | Basis of ORC-001 and approved Transition Contract |
 | Transition Contract | `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.0 | APPROVED in repository, dated 2026-12-05 |
@@ -623,3 +623,27 @@ ORCHESTRA assigns resources but does not become the authoritative owner of regis
 This decision records architectural responsibility only. It does not approve field-level schemas, lifecycle state machines, implementation, database/Supabase changes or deployment.
 
 **Decision Log v3.4.0:** Records the user-confirmed registry ownership allocation and synchronization of current architecture/document statuses. Documentation-only; no implementation changes.
+
+
+## 24. ORCHESTRA architecture v0.5.1 — approved and published
+
+**Date:** 2026-12-13  
+**Status:** USER-APPROVED ARCHITECTURAL BASELINE — PUBLISHED IN main
+
+The user approved the consolidated GY-GY ORCHESTRA architecture v0.5.1 after a full cross-section review. The document supersedes v0.4.0 as the current architecture baseline; v0.4.0 remains part of the historical decision record.
+
+The approved architecture establishes ORCHESTRA as the Club's universal system for bidirectional interaction with the external environment. Its central interaction contour is supported by intellectual processing, interaction/task coordination, resource provision and integration with Club functional systems. It preserves the separate responsibilities of INTELLIGENCE CORE and the autonomy boundary between ORCHESTRA and SUPER ORCHESTRA.
+
+The approved architecture also clarifies:
+- ORCHESTRA may initiate permitted external interactions, but initiation does not confer authority to accept obligations on behalf of the Club.
+- Requests, responses, acceptance by an authorized party and actual execution are separate events.
+- Partial execution, delays, changed terms, termination and outstanding obligations must remain visible in the interaction history.
+- The lifecycle of an ORCHESTRA task, an external interaction and an external obligation are related but distinct. ORC-001 owns the task lifecycle; no separate external-obligation state machine is introduced by the architecture.
+- HOLD, STOP, CONTAIN and RECOVERY are protective responses and do not replace the normative task-state transitions in the approved Transition Contract v0.2.0.
+- Conflicting assessments and evidence retain their provenance; uncertainty is not removed by averaging or by relying solely on formal authority.
+- Architecture approval and publication do not prove implementation, integration, testing or operational readiness.
+
+The repository's Transition Contract v0.2.0 is APPROVED (2026-12-05). The separate control-edition copy previously encountered in the Library is not the status source for the current repository document.
+
+**Publication:** Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_ARCHITECTURE.md, v0.5.1.  
+**Implementation:** not asserted. No code, database, Supabase, infrastructure or deployment changes are included in this decision.
