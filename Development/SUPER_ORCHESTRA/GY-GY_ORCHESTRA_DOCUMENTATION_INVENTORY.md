@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 3.1.0  
+**Version:** 3.2.0  
 **Date:** 2026-12-13  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -35,6 +35,7 @@ This inventory is not evidence that any described mechanism has been implemented
 | G7-003 SERVICE FRAUD & ABUSE PREVENTION MANAGEMENT | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_FRAUD_AND_ABUSE_PREVENTION_MANAGEMENT.md` | v0.1.0; APPROVED ARCHITECTURE BASELINE | Standalone document exists in target folder; approved fraud and abuse prevention architecture |
 | G7-004 SERVICE SAFETY MANAGEMENT | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_SAFETY_MANAGEMENT.md` | v0.1.0; APPROVED ARCHITECTURE BASELINE | Standalone document exists in target folder; approved safety architecture and approval record dated 2026-12-10 |
 | Service Validation & Acceptance Management | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_VALIDATION_AND_ACCEPTANCE_MANAGEMENT.md` | v1.0.0; APPROVED ARCHITECTURE | Service-level validation, evidence, authority and formal acceptance; distinct from software testing and system acceptance |
+| Expert System Governance Architecture | `Development/SUPER_ORCHESTRA/GY-GY_EXPERT_SYSTEM_GOVERNANCE_ARCHITECTURE.md` | v1.0.0; USER-APPROVED ARCHITECTURE BASELINE | Cross-functional governance of expert panels: mandate/accountability, quality assurance, continuous improvement, independence/rotation and succession/lifecycle; related to Groups 1, 4, 7 and 8; no new CAPABILITY or transfer of administrative authority |
 | Service Monitoring & Observability Management | `Development/SUPER_ORCHESTRA/GY-GY_SERVICE_MONITORING_AND_OBSERVABILITY_MANAGEMENT.md` | v1.0.0; APPROVED ARCHITECTURE | Ongoing service-level monitoring and observability; distinct from technical/system monitoring and formal quality assessment |
 | ORC-001 TASK MANAGEMENT SPECIFICATION | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md` | v0.2.2; APPROVED ARCHITECTURAL DOCUMENT | Parent architecture synchronized to ORCHESTRA v0.5.1; task lifecycle remains governed by Transition Contract v0.2.0; detailed field-level contracts remain deferred to later design work |
 | SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v1.0.0; APPROVED ARCHITECTURE | Approved architecture for SOURCE identity, classification, provenance, quality, rights, lifecycle and governance; detailed implementation contracts remain separate |
@@ -514,3 +515,12 @@ The following dependent records were synchronized:
 The repository Transition Contract v0.2.0 remains APPROVED as recorded in its own current document. It remains normative for TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT state transitions.
 
 This synchronization records architectural/document status only. It does not claim implementation, integration, testing or operational readiness and does not change application code, database, Supabase, infrastructure or deployment.
+
+
+## 23. Expert System Governance architecture publication — 2026-12-13
+
+Published `GY-GY_EXPERT_SYSTEM_GOVERNANCE_ARCHITECTURE.md` v1.0.0 (Document ID `SO-GOV-001`) in `Development/SUPER_ORCHESTRA/` following the user's explicit instruction to transfer the agreed standalone block into the repository.
+
+The document establishes expert-system governance as one cross-functional architectural responsibility covering expert-panel governance and accountability, performance and quality assurance, continuous improvement, independence and rotation, and succession and lifecycle. Its responsibility relationships with Groups 1, 4, 7 and 8 are recorded without creating duplicate group-owned systems, a new CAPABILITY, or administrative authority for ORCHESTRA/AI.
+
+The document is an approved architectural baseline only. Detailed procedures, functional specifications, technical design, implementation and testing remain separate work. This inventory update records the publication and current status; no code, database, Supabase, infrastructure or deployment changes were made.
