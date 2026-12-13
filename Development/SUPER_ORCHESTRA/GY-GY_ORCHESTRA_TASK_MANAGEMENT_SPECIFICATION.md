@@ -1,10 +1,10 @@
 # GY-GY ORCHESTRA — TASK MANAGEMENT SPECIFICATION
 
 **Document ID:** `ORC-001`  
-**Version:** `0.2.1`  
-**Date:** `2026-12-12`  
+**Version:** `0.2.2`  
+**Date:** `2026-12-13`  
 **Status:** `APPROVED ARCHITECTURAL DOCUMENT`  
-**Parent architecture:** `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.4.0  
+**Parent architecture:** `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.5.1  
 **Normative lifecycle contract:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.0  
 **Related architecture:** `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.4
 
@@ -277,12 +277,14 @@ Deferral of a design decision does not mean that the corresponding architectural
 
 This specification is intended to complement, not replace:
 
-- `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.4.0;
+- `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.5.1;
 - `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.0;
 - `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.4.
 - `GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` v0.2.0.
 
 The Transition Contract is normative for the lifecycle of TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT.
+
+The parent architecture v0.5.1 clarifies that the lifecycle of an ORCHESTRA task, the lifecycle of an external interaction and the lifecycle of an external obligation are related but distinct. ORC-001 defines and governs the ORCHESTRA task entities and their lifecycle only. It does not define a separate state machine for external obligations, and completion, cancellation or termination of an ORCHESTRA task does not by itself establish that an external interaction or obligation has ended. Relevant external commitments, evidence and outstanding matters remain associated with the interaction context; follow-up work may be organized through a new task linked to the originating interaction and prior task.
 
 The Capability Registry architecture v0.1.4 remains authoritative for CAPABILITY, CAPABILITY_BINDING and BINDING_INSTANCE, including binding-level execution information and snapshot requirements. The Resource Registry architecture v0.2.0 remains authoritative for RESOURCE and RESOURCE_INSTANCE. ORC-001 is authoritative for task-specific RESOURCE_ASSIGNMENT records and their history.
 
@@ -302,3 +304,4 @@ This consolidated revision was reviewed and approved as an architectural documen
 | 0.1.0 | 2026-12-05 | Reconstructed parent specification for ORC-001; restored core hierarchy, supporting records, lifecycle ownership, traceability and open implementation decisions. |
 | 0.2.0 | 2026-12-10 | Consolidated and approved architectural revision: clarified unified TASK_EVENT history for the four core entities; defined supporting-record history boundaries; clarified registry ownership and task-specific execution decisions; aligned atomicity requirements with Transition Contract §9; preserved deferred design decisions. |
 | 0.2.1 | 2026-12-12 | Reconciled registry ownership boundaries with CAPABILITY REGISTRY v0.1.4 and RESOURCE REGISTRY v0.2.0; explicitly assigned RESOURCE_ASSIGNMENT ownership, task-specific lifecycle and history to ORCHESTRA / ORC-001; retained field-level schema and detailed lifecycle contract as deferred design work; no change to Transition Contract v0.2.0. |
+| 0.2.2 | 2026-12-13 | Synchronized the parent architecture reference to ORCHESTRA v0.5.1 and clarified the boundary between the ORCHESTRA task lifecycle and external interaction/obligation lifecycles. No new external-obligation state machine or change to Transition Contract v0.2.0. |
