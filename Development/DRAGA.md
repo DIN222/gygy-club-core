@@ -4,7 +4,7 @@
 **Repository:** DIN222/gygy-club-core  
 **Path:** `Development/DRAGA.md`  
 **Status:** CLEANED WORKING REGISTER — UNTRANSFERRED APPROVED KNOWLEDGE AND OPEN WORK ONLY  
-**Last consolidated:** 2026-12-07
+**Last consolidated:** 2026-12-13
 
 ## 1. Purpose and operating rule
 
@@ -1835,3 +1835,40 @@ The earlier pending-publication statements in §22.2 and §22.6 are retained as 
 **Current Group 7 standalone architecture publication status: COMPLETE for G7-001 through G7-004.**
 
 This confirmation concerns standalone architecture-document publication only. It does not assert completion of Group 7 functional specifications, detailed technical design, implementation, operational validation or deployment. No application code, database, Supabase, infrastructure or running system was changed.
+
+## 26. Recovery and loss-prevention control — 2026-12-13
+
+### 26.1 Purpose
+
+Prevent completed and approved architectural work from being lost between working conversations, DRAGA and authoritative repository documents. DRAGA is the working preservation register for this purpose; its recording and consolidation rules must be followed as part of the work, not postponed until the end of a large review.
+
+### 26.2 Mandatory recording rules
+
+1. **Record each completed work unit immediately.** Before proceeding to the next logical unit, record the completed result in DRAGA or verify that it has already been preserved in its authoritative repository document.
+2. **Preserve approved source formulations verbatim.** A summary, conclusion, count or statement that a review was completed does not replace the approved formulations and supporting records.
+3. **Record provenance and status.** Each entry must identify, where available, the subject, source conversation or document, date, exact approval status and authoritative destination.
+4. **Separate evidence from conclusions.** Preserve source formulations, comparison records, control checks, conclusions and unresolved questions as distinguishable information.
+5. **Run preservation checkpoints.** At the end of each logical block, reconcile what was completed with what is actually present in DRAGA or the authoritative repository document. Do not rely on memory or a completion count.
+6. **Verify consolidation before cleanup.** Transfer the material to its authoritative document, compare the transferred content with the preserved source, and only then remove the consolidated material from the active DRAGA register.
+7. **Mark gaps honestly.** If an original formulation or source record cannot be located, record it as a recovery gap. Never silently replace it with a newly written formulation or present a reconstruction as the original.
+8. **Do not equate approval with publication.** User approval of content, preservation in DRAGA, publication in an authoritative repository document and implementation are separate states and must be recorded separately.
+
+### 26.3 Group 10 — recovered completion record
+
+The following Group 10 results are recorded as completed and accepted work. The current record distinguishes confirmed completion from the availability of the original supporting text.
+
+| Work product | Completed result | Preservation status at this checkpoint |
+|---|---|---|
+| Management subjects | 15 subjects; names, purposes and responsibility boundaries agreed | Agreed result recorded; source formulations and full consolidated record still require authoritative preservation |
+| Internal comparisons | 105 comparisons completed and accepted | Completion and acceptance recorded; detailed comparison evidence not yet located in the repository |
+| Cross-group comparisons | 210 comparisons completed and accepted | Completion and acceptance recorded; detailed comparison evidence not yet located in the repository |
+| Functional elements | 150 elements agreed | 120 exact formulations recovered from prior conversations for subjects 2–13; exact formulations for subjects 1, 14 and 15 have not yet been recovered |
+| Responsibility checks | 480 checks completed and accepted | Completion and acceptance recorded; exact text of the 480 checks has not yet been located |
+
+**Interpretation:** missing source text is a preservation and recovery gap. It does not cancel the user's approval or change the recorded status of the work as completed. No repeat performance of the accepted reviews is required solely because their source text was not preserved. Recovered originals must remain verbatim; any future reconstruction must be explicitly labelled as reconstructed and must not be substituted for an original.
+
+### 26.4 Current preservation rule
+
+**No completed work may remain solely in conversation history.** A work unit is considered fully preserved only when its result and the source material needed to verify it are present in DRAGA or in its authoritative repository document, with a traceable source and status.
+
+This section establishes a documentation and preservation control. It does not itself publish the Group 10 architecture document, recreate missing source matrices, approve functional specifications, authorize implementation, or change application code, databases, Supabase, infrastructure or deployment.
