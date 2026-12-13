@@ -49,19 +49,20 @@ The shared boundary principle remains: CAPABILITY qualification describes the na
 
 **Extraction status:** complete for this block. This does not close the six DRAFT specifications, approve their remaining details, or authorize implementation.
 
-### C. Expert review and expert-panel governance
+### C. Expert review and expert-panel governance — transferred
 
-The review confirmed five distinct subjects of expert-system governance:
+**Transfer status:** complete. The agreed material has been consolidated into the standalone repository architecture:
 
-1. **EXPERT PANEL GOVERNANCE & ACCOUNTABILITY** — composition, appointment, mandate, authority, roles, accountability and governance of expert panels.
-2. **EXPERT PANEL PERFORMANCE & QUALITY ASSURANCE** — quality, consistency, evidence basis, methodological soundness and performance of expert work.
-3. **EXPERT PANEL CONTINUOUS IMPROVEMENT** — systematic improvement based on reviews, audits, disputes, incidents, tests and observed outcomes.
-4. **EXPERT INDEPENDENCE & ROTATION** — independence, conflicts of interest, disclosure, protection against interference, rotation and controlled exceptions.
-5. **EXPERT PANEL SUCCESSION & LIFECYCLE** — continuity, succession, preservation of expertise and records, dissolution and possible reactivation.
+- `Development/SUPER_ORCHESTRA/GY-GY_EXPERT_SYSTEM_GOVERNANCE_ARCHITECTURE.md`
+- Document ID: `SO-GOV-001`
+- Version: 1.0.0
+- Status: USER-APPROVED ARCHITECTURE BASELINE
 
-These subjects govern the expert system and its participants. The integrity, preservation, access, retention and recovery of expert materials are governed under block D.
+The document covers all five approved areas: expert-panel governance and accountability; performance and quality assurance; continuous improvement; independence and rotation; succession and lifecycle. It records the cross-functional relationships with Groups 1, 4, 7 and 8 and preserves the boundaries with Human CAPABILITY, common knowledge governance, administrative authority, ORCHESTRA and AI.
 
-The expert-system architecture is distinct from individual human CAPABILITY definitions. Expert-review capabilities describe types of human work; they do not replace governance of the expert system. No new CAPABILITY is created by this review.
+No new CAPABILITY is created and no administrative authority is transferred to ORCHESTRA or AI. Detailed procedures, functional specifications, technical design, implementation and testing remain future work.
+
+**DRAGA disposition:** this block is no longer untransferred knowledge. The repository document is authoritative; this entry is retained only as a compact transfer record.
 
 ### D. Archive disaster recovery and knowledge governance
 
