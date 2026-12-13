@@ -74,26 +74,42 @@ No new CAPABILITY is created and no administrative authority is transferred to O
 
 ### D. Archive disaster recovery and knowledge governance
 
-The review confirmed two related but distinct subjects:
+**Status: TRANSFERRED to an approved standalone architecture on 2026-12-14.** The detailed architectural content is now maintained in the authoritative destination document:
 
-**A. ARCHIVE RESILIENCE & GOVERNANCE**
+[GY-GY ARCHIVE DISASTER RECOVERY KNOWLEDGE GOVERNANCE ARCHITECTURE v1.0.0 — GY-GY-ADRKG-001](../SUPER_ORCHESTRA/GY-GY_ARCHIVE_DISASTER_RECOVERY_KNOWLEDGE_GOVERNANCE_ARCHITECTURE.md)
 
-Governance of archive resilience and readiness, including archive protection, access and confidentiality, classification, lifecycle and retention obligations, legal constraints, risk oversight, assurance, exercises and readiness for recovery. General archive and data-governance rules remain in the Common Data Architecture and are not duplicated here.
+Repository URL: https://github.com/DIN222/gygy-club-core/blob/main/Development/SUPER_ORCHESTRA/GY-GY_ARCHIVE_DISASTER_RECOVERY_KNOWLEDGE_GOVERNANCE_ARCHITECTURE.md
 
-**B. DISASTER RECOVERY KNOWLEDGE GOVERNANCE**
+**Transferred scope and retained context**
 
-Governance of the knowledge required to plan, validate, exercise and perform recovery. This includes the completeness, reliability, currency, provenance, dependencies, conflicts, verification, applicability and continuous improvement of recovery knowledge.
+The approved architecture applies across the entire GY-GY Ecosystem: GY-GY Club systems and records, ORCHESTRA architecture materials and interaction knowledge, and SUPER ORCHESTRA architecture, governance models, registries and development materials. Its location in the SUPER_ORCHESTRA folder is organizational only; it does not limit scope, create a dependency on SUPER ORCHESTRA or grant it operational authority.
 
-Disaster-recovery knowledge governance is a specialized domain within the common **SERVICE KNOWLEDGE MANAGEMENT** system, not a separate parallel knowledge system or independent capability.
+The architecture contains two related directions:
 
-**Responsibility boundaries**
-- **ARCHIVE RESILIENCE & GOVERNANCE** governs archive protection, resilience, preservation and readiness for recovery; it does not perform or coordinate operational recovery after an incident.
-- **Group 3:** operational incident handling and coordination of recovery work.
-- **Assigned technical and functional executors:** perform the actual restoration and recovery operations within their assigned responsibilities.
-- **Group 7:** risk, security, compliance, continuity and resilience requirements.
-- **Group 8:** knowledge lifecycle and governance, data governance and information / technical foundations.
+1. **ARCHIVE RESILIENCE & GOVERNANCE** — preservation, protection, resilience and verified readiness of archives.
+2. **DISASTER RECOVERY KNOWLEDGE GOVERNANCE** — completeness, accuracy, currency, provenance, practical applicability and independent availability of recovery knowledge. This remains a specialized subject within common SERVICE KNOWLEDGE MANAGEMENT, not a parallel knowledge system.
 
-Expert review may be used to validate recovery knowledge. Governance of experts and expert panels remains in block C. The existing group boundaries and Common Data Architecture remain authoritative; this block adds no duplicate general archive or data-management framework.
+**Agreed responsibility boundaries**
+- Group 3 retains operational incident handling and recovery coordination.
+- Group 7 retains risk, security, compliance, continuity and resilience governance.
+- Group 8 retains common knowledge, data, information and technical-foundation governance; Common Data Architecture remains authoritative within its scope.
+- Designated technical and functional executors perform actual recovery.
+- Owners of functional systems remain accountable for their authoritative records and for keeping recovery knowledge about their systems current.
+- ORCHESTRA may analyze, find, transfer and trace recovery knowledge within its authority; it is not the owner or sole repository of ecosystem evidence.
+- SUPER ORCHESTRA provides general architecture/governance models within its own purpose and receives no operational authority over GY-GY or ORCHESTRA.
+
+**Critical requirements preserved in the destination**
+- Backups and integrity checks alone do not prove recoverability; archives with recovery requirements require regular practical recovery tests.
+- Critical recovery knowledge must remain securely and independently available to authorized executors even when primary Club infrastructure is unavailable.
+- Critical systems/processes require justified RTO and RPO targets; practical tests must assess their attainability. Targets are not guarantees.
+- Evidence, provenance, versions, corrections and decision history must remain traceable. Material evidence/history must not be silently deleted or overwritten; lawful exceptions retain permissible traceability.
+- Approval of architecture does not imply completion of procedures, functional specifications, technical design, implementation, testing or deployment.
+
+**Transfer and numbering rule**
+
+The destination document uses its own independent section numbering. Historical DRAGA identifiers, where applicable, remain provenance references only. The transfer relationship is recorded from source material to the new architecture; multiple source records may map to one destination section. No one-to-one numbering correspondence is imposed.
+
+DRAGA now retains this transfer record and the link to the authoritative document, not a duplicate of the full architecture. Future follow-up should be recorded here only when it is genuinely unresolved or belongs to the active working stage.
 
 ### E. Cross-cutting authority and evidence principles
 
