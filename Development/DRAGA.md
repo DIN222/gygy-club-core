@@ -21,6 +21,14 @@ Cleanup follows the approved cycle: EXTRACTION → VALIDATION → CONSOLIDATION 
 
 ## 2. Untransferred approved knowledge — experts and knowledge governance
 
+**Block status**
+- **A — CAPABILITY classification and boundaries:** extracted into authoritative specifications and catalogue audit; closed as a DRAGA extraction item.
+- **C — Expert review and expert-panel governance:** transferred to `GY-GY_EXPERT_SYSTEM_GOVERNANCE_ARCHITECTURE.md`; the repository document is authoritative. The DRAGA entry is retained only as a compact transfer record.
+- **D — Archive disaster recovery and knowledge governance:** content reviewed and agreed; transfer to the appropriate authoritative architecture documents remains pending.
+- **E — Cross-cutting authority and evidence principles:** content reviewed and agreed; transfer to the appropriate authoritative architecture documents remains pending.
+
+This section distinguishes completed extraction and transfer from material that is agreed but not yet consolidated. “Agreed” does not mean “transferred”; DRAGA remains the interim working record until the authoritative documents are updated and verified.
+
 **Source basis:** partial first-pass extraction of chats 16–21 from preserved summaries and visible discussion. Exact chat-by-chat attribution and full verbatim source histories were not available. The approved subject matter below is retained because repository search did not identify authoritative SUPER ORCHESTRA documents that already contain it.
 
 ### A. CAPABILITY classification and boundaries — extracted
@@ -79,7 +87,9 @@ Governance of the knowledge required to plan, validate, exercise and perform rec
 Disaster-recovery knowledge governance is a specialized domain within the common **SERVICE KNOWLEDGE MANAGEMENT** system, not a separate parallel knowledge system or independent capability.
 
 **Responsibility boundaries**
-- **Group 3:** operational incident handling, recovery and coordination of recovery work.
+- **ARCHIVE RESILIENCE & GOVERNANCE** governs archive protection, resilience, preservation and readiness for recovery; it does not perform or coordinate operational recovery after an incident.
+- **Group 3:** operational incident handling and coordination of recovery work.
+- **Assigned technical and functional executors:** perform the actual restoration and recovery operations within their assigned responsibilities.
 - **Group 7:** risk, security, compliance, continuity and resilience requirements.
 - **Group 8:** knowledge lifecycle and governance, data governance and information / technical foundations.
 
@@ -99,6 +109,9 @@ Expert review may be used to validate recovery knowledge. Governance of experts 
 - Administrative restrictions affecting a participant's authority, access or activity may be imposed only by an authorized human decision-maker.
 
 **Evidence and history**
+- Each functional subject is responsible for the accuracy, integrity and preservation of its own authoritative records and decisions.
+- ORCHESTRA is responsible, within its own interaction contour, for interaction traceability, provenance of received information, delivery of results and the history of actions it coordinates or performs.
+- ORCHESTRA is not the owner or sole repository of all Club evidence, records or decisions; authoritative records remain with the responsible functional subjects.
 - Preserve provenance, versions, supporting evidence, uncertainty, dissenting opinions, corrections and decision history.
 - New information must not silently overwrite or rewrite previously closed findings; subsequent evidence and conclusions remain traceable.
 - A provider must not be the sole independent confirmer of critical properties of its own service or infrastructure. This requirement is proportionate to criticality and does not require external review of every routine operation.
