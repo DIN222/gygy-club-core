@@ -1,8 +1,8 @@
 # TD-001 — TECHNICAL ARCHITECTURE OF ORCHESTRA
 
-**Version:** 0.1.0  
-**Date:** 2026-12-14  
-**Status:** DRAFT — consolidated working edition after normative cross-check  
+**Version:** 0.2.0  
+**Date:** 2026-12-15  
+**Status:** DRAFT — revised edition with approved responsibility-boundary clarifications  
 **Work stage:** SUPER ORCHESTRA, Stage 4 — Technical Realization Design  
 **Repository:** DIN222/gygy-club-core  
 **Location:** Development/SUPER_ORCHESTRA/
@@ -149,6 +149,14 @@ Components use shared interaction identifiers, the context information they need
 
 The central core coordinates the overall process but does not take over the specialized functions of other components.
 
+ORCHESTRA provides common capabilities to Club functional directions through their respective interaction interfaces and established system connections.
+
+A separate mandatory user-facing entry point named ORCHESTRA is not required. Users may access ORCHESTRA capabilities through the interfaces of the relevant Club functional directions, including the established central user interaction point where applicable.
+
+The names and visual identity of user-facing interface elements are determined by the relevant Club interface design and are not required to expose the ORCHESTRA system name.
+
+This does not prevent the use of separate technical, administrative, or operational interfaces where required for authorized management of ORCHESTRA itself.
+
 ### 3.5. Technical independence
 
 Each component has defined responsibility and agreed interaction boundaries.
@@ -215,6 +223,12 @@ For each interaction, the Core maintains links to:
 - open questions and obligations;
 - change history.
 
+The Core uses participant identity information and identifier links maintained by the Data, History and Observability Contour.
+
+The Core does not establish, confirm, merge, or modify external participant identities. It uses identity information according to its confirmation status and available evidence.
+
+The participant, organization, representative, and communication endpoint must remain distinguishable within the interaction context.
+
 ### 4.5. Integrity control
 
 The Core must detect incomplete transfers of responsibility, lost results, inconsistent changes, and attempts to close an interaction while mandatory conditions remain unresolved.
@@ -254,6 +268,12 @@ Regardless of channel, the Communication Contour provides a unified representati
 
 Channels are transport mechanisms, not independent interaction management systems.
 
+A communication channel, address, account, or endpoint is not itself proof of the identity of the participant using it.
+
+Channel identifiers may be linked to participant records only through the applicable identity matching and confirmation procedures.
+
+The technical receipt or delivery of a message does not confirm the identity, authority, intent, or legal position of its sender.
+
 ### 5.4. Separation of technical and semantic control
 
 The Communication Contour is responsible for technical transmission.
@@ -261,6 +281,12 @@ The Communication Contour is responsible for technical transmission.
 It does not determine the meaning or reliability of content, the legal significance of a message, the sender's authority, or whether an obligation exists.
 
 These matters are handled by the relevant components and cross-cutting control mechanisms.
+
+Where intellectual processing includes translation or language transformation, the original incoming material must remain preserved and linked to the transformed representation.
+
+A translation or transformed representation must not silently replace the original source material. The source, transformation method where available, and confirmation status must remain traceable.
+
+Successful technical delivery does not establish the semantic correctness of a translation or interpretation.
 
 ### 5.5. Exchange security
 
@@ -298,6 +324,14 @@ The component provides:
 10. Assessing the quality of obtained results.
 11. Using feedback to improve processing.
 
+The component operates across three interconnected processing levels:
+
+1. **Language processing:** language detection, translation, terminology handling, and localization.
+2. **Semantic processing:** interpretation of meaning, context, intentions, ambiguity, and relationships between statements.
+3. **Analytical processing:** comparison of sources, detection of contradictions, assessment of information reliability, and preparation of conclusions and recommendations.
+
+These are integrated levels of one logical component, not separate top-level components.
+
 ### 6.3. Separation of ORCHESTRA and INTELLIGENCE CORE
 
 ORCHESTRA and INTELLIGENCE CORE are separate but coordinated architectural directions, as established in §1.5 of ORCHESTRA Architecture v0.5.1.
@@ -325,6 +359,12 @@ The component must distinguish:
 - unconfirmed or contradictory data.
 
 An AI output does not become a confirmed fact merely because it was generated or repeated.
+
+An assessment of information reliability is not equivalent to authorization to use that information for a particular action.
+
+Information reliability, participant identity confirmation, and action authority are separate control questions governed by their respective mechanisms.
+
+The component may identify possible matches between participant records or identifiers, but it must not independently confirm that different records refer to the same person or organization.
 
 ### 6.6. Authority boundaries
 
@@ -424,6 +464,14 @@ The Integration Contour provides technical connections and system-level exchange
 
 An external service may require both contours, but their responsibilities remain distinct.
 
+An external system identity and its technical identifiers are maintained within the Integration Contour and its applicable integration records.
+
+An external participant identity is maintained separately within the participant identity function of the Data, History and Observability Contour.
+
+A communication channel or endpoint is maintained within the Communication Contour.
+
+These records may reference one another where justified, but their identities and responsibilities must not be merged into a single registry or treated as interchangeable.
+
 ### 8.6. Security and resilience
 
 Each connection must account for authentication, authorization, protection of transmitted data, error control, fault isolation, and safe recovery.
@@ -443,10 +491,10 @@ The component provides search, assessment, and organization of the use of resour
 3. Checking actual availability and conditions of use.
 4. Comparing cost, deadlines, quality, and constraints.
 5. Preparing resource engagement options.
-6. Preparing production, supply, and logistics options.
-7. Obtaining information about actual costs and outcomes.
-8. Transferring information for routing and decision-making.
-9. Preserving the history of assessments, proposals, and actual resource use.
+6. Providing resource-related information needed for production, supply, and logistics planning by the responsible functional directions.
+7. Obtaining information about actual resource use, resource-related costs, and outcomes from authoritative sources.
+8. Transferring resource information and engagement options to Routing and Coordination and the relevant functional owners.
+9. Preserving the history of resource assessments, proposals, assignments, and actual resource use.
 
 ### 9.3. Use of registries
 
@@ -482,6 +530,14 @@ The component does not approve expenses, sign contracts, accept obligations on b
 
 Such actions remain with the relevant authorized persons and functional systems.
 
+The Resource-Operational Contour does not own the end-to-end financial or logistics processes of the Club.
+
+Financial planning, financial calculations, financial operation support, and logistics organization — including supply, storage, preparation, transportation, delivery, and logistics deviation handling — remain within the responsibility of the relevant functional direction, including FS-012.
+
+The Contour may provide resource information, availability, resource engagement options, and operational coordination required by these processes. It must not replace the responsible functional direction or assume its subject-matter authority.
+
+Production process execution and production quality remain within the responsibility of FS-011.
+
 ---
 
 ## 10. Obligations Management Contour
@@ -503,11 +559,23 @@ The component provides identification, registration, management, and monitoring 
 9. Transferring necessary tasks to Routing and Coordination.
 10. Transferring obligation status information to the Central Core.
 
+The subject-matter content of external requests, proposals, negotiations, and agreed terms remains within the responsibility of FS-015.
+
+The Obligations Management Contour provides the technical registration and lifecycle management of obligations on the basis of confirmed grounds and authorized decisions.
+
+The Contour must preserve references to the relevant negotiation records, agreements, confirmations, parties, terms, and evidence without taking over the subject-matter management of negotiations.
+
 ### 10.3. Interaction with other components
 
 The Contour receives information from the Communication, Intellectual Processing, Resource-Operational, and Integration Contours.
 
 Registering an obligation requires a confirmed basis and authority checks.
+
+The Contour must distinguish a negotiation record, a proposal, a draft agreement, agreed terms, an authorized confirmation, and a registered obligation.
+
+A proposal, negotiation record, or draft agreement must not be treated as an established obligation without the required confirmation and authority checks.
+
+The Contour records the basis and confirmation status of an obligation. It does not independently determine legal validity or create authority to bind the Club.
 
 ### 10.4. Independent obligation lifecycle
 
@@ -525,6 +593,12 @@ Therefore:
 The component does not create obligations independently, sign agreements, or replace authorized persons, legal procedures, and functional systems.
 
 It provides accounting, management, and monitoring of obligations within the authority granted to it.
+
+Financial calculations, receipts, expenses, payments, settlements, and financial operation records remain within the responsibility of the relevant financial functional direction, including FS-012.
+
+An obligation and a financial operation are distinct subject-matter records. They may be linked where relevant, but must not be merged into a single lifecycle or treated as interchangeable.
+
+The Contour does not authorize expenditure, initiate payments without authorization, or replace financial, legal, or accounting systems and procedures.
 
 ---
 
@@ -546,6 +620,7 @@ The component provides technical integrity of ORCHESTRA context, data connectivi
 8. Producing technical and operational indicators.
 9. Supporting monitoring of components and integrations.
 10. Providing controlled access to history and data.
+11. Managing the External Participant Registry as an internal technical function of the Contour, including participant registration, persistent identity support, identifier matching, duplicate record detection, and preservation of identity change history.
 
 ### 11.3. Provenance and reliability
 
@@ -553,11 +628,27 @@ For significant information, available details about its source, author, time of
 
 The system must distinguish source data, participant statements, confirmed information, intellectual analysis results, and assumptions.
 
+Identity matching must preserve the grounds, source information, and confirmation status of the proposed or established match.
+
+The presence of identical names, contact details, addresses, channel identifiers, or other individual attributes does not by itself establish that two records refer to the same participant.
+
+Possible matches identified through intellectual processing remain unconfirmed until the applicable confirmation requirements are satisfied.
+
+Identity confirmation, correction, and resolution of disputed matches must follow separately defined authority and evidence requirements.
+
 ### 11.4. Separation of data ownership
 
 Shared ORCHESTRA context does not mean that ORCHESTRA becomes the owner of all Club data.
 
 Authoritative data remains in the systems and registries designated by their functional owners.
+
+Within ORCHESTRA, the External Participant Registry is the authoritative source for external participant identity records and links between their identifiers.
+
+This authority is limited to participant identity and identifier relationships within ORCHESTRA. It does not make the Contour the owner of the participant's subject-matter information, relationship history, legal status, financial information, or other functional records.
+
+Such information remains authoritative in the relevant functional systems and registries.
+
+The External Participant Registry must distinguish an individual, an organization, and a representative acting on behalf of an organization. The existence of a recorded relationship between them does not by itself confirm the representative's authority.
 
 ### 11.5. Separation of histories and sources of truth
 
@@ -579,6 +670,16 @@ Supporting records TASK_ARTIFACT, TASK_DELIVERY, and TASK_FEEDBACK may have thei
 
 External interaction history and obligations history retain their own subject-matter responsibility and lifecycles. They do not replace TASK_EVENT and do not form a single state machine with it.
 
+The following subject-matter responsibilities must remain distinct:
+
+- FS-003 owns the functional history of relationships with external participants.
+- FS-010 owns the accumulation, evaluation, and systematization of experience from interactions and results.
+- FS-014 owns information and analytical support for Club management.
+- FS-016 owns monitoring and evaluation of ORCHESTRA.
+- C8 provides technical identifiers, links, provenance, history preservation, and observability supporting these directions.
+
+C8 does not assume ownership of the subject-matter meaning, conclusions, or decisions produced by these functional directions.
+
 ### 11.6. History and corrections
 
 The history of significant actions and changes must make it possible to reconstruct the sequence of events and the grounds for actions taken.
@@ -590,6 +691,14 @@ Corrections must not silently destroy previous history.
 The system must provide sufficient technical and operational information to detect errors, delays, failures, loss of connectivity, and deviations from expected behavior.
 
 Technical indicators do not replace assessment of subject-matter outcomes.
+
+The Contour provides technical events, records, indicators, and traceability data required by FS-016 for monitoring and evaluation.
+
+The availability of internal observability data does not by itself prove that ORCHESTRA is operating correctly or that a functional outcome is reliable.
+
+Where technically feasible and proportionate to the risk, monitoring must use independent observations or external confirmation sources in addition to internal component reports.
+
+The absence of new data, a delayed external response, and an unknown operation outcome must remain distinguishable from a confirmed normal state.
 
 ---
 
@@ -611,6 +720,12 @@ The system must:
 
 Technical availability of a function does not mean the right to use it.
 
+Identity confirmation and authority verification are separate requirements.
+
+The system must not infer a person's authority from the existence of a participant record, a communication channel, an account, or a technical identifier.
+
+Before a critical action, the system must verify both the identity basis applicable to the actor and the authority granted for the specific action, scope, and conditions.
+
 ### 12.3. Security & Information Protection
 
 The system must provide controlled access, confidentiality and integrity, protection of credentials and secrets, disclosure control, threat detection and containment, and safe recovery after incidents.
@@ -624,6 +739,14 @@ The system must preserve the provenance of information and distinguish facts, st
 Repeating information, including through multiple AI tools, does not by itself increase its reliability.
 
 Uncertainty must be preserved when information is insufficient or contradictory.
+
+The system must preserve the distinction between information reliability, participant identity confirmation, and authority to perform an action.
+
+A reliable statement does not by itself establish the identity or authority of its author.
+
+An identified participant does not automatically have authority to represent an organization or to bind the Club.
+
+An analytical assessment does not replace the required source confirmation or authorization procedure.
 
 ### 12.5. Errors & Recovery
 
@@ -675,6 +798,22 @@ A transferred result must contain sufficient information for use and verificatio
 
 Transferring a task or result does not automatically transfer management authority.
 
+The transfer of information between components must preserve the distinction between technical responsibility and subject-matter ownership.
+
+In particular:
+
+- participant identity records are maintained by C8;
+- communication channel records are maintained by C2;
+- external system and integration records are maintained by C5;
+- resource registry information remains authoritative in the relevant registries;
+- subject-matter relationship history remains within FS-003;
+- negotiation and agreement content remains within FS-015;
+- obligation lifecycle management remains within C7;
+- financial and logistics processes remain within FS-012;
+- production process and quality responsibility remains within FS-011.
+
+A component receiving information may use it within its assigned responsibility but does not thereby acquire ownership of the source record or authority over its subject matter.
+
 ### 13.5. No mandatory transit through the Core
 
 Not every technical packet or internal operation must pass through the Central Core.
@@ -709,6 +848,17 @@ The system must detect:
 - authority and security violations;
 - inability to confirm an expected outcome.
 
+Monitoring and deviation detection must distinguish:
+
+- confirmed normal operation;
+- absence of new information;
+- delayed information or response;
+- unavailable monitoring data;
+- unknown operation outcome;
+- confirmed deviation or failure.
+
+Unavailable or delayed information must not be interpreted as evidence that no problem exists.
+
 ### 14.3. Classification and response
 
 The response is determined by the nature and consequences of the deviation.
@@ -736,6 +886,17 @@ HOLD, STOP, CONTAIN, and recovery do not create an alternative task state model.
 ### 14.7. Post-recovery verification
 
 After recovery, the actual state of affected operations, history integrity, and correctness of links between components must be verified.
+
+Verification after recovery must include, where applicable:
+
+- confirmation of the actual state of affected operations;
+- verification of the integrity of interaction and task histories;
+- confirmation that no duplicate or unintended operation occurred;
+- verification of links between the relevant components and functional records;
+- assessment of whether the original problem has recurred;
+- assessment of any new negative consequences introduced by the recovery or correction.
+
+The disappearance of the original symptom alone is insufficient to confirm successful recovery.
 
 ---
 
@@ -825,6 +986,13 @@ It must be confirmed that TD-001 covers:
 8. Errors, uncertainty, and recovery.
 9. Integration with internal and external systems.
 10. Links to approved architectural and functional documents.
+11. External participant identity management and its separation from communication channel and external system identities.
+12. Separation of participant identity confirmation, information reliability, and action authority.
+13. Clear responsibility boundaries between resource provision, production, financial operations, and logistics.
+14. Separation of negotiation management, obligation lifecycle management, and financial operations.
+15. Separation of relationship history, accumulated experience, Club management analytics, and ORCHESTRA monitoring.
+16. Provision of ORCHESTRA capabilities through Club functional interfaces without requiring a separate mandatory user-facing ORCHESTRA entry point.
+17. Monitoring and recovery requirements that distinguish confirmed normal operation, missing or delayed information, unknown outcomes, and confirmed deviations.
 
 ### 16.3. Integrity review
 
@@ -836,6 +1004,11 @@ The review must confirm the absence of:
 - confusion between technical functions and management authority;
 - duplication of normative models;
 - hidden assumptions presented as approved decisions.
+- the External Participant Registry becoming a universal registry of external systems, channels, or all participant subject-matter data;
+- the Resource-Operational Contour taking over the financial and logistics responsibilities of FS-012;
+- the Obligations Management Contour taking over the negotiation responsibilities of FS-015 or the financial responsibilities of FS-012;
+- the Data, History and Observability Contour taking over the functional responsibilities of FS-003, FS-010, FS-014, or FS-016;
+- monitoring relying exclusively on self-reported internal component status where independent observation is technically feasible and proportionate.
 
 ### 16.4. Technical determination status
 
