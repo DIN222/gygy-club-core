@@ -44,6 +44,7 @@ The following documents were found in the repository on the `main` branch during
 | Existing document | Version | Recorded status | Primary relevance |
 |---|---:|---|---|
 | ORCHESTRA TASK MANAGEMENT SPECIFICATION | 0.2.2 | APPROVED ARCHITECTURAL DOCUMENT | Task and execution model |
+| TASK_OPERATION FIELD MODEL | 0.1.0 | USER-AGREED WORKING TECHNICAL DESIGN | Logical field model for TASK_OPERATION within TD-003 |
 | RESOURCE REGISTRY ARCHITECTURE | 0.3.0 | APPROVED ARCHITECTURAL BASELINE — DETAILED DESIGN OPEN | RESOURCE, RESOURCE_INSTANCE |
 | CAPABILITY REGISTRY ARCHITECTURE | 0.1.5 | USER-CONFIRMED ARCHITECTURAL AMENDMENT — OPEN POINTS REMAIN | CAPABILITY, CAPABILITY_BINDING, BINDING_INSTANCE and execution snapshots |
 | SOURCE REGISTRY ARCHITECTURE | 1.0.0 | APPROVED ARCHITECTURE | Source identity, provenance, materials and lifecycle |
@@ -99,13 +100,16 @@ These documents retain their existing authority and scope. Their inclusion in th
 
 **Existing basis:** ORCHESTRA TASK MANAGEMENT SPECIFICATION v0.2.2 and Transition Contract v0.2.0.
 
+**Progress recorded on 2026-12-17:** TASK_OPERATION logical field model v0.1.0 has been user-agreed and recorded as a working technical design artifact. It is not a physical schema or implementation.
+
 **Outstanding work:**
 
-- field-level schemas for the four principal execution entities;
+- field-level schemas for the four principal execution entities (TASK and TASK_STAGE are recorded in DRAGA1 §§31–32; TASK_OPERATION is recorded in `GY-GY_ORCHESTRA_TASK_OPERATION_FIELD_MODEL.md` v0.1.0; TASK_ATTEMPT remains open);
 - supporting-record schemas and relationships;
 - event references and authoritative history representation;
 - execution-result and feedback relationships;
-- technical consistency with immutable TASK_ATTEMPT snapshots.
+- technical consistency with immutable TASK_ATTEMPT snapshots;
+- integration of the four core entity models, including cross-entity timestamp semantics, consistent `state_version` type, record-version concurrency and immutable execution-context snapshots.
 
 **Boundary:** ORC-001 remains the normative owner of task-specific records and task lifecycle authority.
 
