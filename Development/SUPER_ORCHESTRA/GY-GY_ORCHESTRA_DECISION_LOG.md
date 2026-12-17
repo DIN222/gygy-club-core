@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 3.5.0  
-**Date:** 2026-12-13  
+**Version:** 3.6.0  
+**Date:** 2026-12-17  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
 
@@ -647,3 +647,20 @@ The repository's Transition Contract v0.2.0 is APPROVED (2026-12-05). The separa
 
 **Publication:** Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_ARCHITECTURE.md, v0.5.1.  
 **Implementation:** not asserted. No code, database, Supabase, infrastructure or deployment changes are included in this decision.
+
+## 25. TASK MANAGEMENT architecture v0.1.2 — published as DRAFT
+
+**Date:** 2026-12-17  
+**Status:** DOCUMENT PUBLICATION — DRAFT; NOT USER-APPROVED
+
+`GY-GY_ORCHESTRA_TASK_MANAGEMENT_ARCHITECTURE.md` v0.1.2 was published in `Development/SUPER_ORCHESTRA/` on branch `main` (publication commit `300d4108794b6b003b87eb55218a5a8fe3feabba`). The document remains DRAFT. Its publication and indexing do not constitute user approval of the architecture.
+
+The 20-section architecture defines ORCHESTRA task-management responsibilities and boundaries, including the hierarchy `TASK → TASK_STAGE → TASK_OPERATION → TASK_ATTEMPT`; TASK_EVENT and supporting records; RESOURCE_ASSIGNMENT ownership; interactions with Capability Registry and Resource Registry; task lifecycle governance under Transition Contract v0.2.0; and the separation between ORCHESTRA task lifecycle and external interaction/obligation lifecycles.
+
+The document identifies ORC-001 v0.2.2 and Transition Contract v0.2.0 as its normative basis and references ORCHESTRA Architecture v0.5.1, Capability Registry v0.1.5 and Resource Registry v0.3.0. The open questions in §20 remain open. They include detailed models and integration contracts, supporting-record and assignment details, State Manager interfaces, and the discrepancy whereby ORC-001 v0.2.2 references Capability Registry v0.1.4 while the current registry revision is v0.1.5.
+
+No new decision is recorded here to resolve those open questions, approve the architecture, finalize field-level schemas, or authorize implementation. Publication does not establish that any mechanism is implemented, tested or operational.
+
+**Publication:** `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_ARCHITECTURE.md`, v0.1.2; DRAFT.  
+**Documentation synchronization:** Documentation Inventory v3.4.0 updated to index the document and reconcile current ORC-001 references.  
+**Implementation:** No application code, database, Supabase, infrastructure or deployment changes were made.
