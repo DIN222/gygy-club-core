@@ -77,6 +77,8 @@ When used, it belongs directly to one TASK and may contain one or more TASK_OPER
 
 A stage is a coordination level; it is not itself an executor or capability. Its presence does not change the lifecycle rules that apply to TASK_OPERATION or TASK_ATTEMPT.
 
+An optional stage may be skipped (`SKIPPED`) without its internal operations blocking completion of TASK. The mandatory status of an operation inside an optional stage does not, by itself, make that stage mandatory for TASK. If a stage is included in execution, its mandatory operations are taken into account when assessing completion of that stage. Dependencies and safety constraints remain applicable regardless of whether an operation belongs directly to TASK or to TASK_STAGE.
+
 ### 3.3 TASK_OPERATION
 
 TASK_OPERATION represents a specific executable unit belonging directly to one TASK or to one TASK_STAGE and assigned through ORCHESTRA's execution decision process to a capability and an eligible execution binding or resource under a concrete execution context.
