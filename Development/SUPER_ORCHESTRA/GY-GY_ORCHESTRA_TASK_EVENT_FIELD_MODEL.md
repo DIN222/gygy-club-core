@@ -1,11 +1,11 @@
 # GY-GY ORCHESTRA — TASK_EVENT FIELD MODEL
 
 **Document ID:** TD-003-WM-EVT-001  
-**Version:** 0.1.0  
-**Date:** 2026-12-17  
-**Status:** USER-AGREED WORKING TECHNICAL DESIGN  
+**Version:** 0.1.1  
+**Date:** 2026-12-18  
+**Status:** WORKING DRAFT — USER-AGREED  
 **Parent:** TD-003 — Task and Execution Data Architecture  
-**Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.2; TRANSITION CONTRACT v0.2.0  
+**Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.3; TRANSITION CONTRACT v0.2.1  
 **Related technical model:** TASK_OPERATION FIELD MODEL v0.1.0  
 **Location:** `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_EVENT_FIELD_MODEL.md`
 
@@ -13,20 +13,20 @@
 
 ## 1. Purpose and status
 
-This document records the user-agreed logical technical model for `TASK_EVENT`, the single authoritative append-only event history for the ORCHESTRA task-management entities:
+This document records the user-agreed working logical technical model for `TASK_EVENT`, the single authoritative append-only event history for the ORCHESTRA task-management entities:
 
 - TASK;
 - TASK_STAGE;
 - TASK_OPERATION;
 - TASK_ATTEMPT.
 
-It is a working technical-design artifact within TD-003. It is not a physical database schema, SQL migration, implementation specification, or evidence of implementation or testing. ORC-001 responsibility boundaries and Transition Contract v0.2.0 remain authoritative. This document does not amend the Transition Contract.
+It is a working technical-design artifact within TD-003. It is not a physical database schema, SQL migration, implementation specification, or evidence of implementation or testing. ORC-001 v0.2.3 and Transition Contract v0.2.1 remain the authoritative normative sources. This document does not amend either source.
 
 ## 2. Responsibility and authority
 
 TASK_EVENT records significant facts and lifecycle events affecting the four principal task-management entities. It is the single authoritative append-only history; current entity records hold their current representation and do not create competing histories.
 
-ORCHESTRA is responsible for registering TASK_EVENT records. State Manager validates and performs lifecycle transitions under Transition Contract v0.2.0. A successful state transition and its corresponding TASK_EVENT record must be committed atomically.
+ORCHESTRA is responsible for registering TASK_EVENT records. State Manager validates and performs lifecycle transitions under Transition Contract v0.2.1. A successful state transition and its corresponding TASK_EVENT record must be committed atomically.
 
 TASK_EVENT does not take ownership of external system events, external obligations, resource facts, capability facts, or independent lifecycles owned by other systems and registries. Correlation and causation links do not transfer ownership.
 
@@ -55,7 +55,7 @@ Exactly one affected-entity reference is represented:
 - TASK_OPERATION: `task_operation_id` is populated and equals `entity_id`; the other child-entity references are absent.
 - TASK_ATTEMPT: `task_attempt_id` is populated and equals `entity_id`; the other child-entity references are absent.
 
-For child-entity events, the referenced child must belong to the TASK identified by `task_id`, following the authoritative hierarchy TASK → TASK_STAGE → TASK_OPERATION → TASK_ATTEMPT. The logical rule is mandatory; the exact physical enforcement mechanism is deferred to physical data design. PostgreSQL CHECK constraints alone must not be treated as cross-table integrity enforcement.
+For child-entity events, the referenced entity must belong to the TASK identified by `task_id`, following the actual parentage permitted by ORC-001 v0.2.3: TASK_STAGE belongs to TASK; TASK_OPERATION belongs either directly to TASK or to exactly one TASK_STAGE of that TASK; TASK_ATTEMPT belongs directly to TASK_OPERATION. A TASK_OPERATION must not have both TASK and TASK_STAGE as parents. The ancestry check for a direct TASK_OPERATION therefore resolves through TASK, while the ancestry check for a staged TASK_OPERATION resolves through TASK_STAGE to TASK; TASK_ATTEMPT ancestry resolves through TASK_OPERATION and, when present, its TASK_STAGE. The logical ownership rule is mandatory; the exact physical enforcement mechanism is deferred to physical data design. PostgreSQL CHECK constraints alone must not be treated as cross-table integrity enforcement.
 
 ## 4. Event content
 
@@ -125,7 +125,7 @@ The exact locking syntax, indexes, transaction isolation requirements, retry beh
 
 1. Every TASK_EVENT identifies exactly one affected entity using the normative `entity_type` and `entity_id` pair.
 2. The specialized child FK, when present, must match `entity_id` and the selected `entity_type`; no other child FK may be populated.
-3. `task_id` is always present. For child events, the child must belong to that TASK through the authoritative entity hierarchy.
+3. `task_id` is always present. For child events, the affected entity must belong to that TASK through the actual permitted parentage: TASK_STAGE → TASK; TASK_OPERATION → TASK directly or through exactly one TASK_STAGE; TASK_ATTEMPT → TASK_OPERATION → TASK, with TASK_STAGE present only when the operation is staged. A TASK_OPERATION cannot simultaneously have both parent forms.
 4. TASK_EVENT does not create a second parent hierarchy or change the ownership of TASK_STAGE, TASK_OPERATION or TASK_ATTEMPT.
 5. Event sequence is scoped to the affected entity, not globally across all TASK_EVENT records.
 6. Correlation and causation are distinct: `correlation_id` groups a process; `causation_id` identifies a direct causal event.
@@ -152,7 +152,7 @@ Supporting delivery/inbox records, event publication and consumer acknowledgemen
 The logical model and event semantics above are agreed. The following remain open for subsequent technical design and do not invalidate the logical agreement:
 
 1. Exact SQL data types and physical FK definitions.
-2. Physical enforcement of `entity_type`/FK/`entity_id` correspondence and child-to-parent TASK ownership, including composite FK or other appropriate database mechanisms.
+2. Physical enforcement of `entity_type`/FK/`entity_id` correspondence and child-to-parent TASK ownership for both permitted TASK_OPERATION parentage forms (direct TASK parent or TASK_STAGE parent), including TASK_ATTEMPT ancestry and appropriate composite-FK or other database mechanisms.
 3. Exact index and constraint definitions for event-sequence uniqueness.
 4. Transaction isolation, row-locking and sequence allocation implementation.
 5. Idempotency-key scope, uniqueness and conflict response, coordinated with TD-007.
@@ -167,3 +167,11 @@ The logical model and event semantics above are agreed. The following remain ope
 The logical TASK_EVENT field model, affected-entity identification, event sequencing and three event-state cases are recorded as agreed at the working technical-design level within TD-003.
 
 This does not complete all TD-003 supporting records (TASK_ARTIFACT, TASK_DELIVERY and TASK_FEEDBACK), does not close the overall TD-003 document, and does not establish physical database implementation, SQL migration, testing or deployment. Related transaction, delivery, inbox and registry integration work remains allocated to the corresponding TD documents.
+
+
+## 11. Revision history
+
+| Version | Date | Status | Changes |
+|---|---|---|---|
+| 0.1.1 | 2026-12-18 | WORKING DRAFT — USER-AGREED | Updated normative references to ORC-001 v0.2.3 and Transition Contract v0.2.1; aligned TASK_EVENT ancestry and integrity rules with optional TASK_STAGE and the two permitted TASK_OPERATION parentage forms; clarified TASK_ATTEMPT ancestry and retained physical enforcement as an open design detail. |
+| 0.1.0 | 2026-12-17 | USER-AGREED WORKING TECHNICAL DESIGN | Initial logical TASK_EVENT field model. |
