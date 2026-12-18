@@ -1,12 +1,12 @@
 # GY-GY ORCHESTRA — TASK MANAGEMENT SPECIFICATION
 
 **Document ID:** `ORC-001`  
-**Version:** `0.2.2`  
-**Date:** `2026-12-13`  
+**Version:** `0.2.3`  
+**Date:** `2026-12-18`  
 **Status:** `APPROVED ARCHITECTURAL DOCUMENT`  
 **Parent architecture:** `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.5.1  
-**Normative lifecycle contract:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.0  
-**Related architecture:** `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.4
+**Normative lifecycle contract:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.1  
+**Related architectures:** `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.5; `GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` v0.3.0
 
 ---
 
@@ -14,7 +14,7 @@
 
 ORC-001 defines the task-management domain of GY-GY ORCHESTRA.
 
-It establishes the architectural basis for registration and coordination of tasks, decomposition into executable stages and operations, tracking of execution attempts, preservation of task history and results, delivery to requesting systems, and collection of feedback.
+It establishes the architectural basis for registration and coordination of tasks, decomposition into executable operations with optional stages, tracking of execution attempts, preservation of task history and results, delivery to requesting systems, and collection of feedback.
 
 ORCHESTRA owns the logical lifecycle of its tasks and maintains its own task-management storage. Functional systems may submit requests and receive statuses and results, but do not independently change ORCHESTRA task lifecycle states.
 
@@ -51,13 +51,15 @@ ORCHESTRA makes task-specific execution decisions using authoritative informatio
 
 ## 3. Core execution hierarchy
 
-The core execution hierarchy is:
+The core execution model consists of four entities with the following direct ownership relationships:
 
-`TASK → TASK_STAGE → TASK_OPERATION → TASK_ATTEMPT`
+- TASK_STAGE, when present, belongs directly to one TASK;
+- TASK_OPERATION belongs directly to exactly one TASK or to exactly one TASK_STAGE;
+- TASK_ATTEMPT belongs directly to exactly one TASK_OPERATION.
 
-Each level has its own identity, state, lifecycle and associated history.
+TASK may contain direct TASK_OPERATION records, TASK_STAGE records containing operations, or both. A TASK_OPERATION contained in a TASK_STAGE is not simultaneously a direct child of TASK. TASK_STAGE is an optional grouping level, not a mandatory intermediate parent.
 
-A parent entity coordinates or aggregates its children but does not erase, replace or retrospectively rewrite their individual execution facts.
+Each entity has its own identity, state, lifecycle and associated history. A parent entity coordinates or aggregates its children but does not erase, replace or retrospectively rewrite their individual execution facts.
 
 ### 3.1 TASK
 
@@ -65,21 +67,21 @@ TASK represents the complete logical request accepted by ORCHESTRA.
 
 It preserves the originating request, requester and context, task intent, requirements, acceptance criteria, current coordination state and final outcome.
 
-A TASK may be decomposed into one or more TASK_STAGE records. Its decomposition and execution plan may evolve while preserving the original request and significant decision history.
+A TASK may be organized using any of three structures: direct TASK_OPERATION records without stages; one or more TASK_STAGE records containing TASK_OPERATION records; or a mixed structure combining direct operations and stages containing operations. TASK_STAGE is optional, and no artificial stage is required for a single operation. Its decomposition and execution plan may evolve while preserving the original request and significant decision history.
 
 ### 3.2 TASK_STAGE
 
-TASK_STAGE represents a logical phase or bounded part of a task.
+TASK_STAGE represents an optional logical phase or bounded grouping within a task.
 
-It may contain one or more TASK_OPERATION records and expresses dependencies, sequencing or parallelizable work.
+When used, it belongs directly to one TASK and may contain one or more TASK_OPERATION records. It expresses dependencies, sequencing or parallelizable work. A TASK may contain no stages, one or more stages, or stages alongside direct TASK_OPERATION records.
 
-A stage is a coordination level; it is not itself an executor or capability.
+A stage is a coordination level; it is not itself an executor or capability. Its presence does not change the lifecycle rules that apply to TASK_OPERATION or TASK_ATTEMPT.
 
 ### 3.3 TASK_OPERATION
 
-TASK_OPERATION represents a specific executable unit assigned through ORCHESTRA's execution decision process to a capability and an eligible execution binding or resource under a concrete execution context.
+TASK_OPERATION represents a specific executable unit belonging directly to one TASK or to one TASK_STAGE and assigned through ORCHESTRA's execution decision process to a capability and an eligible execution binding or resource under a concrete execution context.
 
-An operation may have one or more attempts according to the retry and uncertainty rules of the Transition Contract.
+Its lifecycle and execution rules are the same regardless of whether it belongs directly to TASK or is grouped within TASK_STAGE. An operation may have one or more attempts according to the retry and uncertainty rules of the Transition Contract.
 
 An operation is not equivalent to a provider request: technical retries internal to an API interaction do not automatically create a new ORCHESTRA attempt.
 
@@ -156,7 +158,7 @@ ORCHESTRA is the sole owner of ORCHESTRA TASK lifecycle state changes.
 
 External systems may submit requests, commands, facts, results and feedback through defined interfaces, but do not directly mutate lifecycle state.
 
-The detailed state lists, transition matrices, initiator permissions, invariants, cancellation, pause and resume, idempotency, concurrency and late-result rules are defined by the normative `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.0.
+The detailed state lists, transition matrices, initiator permissions, invariants, cancellation, pause and resume, idempotency, concurrency and late-result rules are defined by the normative `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.1.
 
 This specification does not reproduce or override those rules.
 
@@ -278,15 +280,15 @@ Deferral of a design decision does not mean that the corresponding architectural
 This specification is intended to complement, not replace:
 
 - `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.5.1;
-- `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.0;
-- `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.4.
-- `GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` v0.2.0.
+- `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.1;
+- `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.5;
+- `GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` v0.3.0.
 
 The Transition Contract is normative for the lifecycle of TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT.
 
 The parent architecture v0.5.1 clarifies that the lifecycle of an ORCHESTRA task, the lifecycle of an external interaction and the lifecycle of an external obligation are related but distinct. ORC-001 defines and governs the ORCHESTRA task entities and their lifecycle only. It does not define a separate state machine for external obligations, and completion, cancellation or termination of an ORCHESTRA task does not by itself establish that an external interaction or obligation has ended. Relevant external commitments, evidence and outstanding matters remain associated with the interaction context; follow-up work may be organized through a new task linked to the originating interaction and prior task.
 
-The Capability Registry architecture v0.1.4 remains authoritative for CAPABILITY, CAPABILITY_BINDING and BINDING_INSTANCE, including binding-level execution information and snapshot requirements. The Resource Registry architecture v0.2.0 remains authoritative for RESOURCE and RESOURCE_INSTANCE. ORC-001 is authoritative for task-specific RESOURCE_ASSIGNMENT records and their history.
+The Capability Registry architecture v0.1.5 remains authoritative for CAPABILITY, CAPABILITY_BINDING and BINDING_INSTANCE, including binding-level execution information and snapshot requirements. The Resource Registry architecture v0.3.0 remains authoritative for RESOURCE and RESOURCE_INSTANCE. ORC-001 is authoritative for task-specific RESOURCE_ASSIGNMENT records and their history.
 
 ORC-001 records task-specific decisions and coordinates execution; it does not replace either document's authority.
 
@@ -305,3 +307,4 @@ This consolidated revision was reviewed and approved as an architectural documen
 | 0.2.0 | 2026-12-10 | Consolidated and approved architectural revision: clarified unified TASK_EVENT history for the four core entities; defined supporting-record history boundaries; clarified registry ownership and task-specific execution decisions; aligned atomicity requirements with Transition Contract §9; preserved deferred design decisions. |
 | 0.2.1 | 2026-12-12 | Reconciled registry ownership boundaries with CAPABILITY REGISTRY v0.1.4 and RESOURCE REGISTRY v0.2.0; explicitly assigned RESOURCE_ASSIGNMENT ownership, task-specific lifecycle and history to ORCHESTRA / ORC-001; retained field-level schema and detailed lifecycle contract as deferred design work; no change to Transition Contract v0.2.0. |
 | 0.2.2 | 2026-12-13 | Synchronized the parent architecture reference to ORCHESTRA v0.5.1 and clarified the boundary between the ORCHESTRA task lifecycle and external interaction/obligation lifecycles. No new external-obligation state machine or change to Transition Contract v0.2.0. |
+| 0.2.3 | 2026-12-18 | Aligned the core execution model with Transition Contract v0.2.1: TASK_STAGE is optional; TASK_OPERATION belongs directly to TASK or to TASK_STAGE; clarified direct, staged and mixed task structures and synchronized Capability Registry and Resource Registry references. |
