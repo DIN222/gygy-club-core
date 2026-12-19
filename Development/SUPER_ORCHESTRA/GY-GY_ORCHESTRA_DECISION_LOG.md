@@ -722,3 +722,13 @@ The following decisions were consolidated and published following explicit user 
 ### 18.6. Open work
 
 The 27×event applicability matrix, complete TASK_ATTEMPT field rebaseline, common version audit across the four core records, TASK_ARTIFACT model audit, exact delivery field constraints, TASK_EVENT genesis hash convention, EVENT_INTAKE lifecycle and full end-to-end consistency review remain open. No implementation or deployment is claimed.
+
+
+### 18.7. ORC-001 specification v0.2.4 published
+
+The main ORC-001 TASK MANAGEMENT SPECIFICATION was updated to v0.2.4 and now incorporates the agreed amendments to TASK_ATTEMPT scope, TASK_ATTEMPT_EXECUTION_ITEM, the 27-type TASK_EVENT registry, TASK_ARTIFACT and TASK_DELIVERY lifecycle/supporting records. The detailed logical models remain separately maintained. The full 27-entity event applicability matrix, exact field constraints and complete cross-document consistency audit remain open.
+
+- Path: Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md
+- Version: 0.2.4
+- Commit: d2a97f419f2817ab79efea600aea7f8cdfc2b615
+- Blob: a97d550832d9d2085c8f641ec83bf316c954cb5d
