@@ -1,9 +1,9 @@
 # GY-GY ORCHESTRA — TASK_OPERATION FIELD MODEL
 
 **Document ID:** TD-003-WM-OPR-001  
-**Version:** 0.1.1  
-**Date:** 2026-12-18  
-**Status:** APPROVED — USER-APPROVED TECHNICAL DESIGN  
+**Version:** 0.1.2  
+**Date:** 2026-12-19  
+**Status:** USER-AGREED AMENDMENT — FIELD MODEL SYNCHRONIZATION PENDING  
 **Parent:** TD-003 — Task and Execution Data Architecture  
 **Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.3; TRANSITION CONTRACT v0.2.1  
 **Supersedes:** TASK_OPERATION FIELD MODEL v0.1.0  
@@ -273,3 +273,22 @@ No implementation, database or Supabase changes are implied.
 **Document status:** APPROVED — USER-APPROVED TECHNICAL DESIGN.  
 **GitHub publication:** completed in `main`.  
 **Implementation/database changes:** none.
+
+
+---
+
+## 10. User-agreed common versioning amendment
+
+The TASK_OPERATION record must include schema_version as an entity field. This supersedes any earlier statement in this document that schema version is managed only outside the record.
+
+The four core entities TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT use:
+- state_version BIGINT;
+- record_version BIGINT;
+- schema_version;
+- registered_at as their own immutable registration time (TIMESTAMPTZ UTC).
+
+record_version increments once per successful transaction changing the record, regardless of the number of fields changed. state_version increments only on a successful lifecycle transition. If a transaction changes both data and state, both versions increment atomically. Optimistic locking uses record_version.
+
+For TASK_OPERATION, result_status remains the status of result processing. It is not the operation lifecycle state and is not the actual execution result. Actual execution results, evidence assessment and result assessment remain distinct.
+
+This amendment records the agreed schema_version requirement. The full field table, exact SQL/logical types, constraints and consistency with the current TASK_EVENT field model must be checked before declaring this field model fully synchronized.
