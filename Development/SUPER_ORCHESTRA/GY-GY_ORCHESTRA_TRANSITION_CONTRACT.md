@@ -1,9 +1,9 @@
 # GY-GY ORCHESTRA — TRANSITION CONTRACT
 
 **Документ:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md`  
-**Версия:** 0.2.1  
-**Дата:** 2026-12-18  
-**Статус:** APPROVED — утверждённая архитектурная редакция от 2026-12-18  
+**Версия:** 0.2.2  
+**Дата:** 2026-12-19  
+**Статус:** APPROVED BASELINE WITH USER-AGREED AMENDMENT v0.2.2 — normative field-model synchronization pending  
 **Родительская спецификация:** `GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md`  
 **Область действия:** ORC-001 — управление задачами и их жизненным циклом  
 **Базовый источник матриц:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.1.0 от 2026-12-04  
@@ -959,3 +959,115 @@ ORCHESTRA контролирует переходы, проверяет усло
 | 0.1.0 | 2026-12-04 | Первичная спецификация Transition Contract: четыре машины состояний, матрицы переходов, полномочия, атомарность, журнал событий, идемпотентность, PAUSED, обработка конфликтов и критерии приёмки |
 | 0.2.0 | 2026-12-05 | Согласованная контрольная редакция на основе v0.1.0: конкретизированы переходы после PAUSE_REQUESTED; введены правила CANCEL_REQUESTED и приоритета CANCEL; уточнены отмена OPERATION при OUTCOME_UNKNOWN, наблюдение за ATTEMPT, позднее подтверждение отмены и неизменяемость истории; выполнена заключительная матричная сверка четырёх автоматов. Утверждена пользователем 2026-12-05 |
 | 0.2.1 | 2026-12-18 | TASK_STAGE установлен как необязательный уровень группировки; TASK_OPERATION может принадлежать непосредственно TASK либо TASK_STAGE; уточнены агрегирование завершения TASK, контрольные инварианты, критерии приёмки и структурная проверка четырёх автоматов. Утверждена пользователем 2026-12-18 |
+
+---
+
+## 14. Дополнение v0.2.2 — расширенная область TASK_ATTEMPT и фактические эпизоды
+
+Это дополнение имеет приоритет над более ранними формулировками настоящего документа, которые ограничивали TASK_ATTEMPT одной TASK_OPERATION. Предыдущие положения сохраняются как историческая редакция.
+
+### 14.1. Область TASK_ATTEMPT
+
+TASK_ATTEMPT представляет одну попытку исполнения определённой области:
+- целой TASK;
+- одной TASK_STAGE;
+- одной TASK_OPERATION;
+- заданного набора TASK_STAGE и/или TASK_OPERATION в рамках одной TASK.
+
+Каждая попытка имеет обязательный task_id, scope_type и scope_id. Полный первоначальный состав и условия фиксируются в неизменяемом execution_snapshot. Попытка не ограничивается одной TASK_OPERATION. Повторная попытка — новая запись с новым ID. Изменение scope оформляется версиируемым дополнением с основанием и разрешением; исходный snapshot не переписывается.
+
+### 14.2. TASK_ATTEMPT lifecycle
+
+Состояния: CREATED, DISPATCHED, RUNNING, SUCCEEDED, FAILED, TIMED_OUT, CANCELLED, OUTCOME_UNKNOWN.
+
+Допустимые переходы:
+- CREATED → DISPATCHED, CANCELLED; прямой CREATED → RUNNING допустим при подтверждённом фактическом старте и зафиксированной причине.
+- DISPATCHED → RUNNING, FAILED, TIMED_OUT, OUTCOME_UNKNOWN, CANCELLED. Отмена после dispatch допустима только если подтверждено, что исполнение не началось и отправленное задание действительно прекращено.
+- RUNNING → SUCCEEDED, FAILED, TIMED_OUT, OUTCOME_UNKNOWN, CANCELLED.
+- TIMED_OUT → SUCCEEDED, FAILED, OUTCOME_UNKNOWN при поздних достаточных доказательствах.
+- OUTCOME_UNKNOWN → SUCCEEDED, FAILED, CANCELLED при достаточных доказательствах и соблюдении условий отмены.
+
+SUCCEEDED, FAILED и CANCELLED не открываются повторно. Пересмотр выполняется через RESULT_REVIEW. TIMED_OUT не равен FAILED. OUTCOME_UNKNOWN не равен FAILED, CANCELLED или INTERRUPTED. Неопределённость обязательного элемента препятствует установлению общего успеха, если обязательный результат не доказан.
+
+### 14.3. TASK_ATTEMPT_EXECUTION_ITEM lifecycle
+
+TASK_ATTEMPT_EXECUTION_ITEM фиксирует один фактический эпизод исполнения одного исходного TASK_STAGE или TASK_OPERATION.
+
+Состояния: CREATED, RUNNING, INTERRUPTED, TIMED_OUT, OUTCOME_UNKNOWN, SUCCEEDED, FAILED, CANCELLED.
+
+Допустимые переходы:
+- CREATED → RUNNING, FAILED, CANCELLED; прямой запуск требует подтверждённого фактического старта и основания.
+- RUNNING → SUCCEEDED, FAILED, INTERRUPTED, TIMED_OUT, OUTCOME_UNKNOWN.
+- TIMED_OUT → SUCCEEDED, FAILED, OUTCOME_UNKNOWN при поздних достаточных доказательствах.
+- OUTCOME_UNKNOWN → SUCCEEDED, FAILED, CANCELLED при достаточных доказательствах и соблюдении условий отмены.
+
+INTERRUPTED не возвращается в RUNNING. Продолжение оформляется новым EXECUTION_ITEM с новым ID и ссылкой previous_execution_item_id. TIMED_OUT не равен FAILED. OUTCOME_UNKNOWN не равен FAILED, CANCELLED или INTERRUPTED. CANCELLED требует подтверждённого прекращения и невозможности возобновления; отсутствие ответа недостаточно. Поздний результат относится к исходному эпизоду. Противоречивые доказательства сохраняются без автоматического выбора по времени, количеству или авторитетности источника.
+
+### 14.4. Разделение планирования, исполнения и результата
+
+execution_snapshot неизменяем после начала попытки. Фактический состав исполнения регистрируется через EXECUTION_ITEM и события. parent_execution_item_id обозначает иерархию; previous_execution_item_id — предыдущий эпизод; attempt_execution_sequence — порядковый номер. Это разные связи; иерархия не является зависимостью. Циклы запрещены.
+
+RESOURCE_ASSIGNMENT не доказывает фактическое участие. Ожидаемый исполнитель и фактический исполнитель фиксируются раздельно. Расхождения сохраняются.
+
+Результаты EXECUTION_ITEM, TASK_ATTEMPT, TASK_OPERATION, TASK_STAGE и TASK устанавливаются самостоятельно. Успех дочерней сущности не переводит родителя автоматически в успешное состояние. execution_result, evidence_assessment и result_assessment являются разными измерениями. PARTIALLY_COMPLETED — характеристика результата, не lifecycle state.
+
+## 15. Дополнение v0.2.2 — TASK_DELIVERY lifecycle
+
+TASK_DELIVERY — одна логическая передача одному получателю по одному согласованному логическому маршруту. Состав manifest после первой отправки неизменяем. Дополнения оформляются отдельно, с версией, хешем, основанием и разрешением. Смена получателя требует новой TASK_DELIVERY.
+
+### 15.1. TASK_DELIVERY
+
+Состояния: PREPARED, DISPATCHED, IN_TRANSIT, DELIVERED, ACKNOWLEDGED, FAILED, OUTCOME_UNKNOWN, CANCELLED.
+
+Переходы:
+- PREPARED → DISPATCHED, CANCELLED.
+- DISPATCHED → IN_TRANSIT, DELIVERED, FAILED, OUTCOME_UNKNOWN, CANCELLED.
+- IN_TRANSIT → DELIVERED, FAILED, OUTCOME_UNKNOWN, CANCELLED.
+- OUTCOME_UNKNOWN → IN_TRANSIT, DELIVERED, ACKNOWLEDGED, FAILED, CANCELLED.
+- DELIVERED → ACKNOWLEDGED.
+
+DELIVERED требует достоверной доставки всех обязательных позиций manifest. ACKNOWLEDGED требует валидного подтверждения получателем всей обязательной области. Частичное получение не устанавливает эти общие состояния. Необязательные позиции могут оставаться недоставленными, если обязательная цель достигнута.
+
+FAILED требует установленной недостижимости обязательной цели и отсутствия дальнейших допустимых попыток. Отказ одной попытки не переводит родителя автоматически в FAILED. OUTCOME_UNKNOWN не равен FAILED. CANCELLED требует допустимого прекращения и подтверждения невозможности продолжения. Закрытые состояния не открываются повторно; поздние противоречивые данные инициируют review.
+
+Результат доставки — отдельная характеристика: FULLY_DELIVERED, PARTIALLY_DELIVERED, NOT_DELIVERED, DELIVERY_OUTCOME_UNKNOWN. Частичный результат может сосуществовать с FAILED или CANCELLED. Доставка/получение не равны содержательной приёмке; приёмка проводится через VERIFICATION.
+
+### 15.2. TASK_DELIVERY_ATTEMPT
+
+Состояния: CREATED, DISPATCHED, IN_TRANSIT, DELIVERED, FAILED, OUTCOME_UNKNOWN, CANCELLED.
+
+Переходы:
+- CREATED → DISPATCHED, CANCELLED.
+- DISPATCHED → IN_TRANSIT, DELIVERED, FAILED, OUTCOME_UNKNOWN, CANCELLED.
+- IN_TRANSIT → DELIVERED, FAILED, OUTCOME_UNKNOWN.
+- OUTCOME_UNKNOWN → DELIVERED, FAILED, CANCELLED.
+
+Прямой DISPATCHED → DELIVERED допустим при надёжном подтверждении получения без промежуточного транспортного статуса. Отсутствие ответа само по себе не означает FAILED. CANCELLED требует подтверждённого прекращения и невозможности продолжения. Повторная отправка — новая попытка; закрытая попытка не открывается.
+
+### 15.3. TASK_DELIVERY_CONFIRMATION
+
+Состояния: REGISTERED, UNDER_VALIDATION, VALIDATED, REJECTED, DISPUTED, WITHDRAWN.
+
+Переходы:
+- REGISTERED → UNDER_VALIDATION, WITHDRAWN.
+- UNDER_VALIDATION → VALIDATED, REJECTED, DISPUTED.
+- VALIDATED → DISPUTED, WITHDRAWN.
+- REJECTED → DISPUTED, WITHDRAWN.
+- DISPUTED → VALIDATED, REJECTED, WITHDRAWN.
+
+REGISTERED означает получение и сохранение, но не достоверность. VALIDATED означает проверенные происхождение, подлинность и применимость. REJECTED означает, что данное подтверждение не может служить основанием заявленного факта, но не доказывает отсутствие доставки. DISPUTED — самостоятельное состояние, сохраняющее оспаривание и первоначальную историю. WITHDRAWN не удаляет исходную запись. Повторная оценка фиксируется отдельно.
+
+### 15.4. Общие правила переходов
+
+Для TASK_ATTEMPT, EXECUTION_ITEM и delivery records:
+- State Manager валидирует и выполняет переход в соответствии с контрактом.
+- ORCHESTRA анализирует и рекомендует; AI не получает автоматической управленческой власти.
+- Успешный переход и TASK_EVENT регистрируются атомарно в пределах внутренней транзакции.
+- record_version увеличивается при каждом успешном изменении записи; state_version — только при переходе состояния.
+- Поздние результаты и корректировки создают новые события; первоначальная история не переписывается.
+- Внешнее действие без подтверждения сохраняет неопределённость; слепой повтор запрещён.
+- Родительские состояния не меняются автоматически только из-за состояния дочерней сущности.
+
+## 16. Статус синхронизации
+
+Настоящее дополнение фиксирует согласованные логические матрицы и правила. Полные проверки обязательных полей, условий переходов, event-to-transition mapping и физические ограничения должны быть завершены в соответствующих field models и техническом проектировании. Это дополнение само по себе не свидетельствует о реализации.
