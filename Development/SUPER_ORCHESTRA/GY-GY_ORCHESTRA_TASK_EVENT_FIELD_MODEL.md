@@ -1,9 +1,9 @@
 # GY-GY ORCHESTRA — TASK_EVENT FIELD MODEL
 
 **Document ID:** TD-003-WM-EVT-001  
-**Version:** 0.1.1  
-**Date:** 2026-12-18  
-**Status:** WORKING DRAFT — USER-AGREED  
+**Version:** 0.2.0  
+**Date:** 2026-12-19  
+**Status:** USER-AGREED LOGICAL TECHNICAL MODEL — EXPANDED; FIELD AUDIT PENDING  
 **Parent:** TD-003 — Task and Execution Data Architecture  
 **Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.3; TRANSITION CONTRACT v0.2.1  
 **Related technical model:** TASK_OPERATION FIELD MODEL v0.1.0  
@@ -175,3 +175,102 @@ This does not complete all TD-003 supporting records (TASK_ARTIFACT, TASK_DELIVE
 |---|---|---|---|
 | 0.1.1 | 2026-12-18 | WORKING DRAFT — USER-AGREED | Updated normative references to ORC-001 v0.2.3 and Transition Contract v0.2.1; aligned TASK_EVENT ancestry and integrity rules with optional TASK_STAGE and the two permitted TASK_OPERATION parentage forms; clarified TASK_ATTEMPT ancestry and retained physical enforcement as an open design detail. |
 | 0.1.0 | 2026-12-17 | USER-AGREED WORKING TECHNICAL DESIGN | Initial logical TASK_EVENT field model. |
+
+
+---
+
+## 10. Expanded managed entity coverage — 27 types
+
+This amendment expands the earlier four-core-entity field model to the 27 managed entity types in TASK EVENT AND CONTROL INTEGRITY ARCHITECTURE v0.2.0:
+
+TASK, TASK_STAGE, TASK_OPERATION, TASK_ATTEMPT, TASK_ATTEMPT_EXECUTION_ITEM, EVIDENCE, EVIDENCE_ASSESSMENT, EVIDENCE_USAGE, EVIDENCE_CONFLICT, RECOVERY, INTEGRITY_CHECK, QUEUED_OPERATION, INTEGRITY_INCIDENT, EVENT_INTAKE, RESOURCE_ASSIGNMENT, RESULT_REVIEW, CONFLICT, DECISION, IMPLEMENTATION, IMPLEMENTATION_ATTEMPT, VERIFICATION, RESOLUTION_CHAIN, DECISION_REOPENING, TASK_DELIVERY, TASK_FEEDBACK, TASK_DELIVERY_ATTEMPT, TASK_DELIVERY_CONFIRMATION.
+
+TASK_ARTIFACT remains outside this registry and uses its specialized artifact/storage history. RECOVERY HISTORY and INTEGRITY CHECK HISTORY are not additional entity types. The independent control log is not an alternative entity-state history.
+
+This is an expanded logical field-model baseline. Entity-specific field completeness and exact database constraints must be finalized in the corresponding entity field models.
+
+## 11. Common logical event record — 24 fields
+
+1. task_event_id
+2. event_type
+3. entity_type
+4. entity_id
+5. global_sequence
+6. entity_sequence
+7. entity_record_version_before
+8. entity_record_version_after
+9. entity_state_version_before
+10. entity_state_version_after
+11. event_schema_version
+12. change_set
+13. event_actor_type
+14. event_actor_id
+15. event_reason
+16. event_source
+17. correlation_id
+18. causation_event_id
+19. transaction_id
+20. occurred_at
+21. recorded_at
+22. event_hash
+23. previous_entity_event_hash
+24. event_catalog_version
+
+Always required: task_event_id, event_type, entity_type, entity_id, global_sequence, entity_sequence, event_schema_version, change_set, event_actor_type, event_source, recorded_at, event_hash, event_catalog_version.
+
+Conditional: entity record version before/after when the entity supports record_version; entity state version before/after when it has versioned state; event_actor_id where actor has an ID; event_reason for significant management/correction/authorization/restriction actions; correlation_id where the event belongs to a tracked chain or incident; causation_event_id when caused by another event; transaction_id for events in one atomic internal transaction; occurred_at when a separate factual occurrence time is known.
+
+The first event for an entity requires a defined genesis representation for previous_entity_event_hash. Until that convention is specified, a non-existent previous hash must not be fabricated.
+
+## 12. Change-set requirements
+
+The change_set is structured data, not an unstructured narrative or full-record snapshot. It identifies:
+- changed entity and change type;
+- changed fields;
+- prior and new values where applicable;
+- entity record and state versions before/after where applicable;
+- basis/authorization references for significant actions;
+- supporting evidence/material references where the process requires them.
+
+For initial registration, previous values are absent. For correction, the original value and the correction basis remain traceable. Secrets and protected credentials are never stored in clear text in the event.
+
+A domain-specific event that already describes a state transition carries the state change in the same change_set. Do not create a duplicate STATE_TRANSITIONED event for the same change. ENTITY_UPDATED is not duplicated where the domain event already describes the same data change.
+
+## 13. Delivery entity event applicability
+
+### 13.1 TASK_DELIVERY
+
+Applicable universal events: ENTITY_REGISTERED, ENTITY_UPDATED, STATE_TRANSITIONED, RELATIONSHIP_ADDED, RELATIONSHIP_REMOVED, CORRECTION_REGISTERED and ENTITY_ARCHIVED, only when the corresponding action actually occurs and is permitted.
+
+Domain events:
+DELIVERY_PREPARED, DELIVERY_DISPATCHED, DELIVERY_IN_TRANSIT, DELIVERY_RECEIVED, DELIVERY_ACKNOWLEDGED, DELIVERY_FAILED, DELIVERY_OUTCOME_UNKNOWN, DELIVERY_CANCELLED, DELIVERY_ROUTE_CHANGED, DELIVERY_MANIFEST_AMENDED.
+
+DELIVERY_RECEIVED requires sufficient evidence that all mandatory manifest items have been received. DELIVERY_ACKNOWLEDGED requires valid recipient confirmation for the whole mandatory scope. Partial receipt is not overall receipt/acknowledgment. A recipient change creates a new TASK_DELIVERY. A technical route change is event-recorded only when recipient and authority/security conditions remain unchanged.
+
+### 13.2 TASK_DELIVERY_ATTEMPT
+
+Applicable universal events as above, subject to actual changes and archive policy.
+
+Domain events:
+DELIVERY_ATTEMPT_DISPATCHED, DELIVERY_ATTEMPT_IN_TRANSIT, DELIVERY_ATTEMPT_DELIVERED, DELIVERY_ATTEMPT_FAILED, DELIVERY_ATTEMPT_OUTCOME_UNKNOWN, DELIVERY_ATTEMPT_CANCELLED.
+
+A failed attempt does not automatically fail its parent TASK_DELIVERY. No response alone does not establish FAILED. A retry is a new attempt record and new ENTITY_REGISTERED event.
+
+### 13.3 TASK_DELIVERY_CONFIRMATION
+
+Applicable universal events as above, subject to actual changes and archive policy.
+
+Domain events:
+DELIVERY_CONFIRMATION_VALIDATION_STARTED, DELIVERY_CONFIRMATION_VALIDATED, DELIVERY_CONFIRMATION_REJECTED, DELIVERY_CONFIRMATION_DISPUTED, DELIVERY_CONFIRMATION_WITHDRAWN.
+
+Registration of the external confirmation uses ENTITY_REGISTERED. A received confirmation is not trusted merely because it was registered. VALIDATED records a checked confirmation; REJECTED means the confirmation cannot substantiate its claim, not that delivery did not occur. DISPUTED preserves a challenge; WITHDRAWN preserves the original record and history.
+
+## 14. Versioning and transaction rules
+
+Managed entity records use record_version BIGINT and schema_version; entities with lifecycle state use state_version BIGINT. record_version increments once per successful transaction changing the record. state_version increments only on lifecycle transition. If both data and state change, both versions increment atomically.
+
+Each changed entity receives its own TASK_EVENT. Events in one internal transaction share transaction_id. One event always identifies one entity. External actions are not presumed to share the internal transaction; intent, response, correlation and reconciliation are separately registered.
+
+## 15. Status and remaining work
+
+This v0.2.0 model expands the event structure and delivery applicability. It does not yet provide a fully enumerated 27-by-universal-and-domain event matrix for every entity. The event-to-entity mapping for the other 24 types must be completed from their own lifecycle and field models before the catalogue is declared fully closed. Genesis hash representation, precise event catalog versioning and physical constraints remain technical-design matters.
