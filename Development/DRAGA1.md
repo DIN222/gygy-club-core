@@ -4225,3 +4225,134 @@ TASK_ARTIFACT, TASK_DELIVERY и TASK_FEEDBACK не входят в реестр 
 - Внесение этой записи не означает утверждение или публикацию ORC-001 v0.2.4.
 
 **Итоговый статус:** промежуточный проект §§1–10 и результаты сквозной проверки сохранены в DRAGA1 как контрольная точка перед корректировками. Следующий этап — адресное устранение выявленных несогласованностей с сохранением первоначального архитектурного результата.
+
+
+---
+
+## 69. ORC-001 v0.2.4 — консолидация согласованных корректировок и публикация технических моделей (2026-12-19)
+
+### 69.1. Основание и сохранение контрольной точки
+
+Работа продолжена от контрольной точки §68. Исходная запись §68 сохранена без переписывания: она содержит первоначальный проект §§1–10, 17 архитектурных положений и выявленные несогласованности с опубликованными базовыми документами.
+
+По отдельному явному разрешению пользователя от 2026-12-19 результаты, согласованные после §68, внесены в репозиторий. Публикация архитектурного решения и логических технических моделей не означает физическую реализацию, изменение Supabase, SQL, программного кода, испытания или развёртывание.
+
+### 69.2. Новая консолидированная архитектурная запись
+
+Создан документ:
+
+- Путь: Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_ORC001_V024_ARCHITECTURAL_AMENDMENT.md
+- Версия: 0.1.0
+- Статус: USER-AGREED ARCHITECTURAL AMENDMENT — NORMATIVE DOCUMENT SYNCHRONIZATION PENDING
+- Commit: 931b12d74e86c1bd4e409c5f87ec93c7afde92a7
+
+Документ консолидирует:
+1. широкую область TASK_ATTEMPT: TASK, TASK_STAGE, TASK_OPERATION или согласованный набор этапов/операций в рамках одной TASK;
+2. immutable execution_snapshot, versioned scope amendments и отдельный фактический TASK_ATTEMPT_EXECUTION_ITEM;
+3. различие планирования, назначения ресурса, фактического участия, результата, оценки доказательств и оценки результата;
+4. 27 типов сущностей в реестре TASK_EVENT;
+5. TASK_ARTIFACT как логический материал с отдельными версиями содержимого и физическими storage instances вне реестра TASK_EVENT;
+6. TASK_DELIVERY, TASK_DELIVERY_ATTEMPT и TASK_DELIVERY_CONFIRMATION;
+7. отдельную содержательную приёмку через VERIFICATION, без сущности TASK_DELIVERY_ACCEPTANCE;
+8. общие правила истории, версионирования, неопределённости, поздних результатов и архивирования;
+9. перечень открытых технических вопросов.
+
+### 69.3. TASK_EVENT — расширение и синхронизация
+
+Обновлён документ TASK EVENT AND CONTROL INTEGRITY ARCHITECTURE:
+- Путь: Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_EVENT_AND_CONTROL_INTEGRITY_ARCHITECTURE.md
+- Версия: 0.2.0
+- Commit: 503594a472e8b3db62a366794bec1cf9060bad91
+- Blob: ad0a5d563e80c987f8a610e12d238cbff07b401a
+
+Реестр расширен до 27 типов: прежние 25 плюс TASK_DELIVERY_ATTEMPT и TASK_DELIVERY_CONFIRMATION. TASK_ATTEMPT_EXECUTION_ITEM также входит в реестр. TASK_ARTIFACT остаётся вне него. Добавлены группы предметных событий основной передачи, попыток отправки и подтверждений.
+
+Обновлена TASK_EVENT FIELD MODEL:
+- Путь: Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_EVENT_FIELD_MODEL.md
+- Версия: 0.2.0
+- Commit: 3af09a378cbdd0442f8145827cb99a4aae150057
+- Blob: 8ac66736beeed03eeb9d0ba30612b4dc0d10d735
+
+Зафиксирована общая структура из 24 полей TASK_EVENT, обязательность/условность, change_set, версионирование и применимость событий к трём delivery-сущностям. Полная 27×event applicability matrix для всех остальных сущностей ещё не завершена; это явно оставлено открытым, а не объявлено готовым.
+
+### 69.4. Transition Contract
+
+Обновлён:
+- Путь: Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md
+- Версия: 0.2.2
+- Commit: 3389e7b951363c286c416f2ea6553c3abb531e99
+- Blob: 5218a6e11217a5834d7ea44557425d20e838dab2
+
+Добавлены согласованные правила:
+- широкая область TASK_ATTEMPT и его lifecycle;
+- TASK_ATTEMPT_EXECUTION_ITEM lifecycle, INTERRUPTED и правила продолжения новым эпизодом;
+- разделение результатов уровней;
+- TASK_DELIVERY lifecycle;
+- TASK_DELIVERY_ATTEMPT lifecycle;
+- TASK_DELIVERY_CONFIRMATION lifecycle;
+- правила поздних подтверждений, отмены, неопределённости, архивирования и запрета автоматического изменения родительских состояний.
+
+Ранее опубликованные формулировки, ограничивавшие TASK_ATTEMPT одной TASK_OPERATION, явно superseded дополнением v0.2.2.
+
+### 69.5. Полевые модели
+
+Обновлён TASK_ATTEMPT FIELD MODEL:
+- Путь: Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_ATTEMPT_FIELD_MODEL.md
+- Версия: 0.2.0
+- Commit: d480537f478328f2a106bab4cd4a3f7202d5a86c
+- Blob: 4c7b8a89559e45b8ee38175d72ebc415af3e8d47
+
+Добавлено исправление широкой области TASK_ATTEMPT, immutable execution_snapshot, фактических EXECUTION_ITEM и разделения результатов. Полная переработка таблицы полей ещё требуется; документ прямо указывает, что field inventory и физические ограничения не закрыты.
+
+Обновлён TASK_OPERATION FIELD MODEL:
+- Путь: Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_OPERATION_FIELD_MODEL.md
+- Версия: 0.1.2
+- Commit: cdcd03fff12b8c383b6aa5afa26c4050ad8b881f
+- Blob: 89ed756250b114c38836785f6924b70b9f0ebe21
+
+Добавлено обязательное schema_version в записи TASK_OPERATION и общее правило BIGINT для record_version/state_version. Сохранено различие result_status и фактического execution result.
+
+Созданы две новые модели:
+1. TASK_ATTEMPT_EXECUTION_ITEM FIELD MODEL v0.1.0  
+   Путь: Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_ATTEMPT_EXECUTION_ITEM_FIELD_MODEL.md  
+   Commit: 2f42cf30d41761583af6495daf40a63d23260080
+2. TASK_DELIVERY FIELD MODEL v0.1.0  
+   Путь: Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_DELIVERY_FIELD_MODEL.md  
+   Commit: d50bd971e30df7fa782523eaf07b84aaa4e9380c
+
+TASK_DELIVERY FIELD MODEL охватывает основную передачу, попытку отправки и подтверждение получения. В модели разделены lifecycle, aggregate delivery result, manifest, поэлементная доставка, внешние подтверждения и содержательная приёмка через VERIFICATION.
+
+### 69.6. Согласованные решения по TASK_DELIVERY
+
+1. Одна TASK_DELIVERY — один получатель и один логический маршрут; несколько материалов могут входить в один manifest.
+2. Изменение получателя требует новой TASK_DELIVERY; изменение технического маршрута допускается с регистрацией, если получатель и условия полномочий/безопасности не меняются.
+3. Первоначальный manifest неизменяем после первой отправки. Дополнения оформляются отдельно, с собственной версией, хешем, основанием и разрешением.
+4. Частичная доставка контролируется по каждой позиции. Итог передачи определяется по обязательной области и проверенным подтверждениям.
+5. TASK_DELIVERY_ATTEMPT — отдельная запись для каждой попытки; повторная отправка не переписывает предыдущую.
+6. TASK_DELIVERY_CONFIRMATION — отдельная запись каждого внешнего подтверждения; противоречия и поздние сведения сохраняются.
+7. TASK_DELIVERY_ACCEPTANCE не создаётся; содержательная приёмка проводится через VERIFICATION по конкретной версии manifest.
+8. DELIVERY и ACKNOWLEDGED различны: первое означает доставку обязательной области, второе — подтверждение получателем всей обязательной области.
+9. Общие результаты FULLY_DELIVERED, PARTIALLY_DELIVERED, NOT_DELIVERED и DELIVERY_OUTCOME_UNKNOWN не являются lifecycle states.
+10. Архивирование не удаляет историю и не блокирует регистрацию поздних подтверждений; физический механизм позднего intake остаётся техническим вопросом.
+
+### 69.7. Контрольные ограничения и незавершённые работы
+
+Публикация этого пакета является промежуточной архитектурно-технической фиксацией, а не объявлением полной готовности ORC-001 v0.2.4.
+
+Остаются:
+1. Полная 27×event applicability matrix для всех 27 типов сущностей, а не только delivery-группы.
+2. Полная переработка TASK_ATTEMPT field inventory с учётом scope_type/scope_id, immutable execution_snapshot и общей версии полей.
+3. Сквозная проверка TASK, TASK_STAGE, TASK_OPERATION и TASK_ATTEMPT на единые state_version BIGINT, record_version BIGINT, schema_version и registered_at; TASK_OPERATION schema_version внесён, остальные модели требуют проверки.
+4. Проверка TASK_ARTIFACT field model и специализированной истории содержимого/хранилища.
+5. Проверка TASK_DELIVERY трёх моделей на точные типы, обязательность, уникальность, ограничения и полноту полей.
+6. Уточнение genesis hash для первого TASK_EVENT сущности.
+7. Проверка EVENT_INTAKE unresolved lifecycle и остальных открытых вопросов §68.
+8. Полная сквозная сверка ORC-001, Transition Contract, TASK_EVENT Architecture, TASK_EVENT Field Model и всех связанных field models.
+9. Обновление Documentation Inventory и Decision Log отражено отдельными записями только после фактического внесения этих обновлений.
+10. Физическая схема, SQL, Supabase, код, тесты и deployment не выполнялись.
+
+### 69.8. Статус и границы
+
+Внесённые изменения ограничены перечисленными Markdown-документами в Development/SUPER_ORCHESTRA/ и настоящим аккумулятором. Supabase и программный код не изменялись. Документы и модели являются архитектурными/логическими результатами; они не доказывают реализацию или эксплуатационную готовность.
+
+**Итоговый статус:** сохранённая контрольная точка §68 дополнена результатами решений, согласованных после неё. Новые документы и изменения опубликованы в main; нормативная консолидация ORC-001 и полная сквозная проверка остаются незавершёнными.
