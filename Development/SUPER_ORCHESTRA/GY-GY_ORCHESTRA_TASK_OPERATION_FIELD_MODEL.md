@@ -3,127 +3,123 @@
 **Document ID:** TD-003-WM-OPR-001  
 **Version:** 0.1.3  
 **Date:** 2026-12-19  
-**Status:** APPROVED WORKING FIELD MODEL — LOGICAL CROSS-MODEL CONSOLIDATION  
+**Status:** APPROVED — USER-APPROVED TECHNICAL DESIGN; CROSS-MODEL SYNCHRONIZED  
 **Parent:** TD-003 — Task and Execution Data Architecture  
 **Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.4; TRANSITION CONTRACT v0.2.2  
-**Supersedes:** TASK_OPERATION FIELD MODEL v0.1.0  
-**Location:** `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_OPERATION_FIELD_MODEL.md`
+**Related models:** TASK_ATTEMPT FIELD MODEL v0.2.1; TASK_ATTEMPT_EXECUTION_ITEM FIELD MODEL v0.1.1; TASK_EVENT; TASK_ARTIFACT; TASK_FEEDBACK; TASK_DELIVERY; RESOURCE_ASSIGNMENT.
 
 ---
 
 ## 1. Purpose and status
 
-This document defines the logical field model for `TASK_OPERATION`, the executable-unit entity within ORCHESTRA task management.
+This document defines the logical field model for TASK_OPERATION, the executable-unit entity within ORCHESTRA task management.
 
-A TASK_OPERATION belongs directly to exactly one TASK or to exactly one TASK_STAGE. TASK_STAGE is an optional grouping level. TASK may contain direct TASK_OPERATION records, TASK_STAGE records containing operations, or a mixed structure.
+A TASK_OPERATION belongs to exactly one TASK, either directly or through exactly one TASK_STAGE belonging to that TASK. TASK_STAGE is optional. A TASK may contain direct operations, stages containing operations, or a mixed structure.
 
-This document is a technical-design artifact within TD-003. It is not a physical database schema, SQL migration, implementation specification, or evidence of implementation or testing.
+TASK_OPERATION represents the logical executable unit. It is not a concrete execution attempt or an actual execution episode. Those are represented by TASK_ATTEMPT and TASK_ATTEMPT_EXECUTION_ITEM respectively.
 
-ORC-001 v0.2.4 defines the architectural responsibility and entity relationships. TRANSITION CONTRACT v0.2.2 governs lifecycle states and transitions. This document does not amend either normative source.
+This is a logical technical-design artifact. It is not a physical database schema, SQL migration, implementation specification or evidence of implementation/testing.
 
-## 2. Responsibility
+## 2. Responsibility and boundaries
 
-TASK_OPERATION defines a specific executable unit within one TASK. It records:
-
-- the operation's identity and parent TASK;
-- its optional TASK_STAGE grouping;
-- its type, name, description and ordering;
+TASK_OPERATION records:
+- identity and parent TASK/TASK_STAGE relationship;
+- operation type, name, description and ordering;
 - dependencies and priority;
-- required capability and qualifications;
-- input and output requirements;
-- acceptance criteria and execution constraints;
+- required capability and qualification;
+- input/output requirements, acceptance criteria and execution constraints;
 - planning information;
-- current lifecycle state and record-version information;
+- lifecycle state and record-version information;
 - result-processing status, where applicable.
 
-TASK_OPERATION represents the logical executable unit. It is not the concrete execution attempt and does not replace:
+TASK_OPERATION does not own or replace:
+- TASK_ATTEMPT — bounded attempt and immutable execution-scope snapshot;
+- TASK_ATTEMPT_EXECUTION_ITEM — one actual episode of one source TASK_STAGE or TASK_OPERATION;
+- TASK_EVENT — authoritative append-only history;
+- TASK_ARTIFACT — materials, inputs, outputs and result artifacts;
+- TASK_FEEDBACK and RESULT_REVIEW — feedback and result assessments/reviews;
+- TASK_DELIVERY — transfer of a result;
+- RESOURCE_ASSIGNMENT — task-specific assignment record;
+- authoritative Capability and Resource registries.
 
-- `TASK_ATTEMPT` — the concrete execution attempt and its immutable execution-condition snapshot;
-- `TASK_EVENT` — the authoritative append-only lifecycle history;
-- `TASK_ARTIFACT` — associated materials, inputs, outputs and result artifacts;
-- `TASK_FEEDBACK` — assessments and feedback;
-- `TASK_DELIVERY` — the hand-off of a result to a requesting or consuming system;
-- `RESOURCE_ASSIGNMENT` — the ORC-001 task-specific assignment record;
-- the authoritative Capability and Resource registries.
-
-ORCHESTRA owns the TASK_OPERATION record and its task-specific lifecycle. State Manager alone performs authorized lifecycle transitions under TRANSITION CONTRACT v0.2.2.
+State Manager performs authorized lifecycle transitions under TRANSITION CONTRACT v0.2.2. ORCHESTRA analyzes and coordinates; AI does not acquire automatic management authority.
 
 ## 3. Agreed field model
 
-The logical main record contains **29 fields**: the 28 fields of v0.1.2 plus the mandatory `schema_version` field.
-
-Conditional fields are required only when the corresponding subject or process applies. Physical SQL types, constraints, indexes and serialization formats remain subject to subsequent physical design.
+The logical main record contains **29 fields**. Physical SQL types, constraints, indexes and serialization formats remain subject to physical design.
 
 ### 3.1 Identity and parent relationship
 
 | Field | Logical type | Requirement | Purpose and rules |
 |---|---|---|---|
 | `task_operation_id` | UUID v7 | Required | Generated by ORCHESTRA at registration; unique, immutable and never reused. |
-| `task_id` | TASK reference / FK | Required | Identifies the single TASK to which the operation belongs. For a direct operation, it is the direct parent. For an operation grouped in a TASK_STAGE, it identifies the TASK owning that stage. Immutable after registration, except through a controlled task-structure change. |
-| `task_stage_id` | TASK_STAGE reference / FK | Conditional | Populated only when the operation belongs to a TASK_STAGE. The referenced stage must belong to the same TASK identified by `task_id`. Absent when the operation belongs directly to TASK. |
+| `task_id` | TASK reference / FK | Required | Identifies the single TASK to which the operation belongs. For direct parentage it is the direct parent; for stage parentage it identifies the TASK owning that stage. |
+| `task_stage_id` | TASK_STAGE reference / FK | Conditional | Populated only when the operation belongs to a TASK_STAGE. The referenced stage must belong to the same TASK identified by task_id. Absent for direct TASK parentage. |
 
-Exactly one parentage alternative must apply:
+Exactly one immediate parentage alternative applies:
+1. Direct TASK parentage: task_id is populated and task_stage_id is absent.
+2. TASK_STAGE parentage: task_id and task_stage_id are populated, and the stage belongs to that same TASK.
 
-1. **Direct TASK parentage:** `task_id` is populated and `task_stage_id` is absent.
-2. **TASK_STAGE parentage:** `task_id` and `task_stage_id` are populated, and the referenced stage belongs to that same TASK.
-
-The two alternatives are mutually exclusive. An operation must never be represented as belonging simultaneously to TASK directly and to a TASK_STAGE.
+These alternatives are mutually exclusive.
 
 ### 3.2 Definition and organization
 
 | Field | Logical type | Requirement | Purpose and rules |
 |---|---|---|---|
-| `operation_type` | Managed registry reference | Required | Governed operation-type reference, not a hardcoded ENUM. Fixed at registration except through a controlled structural change. |
-| `operation_name` | TEXT | Required | Concise operation name. May change before execution, with significant changes preserved in history. |
-| `operation_description` | TEXT | Conditional | Explains content, scope and intended meaning or result. Does not replace requirements or acceptance criteria. |
-| `operation_sequence` | INTEGER | Required | Ordering position within the immediate parent collection: the direct TASK operation collection or the collection of operations within one TASK_STAGE. Unique within that collection. It defines ordering only, not a dependency or a guarantee of serial execution. |
+| `operation_type` | Managed registry reference | Required | Governed operation-type reference, not a hardcoded ENUM. |
+| `operation_name` | TEXT | Required | Concise operation name. Significant changes are preserved in history. |
+| `operation_description` | TEXT | Conditional | Explains content, scope and intended meaning/result; does not replace requirements or acceptance criteria. |
+| `operation_sequence` | INTEGER | Required | Ordering position within the immediate parent collection: direct TASK operations or operations within one TASK_STAGE. Unique within that collection; ordering is not dependency or a guarantee of serial execution. |
 | `operation_dependencies` | Structured relation set | Optional | Links to other operations within the same TASK and defines actual launch dependencies. Self-reference and dependency cycles are prohibited. |
-| `operation_priority` | Managed priority reference | Required | Governed priority reference; default is NORMAL. Informs planning but does not assign resources or override safety, authorization or execution constraints. |
+| `operation_priority` | Managed priority reference | Required | Governed priority reference; default NORMAL. It informs planning but does not assign resources or override safety, authorization or execution constraints. |
 
-`operation_sequence` uniqueness is scoped to the immediate parent collection. Therefore, direct operations of one TASK have their own sequence scope, while operations within each TASK_STAGE have a separate sequence scope. This supports direct, staged and mixed task structures without imposing an artificial stage.
+Direct TASK operations and each TASK_STAGE operation collection have separate sequence scopes. A cross-collection dependency must be represented explicitly through operation_dependencies, not inferred from sequence.
 
 ### 3.3 Execution requirements
 
 | Field | Logical type | Requirement | Purpose and rules |
 |---|---|---|---|
-| `required_capability_id` | CAPABILITY registry reference | Required | Identifies the capability required by the operation. It is not a reference to a particular resource, binding or performer. Changes after execution begins require a controlled structural change. |
+| `required_capability_id` | CAPABILITY registry reference | Required | Identifies the capability required by the operation, not a particular resource, binding or performer. |
 | `required_qualification` | Structured qualification requirement | Conditional | Defines operation-specific qualification requirements. Authoritative qualification facts remain owned by the Capability Registry. |
-| `input_requirements` | Structured requirement set | Conditional | Defines required input data, materials or artifacts. Actual inputs and their versions are recorded at execution/attempt level. |
+| `input_requirements` | Structured requirement set | Conditional | Defines required input data, materials or artifacts. Actual inputs and versions are recorded in the execution context. |
 | `output_requirements` | Structured requirement set | Conditional | Defines expected outputs, distinct from actual results and their assessment. |
-| `acceptance_criteria` | Structured criteria set | Conditional | Defines conditions for evaluating outputs. It is not itself an assessment or a grant of approval authority. |
-| `execution_constraints` | Structured constraint set | Conditional | Defines operation-specific time, resource, technology, information and other execution constraints. It does not replace general security, access-control or resource policies. |
+| `acceptance_criteria` | Structured criteria set | Conditional | Defines conditions for evaluating outputs; it is not itself an assessment or approval. |
+| `execution_constraints` | Structured constraint set | Conditional | Defines operation-specific time, resource, technology, information and other constraints. It does not replace general security, access-control or resource policies. |
 
 ### 3.4 Planning
 
 | Field | Logical type | Requirement | Purpose and rules |
 |---|---|---|---|
 | `planned_start_at` | TIMESTAMPTZ UTC | Optional | Planned start instant, distinct from actual execution start. |
-| `planned_end_at` | TIMESTAMPTZ UTC | Optional | Planned end instant. If both planned boundaries exist, the end must be later than the start. |
+| `planned_end_at` | TIMESTAMPTZ UTC | Optional | Planned end instant; if both planned boundaries exist, end must be later than start. |
 | `estimated_duration` | Positive INTERVAL | Optional | Expected duration of direct operation execution, not the calendar interval between planned dates. |
-| `planned_effort` | Structured quantity + unit | Optional | Planned labour or work amount, distinct from calendar duration. |
+| `planned_effort` | Structured quantity + unit | Optional | Planned labour/work amount, distinct from calendar duration. |
 
 ### 3.5 Lifecycle, versioning and record audit
 
 | Field | Logical type | Requirement | Purpose and rules |
 |---|---|---|---|
-| `operation_status` | Contract-governed state reference | Required | Current operation lifecycle state. Initial value: `PENDING`. Allowed values and transitions are governed by TRANSITION CONTRACT v0.2.2; State Manager alone performs transitions. |
-| `state_version` | BIGINT | Required | Initial value 1; increments on every successful state transition under State Manager control. |
-| `record_version` | BIGINT | Required | Initial value 1; increments once per successful transaction that changes the record. Independent of `state_version`; supports optimistic concurrency. |\n| `schema_version` | Schema version identifier | Required | Identifies the data-structure version used by this record. Distinct from `state_version` and `record_version`; updated only through a controlled schema migration. |
-| `registered_at` | TIMESTAMPTZ UTC | Required | Immutable initial registration time. Each TASK_OPERATION has its own immutable registration time; it is not inherited from TASK or TASK_STAGE. |
-| `updated_at` | TIMESTAMPTZ UTC | Required | Time of the latest successful record change; initially equals `registered_at`. Does not replace event history. |
+| `operation_status` | Contract-governed state reference | Required | Current operation lifecycle state. Initial value PENDING; states and transitions are governed by TRANSITION CONTRACT v0.2.2. |
+| `state_version` | BIGINT | Required | Initial value 1; increments on every successful lifecycle-state transition. |
+| `record_version` | BIGINT | Required | Initial value 1; increments once per successful transaction that changes the record, independently of state_version. |
+| `schema_version` | Schema version identifier | Required | Identifies the data-structure version used by this record; distinct from state_version and record_version. |
+| `registered_at` | TIMESTAMPTZ UTC | Required | Immutable registration time of this TASK_OPERATION in ORCHESTRA; not inherited from TASK or TASK_STAGE. |
+| `updated_at` | TIMESTAMPTZ UTC | Required | Time of the latest successful record change; initially equals registered_at. Does not replace event history. |
 | `created_by` | Identity Management subject reference | Required | Immutable subject initiating registration; not necessarily the executor. |
-| `updated_by` | Identity Management subject reference | Required | Subject responsible for the latest successful record update; initially equals `created_by`. Historical values remain traceable. |
-| `metadata` | JSONB | Optional | Additional structured attributes only where no normative field or model exists. Cannot duplicate core fields, create alternative relationships or override state, authority or ownership boundaries. |
+| `updated_by` | Identity Management subject reference | Required | Subject responsible for the latest successful record update; initially equals created_by. Historical values remain traceable. |
+| `metadata` | JSONB | Optional | Additional structured attributes only where no normative field/model exists. Cannot duplicate core fields, create alternative relationships or override state, authority or ownership boundaries. |
 
 ### 3.6 Result processing
 
 | Field | Logical type | Requirement | Purpose and rules |
 |---|---|---|---|
-| `result_status` | Managed result-processing status reference | Conditional | Describes the result-processing workflow independently of the operation lifecycle. It does not automatically change `operation_status`. Result content and versions belong to TASK_ARTIFACT; assessments and feedback belong to TASK_FEEDBACK. |
+| `result_status` | Managed result-processing status reference | Conditional | Describes result-processing workflow independently of operation lifecycle. It does not automatically change operation_status and is not the actual execution result. |
+
+TASK_OPERATION may be associated with multiple attempts. Attempt-level and episode-level results are recorded in their respective models. Result materials belong to TASK_ARTIFACT; evidence and assessments remain version-bound to their respective records. An operation result is not selected by latest-attempt or latest-episode precedence.
 
 ## 4. Lifecycle and versioning rules
 
-The initial operation state is `PENDING`, not `REGISTERED`. Registration is a record event and timestamp, not a lifecycle state.
+The initial operation state is PENDING, not REGISTERED. Registration is a record event and timestamp, not a lifecycle state.
 
 The operation state set is governed by TRANSITION CONTRACT v0.2.2:
 
@@ -132,134 +128,123 @@ The operation state set is governed by TRANSITION CONTRACT v0.2.2:
 This document does not amend the transition matrix, initiator permissions, guards, idempotency, uncertainty or recovery rules.
 
 Three version concepts are separate:
+- state_version — operation lifecycle-state version; increments only on a successful state transition;
+- record_version — current logical record version; increments once per successful transaction changing the record;
+- schema_version — version of the data structure used by this record.
 
-- `state_version`: operation lifecycle-state version; increments only on a successful state transition.
-- `record_version`: current logical record version; increments on every successful record change.
-- Schema version: version of the data structure definition, governed by schema migration and version management outside the TASK_OPERATION record.
-
-No `schema_version` field is introduced in TASK_OPERATION.
+If a transaction changes both record data and lifecycle state, record_version and state_version increment atomically according to their respective rules. Optimistic concurrency uses record_version.
 
 ## 5. Relationships
 
 | Relationship | Authoritative representation |
 |---|---|
-| TASK_OPERATION → TASK | Required parent relationship, represented by `task_id`. |
-| TASK_OPERATION → TASK_STAGE | Conditional parent relationship, represented by `task_stage_id`; the stage must belong to the TASK identified by `task_id`. |
-| TASK_OPERATION ↔ TASK_ATTEMPT | An operation may be included in multiple TASK_ATTEMPT scopes. The association is established by the attempt's immutable `execution_snapshot` and corresponding TASK_ATTEMPT_EXECUTION_ITEM source references; TASK_ATTEMPT has no direct `task_operation_id` parent field. |
-| TASK_OPERATION → TASK_ARTIFACT | Separate relationship record(s), not an ID list in the main record. Artifacts may relate to the relevant task entity and execution context. |
-| TASK_OPERATION → TASK_FEEDBACK | Separate relationship record(s), preserving multiple assessments and feedback entries. |
-| TASK_OPERATION → TASK_DELIVERY | Relationship through the corresponding result and delivery context. The exact relationship structure and cardinality are defined by the separate TASK_DELIVERY field model; this document does not prescribe a direct TASK_OPERATION-to-TASK_DELIVERY key. |
-| TASK_OPERATION → RESOURCE_ASSIGNMENT | Separate ORC-001 assignment records; repeated or revised assignments remain traceable. |
-| TASK_ATTEMPT → execution context | Execution context and immutable execution-condition snapshot belong to the concrete attempt. |
-| TASK_OPERATION → external identifiers | Separate mapping record(s) by external system and external operation identity. External systems do not acquire ORCHESTRA lifecycle ownership. |
+| TASK_OPERATION → TASK | Required parent relationship, represented by task_id. |
+| TASK_OPERATION → TASK_STAGE | Conditional parent relationship, represented by task_stage_id; the stage must belong to the TASK identified by task_id. |
+| TASK_OPERATION ↔ TASK_ATTEMPT | An operation may be included in multiple attempt scopes. Association is established by each attempt's immutable execution_snapshot and corresponding TASK_ATTEMPT_EXECUTION_ITEM source references. TASK_ATTEMPT has no direct task_operation_id parent field. |
+| TASK_OPERATION → TASK_ATTEMPT_EXECUTION_ITEM | The execution item identifies the source operation by source_entity_type=TASK_OPERATION and source_entity_id=task_operation_id, with exact source versions/snapshot. |
+| TASK_OPERATION → TASK_ARTIFACT | Separate relationship record(s), not an ID list in the main record. |
+| TASK_OPERATION → TASK_FEEDBACK / RESULT_REVIEW | Separate records preserving multiple assessments and reviews. |
+| TASK_OPERATION → TASK_DELIVERY | Relationship through the corresponding result and delivery context; exact cardinality is defined by the TASK_DELIVERY field model. |
+| TASK_OPERATION → RESOURCE_ASSIGNMENT | Separate ORC-001 assignment records; assignments do not prove actual participation. |
 | TASK_OPERATION → TASK_EVENT | TASK_EVENT identifies the affected operation and holds its authoritative append-only event history. |
+| TASK_OPERATION → external identifiers | Separate mapping record(s) by external system and external operation identity. External systems do not acquire ORCHESTRA lifecycle ownership. |
 
 Underlying capability, resource, binding, qualification and availability facts remain with their authoritative registries.
 
 ## 6. Deliberately excluded from the main record
 
-### 6.1 TASK_ATTEMPT facts
+### 6.1 Actual execution facts
 
-The following facts belong to concrete attempts:
+The following facts belong to TASK_ATTEMPT_EXECUTION_ITEM at episode level and may be aggregated at TASK_ATTEMPT level where valid:
+- actual_start_at;
+- actual_end_at;
+- actual_duration;
+- actual_effort;
+- actual executor and episode-specific execution parameters.
 
-- `actual_start_at`;
-- `actual_end_at`;
-- `actual_duration`;
-- `actual_effort`.
-
-Any operation-level aggregate is a derived view and cannot replace attempt-level facts.
+An operation-level aggregate is a derived view and cannot replace attempt- or episode-level facts.
 
 ### 6.2 TASK_EVENT facts
 
 Event-specific timestamps, reasons and initiators are stored in TASK_EVENT, not duplicated as normative operation columns:
-
-- cancellation: `cancelled_at`, `cancellation_reason`, `cancelled_by`;
-- suspension/resumption: `suspended_at`, `suspension_reason`, `suspended_by`, `resumed_at`, `resumed_by`;
-- completion/failure: `completed_at`, `completion_reason`, `completed_by`, `failed_at`, `failure_reason`, `failed_by`;
-- blocking/unblocking: `blocked_at`, `blocking_reason`, `blocked_by`, `unblocked_at`, `unblocked_by`;
-- last-state-change projections: `last_state_changed_at`, `last_state_changed_by`.
+- cancellation: cancelled_at, cancellation_reason, cancelled_by;
+- suspension/resumption: suspended_at, suspension_reason, suspended_by, resumed_at, resumed_by;
+- completion/failure: completed_at, completion_reason, completed_by, failed_at, failure_reason, failed_by;
+- blocking/unblocking: blocked_at, blocking_reason, blocked_by, unblocked_at, unblocked_by;
+- last-state-change projections: last_state_changed_at, last_state_changed_by.
 
 Operational read models may derive such values, but they are not competing authoritative facts.
 
 ### 6.3 Relationship fields replaced by explicit relations
 
-The following are not retained as scalar or list fields in TASK_OPERATION:
+The following are not retained as scalar/list fields in TASK_OPERATION:
+- result_reference;
+- result_evaluation_reference;
+- resource_assignment_reference;
+- execution_context_reference;
+- attempt_references;
+- external_reference.
 
-- `result_reference`;
-- `result_evaluation_reference`;
-- `resource_assignment_reference`;
-- `execution_context_reference`;
-- `attempt_references`;
-- `external_reference`.
-
-The parent references `task_id` and conditional `task_stage_id` are retained because they define the mandatory parentage and TASK context of the operation.
+The parent references task_id and conditional task_stage_id remain because they define mandatory parentage and TASK context.
 
 ### 6.4 Data deletion fields
 
 The following fields are excluded:
+- deleted_at;
+- deletion_reason;
+- deleted_by.
 
-- `deleted_at`;
-- `deletion_reason`;
-- `deleted_by`.
-
-Logical deletion, retention, privacy, archival and deletion are governed by common data-lifecycle architecture and TD-009. Deletion must not bypass lifecycle authority, destroy TASK_EVENT history or break required references.
+Deletion, retention, privacy and archival are governed by common data-lifecycle architecture. Deletion must not bypass lifecycle authority, destroy TASK_EVENT history or break required references.
 
 ## 7. Integrity rules
 
 1. Every TASK_OPERATION belongs to exactly one existing TASK.
-2. Every TASK_OPERATION has exactly one immediate parent: either TASK directly or one TASK_STAGE belonging to the TASK identified by `task_id`.
-3. `task_id` is mandatory for both parentage alternatives.
-4. `task_stage_id` is populated only for TASK_STAGE parentage and is absent for direct TASK parentage.
-5. A TASK_OPERATION must never have both direct TASK parentage and TASK_STAGE parentage simultaneously.
-6. TASK_STAGE, when referenced, must belong to the same TASK identified by `task_id`.
-7. Dependencies remain within the same TASK; self-dependencies and dependency cycles are prohibited.
-8. `operation_sequence` is unique within the immediate parent collection: the direct TASK operation collection or the operation collection of one TASK_STAGE. It does not imply execution dependency.
-9. `required_capability_id` defines a capability requirement, not an actual resource or performer assignment.
-10. Planned timestamps are UTC absolute instants; if both are supplied, `planned_end_at` is later than `planned_start_at`.
-11. `estimated_duration`, `planned_effort` and planned calendar boundaries are distinct measures.
-12. Actual execution episodes and their facts are recorded in TASK_ATTEMPT_EXECUTION_ITEM. TASK_ATTEMPT may expose aggregate attempt-level timing/effort; it is not a substitute for episode facts.
-13. State changes use State Manager and TRANSITION CONTRACT v0.2.2.
-14. A successful transition updates `operation_status` and `state_version`, records the corresponding TASK_EVENT and increments `record_version` as a record change. Transaction atomicity is a TD-007 technical concern.
-15. `result_status` is not a second operation lifecycle and cannot automatically change `operation_status`.
-16. Changes preserve authoritative history; no parallel ad hoc history is created.
-17. `metadata` cannot override normative fields, relationships or authority boundaries.\n18. `schema_version` identifies the record structure and is not interchangeable with either version counter.\n19. No direct TASK_ATTEMPT foreign key is stored on TASK_OPERATION; inclusion in an attempt is established by the attempt snapshot and execution-item records.
+2. Every TASK_OPERATION has exactly one immediate parent: either TASK directly or one TASK_STAGE belonging to the TASK identified by task_id.
+3. task_id is mandatory for both parentage alternatives.
+4. task_stage_id is populated only for TASK_STAGE parentage and absent for direct TASK parentage.
+5. TASK_STAGE, when referenced, must belong to the same TASK identified by task_id.
+6. Dependencies remain within the same TASK; self-dependencies and dependency cycles are prohibited.
+7. operation_sequence is unique within the immediate parent collection and does not imply execution dependency.
+8. required_capability_id defines a capability requirement, not an actual resource or performer assignment.
+9. Planned timestamps are UTC absolute instants; if both are supplied, planned_end_at is later than planned_start_at.
+10. estimated_duration, planned_effort and planned calendar boundaries are distinct measures.
+11. Actual execution episodes and their facts are recorded in TASK_ATTEMPT_EXECUTION_ITEM. TASK_ATTEMPT may expose valid aggregate attempt-level timing/effort; it is not a substitute for episode facts.
+12. State changes use State Manager and TRANSITION CONTRACT v0.2.2.
+13. A successful transition updates operation_status and state_version, records the corresponding TASK_EVENT and increments record_version as a record change. Transaction atomicity is a technical implementation requirement.
+14. result_status is not a second operation lifecycle and cannot automatically change operation_status.
+15. metadata cannot override normative fields, relationships or authority boundaries.
+16. schema_version identifies the record structure and is not interchangeable with state_version or record_version.
+17. No direct TASK_ATTEMPT foreign key is stored on TASK_OPERATION; attempt inclusion is established by scope snapshots and execution-item records.
 
-## 8. Open technical details and integration checks
+## 8. Open technical details
 
-The logical model defines the required fields and relationships. The following matters remain open for subsequent technical design and integration:
-
+The following remain for subsequent physical and implementation design:
 1. Physical SQL types, foreign-key implementation, indexes, uniqueness constraints and serialization formats.
 2. Physical enforcement of mutually exclusive TASK/TASK_STAGE parentage and same-TASK consistency.
-3. Physical enforcement of `operation_sequence` uniqueness within each immediate parent collection.
+3. Physical enforcement of operation_sequence uniqueness within each immediate parent collection.
 4. Governed vocabularies and lifecycle rules for operation types, priorities and result-processing statuses.
 5. Exact internal schemas for qualification, input/output requirements, acceptance criteria and execution constraints.
-6. Inheritance and refinement of requirements between TASK, TASK_STAGE and TASK_OPERATION without competing sources of truth.
-7. Physical relationship schemas and cardinalities for artifacts, feedback, delivery, assignments and external identifiers.
-8. `registered_at` semantics across TASK, TASK_STAGE and TASK_OPERATION.
-9. A consistent `state_version` type across TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT. TASK's working model currently differs from the BIGINT decision used for TASK_STAGE and TASK_OPERATION; resolve this in the four-entity integration check.
-10. Concurrent updates and atomic `record_version` increments, including state transitions.
-11. Result-processing status values, ownership and transition rules.
-12. TASK_ATTEMPT immutable execution-context snapshot and references to registry facts.
-13. Exact delivery-context and result relationships, to be defined in the separate TASK_DELIVERY field model.
+6. Inheritance/refinement of requirements between TASK, TASK_STAGE and TASK_OPERATION without competing sources of truth.
+7. Physical relationship schemas/cardinalities for artifacts, feedback, delivery, assignments and external identifiers.
+8. Controlled schema migration and compatibility handling for schema_version.
+9. Physical validation and read-model treatment of operation results across multiple attempts and reviews; no latest-wins rule is implied.
+10. Transactional integration of operation changes with TASK_EVENT.
 
-These matters are not silently decided by this logical field model.
+These open physical details do not reopen the agreed logical field inventory or cross-model relationships.
 
 ## 9. Completion boundary
 
-This document defines the logical field model for TASK_OPERATION at the TD-003 technical-design level.
+This document defines the consolidated 29-field logical model for TASK_OPERATION v0.1.3.
 
-The consolidated revision v0.1.3 synchronizes the parentage, versioning and execution relationships with ORC-001 v0.2.4 and TRANSITION CONTRACT v0.2.2:
+The model establishes:
+- direct TASK or TASK_STAGE parentage, never both;
+- mandatory task_id and conditional task_stage_id;
+- optional TASK_STAGE grouping and operation_sequence scoped to the immediate parent collection;
+- schema_version as a required main-record field;
+- attempt association through immutable attempt scope snapshots and TASK_ATTEMPT_EXECUTION_ITEM, not a direct task_operation_id parent key;
+- separation of operation lifecycle, result-processing status, attempt result and episode result.
 
-- a TASK_OPERATION may belong directly to TASK;
-- a TASK_OPERATION may belong to one TASK_STAGE;
-- TASK_STAGE is optional;
-- `task_id` is mandatory in both cases;
-- `task_stage_id` is conditional;
-- simultaneous direct TASK and TASK_STAGE parentage is prohibited.
-
-The model defines `operation_sequence` uniqueness within the immediate parent collection; records `schema_version`; and represents TASK_ATTEMPT association through immutable scope snapshots and TASK_ATTEMPT_EXECUTION_ITEM rather than a direct parent key. The exact TASK_DELIVERY relationship remains governed by its separate field model.
-
-Completion of this document does not close the four-core-entity integration check, the remaining TD-003 supporting-record models, physical database design, implementation, testing or deployment.
+Physical database design, implementation, automated testing, deployment and operational evaluation remain separate tasks.
 
 No implementation, database or Supabase changes are implied.
 
@@ -268,27 +253,9 @@ No implementation, database or Supabase changes are implied.
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-12-17 | Initial logical field model: 27 fields, TASK_STAGE parentage, lifecycle/versioning rules, relationships, exclusions and open technical questions. |
-| 0.1.1 | 2026-12-18 | Added mandatory `task_id`; made `task_stage_id` conditional; established mutually exclusive direct TASK or TASK_STAGE parentage; clarified sequence scope and delivery relationship boundary. |\n| 0.1.2 | 2026-12-19 | Published field-model synchronization baseline; common `schema_version` amendment recorded separately pending table consolidation. |\n| 0.1.3 | 2026-12-19 | Consolidated 29-field model; added `schema_version` to the main field table; aligned normative references; removed obsolete direct TASK_ATTEMPT parent-key relationship and synchronized attempt/execution-item result boundaries. |
+| 0.1.1 | 2026-12-18 | Added mandatory task_id; made task_stage_id conditional; established mutually exclusive direct TASK or TASK_STAGE parentage; clarified sequence scope and delivery relationship boundary. |
+| 0.1.2 | 2026-12-19 | Published field-model synchronization baseline; common schema_version amendment recorded separately pending table consolidation. |
+| 0.1.3 | 2026-12-19 | Consolidated 29-field model; added schema_version to the main field table; aligned normative references; removed obsolete direct TASK_ATTEMPT parent-key relationship and synchronized attempt/execution-item result boundaries. |
 
-**Document status:** APPROVED — USER-APPROVED TECHNICAL DESIGN.  
-**GitHub publication:** completed in `main`.  
+**Document status:** APPROVED — USER-APPROVED TECHNICAL DESIGN; CROSS-MODEL SYNCHRONIZED.  
 **Implementation/database changes:** none.
-
-
----
-
-## 10. User-agreed common versioning amendment
-
-The TASK_OPERATION record must include schema_version as an entity field. This supersedes any earlier statement in this document that schema version is managed only outside the record.
-
-The four core entities TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT use:
-- state_version BIGINT;
-- record_version BIGINT;
-- schema_version;
-- registered_at as their own immutable registration time (TIMESTAMPTZ UTC).
-
-record_version increments once per successful transaction changing the record, regardless of the number of fields changed. state_version increments only on a successful lifecycle transition. If a transaction changes both data and state, both versions increment atomically. Optimistic locking uses record_version.
-
-For TASK_OPERATION, result_status remains the status of result processing. It is not the operation lifecycle state and is not the actual execution result. Actual execution results, evidence assessment and result assessment remain distinct.
-
-This amendment records the agreed schema_version requirement. The full field table, exact SQL/logical types, constraints and consistency with the current TASK_EVENT field model must be checked before declaring this field model fully synchronized.
