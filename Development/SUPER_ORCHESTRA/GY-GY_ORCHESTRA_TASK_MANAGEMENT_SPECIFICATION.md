@@ -1,9 +1,9 @@
 # GY-GY ORCHESTRA — TASK MANAGEMENT SPECIFICATION
 
 **Document ID:** `ORC-001`  
-**Version:** `0.2.3`  
-**Date:** `2026-12-18`  
-**Status:** `APPROVED ARCHITECTURAL DOCUMENT`  
+**Version:** `0.2.4`  
+**Date:** `2026-12-19`  
+**Status:** `APPROVED ARCHITECTURAL DOCUMENT — USER-AGREED AMENDMENT INCORPORATED; FIELD-MODEL SYNCHRONIZATION PENDING`  
 **Parent architecture:** `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.5.1  
 **Normative lifecycle contract:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.1  
 **Related architectures:** `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.5; `GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` v0.3.0
@@ -310,3 +310,87 @@ This consolidated revision was reviewed and approved as an architectural documen
 | 0.2.1 | 2026-12-12 | Reconciled registry ownership boundaries with CAPABILITY REGISTRY v0.1.4 and RESOURCE REGISTRY v0.2.0; explicitly assigned RESOURCE_ASSIGNMENT ownership, task-specific lifecycle and history to ORCHESTRA / ORC-001; retained field-level schema and detailed lifecycle contract as deferred design work; no change to Transition Contract v0.2.0. |
 | 0.2.2 | 2026-12-13 | Synchronized the parent architecture reference to ORCHESTRA v0.5.1 and clarified the boundary between the ORCHESTRA task lifecycle and external interaction/obligation lifecycles. No new external-obligation state machine or change to Transition Contract v0.2.0. |
 | 0.2.3 | 2026-12-18 | Aligned the core execution model with Transition Contract v0.2.1: TASK_STAGE is optional; TASK_OPERATION belongs directly to TASK or to TASK_STAGE; clarified direct, staged and mixed task structures and synchronized Capability Registry and Resource Registry references. |
+
+
+---
+
+## 11. Amendment v0.2.4 — task execution scope, history and delivery
+
+This section supersedes earlier statements in this specification where they conflict with the user-agreed amendments dated 2026-12-19. In particular, TASK_ATTEMPT is no longer restricted to one TASK_OPERATION. The consolidated amendment is also recorded in GY-GY_ORCHESTRA_ORC001_V024_ARCHITECTURAL_AMENDMENT.md v0.1.0.
+
+### 11.1. TASK_ATTEMPT scope
+
+TASK_ATTEMPT represents one attempt to execute a defined scope: a whole TASK, one TASK_STAGE, one TASK_OPERATION, or a defined set of stages and/or operations within one TASK.
+
+Every attempt has required task_id, scope_type and scope_id. The complete initial scope, mandatory/optional elements, dependencies, permitted alternatives and applicable conditions are captured in an immutable execution_snapshot. Scope amendments are versioned, justified and authorized; they do not rewrite the initial snapshot. A retry is a new TASK_ATTEMPT with a new ID.
+
+### 11.2. Actual execution episodes
+
+TASK_ATTEMPT_EXECUTION_ITEM records one actual execution episode of one original TASK_STAGE or TASK_OPERATION within one TASK_ATTEMPT. A repeated episode receives a new ID. parent_execution_item_id represents execution hierarchy; previous_execution_item_id links a preceding episode for the same source object; attempt_execution_sequence orders episodes. These are distinct relationships and hierarchy is not dependency. Cycles are prohibited.
+
+Resource assignment does not prove actual participation. Expected and actual executor are recorded separately. Discrepancies are preserved. Execution result, evidence assessment and result assessment are separate.
+
+### 11.3. Result ownership and propagation
+
+EXECUTION_ITEM, TASK_ATTEMPT, TASK_OPERATION, TASK_STAGE and TASK each establish their own result. A lower-level success is input to parent assessment and does not automatically change parent state/result. A lower-level review or correction triggers assessment of affected parents but does not rewrite them automatically.
+
+For TASK_OPERATION, result_status remains result-processing status and is not the lifecycle state or actual execution result. PARTIALLY_COMPLETED is a result characteristic, not a lifecycle state. Execution completion, result establishment, result assessment and closure are separate.
+
+### 11.4. TASK_EVENT registry
+
+The managed entity registry contains 27 types:
+TASK, TASK_STAGE, TASK_OPERATION, TASK_ATTEMPT, TASK_ATTEMPT_EXECUTION_ITEM, EVIDENCE, EVIDENCE_ASSESSMENT, EVIDENCE_USAGE, EVIDENCE_CONFLICT, RECOVERY, INTEGRITY_CHECK, QUEUED_OPERATION, INTEGRITY_INCIDENT, EVENT_INTAKE, RESOURCE_ASSIGNMENT, RESULT_REVIEW, CONFLICT, DECISION, IMPLEMENTATION, IMPLEMENTATION_ATTEMPT, VERIFICATION, RESOLUTION_CHAIN, DECISION_REOPENING, TASK_DELIVERY, TASK_FEEDBACK, TASK_DELIVERY_ATTEMPT and TASK_DELIVERY_CONFIRMATION.
+
+TASK_ARTIFACT remains outside the TASK_EVENT registry and uses its specialized artifact/storage history. RECOVERY HISTORY and INTEGRITY CHECK HISTORY are not additional entity types. The independent control log is not an alternative entity-state history.
+
+TASK_EVENT is the single authoritative append-only history for these managed entity types. Each event identifies one changed entity. Multi-entity internal transactions produce one event per changed entity and link them with transaction_id. Entity change and corresponding event are atomic within the applicable internal transaction boundary.
+
+The common event structure contains the 24 fields defined in TASK_EVENT FIELD MODEL v0.2.0. Universal event types are ENTITY_REGISTERED, ENTITY_UPDATED, STATE_TRANSITIONED, RELATIONSHIP_ADDED, RELATIONSHIP_REMOVED, CORRECTION_REGISTERED and ENTITY_ARCHIVED. A domain event that already describes a state transition carries that change in change_set; no duplicate STATE_TRANSITIONED is emitted for the same change.
+
+record_version BIGINT increments once per successful transaction changing the record. state_version BIGINT increments only on lifecycle transition. schema_version belongs to the entity record; event_schema_version belongs to the event; event_catalog_version identifies the event catalogue. These versions are independent.
+
+### 11.5. TASK_ARTIFACT
+
+TASK_ARTIFACT is one logically independent material. Its logical identity, content versions and physical storage instances are distinct. Copying does not create a new logical artifact/content version; content changes create a new version. Backup copies are not alternative sources of truth. Temporary unavailability, permission withdrawal, lawful deletion and irreversible loss are handled as distinct cases. Legal requirements prevail over content preservation. TASK_ARTIFACT is not included in the TASK_EVENT entity registry.
+
+### 11.6. TASK_DELIVERY
+
+One TASK_DELIVERY is one logical transfer to one recipient through one agreed logical route. Multiple materials may be included. A different recipient requires a separate TASK_DELIVERY. The initial manifest is immutable after first dispatch. Additions or scope changes after dispatch require separately identified, versioned manifest amendments with hash, basis and authorization. A technical route may change within the same delivery only if recipient and applicable authority/security conditions remain unchanged.
+
+Two supporting records are required:
+- TASK_DELIVERY_ATTEMPT — one concrete send attempt, with independent ID, lifecycle, result and history.
+- TASK_DELIVERY_CONFIRMATION — one external confirmation, with independent ID, source/provenance, lifecycle and history.
+
+No separate TASK_DELIVERY_ACCEPTANCE entity is created. Substantive acceptance is performed through VERIFICATION against the exact delivered manifest/version and criteria. TASK_FEEDBACK stores recipient feedback; RESULT_REVIEW handles review of an established result.
+
+TASK_DELIVERY lifecycle: PREPARED, DISPATCHED, IN_TRANSIT, DELIVERED, ACKNOWLEDGED, FAILED, OUTCOME_UNKNOWN, CANCELLED.
+
+Allowed transitions:
+- PREPARED → DISPATCHED, CANCELLED.
+- DISPATCHED → IN_TRANSIT, DELIVERED, FAILED, OUTCOME_UNKNOWN, CANCELLED.
+- IN_TRANSIT → DELIVERED, FAILED, OUTCOME_UNKNOWN, CANCELLED.
+- OUTCOME_UNKNOWN → IN_TRANSIT, DELIVERED, ACKNOWLEDGED, FAILED, CANCELLED.
+- DELIVERED → ACKNOWLEDGED.
+
+DELIVERED requires reliable delivery of all mandatory manifest items. ACKNOWLEDGED requires valid recipient confirmation for the whole mandatory scope. Partial receipt does not establish either overall state. Failure of one attempt does not automatically fail the parent. OUTCOME_UNKNOWN is not failure. CANCELLED requires valid termination and evidence that the transfer cannot continue.
+
+Aggregate delivery result is separate from lifecycle: FULLY_DELIVERED, PARTIALLY_DELIVERED, NOT_DELIVERED, DELIVERY_OUTCOME_UNKNOWN. Partial result may coexist with FAILED or CANCELLED. Delivery/receipt is not substantive acceptance.
+
+TASK_DELIVERY_ATTEMPT lifecycle: CREATED, DISPATCHED, IN_TRANSIT, DELIVERED, FAILED, OUTCOME_UNKNOWN, CANCELLED. Allowed transitions: CREATED → DISPATCHED/CANCELLED; DISPATCHED → IN_TRANSIT/DELIVERED/FAILED/OUTCOME_UNKNOWN/CANCELLED; IN_TRANSIT → DELIVERED/FAILED/OUTCOME_UNKNOWN; OUTCOME_UNKNOWN → DELIVERED/FAILED/CANCELLED. Direct DISPATCHED → DELIVERED is permitted with reliable evidence. No response alone is not failure. A retry is a new attempt.
+
+TASK_DELIVERY_CONFIRMATION lifecycle: REGISTERED, UNDER_VALIDATION, VALIDATED, REJECTED, DISPUTED, WITHDRAWN. Allowed transitions: REGISTERED → UNDER_VALIDATION/WITHDRAWN; UNDER_VALIDATION → VALIDATED/REJECTED/DISPUTED; VALIDATED → DISPUTED/WITHDRAWN; REJECTED → DISPUTED/WITHDRAWN; DISPUTED → VALIDATED/REJECTED/WITHDRAWN. REGISTERED is not trusted merely because it was received. REJECTED means the confirmation cannot substantiate its claim, not that delivery did not occur. DISPUTED is an explicit lifecycle state. WITHDRAWN preserves the original record and history.
+
+Late confirmations are linked to the original delivery/attempt and recorded as new facts/events. Conflicts are not resolved automatically by recency, count or authority. Archiving does not delete history or prohibit late confirmation intake; the physical archival intake mechanism remains for technical design.
+
+### 11.7. Related technical models and implementation boundary
+
+The detailed logical models and event catalogue are maintained in:
+- TASK EVENT AND CONTROL INTEGRITY ARCHITECTURE v0.2.0;
+- TASK_EVENT FIELD MODEL v0.2.0;
+- TRANSITION CONTRACT v0.2.2;
+- TASK_ATTEMPT FIELD MODEL v0.2.0;
+- TASK_OPERATION FIELD MODEL v0.1.2;
+- TASK_ATTEMPT_EXECUTION_ITEM FIELD MODEL v0.1.0;
+- TASK_DELIVERY FIELD MODEL v0.1.0.
+
+The above documents are logical architecture/technical design. Physical schema, SQL, Supabase, application code, automated tests, deployment, external provider integration and operational recovery are not implied or claimed. The complete 27-entity event applicability matrix, exact field constraints, EVENT_INTAKE lifecycle closure and full cross-document consistency audit remain open.
