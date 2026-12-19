@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 3.4.0  
-**Date:** 2026-12-17  
+**Version:** 3.5.0  
+**Date:** 2026-12-19  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
 **Branch inspected:** `main`  
@@ -550,3 +550,35 @@ The architecture establishes the task-management responsibility and entity frame
 The document's §20 preserves open work, including detailed entity models, TASK_EVENT and supporting-record contracts, RESOURCE_ASSIGNMENT details, State Manager and registry integration contracts, and the Capability Registry reference discrepancy between ORC-001 v0.2.2 (v0.1.4) and the current registry revision (v0.1.5). These matters are not treated as resolved by publication.
 
 This inventory update records repository presence and status only. It does not approve the architecture or claim technical design completion, implementation, testing or operational readiness. No application code, database, Supabase, infrastructure or deployment changes were made.
+
+
+---
+
+## 20. ORC-001 amendment and TD-003 technical-model publication — 2026-12-19
+
+This section records the repository state after the user-authorized publication of the ORC-001 architectural amendment and related logical technical models. It does not claim implementation.
+
+| Document | Path | Version | Status / inventory result |
+|---|---|---:|---|
+| ORC-001 architectural amendment | Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_ORC001_V024_ARCHITECTURAL_AMENDMENT.md | 0.1.0 | User-agreed architectural amendment; normative synchronization pending |
+| TASK EVENT AND CONTROL INTEGRITY ARCHITECTURE | Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_EVENT_AND_CONTROL_INTEGRITY_ARCHITECTURE.md | 0.2.0 | Expanded to 27 managed entity types; field-model synchronization and full matrix pending |
+| TASK_EVENT FIELD MODEL | Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_EVENT_FIELD_MODEL.md | 0.2.0 | Expanded common 24-field event record and delivery applicability; full 27-entity event matrix pending |
+| TRANSITION CONTRACT | Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md | 0.2.2 | Broad TASK_ATTEMPT, EXECUTION_ITEM and delivery lifecycle amendments added; field-model cross-check pending |
+| TASK_ATTEMPT FIELD MODEL | Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_ATTEMPT_FIELD_MODEL.md | 0.2.0 | Broad scope amendment added; full field inventory rebaseline pending |
+| TASK_OPERATION FIELD MODEL | Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_OPERATION_FIELD_MODEL.md | 0.1.2 | schema_version and common versioning amendment added; complete field audit pending |
+| TASK_ATTEMPT_EXECUTION_ITEM FIELD MODEL | Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_ATTEMPT_EXECUTION_ITEM_FIELD_MODEL.md | 0.1.0 | New logical field model |
+| TASK_DELIVERY FIELD MODEL | Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_DELIVERY_FIELD_MODEL.md | 0.1.0 | New logical field model for TASK_DELIVERY and two supporting records |
+| DRAGA1 accumulator | Development/DRAGA1.md | §69 added | Historical §68 preserved; new publication and remaining work recorded |
+
+### 20.1. Explicit remaining gaps
+
+1. Complete event-to-entity applicability matrix for all 27 registered entity types.
+2. Fully rebaseline TASK_ATTEMPT field inventory and reconcile with scope_type/scope_id, immutable execution_snapshot and EXECUTION_ITEM.
+3. Verify common version fields and registered_at across TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT.
+4. Audit TASK_ARTIFACT field model and specialized history boundary.
+5. Audit the three delivery records for exact field types, requiredness, uniqueness and constraints.
+6. Resolve TASK_EVENT genesis hash convention.
+7. Close EVENT_INTAKE lifecycle questions.
+8. Complete end-to-end consistency review across ORC-001, Transition Contract, TASK_EVENT architecture and all affected field models.
+
+No SQL, Supabase, application code, automated tests or deployment were changed or verified by this documentation update.
