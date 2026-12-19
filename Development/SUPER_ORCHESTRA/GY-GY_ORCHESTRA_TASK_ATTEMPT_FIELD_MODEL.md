@@ -1,9 +1,9 @@
 # GY-GY ORCHESTRA — TASK_ATTEMPT FIELD MODEL
 
 **Document ID:** TD-003-WM-ATT-001  
-**Version:** 0.1.0  
-**Date:** 2026-12-18  
-**Status:** APPROVED — USER-APPROVED TECHNICAL DESIGN  
+**Version:** 0.2.0  
+**Date:** 2026-12-19  
+**Status:** USER-AGREED AMENDMENT — CONSOLIDATED FIELD REBASELINE PENDING  
 **Parent:** TD-003 — Task and Execution Data Architecture  
 **Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.3; TRANSITION CONTRACT v0.2.1  
 **Related models:** TASK_OPERATION FIELD MODEL v0.1.1; TASK_EVENT FIELD MODEL v0.1.1  
@@ -388,3 +388,52 @@ No implementation, database or Supabase changes are implied.
 **Document status:** APPROVED — USER-APPROVED TECHNICAL DESIGN.  
 **GitHub publication:** completed in `main`.  
 **Implementation/database changes:** none.
+
+
+---
+
+## 11. User-agreed amendment — broad TASK_ATTEMPT scope
+
+This section supersedes earlier statements in this file that TASK_ATTEMPT represents only one TASK_OPERATION and belongs directly to exactly one TASK_OPERATION.
+
+TASK_ATTEMPT represents one attempt to execute a defined scope: a whole TASK, one TASK_STAGE, one TASK_OPERATION, or a defined set of stages and/or operations within one TASK.
+
+Required scope fields:
+- task_id — required task context;
+- scope_type — identifies the scope category;
+- scope_id — identifies the primary scope anchor;
+- execution_snapshot — immutable snapshot of the complete initial execution scope, mandatory/optional elements, dependencies, permitted alternatives and applicable conditions.
+
+One attempt may cover multiple stages and operations within the same TASK. A retry is a new TASK_ATTEMPT with a new ID. Scope amendments are versioned, justified and authorized; they do not rewrite the initial snapshot. Newly authorized scope does not silently alter already-started execution items.
+
+## 12. Execution items and actual participation
+
+Actual execution episodes are recorded in the separate TASK_ATTEMPT_EXECUTION_ITEM entity. TASK_ATTEMPT remains the aggregate attempt and does not itself stand in for every actual execution episode.
+
+RESOURCE_ASSIGNMENT is not proof of actual participation. Expected executor and actual executor are distinct. Discrepancies between assignment and actual participation are preserved and reviewed, not corrected retroactively.
+
+The detailed logical model is maintained in GY-GY_ORCHESTRA_TASK_ATTEMPT_EXECUTION_ITEM_FIELD_MODEL.md v0.1.0.
+
+## 13. Result semantics and attempt outcome
+
+The overall attempt outcome considers mandatory elements, dependencies, permitted alternatives, evidence sufficiency and conformity with the initial execution_snapshot plus authorized amendments.
+
+Keep separate:
+- execution_result — actual outcome;
+- evidence_assessment — sufficiency and reliability of supporting evidence;
+- result_assessment — conformity with objective, criteria and mandatory scope;
+- result references/materials.
+
+PARTIALLY_COMPLETED is a result characteristic, not a lifecycle state. A mandatory element with unknown outcome prevents an overall success conclusion where its required result cannot be established. Optional element failure does not necessarily prevent success where the mandatory objective is met.
+
+Result responsibility is not automatically propagated: EXECUTION_ITEM, TASK_ATTEMPT, TASK_OPERATION, TASK_STAGE and TASK each establish their own result. A lower-level result is input to the parent assessment, not an automatic parent transition.
+
+## 14. Common versioning and event requirements
+
+TASK_ATTEMPT uses record_version BIGINT, state_version BIGINT, schema_version and its own registered_at. record_version increments once per successful transaction changing the record; state_version increments only on lifecycle transition. Every successful change is recorded through TASK_EVENT. A transition and its event are atomic within the internal transaction boundary.
+
+## 15. Lifecycle alignment
+
+The current user-agreed TASK_ATTEMPT lifecycle and transition matrix are specified in TRANSITION CONTRACT v0.2.2, §14.2. That matrix supersedes earlier narrower transition descriptions in this field model. The earlier field table and its field count must be fully reconciled against scope_type, scope_id, immutable execution_snapshot, version fields, actual execution item links and audit requirements before this model can be treated as a final field inventory.
+
+This v0.2.0 amendment does not claim that every field, SQL type, index or physical constraint has been finalized.
