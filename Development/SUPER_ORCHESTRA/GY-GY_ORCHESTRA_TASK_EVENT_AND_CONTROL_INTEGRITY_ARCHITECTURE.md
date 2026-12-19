@@ -1,9 +1,9 @@
 # GY-GY ORCHESTRA — TASK EVENT, EVENT INTAKE AND CONTROL INTEGRITY
 
 **Document ID:** TD-003-ARCH-EVT-002  
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Date:** 2026-12-19  
-**Status:** USER-AGREED ARCHITECTURAL RESULT — CONSOLIDATED; NORMATIVE DOCUMENT SYNCHRONIZATION PENDING  
+**Status:** USER-AGREED ARCHITECTURAL RESULT — AMENDED; NORMATIVE DOCUMENT SYNCHRONIZATION PENDING  
 **Parent:** TD-003 — Task and Execution Data Architecture  
 **Scope:** Decisions №139–186  
 **Normative baselines:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.3; TRANSITION CONTRACT v0.2.1  
@@ -991,3 +991,102 @@ No database, Supabase project, application code, infrastructure or deployment is
 | Version | Date | Status | Changes |
 |---|---|---|---|
 | 0.1.0 | 2026-12-19 | USER-AGREED ARCHITECTURAL RESULT — CONSOLIDATED | First consolidated publication of decisions №139–186; records open technical items and pending synchronization with normative and field-model documents. |
+
+
+---
+
+## 12. User-agreed amendment — managed entity registry expanded to 27 types
+
+**Amendment date:** 2026-12-19  
+**Supersedes:** Earlier 13-type and subsequent 25-type registry counts where they conflict with this section.  
+**Related consolidated amendment:** GY-GY_ORCHESTRA_ORC001_V024_ARCHITECTURAL_AMENDMENT.md v0.1.0.
+
+The TASK_EVENT managed entity registry is now 27 types:
+
+1. TASK
+2. TASK_STAGE
+3. TASK_OPERATION
+4. TASK_ATTEMPT
+5. TASK_ATTEMPT_EXECUTION_ITEM
+6. EVIDENCE
+7. EVIDENCE_ASSESSMENT
+8. EVIDENCE_USAGE
+9. EVIDENCE_CONFLICT
+10. RECOVERY
+11. INTEGRITY_CHECK
+12. QUEUED_OPERATION
+13. INTEGRITY_INCIDENT
+14. EVENT_INTAKE
+15. RESOURCE_ASSIGNMENT
+16. RESULT_REVIEW
+17. CONFLICT
+18. DECISION
+19. IMPLEMENTATION
+20. IMPLEMENTATION_ATTEMPT
+21. VERIFICATION
+22. RESOLUTION_CHAIN
+23. DECISION_REOPENING
+24. TASK_DELIVERY
+25. TASK_FEEDBACK
+26. TASK_DELIVERY_ATTEMPT
+27. TASK_DELIVERY_CONFIRMATION
+
+TASK_ARTIFACT remains outside the TASK_EVENT entity registry and retains its specialized artifact/storage history. RECOVERY HISTORY and INTEGRITY CHECK HISTORY are not additional entity types. The independent control log is not an alternative entity-state history.
+
+## 13. Additional delivery event catalogue
+
+TASK_DELIVERY domain events:
+- DELIVERY_PREPARED
+- DELIVERY_DISPATCHED
+- DELIVERY_IN_TRANSIT
+- DELIVERY_RECEIVED
+- DELIVERY_ACKNOWLEDGED
+- DELIVERY_FAILED
+- DELIVERY_OUTCOME_UNKNOWN
+- DELIVERY_CANCELLED
+- DELIVERY_ROUTE_CHANGED
+- DELIVERY_MANIFEST_AMENDED
+
+TASK_DELIVERY_ATTEMPT domain events:
+- DELIVERY_ATTEMPT_DISPATCHED
+- DELIVERY_ATTEMPT_IN_TRANSIT
+- DELIVERY_ATTEMPT_DELIVERED
+- DELIVERY_ATTEMPT_FAILED
+- DELIVERY_ATTEMPT_OUTCOME_UNKNOWN
+- DELIVERY_ATTEMPT_CANCELLED
+
+TASK_DELIVERY_CONFIRMATION domain events:
+- DELIVERY_CONFIRMATION_VALIDATION_STARTED
+- DELIVERY_CONFIRMATION_VALIDATED
+- DELIVERY_CONFIRMATION_REJECTED
+- DELIVERY_CONFIRMATION_DISPUTED
+- DELIVERY_CONFIRMATION_WITHDRAWN
+
+Initial registration of each record uses ENTITY_REGISTERED. Do not create a duplicate domain-specific registration event for the same fact. A domain event that already describes a lifecycle transition includes the state change in its change_set; do not emit a duplicate STATE_TRANSITIONED for the same transition.
+
+## 14. Delivery event application rules
+
+1. TASK_DELIVERY owns the aggregate delivery lifecycle, initial manifest and overall delivery result.
+2. TASK_DELIVERY_ATTEMPT owns one concrete send attempt and its outcome.
+3. TASK_DELIVERY_CONFIRMATION owns one external confirmation and its provenance/validation lifecycle.
+4. A single event identifies one changed entity. When a single internal transaction changes multiple delivery records, each receives its own event and all events share transaction_id.
+5. A confirmation merely registered does not establish delivery. Only a validated, applicable confirmation or other sufficient evidence may support the corresponding item/attempt/aggregate result.
+6. Partial receipt does not establish overall DELIVERED or ACKNOWLEDGED for the mandatory manifest scope.
+7. Failure of one attempt does not automatically fail TASK_DELIVERY.
+8. Late confirmation is registered as a new record/event linked to the original delivery and attempt. It does not rewrite prior events.
+9. Contradictory confirmations are preserved; recency, count or source authority alone does not resolve them.
+10. Substantive acceptance is performed through VERIFICATION, not a separate TASK_DELIVERY_ACCEPTANCE entity or delivery lifecycle state.
+11. Archiving does not delete history or prohibit late confirmation intake; the physical archival intake mechanism remains a technical-design question.
+
+## 15. Versioning and change-set alignment
+
+The expanded registry follows the common event record and version rules:
+- record_version BIGINT increments once per successful transaction changing the entity.
+- state_version BIGINT increments only on lifecycle transition.
+- schema_version belongs to the entity record.
+- event_schema_version belongs to the TASK_EVENT record.
+- event_catalog_version identifies the catalogue of event types, combinations and conditions.
+
+These are independent version dimensions. The common event record includes the agreed 24 logical fields. Required/conditional rules and genesis handling for previous_entity_event_hash are specified in the corresponding TASK_EVENT field model and remain subject to technical closure where noted.
+
+This amendment changes the agreed architectural catalogue. It does not imply that field models, SQL schemas, code or Supabase have already been updated or deployed.
