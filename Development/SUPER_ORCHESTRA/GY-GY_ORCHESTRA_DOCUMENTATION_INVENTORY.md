@@ -582,3 +582,14 @@ This section records the repository state after the user-authorized publication 
 8. Complete end-to-end consistency review across ORC-001, Transition Contract, TASK_EVENT architecture and all affected field models.
 
 No SQL, Supabase, application code, automated tests or deployment were changed or verified by this documentation update.
+
+
+### 20.2. ORC-001 normative specification update
+
+The main ORC-001 specification was updated after the 20.1 inventory entry:
+
+| Document | Path | Version | Status / result |
+|---|---|---:|---|
+| TASK MANAGEMENT SPECIFICATION (ORC-001) | Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md | 0.2.4 | User-agreed task execution, TASK_EVENT, TASK_ARTIFACT and TASK_DELIVERY amendments incorporated; detailed field synchronization and full cross-document audit remain pending |
+
+The v0.2.4 amendment explicitly supersedes earlier narrow TASK_ATTEMPT wording and points to the related technical models. It does not claim implementation.
