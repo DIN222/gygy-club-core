@@ -1,139 +1,199 @@
 # GY-GY ORCHESTRA — TASK_DELIVERY FIELD MODEL
 
 **Document ID:** TD-003-WM-DLV-001  
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Date:** 2026-12-19  
-**Status:** USER-AGREED LOGICAL TECHNICAL DESIGN — FIELD AUDIT AND NORMATIVE SYNCHRONIZATION PENDING  
-**Parent:** ORC-001 — Task Management  
-**Related:** TASK_EVENT; TASK_ARTIFACT; TASK_FEEDBACK; VERIFICATION; RESULT_REVIEW
+**Status:** CONSOLIDATED LOGICAL TECHNICAL MODEL  
+**Parent:** TD-003 — Task and Execution Data Architecture  
+**Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.4; TRANSITION CONTRACT v0.2.2; ORC-001 v0.2.4 ARCHITECTURAL AMENDMENT; TASK_EVENT FIELD MODEL v0.3.0; TASK_ARTIFACT FIELD MODEL v0.1.0
 
 ## 1. Purpose and boundaries
 
-This document defines the logical field model for one logical delivery and its two supporting records. It is not a physical database schema, SQL migration or implementation record.
+One TASK_DELIVERY represents one logical transfer to one recipient through one agreed logical route. Multiple materials may be included. A different recipient requires a separate TASK_DELIVERY. A retry is a new TASK_DELIVERY_ATTEMPT.
 
-One TASK_DELIVERY is one logical transfer to one recipient through one agreed logical route. Multiple materials may be included. A different recipient requires a separate TASK_DELIVERY.
+Delivery, acknowledgment and substantive acceptance are separate: DELIVERED means all mandatory manifest items are established as received; ACKNOWLEDGED means the recipient validly confirmed the complete mandatory scope; substantive acceptance is established through VERIFICATION, not a TASK_DELIVERY state.
 
-Substantive acceptance is not a delivery entity or delivery lifecycle state. Where required, it is performed through VERIFICATION against the exact delivered manifest and criteria. TASK_FEEDBACK stores recipient feedback; RESULT_REVIEW handles review of an established result.
+TASK_FEEDBACK does not rewrite delivery history. The managed delivery entities are TASK_DELIVERY, TASK_DELIVERY_ATTEMPT and TASK_DELIVERY_CONFIRMATION. Manifest versions, manifest items and confirmation assessments are supporting structures, not additional TASK_EVENT entity types.
 
 ## 2. TASK_DELIVERY — main record
 
-### 2.1 Identity and relationships
+### 2.1 Identity and context
 
-| Field | Requirement | Meaning |
+| Field | Logical type | Requirement |
 |---|---|---|
-| task_delivery_id | Required | Unique delivery ID |
-| task_id | Required | Parent task |
-| task_stage_id | Conditional | Related stage |
-| task_operation_id | Conditional | Related operation |
-| task_attempt_id | Conditional | Related attempt |
-| execution_item_id | Conditional | Related execution item |
-| delivery_sequence | Required | Sequence within task scope; uniqueness scope to be enforced |
-| previous_delivery_id | Conditional | Related preceding delivery |
-| delivery_type | Required | Delivery purpose/type |
+| task_delivery_id | UUID | Required, PK |
+| task_id | UUID/FK | Required |
+| task_stage_id | UUID/FK | Conditional |
+| task_operation_id | UUID/FK | Conditional |
+| task_attempt_id | UUID/FK | Conditional |
+| execution_item_id | UUID/FK | Conditional |
+| delivery_sequence | BIGINT | Required |
+| previous_delivery_id | UUID/FK | Conditional |
+| delivery_type | Controlled value | Required |
+
+All populated context references must belong to the same TASK. TASK_ATTEMPT must cover the referenced stage/operation under its immutable scope. EXECUTION_ITEM must belong to the referenced attempt. If both stage and operation are specified, the operation must belong to that stage. delivery_sequence is unique within TASK and never reused. previous_delivery_id must reference another delivery in the same TASK; cycles are prohibited.
 
 ### 2.2 Sender, recipient and route
 
-| Field | Requirement | Meaning |
+| Field | Logical type | Requirement |
 |---|---|---|
-| sender_type | Required | Sender category |
-| sender_id | Conditional | Sender identity |
-| recipient_type | Required | Recipient category |
-| recipient_id | Conditional | Recipient identity |
-| recipient_endpoint_ref | Conditional | Controlled endpoint reference |
-| delivery_channel | Required | Channel |
-| delivery_destination | Required | Logical destination |
-| delivery_authority_ref | Conditional | Authorization reference |
-| delivery_route_version | Required | Version of route definition |
+| sender_type | Controlled value | Required |
+| sender_id | Actor/reference | Conditional |
+| recipient_type | Controlled value | Required |
+| recipient_id | Actor/reference | Conditional |
+| recipient_endpoint_ref | Controlled reference | Conditional |
+| delivery_channel | Controlled value | Required |
+| delivery_destination | Structured object | Required |
+| delivery_authority_ref | Controlled reference | Conditional |
+| delivery_route_version | Version/reference | Required |
 
-Recipient identity is fixed for the delivery. A recipient change creates a new TASK_DELIVERY. A technical route change may remain within the same delivery only where recipient and applicable authorization/security conditions remain unchanged; it is event-recorded.
+Recipient identity is immutable after creation. A recipient change requires a new TASK_DELIVERY. A route change may remain within the same delivery only where recipient identity and authority/security conditions remain unchanged; it is recorded with basis, actor, time and route version.
 
-### 2.3 Manifest and payload
+### 2.3 Manifest and requirements
 
-| Field | Requirement | Meaning |
+| Field | Logical type | Requirement |
 |---|---|---|
-| delivery_manifest_id | Required | Stable manifest identity |
-| delivery_manifest_version | Required | Version of manifest |
-| delivery_payload_reference_set | Required | References to artifact versions/items |
-| delivery_manifest_hash | Required | Hash of exact manifest |
-| delivery_hash_algorithm | Required | Hash algorithm identifier |
-| delivery_requirements | Conditional | Delivery requirements |
-| delivery_acceptance_criteria | Conditional | Criteria for separate VERIFICATION |
+| delivery_manifest_id | UUID | Required |
+| current_manifest_version_id | UUID/FK | Required |
+| delivery_requirements | Structured object/versioned reference | Conditional |
+| delivery_acceptance_criteria | Structured object/versioned reference | Conditional |
 
-Each manifest item identifies manifest_item_id, task_artifact_id, artifact_version_id, expected content hash, mandatory/optional flag, item sequence and its own delivery progress/result. The manifest item set and exact artifact versions are preserved. The initial manifest is immutable after first dispatch. Later additions are separate versioned amendments with their own ID, hash, basis, initiator, authorization and effective time.
+The main delivery record does not duplicate manifest items, hash or version number. Those are resolved through current_manifest_version_id.
 
-### 2.4 Lifecycle, aggregate result and timestamps
+### 2.4 Lifecycle, result and timestamps
 
-| Field | Requirement | Meaning |
+| Field | Logical type | Requirement |
 |---|---|---|
-| delivery_status | Required | Lifecycle state |
-| delivery_result | Required after assessment; otherwise pending/unknown | Aggregate delivery result characteristic |
-| registered_at | Required | Immutable registration time |
-| prepared_at | Conditional | Preparation time |
-| dispatched_at | Conditional | First dispatch time |
-| delivered_at | Conditional | Time mandatory scope became delivered |
-| acknowledged_at | Conditional | Time whole mandatory scope was acknowledged |
-| delivery_deadline_at | Conditional | Deadline |
-| last_status_check_at | Conditional | Last status check |
+| delivery_status | Controlled value | Required |
+| delivery_result | Controlled value | Pending until established |
+| registered_at | TIMESTAMPTZ UTC | Required, immutable |
+| prepared_at | TIMESTAMPTZ UTC | Conditional |
+| dispatched_at | TIMESTAMPTZ UTC | Conditional |
+| delivered_at | TIMESTAMPTZ UTC | Conditional |
+| acknowledged_at | TIMESTAMPTZ UTC | Conditional |
+| delivery_deadline_at | TIMESTAMPTZ UTC | Conditional |
+| last_status_check_at | TIMESTAMPTZ UTC | Conditional |
 
 Lifecycle values: PREPARED, DISPATCHED, IN_TRANSIT, DELIVERED, ACKNOWLEDGED, FAILED, OUTCOME_UNKNOWN, CANCELLED.
 
-Aggregate result characteristics: FULLY_DELIVERED, PARTIALLY_DELIVERED, NOT_DELIVERED, DELIVERY_OUTCOME_UNKNOWN.
+Allowed transitions, exactly as defined by Transition Contract v0.2.2:
+- PREPARED → DISPATCHED, CANCELLED.
+- DISPATCHED → IN_TRANSIT, DELIVERED, FAILED, OUTCOME_UNKNOWN, CANCELLED.
+- IN_TRANSIT → DELIVERED, FAILED, OUTCOME_UNKNOWN, CANCELLED.
+- OUTCOME_UNKNOWN → IN_TRANSIT, DELIVERED, ACKNOWLEDGED, FAILED, CANCELLED.
+- DELIVERED → ACKNOWLEDGED.
 
-Lifecycle and result are distinct. Partial delivery can coexist with FAILED or CANCELLED. DELIVERED requires all mandatory items to be reliably established as delivered. ACKNOWLEDGED requires recipient confirmation for the whole mandatory scope. Neither means substantive acceptance.
+Direct OUTCOME_UNKNOWN → ACKNOWLEDGED is permitted only where sufficient evidence establishes both delivery and acknowledgment for the complete mandatory scope. One event records the established facts and transition; no synthetic intermediate event is created.
 
-### 2.5 Correlation, versions and audit
+DELIVERED requires reliable evidence for every mandatory manifest item. ACKNOWLEDGED requires valid recipient confirmation for the complete mandatory scope. Partial receipt does not establish either overall state.
 
-| Field | Requirement | Meaning |
+FAILED requires established inability to achieve the mandatory delivery objective and no further permitted/planned attempt. Failure of one attempt does not automatically fail the parent delivery. OUTCOME_UNKNOWN is not FAILED. CANCELLED requires permitted termination and confirmation that continuation is not possible. Terminal states are not reopened; late contradictory information is reviewed separately.
+
+delivery_result values: FULLY_DELIVERED, PARTIALLY_DELIVERED, NOT_DELIVERED, DELIVERY_OUTCOME_UNKNOWN. The result is a separate dimension, not a lifecycle state. It may remain pending until sufficient assessment exists. PARTIALLY_DELIVERED may coexist with FAILED or CANCELLED. Optional item failure does not prevent full delivery if all mandatory items are satisfied.
+
+### 2.5 Correlation and audit
+
+| Field | Logical type | Requirement |
 |---|---|---|
-| correlation_id | Conditional | End-to-end correlation |
-| state_version | Required | BIGINT lifecycle version |
-| record_version | Required | BIGINT record version |
-| schema_version | Required | Entity structure version |
-| updated_at | Required | Last update time |
-| created_by | Required | Creator/registrant |
-| updated_by | Conditional | Last updater |
-| archived_at | Conditional | Archive time |
+| correlation_id | UUID/reference | Conditional |
+| state_version | BIGINT | Required |
+| record_version | BIGINT | Required |
+| schema_version | Controlled version | Required |
+| updated_at | TIMESTAMPTZ UTC | Required |
+| created_by | Actor reference | Required |
+| updated_by | Actor reference | Conditional |
+| archived_at | TIMESTAMPTZ UTC | Conditional |
 
-All timestamps are TIMESTAMPTZ UTC. registered_at is the delivery's own immutable registration time and is not inherited from TASK. Record and state version rules follow the common ORC-001 contract.
+record_version increments once per successful transaction changing the record. state_version increments only on a lifecycle transition. If both data and state change, both increments are atomic.
 
-## 3. TASK_DELIVERY_ATTEMPT — one send attempt
+## 3. DELIVERY_MANIFEST_VERSION
 
-One record represents one concrete attempt to send a defined manifest version. A retry is a new record with a new ID.
+A manifest version is an immutable complete representation of intended composition. Versions may be created and amended during preparation before first dispatch. Each registered version is immutable; any change creates a new sequential version. The exact version selected for a dispatch attempt is captured by that attempt and cannot be changed retrospectively.
 
-| Field | Requirement | Meaning |
+After first dispatch, any permitted composition amendment requires a new version with reason, basis and authorization where required. A previously dispatched version remains immutable and addressable.
+
+| Field | Logical type | Requirement |
 |---|---|---|
-| delivery_attempt_id | Required | Unique attempt ID |
-| task_delivery_id | Required | Parent delivery |
-| attempt_sequence | Required | Unique, non-reused sequence within delivery |
-| delivery_manifest_id | Required | Manifest identity |
-| delivery_manifest_version | Required | Exact manifest version sent |
-| delivery_manifest_hash | Required | Exact manifest hash |
-| delivery_route_version | Required | Route version used |
-| attempt_status | Required | Attempt lifecycle |
-| attempt_result | Conditional | Attempt outcome characteristic/details |
-| dispatch_idempotency_key | Required before dispatch | Duplicate-send protection |
-| external_delivery_id | Conditional | External provider ID |
-| external_request_reference | Conditional | External request reference |
-| error_code | Conditional | Provider/transport error |
-| error_description | Conditional | Safe error description |
-| error_reference | Conditional | Supporting error record/reference |
-| started_at | Conditional | Dispatch start |
-| in_transit_at | Conditional | Confirmed transfer start |
-| delivered_at | Conditional | Confirmed receipt time |
-| failed_at | Conditional | Established failure time |
-| timeout_at | Conditional | Timeout threshold/time |
-| occurred_at | Conditional | External event time |
-| registered_at | Required | Own immutable registration time |
-| state_version | Required | BIGINT |
-| record_version | Required | BIGINT |
-| schema_version | Required | Entity schema version |
-| updated_at | Required | Last update |
-| created_by | Required | Creator |
-| updated_by | Conditional | Updater |
-| archived_at | Conditional | Archive time |
-| correlation_id | Conditional | Shared delivery correlation |
+| manifest_version_id | UUID | Required, PK |
+| delivery_manifest_id | UUID | Required |
+| task_delivery_id | UUID/FK | Required |
+| manifest_version | BIGINT | Required |
+| previous_manifest_version_id | UUID/FK | Conditional |
+| manifest_hash | Hash value | Required |
+| hash_algorithm | Controlled value | Required |
+| change_reason | Text/reference | Conditional |
+| change_basis_ref | Controlled reference | Conditional |
+| authorization_ref | Controlled reference | Conditional |
+| created_at | TIMESTAMPTZ UTC | Required |
+| created_by | Actor reference | Required |
+| effective_at | TIMESTAMPTZ UTC | Conditional |
+| record_version | BIGINT | Required |
+| schema_version | Controlled version | Required |
 
-Lifecycle: CREATED, DISPATCHED, IN_TRANSIT, DELIVERED, FAILED, OUTCOME_UNKNOWN, CANCELLED.
+Unique: manifest_version_id and (delivery_manifest_id, manifest_version). Versions are sequential, never reused, belong to one delivery and cannot form cycles. Hash is calculated from deterministic representation of the version and complete item-version set.
+
+## 4. DELIVERY_MANIFEST_ITEM_VERSION
+
+A logical manifest item has a stable manifest_item_id. Its inclusion and attributes in each manifest version are represented by a separate immutable item-version record.
+
+| Field | Logical type | Requirement |
+|---|---|---|
+| manifest_item_version_id | UUID | Required, PK |
+| manifest_item_id | UUID | Required, stable logical identity |
+| manifest_version_id | UUID/FK | Required |
+| item_sequence | BIGINT | Required |
+| task_artifact_id | UUID/FK | Required |
+| artifact_version_id | UUID/FK | Required |
+| expected_content_hash | Hash value | Required |
+| hash_algorithm | Controlled value | Required |
+| is_mandatory | BOOLEAN | Required |
+| item_description | Text | Conditional |
+| item_requirements | Structured object | Conditional |
+| created_at | TIMESTAMPTZ UTC | Required |
+| created_by | Actor reference | Required |
+
+Unique: manifest_item_version_id; (manifest_version_id, manifest_item_id); (manifest_version_id, item_sequence). The artifact version must belong to the referenced TASK_ARTIFACT and its hash must match. A later manifest version creates new item-version records for included items. Previous item-version records are never overwritten. A mandatory-status change requires basis and authorization.
+
+## 5. TASK_DELIVERY_ATTEMPT
+
+One record represents one concrete attempt to send one exact manifest version through one exact route version. A retry is a new record and sequence.
+
+| Field | Logical type | Requirement |
+|---|---|---|
+| delivery_attempt_id | UUID | Required, PK |
+| task_delivery_id | UUID/FK | Required |
+| attempt_sequence | BIGINT | Required |
+| manifest_version_id | UUID/FK | Required |
+| delivery_route_version | Version/reference | Required |
+| attempt_status | Controlled value | Required |
+| attempt_result | Controlled result | Conditional |
+| dispatch_idempotency_key | Text/key | Required before dispatch |
+| dispatch_request_hash | Hash value | Required before dispatch |
+| external_provider_namespace | Controlled reference | Required before external dispatch |
+| external_delivery_id | External reference | Conditional |
+| external_request_reference | External reference | Conditional |
+| error_code | Text/controlled value | Conditional |
+| error_description | Safe text | Conditional |
+| error_reference | Controlled reference | Conditional |
+| started_at | TIMESTAMPTZ UTC | Conditional |
+| in_transit_at | TIMESTAMPTZ UTC | Conditional |
+| delivered_at | TIMESTAMPTZ UTC | Conditional |
+| failed_at | TIMESTAMPTZ UTC | Conditional |
+| timeout_at | TIMESTAMPTZ UTC | Conditional |
+| occurred_at | TIMESTAMPTZ UTC | Conditional |
+| registered_at | TIMESTAMPTZ UTC | Required |
+| state_version | BIGINT | Required |
+| record_version | BIGINT | Required |
+| schema_version | Controlled version | Required |
+| updated_at | TIMESTAMPTZ UTC | Required |
+| created_by | Actor reference | Required |
+| updated_by | Actor reference | Conditional |
+| archived_at | TIMESTAMPTZ UTC | Conditional |
+| correlation_id | UUID/reference | Conditional |
+
+Unique: delivery_attempt_id and (task_delivery_id, attempt_sequence). Provider external IDs and idempotency keys require provider/channel-specific uniqueness scopes to be explicitly defined before physical implementation; no universal scope is invented here.
+
+Attempt lifecycle: CREATED, DISPATCHED, IN_TRANSIT, DELIVERED, FAILED, OUTCOME_UNKNOWN, CANCELLED.
 
 Allowed transitions:
 - CREATED → DISPATCHED, CANCELLED.
@@ -141,39 +201,41 @@ Allowed transitions:
 - IN_TRANSIT → DELIVERED, FAILED, OUTCOME_UNKNOWN.
 - OUTCOME_UNKNOWN → DELIVERED, FAILED, CANCELLED.
 
-Direct DISPATCHED → DELIVERED is allowed where reliable evidence establishes receipt without an intermediate status. No response alone is not FAILED. CANCELLED requires confirmed termination and no possibility of continuation. Terminal attempts are not reopened; retries create new records.
+Direct DISPATCHED → DELIVERED is permitted with reliable evidence. No response alone does not establish FAILED. CANCELLED requires confirmed termination and no possibility of continuation. Closed attempts are not reopened. attempt_status is lifecycle; attempt_result is the established outcome.
 
-## 4. TASK_DELIVERY_CONFIRMATION — one external confirmation
+Idempotency: same key + same request hash is a duplicate request and must not trigger another send; same key + different request hash is a conflict. The uniqueness scope and provider-specific behavior must be fixed before implementation. Late responses remain linked to the original attempt.
 
-One record represents one received confirmation from one source. Multiple confirmations are preserved independently; they are not collapsed into a mutable latest-confirmation field.
+## 6. TASK_DELIVERY_CONFIRMATION
 
-| Field | Requirement | Meaning |
+One record represents one received external confirmation. Multiple confirmations are preserved independently.
+
+| Field | Logical type | Requirement |
 |---|---|---|
-| delivery_confirmation_id | Required | Unique confirmation ID |
-| task_delivery_id | Required | Parent delivery |
-| delivery_attempt_id | Conditional | Related send attempt |
-| confirmation_type | Required | Confirmation kind |
-| confirmation_source | Required | Source category/identity |
-| external_confirmation_id | Conditional | External confirmation ID |
-| confirmed_payload_reference_set | Required | Manifest items/material versions covered |
-| confirmation_status | Required | Confirmation lifecycle |
-| provenance_reference | Required | Provenance record/reference |
-| source_message_reference | Conditional | Original message/response reference |
-| occurred_at | Required when supplied by source | External occurrence time |
-| registered_at | Required | Immutable ORCHESTRA registration time |
-| validation_reference | Conditional | Validation/assessment record |
-| dispute_reference_set | Conditional | Related conflicting confirmations/claims |
-| withdrawal_reference | Conditional | Withdrawal basis/source |
-| state_version | Required | BIGINT |
-| record_version | Required | BIGINT |
-| schema_version | Required | Entity schema version |
-| updated_at | Required | Last update |
-| created_by | Required | Registrar |
-| updated_by | Conditional | Updater |
-| archived_at | Conditional | Archive time |
-| correlation_id | Conditional | Delivery/incident correlation |
+| delivery_confirmation_id | UUID | Required, PK |
+| task_delivery_id | UUID/FK | Required |
+| delivery_attempt_id | UUID/FK | Conditional |
+| confirmation_type | Controlled value | Required |
+| confirmation_source | Structured source reference | Required |
+| external_confirmation_id | External reference | Conditional |
+| confirmed_payload_reference_set | Structured reference set | Required |
+| confirmation_status | Controlled lifecycle value | Required |
+| provenance_reference | Controlled reference | Required |
+| source_message_reference | Controlled reference | Conditional |
+| occurred_at | TIMESTAMPTZ UTC | Conditional |
+| registered_at | TIMESTAMPTZ UTC | Required |
+| validation_reference | Assessment reference | Conditional |
+| dispute_reference_set | Structured reference set | Conditional |
+| withdrawal_reference | Controlled reference | Conditional |
+| state_version | BIGINT | Required |
+| record_version | BIGINT | Required |
+| schema_version | Controlled version | Required |
+| updated_at | TIMESTAMPTZ UTC | Required |
+| created_by | Actor reference | Required |
+| updated_by | Actor reference | Conditional |
+| archived_at | TIMESTAMPTZ UTC | Conditional |
+| correlation_id | UUID/reference | Conditional |
 
-Lifecycle: REGISTERED, UNDER_VALIDATION, VALIDATED, REJECTED, DISPUTED, WITHDRAWN.
+Lifecycle values, exactly as established by ORC-001 v0.2.4 and Transition Contract v0.2.2: REGISTERED, UNDER_VALIDATION, VALIDATED, REJECTED, DISPUTED, WITHDRAWN.
 
 Allowed transitions:
 - REGISTERED → UNDER_VALIDATION, WITHDRAWN.
@@ -182,27 +244,55 @@ Allowed transitions:
 - REJECTED → DISPUTED, WITHDRAWN.
 - DISPUTED → VALIDATED, REJECTED, WITHDRAWN.
 
-REGISTERED means received and retained, not trusted. VALIDATED means provenance, authenticity and applicability have been assessed. REJECTED means the confirmation is not usable to substantiate its claim; it does not prove non-delivery. DISPUTED preserves an explicit challenge without erasing prior assessment. WITHDRAWN retains the original record and history. Re-assessment is recorded separately; prior assessment is not overwritten.
+REGISTERED means received and retained, not trusted. VALIDATED means provenance, authenticity and applicability have been checked. REJECTED means the confirmation cannot substantiate the claimed fact; it does not prove that delivery did not occur. DISPUTED preserves a challenge. WITHDRAWN does not delete the original record or prior assessments.
 
-## 5. Item-level progress and aggregate delivery result
+## 7. CONFIRMATION_ASSESSMENT
 
-Each manifest item is tracked independently and identifies its artifact/version, expected hash, mandatory/optional flag, delivery progress/result, related attempt and confirmation references, and event lineage.
+CONFIRMATION_ASSESSMENT is a versioned supporting structure, not an additional TASK_EVENT entity type. Each assessment applies to one exact confirmation. Reassessment creates a new immutable record.
 
-Proposed item progress values: NOT_STARTED, IN_PROGRESS, DELIVERED, FAILED, OUTCOME_UNKNOWN, CANCELLED.
+| Field | Logical type | Requirement |
+|---|---|---|
+| confirmation_assessment_id | UUID | Required, PK |
+| delivery_confirmation_id | UUID/FK | Required |
+| assessment_sequence | BIGINT | Required |
+| assessment_result | VERIFIED / REJECTED / INCONCLUSIVE | Required |
+| provenance_assessment | Structured result | Required |
+| authenticity_assessment | Structured result | Required |
+| scope_applicability | Structured result | Required |
+| completeness_assessment | Structured result | Required |
+| timeliness_assessment | Structured result | Conditional |
+| independence_assessment | Structured result | Conditional |
+| assessment_reason | Text | Required |
+| evidence_reference_set | Structured reference set | Conditional |
+| assessor | Actor reference | Required |
+| assessed_at | TIMESTAMPTZ UTC | Required |
+| previous_assessment_id | UUID/FK | Conditional |
+| record_version | BIGINT | Required |
+| schema_version | Controlled version | Required |
 
-Aggregate rules:
-- all mandatory items delivered → FULLY_DELIVERED;
-- some items delivered but mandatory delivery objective not met → PARTIALLY_DELIVERED;
-- no mandatory item delivered and delivery definitively did not occur → NOT_DELIVERED;
-- material uncertainty about mandatory items → DELIVERY_OUTCOME_UNKNOWN.
-- Failure of one attempt does not fail the whole delivery if another attempt remains possible.
-- A partial confirmation does not establish full delivery or full acknowledgment.
-- Optional item failure does not prevent FULLY_DELIVERED if mandatory scope is satisfied.
-- Substantive acceptance is a separate VERIFICATION, not a delivery result.
+Unique: assessment ID and (delivery_confirmation_id, assessment_sequence). Previous assessments are immutable. Assessment result and confirmation lifecycle are separate dimensions. A new assessment does not silently rewrite lifecycle state.
 
-## 6. TASK_EVENT integration
+## 8. Item-level progress and aggregate result
 
-All three entity types have their own TASK_EVENT history. Initial creation uses ENTITY_REGISTERED; no redundant domain-specific registered event is created.
+Item progress is reconstructed from TASK_EVENT records and change sets. A read projection may be maintained for performance, but it is non-authoritative and must be fully reconstructible and reconcilable.
+
+Every item-level change identifies task_delivery_id, manifest_version_id, manifest_item_id, manifest_item_version_id, exact task_artifact_id and artifact_version_id, relevant attempt/confirmation IDs and supporting evidence/assessment references.
+
+The existing DELIVERY_RECEIVED event may record item-level receipt or overall receipt. Its change set makes the scope explicit. No new managed entity type or duplicate event type is created solely for item progress.
+
+Derived item progress may include NOT_STARTED, IN_PROGRESS, DELIVERED, FAILED, OUTCOME_UNKNOWN and CANCELLED. These are projection values, not TASK_DELIVERY lifecycle states.
+
+Aggregate result:
+- FULLY_DELIVERED: all mandatory items established as delivered.
+- PARTIALLY_DELIVERED: at least one item delivered but mandatory scope incomplete.
+- NOT_DELIVERED: non-delivery established.
+- DELIVERY_OUTCOME_UNKNOWN: material uncertainty remains.
+
+Optional item failure does not block full delivery where all mandatory items are satisfied. Partial receipt does not establish overall DELIVERED or ACKNOWLEDGED. Contradictory confirmations are not resolved by recency, majority or authority label alone.
+
+## 9. TASK_EVENT integration
+
+The three delivery entities remain within the existing 27-type TASK_EVENT registry.
 
 TASK_DELIVERY events: DELIVERY_PREPARED, DELIVERY_DISPATCHED, DELIVERY_IN_TRANSIT, DELIVERY_RECEIVED, DELIVERY_ACKNOWLEDGED, DELIVERY_FAILED, DELIVERY_OUTCOME_UNKNOWN, DELIVERY_CANCELLED, DELIVERY_ROUTE_CHANGED, DELIVERY_MANIFEST_AMENDED.
 
@@ -210,14 +300,27 @@ TASK_DELIVERY_ATTEMPT events: DELIVERY_ATTEMPT_DISPATCHED, DELIVERY_ATTEMPT_IN_T
 
 TASK_DELIVERY_CONFIRMATION events: DELIVERY_CONFIRMATION_VALIDATION_STARTED, DELIVERY_CONFIRMATION_VALIDATED, DELIVERY_CONFIRMATION_REJECTED, DELIVERY_CONFIRMATION_DISPUTED, DELIVERY_CONFIRMATION_WITHDRAWN.
 
-Each event change_set identifies changed fields, prior/new values where applicable, entity record/state versions before and after, basis and supporting references when required. One event identifies one changed entity. Multi-entity internal transactions produce separate events linked by transaction_id.
+Initial registration uses ENTITY_REGISTERED. A domain event that already describes a state transition carries the transition in its change set; a duplicate STATE_TRANSITIONED event is not created. Each changed managed entity receives its own TASK_EVENT.
 
-## 7. Integrity, retries, conflicts and archive
+## 10. Referential integrity and immutability
 
-A repeated idempotency key with identical request content must not execute a duplicate send. Same key with different content is an idempotency conflict and must be retained for reconciliation. Late confirmations link to the original delivery/attempt; they do not create a false new attempt. Conflicting confirmations are preserved and assessed; recency, count or source authority alone does not resolve them.
+IDs are unique and never reused. All foreign references resolve. Contextual references in TASK_DELIVERY belong to the same TASK. Manifest versions belong to one delivery; item versions belong to one manifest version. Artifact versions belong to the referenced TASK_ARTIFACT. Attempts reference a manifest version belonging to their parent delivery. Confirmations reference the correct delivery and, where applicable, attempt. Assessments reference the exact confirmation being assessed. Sequence and predecessor relationships cannot form cycles. A manifest version used by a dispatch attempt is immutable. Item-version records, received confirmation content and completed assessments are immutable. Corrections and changes create new records or events.
 
-Archive is not a lifecycle state and does not delete history, manifest versions, attempts, confirmations or links. A delivery with unresolved mandatory work or material contradictions must not be archived as normally completed. Late confirmation may be received after archival and can initiate a controlled review; archive status is not automatically undone.
+## 11. Time, archive and late confirmation
 
-## 8. Open technical matters
+All timestamps use UTC. External occurrence, dispatch, delivery, confirmation occurrence, ORCHESTRA registration, assessment and update times are distinct. registered_at is immutable ORCHESTRA registration time. occurred_at is external occurrence time where supplied and attributable. Delivery time is not inferred from confirmation receipt/registration time.
 
-Open technical matters: physical manifest/item normalization; atomic amendment and per-item outcome updates; exact SQL types/constraints; provider idempotency/reconciliation; provenance and cryptographic verification; concurrency and sequence allocation; archival late-event intake. This field model does not imply implementation.
+Archiving is not a lifecycle state and does not delete TASK_EVENT history, manifest versions/items, attempts, confirmations, assessments or permitted references. A late confirmation is linked to the original delivery/attempt, registered as a new record/event and assessed. Archival is not automatically undone.
+
+Lawful deletion requirements override ordinary content preservation to the extent required by law; only permitted metadata/history may be retained.
+
+## 12. Open physical-design matters
+
+SQL types, indexes, FK constraints, atomic manifest registration/dispatch snapshot, item-progress projection, provider-specific idempotency and external-ID scopes, hash/provenance implementation, concurrency, late confirmation intake after archival, retention, privacy, lawful deletion and backup parameters remain for physical design. They must be resolved before implementation; no technical value is invented here.
+
+## 13. Revision history
+
+| Version | Date | Status | Changes |
+|---|---|---|---|
+| 0.1.0 | 2026-12-19 | Initial logical field model | Initial delivery, attempt and confirmation structures |
+| 0.2.0 | 2026-12-19 | Consolidated logical technical model | Adds immutable manifest versions and item-version records; permits preparation-time manifest revisions; preserves normative confirmation lifecycle; separates confirmation assessments; defines item-progress reconstruction and leaves provider-specific uniqueness scope open |
