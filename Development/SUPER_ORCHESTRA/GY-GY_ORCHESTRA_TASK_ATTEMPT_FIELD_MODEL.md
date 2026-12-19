@@ -1,439 +1,256 @@
 # GY-GY ORCHESTRA — TASK_ATTEMPT FIELD MODEL
 
 **Document ID:** TD-003-WM-ATT-001  
-**Version:** 0.2.0  
+**Version:** 0.2.1  
 **Date:** 2026-12-19  
-**Status:** USER-AGREED AMENDMENT — CONSOLIDATED FIELD REBASELINE PENDING  
+**Status:** APPROVED WORKING FIELD MODEL — LOGICAL CROSS-MODEL CONSOLIDATION  
 **Parent:** TD-003 — Task and Execution Data Architecture  
-**Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.3; TRANSITION CONTRACT v0.2.1  
-**Related models:** TASK_OPERATION FIELD MODEL v0.1.1; TASK_EVENT FIELD MODEL v0.1.1  
-**Location:** `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_ATTEMPT_FIELD_MODEL.md`
+**Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.4; TRANSITION CONTRACT v0.2.2  
+**Related models:** TASK_OPERATION FIELD MODEL v0.1.3; TASK_ATTEMPT_EXECUTION_ITEM FIELD MODEL v0.1.1; TASK_EVENT; RESOURCE_ASSIGNMENT; TASK_ARTIFACT; EVIDENCE.
 
 ---
 
-## 1. Purpose and status
+## 1. Purpose and boundaries
 
-This document defines the logical field model for `TASK_ATTEMPT`, the entity representing one concrete attempt to execute a `TASK_OPERATION`.
+TASK_ATTEMPT represents one concrete, bounded attempt to execute a defined scope within one TASK. Its scope may be a whole TASK, one TASK_STAGE, one TASK_OPERATION, or an explicitly defined subset anchored to a TASK or TASK_STAGE.
 
-A TASK_ATTEMPT records the execution conditions applicable to that attempt, the dispatch and execution facts, actual execution parameters, outcome evidence and the attempt's lifecycle state.
+TASK_ATTEMPT is not a single execution episode. Actual episodes are recorded separately as TASK_ATTEMPT_EXECUTION_ITEM records. A single attempt may therefore contain multiple execution items, including episodes for multiple stages and operations.
 
-A TASK_OPERATION may have one or more TASK_ATTEMPT records. Every TASK_ATTEMPT belongs directly to exactly one TASK_OPERATION.
+This is a logical field model. It does not define physical SQL storage, application implementation, deployment or testing.
 
-This document is a technical-design artifact within TD-003. It is not a physical database schema, SQL migration, implementation specification or evidence of implementation or testing.
+## 2. Responsibility and ownership
 
-ORC-001 v0.2.3 defines the architectural responsibility and entity relationships. TRANSITION CONTRACT v0.2.1 governs the lifecycle states, transitions, retries, uncertainty and late-result rules. This document does not amend either normative source.
+TASK_ATTEMPT owns:
+- the attempt identity and parent TASK context;
+- the immutable initial execution-scope snapshot;
+- the current authorized scope version;
+- the execution mode and expected executor;
+- dispatch and external execution identifiers;
+- aggregate attempt-level execution facts;
+- the attempt result, evidence assessment and result assessment;
+- lifecycle and record-version information.
 
-## 2. Responsibility and boundaries
+TASK_ATTEMPT does not replace TASK_OPERATION, TASK_STAGE, TASK_ATTEMPT_EXECUTION_ITEM, TASK_EVENT, TASK_ARTIFACT, EVIDENCE, RESULT_REVIEW or RESOURCE_ASSIGNMENT.
 
-TASK_ATTEMPT records one concrete execution attempt, including:
-
-- its identity and parent TASK_OPERATION;
-- its sequence within the operation;
-- the execution mode and executor;
-- the immutable snapshot of applicable execution conditions;
-- the command dispatch and external execution references;
-- actual execution timestamps, duration, effort and significant parameters;
-- references to results and execution evidence;
-- its current lifecycle state and record-version information.
-
-TASK_ATTEMPT does not replace or take ownership of:
-
-- `TASK_OPERATION` — the logical executable unit and its execution requirements;
-- `TASK_EVENT` — the authoritative append-only history of lifecycle events;
-- `TASK_ARTIFACT` — the materials, inputs, outputs and evidence associated with execution;
-- `TASK_DELIVERY` — the hand-off of results to requesting or consuming systems;
-- `TASK_FEEDBACK` — assessments and feedback;
-- `RESOURCE_ASSIGNMENT` — the ORC-001 task-specific assignment record;
-- Capability Registry and Resource Registry — authoritative sources of capability, binding, resource, qualification and availability facts.
-
-An attempt records the actual execution context selected for it. It does not become the owner of the underlying registry information or resource identity.
+The attempt belongs directly to exactly one TASK through `task_id`. `scope_type` and `scope_id` identify its primary scope anchor; they do not establish a direct parent-child ownership relationship between TASK_ATTEMPT and TASK_OPERATION.
 
 ## 3. Agreed field model
 
-The logical main record contains **29 fields**. Conditional fields are required only when their corresponding execution subject or process applies.
+The logical main record contains **35 fields**.
 
-Physical SQL types, constraints, indexes, foreign-key implementation and serialization formats remain subject to subsequent physical design.
-
-### 3.1 Identity and parent relationship
+### 3.1 Identity and scope
 
 | Field | Logical type | Requirement | Purpose and rules |
 |---|---|---|---|
 | `task_attempt_id` | UUID v7 | Required | Unique attempt identifier, generated by ORCHESTRA; immutable and never reused. |
-| `task_id` | TASK reference / FK | Required | Identifies the parent TASK for context, ownership validation and TASK_EVENT integration. Derived through the parent TASK_OPERATION; must match its `task_id`. |
-| `task_operation_id` | TASK_OPERATION reference / FK | Required | Identifies the single immediate parent operation. Immutable after registration, except through a controlled structural correction that preserves history. |
-| `attempt_sequence` | Positive INTEGER | Required | Sequential attempt number within the parent TASK_OPERATION. Unique within that operation; never reused. |
+| `task_id` | TASK reference / FK | Required | Identifies the single TASK context and owner of the attempt. |
+| `scope_type` | Managed reference | Required | Identifies the anchor type: TASK, TASK_STAGE or TASK_OPERATION. |
+| `scope_id` | Entity reference | Required | Identifies the exact anchor record named by `scope_type`; the anchor must belong to `task_id`. |
+| `current_scope_version` | BIGINT | Required | Initial value 1; identifies the currently authorized scope definition for this attempt. Increments once for each successfully applied scope amendment. |
+| `scope_mode` | Managed reference | Required | WHOLE_ANCHOR or DEFINED_SUBSET; determines whether the attempt covers the full executable scope of its anchor or an explicitly enumerated subset. |
+| `retry_of_task_attempt_id` | TASK_ATTEMPT self-reference | Conditional | References the earlier attempt this attempt retries. Must identify another attempt within the same TASK. Multiple retries may branch from one earlier attempt; cycles and self-reference are prohibited. |
 
-Every attempt belongs to exactly one TASK_OPERATION. `task_stage_id` is not introduced: if the parent operation belongs to a TASK_STAGE, the attempt's stage context is resolved through that operation.
-
-`task_id` does not establish an additional parent relationship. It is retained as a task-context reference and must be consistent with the TASK_OPERATION parent.
-
-### 3.2 Execution mode and executor
+### 3.2 Execution mode and expected executor
 
 | Field | Logical type | Requirement | Purpose and rules |
 |---|---|---|---|
 | `execution_mode` | Managed reference | Required | Identifies the governed mode of execution, such as internal, external or delegated execution. |
-| `executor_type` | Managed reference | Required | Identifies the category of executor responsible for performing the attempt. |
-| `executor_id` | Subject / executor reference | Conditional | Identifies the specific executor where the execution mode and executor model provide an individual identity. |
+| `executor_type` | Managed reference | Required | Identifies the expected executor category for the attempt. |
+| `executor_id` | Subject / executor reference | Conditional | Identifies the expected executor where the execution mode provides an individual identity. It is not proof of actual participation. |
 
-The executor type is mandatory even when the executor is an internal ORCHESTRA-controlled component. The executor identifier is conditional because some execution modes identify an executor through a controlled route or service rather than an independently addressable subject.
-
-Executor identity, resource identity and capability identity are distinct concepts and must not be collapsed into one field.
-
-### 3.3 Immutable execution-condition snapshot
+### 3.3 Immutable execution-scope snapshot
 
 | Field | Logical type | Requirement | Purpose and rules |
 |---|---|---|---|
-| `execution_snapshot` | Structured immutable object | Required | Preserves the applicable execution conditions selected for this specific attempt. |
-| `snapshot_created_at` | TIMESTAMPTZ UTC | Required | Time when the immutable snapshot was finalized and registered. |
-
-The snapshot is created before dispatch. It must preserve sufficient information to reconstruct the execution conditions under which the attempt was authorized and initiated.
-
-As applicable, it contains:
-
-- the required capability and selected capability binding;
-- the selected BINDING_INSTANCE and its relevant version;
-- the relevant RESOURCE and RESOURCE_INSTANCE references;
-- the corresponding RESOURCE_ASSIGNMENT reference, where an assignment applies;
-- qualification, applicability and availability facts used in the decision;
-- executor configuration and execution-route parameters;
-- operation-specific input requirements and acceptance criteria applicable to the attempt;
-- relevant execution constraints, permissions and restrictions;
-- references to input artifacts and their versions;
-- controlled references or version identifiers for the authoritative registry information used.
-
-The snapshot preserves the decision basis and relevant values needed for traceability. It must not be treated as a second authoritative registry.
-
-The snapshot is immutable after creation. Subsequent changes to registries, resource availability, configuration or operation requirements do not rewrite the conditions recorded for an existing attempt.
-
-If the conditions must materially change before a new execution, the change is handled through the applicable operation and retry rules. A new attempt receives its own snapshot.
+| `execution_snapshot` | Structured immutable object/reference | Required | Preserves the complete initial execution scope and conditions. It contains the scope definition, scope requirements, dependency model, permitted alternatives and execution conditions, with exact source IDs, record/schema versions and immutable source-snapshot references. |
+| `snapshot_created_at` | TIMESTAMPTZ UTC | Required | Time when the initial immutable snapshot was finalized and registered. |
 
 ### 3.4 Dispatch and external execution identification
 
 | Field | Logical type | Requirement | Purpose and rules |
 |---|---|---|---|
 | `execution_request_reference` | Controlled reference | Conditional | References the command or request created for dispatch to the executor. |
-| `external_execution_id` | External identifier | Conditional | Identifies the concrete execution in the external executor's system, when provided. |
+| `external_execution_id` | External identifier | Conditional | Identifies the concrete execution in an external executor system, when provided. |
 | `dispatch_idempotency_key` | Idempotency key | Conditional | Protects dispatch of this attempt against unintended duplicate submission under the applicable integration contract. |
 | `correlation_id` | Correlation identifier | Conditional | Links this attempt to the relevant end-to-end execution and integration process. |
 
-The following facts are distinct:
-
-1. The attempt has been created.
-2. The execution command has been dispatched.
-3. The executor has confirmed that execution has started.
-
-`DISPATCHED` does not establish that the executor has begun work. `RUNNING` requires reliable confirmation under the Transition Contract.
-
-`dispatch_idempotency_key` is distinct from the `idempotency_key` of TASK_EVENT. Its exact uniqueness scope, retention and conflict handling remain subject to integration and physical transaction design.
-
-### 3.5 Actual execution facts
+### 3.5 Aggregate execution facts
 
 | Field | Logical type | Requirement | Purpose and rules |
 |---|---|---|---|
-| `actual_start_at` | TIMESTAMPTZ UTC | Conditional | Actual execution start, recorded only when supported by reliable evidence. |
-| `actual_end_at` | TIMESTAMPTZ UTC | Conditional | Actual execution end, recorded only when supported by reliable evidence. |
-| `actual_duration` | INTERVAL | Conditional | Measured duration of actual execution, where available. |
-| `actual_effort` | Structured quantity + unit | Conditional | Actual effort consumed, where measurable and relevant. |
-| `execution_parameters` | Structured data | Conditional | Significant actual execution parameters and measurements. |
+| `actual_start_at` | TIMESTAMPTZ UTC | Conditional | Aggregate actual start: earliest reliably established start among execution items in the attempt scope. |
+| `actual_end_at` | TIMESTAMPTZ UTC | Conditional | Aggregate actual end: latest reliably established end among mandatory execution items required for the attempt outcome. It is not set as complete while a mandatory item remains unresolved. |
+| `actual_duration` | INTERVAL | Conditional | Attempt wall-clock elapsed duration, derived from aggregate actual start and end; it is not the sum of parallel episode durations. |
+| `actual_effort` | Structured quantity + unit | Conditional | Aggregate effort only where contributing quantities are comparable and use compatible units. If they cannot be validly aggregated, the aggregate remains undetermined. |
+| `execution_parameters` | Structured data | Conditional | Attempt-level execution parameters that apply to the attempt as a whole; episode-specific actual parameters belong to TASK_ATTEMPT_EXECUTION_ITEM. |
 
-Actual timestamps must reflect known facts, not planned values or assumed transitions.
-
-`actual_duration` is not automatically equivalent to the calendar difference between `actual_end_at` and `actual_start_at`. Where execution includes pauses, waiting periods or other non-execution intervals, the measured execution duration must preserve that distinction.
-
-`actual_effort` is distinct from elapsed time. It may represent labour, processing consumption or another governed measure, depending on the execution type.
-
-`execution_parameters` records actual values that are materially relevant to the execution or its evaluation. It must not duplicate the immutable initial snapshot or become an uncontrolled alternative to governed operation requirements.
-
-### 3.6 Results and evidence references
+### 3.6 Result and evidence
 
 | Field | Logical type | Requirement | Purpose and rules |
 |---|---|---|---|
-| `result_reference_set` | Structured relation set | Conditional | References results and output artifacts associated with this attempt. |
-| `execution_evidence_reference_set` | Structured relation set | Conditional | References evidence supporting dispatch, execution, outcome or later outcome refinement. |
-
-These fields contain controlled references, not copies of artifact content.
-
-TASK_ARTIFACT remains the owner of the task-level artifact association and its relevant metadata. TASK_FEEDBACK remains responsible for assessments and feedback.
-
-An attempt may have multiple result and evidence references. A late result or additional evidence is associated with the relevant attempt without rewriting its immutable execution snapshot or deleting earlier evidence.
-
-Where the evidence changes the understanding of an attempt's outcome, the change is registered through the applicable TASK_EVENT and Transition Contract rules.
+| `execution_result` | Structured result | Conditional | Actual outcome established for the attempt's complete authorized scope. It is not inferred solely from lifecycle status or the result of one execution item. |
+| `evidence_assessment` | Structured assessment/reference | Conditional | Assessment of the sufficiency, reliability and applicability of evidence supporting the attempt result. |
+| `result_assessment` | Structured assessment/reference | Conditional | Assessment of the established attempt result against the objective, mandatory scope and applicable acceptance criteria. |
+| `result_reference_set` | Structured relation set | Conditional | References to result records and supporting materials associated with the attempt. |
+| `execution_evidence_reference_set` | Structured relation set | Conditional | References to EVIDENCE records supporting dispatch, execution, outcome or later outcome refinement. |
 
 ### 3.7 Lifecycle, versioning and record audit
 
 | Field | Logical type | Requirement | Purpose and rules |
 |---|---|---|---|
-| `attempt_status` | Contract-governed state reference | Required | Current attempt lifecycle state. Initial value: `CREATED`. |
-| `state_version` | BIGINT | Required | Initial value 1; increments on each successful lifecycle-state transition. |
-| `record_version` | BIGINT | Required | Initial value 1; increments on each successful record change, independently of state transitions. |
-| `registered_at` | TIMESTAMPTZ UTC | Required | Immutable time when the attempt was registered. |
-| `updated_at` | TIMESTAMPTZ UTC | Required | Time of the latest successful record change; initially equals `registered_at`. |
+| `attempt_status` | Contract-governed state reference | Required | Current attempt lifecycle state. Initial value: CREATED. States and transitions are governed by TRANSITION CONTRACT v0.2.2. |
+| `state_version` | BIGINT | Required | Initial value 1; increments only on each successful attempt lifecycle-state transition. |
+| `record_version` | BIGINT | Required | Initial value 1; increments once per successful transaction changing the attempt record, independently of state transitions. |
+| `schema_version` | Schema version identifier | Required | Identifies the data-structure version used by this record; distinct from state_version, record_version and current_scope_version. |
+| `registered_at` | TIMESTAMPTZ UTC | Required | Immutable registration time of this TASK_ATTEMPT in ORCHESTRA. Not inherited from TASK or another entity. |
+| `updated_at` | TIMESTAMPTZ UTC | Required | Time of the latest successful record change; initially equals registered_at. |
 | `created_by` | Identity Management subject reference | Required | Immutable subject or system responsible for creating the attempt. |
-| `updated_by` | Identity Management subject reference | Required | Subject or system responsible for the latest successful record change; initially equals `created_by`. |
-| `metadata` | JSONB | Optional | Additional governed structured attributes that do not duplicate or override normative fields. |
+| `updated_by` | Identity Management subject reference | Required | Subject or system responsible for the latest successful record change; initially equals created_by. |
+| `metadata` | JSONB | Optional | Additional governed attributes that do not duplicate or override normative fields, relationships or authority boundaries. |
 
-The state set and allowed transitions are governed exclusively by TRANSITION CONTRACT v0.2.1.
+## 4. Scope semantics
 
-`state_version` changes only when a permitted lifecycle transition succeeds.
+### 4.1 Scope anchor and mode
 
-`record_version` changes whenever the logical record is successfully modified, including a change associated with a successful lifecycle transition.
+Allowed combinations:
 
-The two versions serve different purposes and must not be treated as interchangeable.
+| scope_type | scope_mode | Meaning |
+|---|---|---|
+| TASK | WHOLE_ANCHOR | All executable elements of the TASK that are included in the authorized attempt scope, with mandatory/optional status and applicable dependencies captured in the snapshot. |
+| TASK | DEFINED_SUBSET | An explicitly enumerated subset of the TASK's TASK_STAGE and/or TASK_OPERATION elements. |
+| TASK_STAGE | WHOLE_ANCHOR | The stage and its applicable mandatory executable operations, with stage requirements and dependencies captured in the snapshot. |
+| TASK_STAGE | DEFINED_SUBSET | An explicitly enumerated subset of operations belonging to that stage. |
+| TASK_OPERATION | WHOLE_ANCHOR | The single anchored operation. |
 
-`metadata` must not introduce alternative state fields, competing parent relationships, duplicate event histories, ungoverned executor identities or overrides of the immutable snapshot.
+TASK_OPERATION + DEFINED_SUBSET is not permitted: a TASK_OPERATION is already the atomic scope anchor for this model.
 
-## 4. Lifecycle and state semantics
+A TASK may contain direct TASK_OPERATION records, TASK_STAGE records containing operations, or a mixture. No artificial TASK_STAGE is created solely to satisfy attempt structure. The snapshot must identify mandatory and optional elements; WHOLE_ANCHOR does not mean that every optional element must be executed.
 
-The initial state is `CREATED`.
+An executable TASK must contain at least one TASK_STAGE or TASK_OPERATION. This does not impose a separate requirement that every TASK_STAGE contain a TASK_OPERATION unless the applicable TASK structure and acceptance rules require it.
 
-The complete lifecycle state set is defined by TRANSITION CONTRACT v0.2.1:
+### 4.2 Snapshot content
+
+The immutable initial `execution_snapshot` contains five logical parts:
+
+1. `scope_definition` — anchor, selected TASK_STAGE/TASK_OPERATION members and scope mode.
+2. `scope_requirements` — mandatory/optional classification, required outputs and acceptance criteria.
+3. `dependency_model` — explicit dependencies among included elements; sequence and hierarchy are not dependencies.
+4. `permitted_alternatives` — alternatives authorized at snapshot creation and their selection conditions.
+5. `execution_conditions` — applicable constraints, context and execution conditions.
+
+Each source element is bound to its exact entity type, ID, record_version, schema_version and immutable source snapshot reference. The snapshot is immutable after creation. Its physical representation, serialization and hash mechanism remain technical-design matters.
+
+### 4.3 Scope amendments
+
+A scope amendment is an immutable, append-only supporting subrecord of TASK_ATTEMPT, not a separately lifecycle-managed entity and not an additional TASK_EVENT entity type.
+
+Each applied amendment records:
+- `scope_amendment_id`;
+- `task_attempt_id`;
+- `amendment_sequence`;
+- `previous_scope_version`;
+- `new_scope_version`;
+- `scope_change_set`;
+- `resulting_scope_snapshot_ref`;
+- `resulting_scope_hash`;
+- `change_reason`;
+- `authorization_reference`;
+- `proposed_by`;
+- `approved_by`;
+- `applied_at`;
+- `registered_at`.
+
+The amendment is recorded only when authorized and applied. It increments `current_scope_version` exactly once. The parent TASK_ATTEMPT TASK_EVENT must preserve the amendment content or an immutable reference plus hash sufficient to reconstruct and verify it. The initial snapshot and earlier amendments are never overwritten.
+
+Amendments are not permitted to rewrite or reinterpret an already-started EXECUTION_ITEM. Each execution item retains the `attempt_scope_version` under which it was registered. An amendment cannot reopen or modify a closed attempt. Any change to an active attempt must comply with TRANSITION CONTRACT v0.2.2, authorization rules and uncertainty/termination constraints. Scope amendments do not automatically change attempt or execution-item lifecycle states.
+
+## 5. Lifecycle, result and retry semantics
+
+### 5.1 Lifecycle
+
+The attempt states are:
 
 `CREATED`, `DISPATCHED`, `RUNNING`, `SUCCEEDED`, `FAILED`, `TIMED_OUT`, `CANCELLED`, `OUTCOME_UNKNOWN`.
 
-The normative transition matrix is ATT-001 through ATT-020. This field model does not reproduce or amend that matrix.
+The exact transition matrix, guards, authority and uncertainty rules are governed by TRANSITION CONTRACT v0.2.2. This field model does not add transitions. Terminal attempts are not reopened; later evidence is handled through the applicable review/correction process.
 
-### 4.1 State meaning
+### 5.2 Result dimensions
 
-| State | Meaning |
-|---|---|
-| `CREATED` | Attempt registered; execution command has not been dispatched. |
-| `DISPATCHED` | Execution command has been sent; start is not yet confirmed. |
-| `RUNNING` | Executor has reliably confirmed the start of execution. |
-| `SUCCEEDED` | A reliable successful outcome has been established. |
-| `FAILED` | A reliable negative execution outcome has been established. |
-| `TIMED_OUT` | The applicable waiting period expired; execution may still have continued. |
-| `CANCELLED` | Cancellation has been confirmed, or the attempt was cancelled before dispatch. |
-| `OUTCOME_UNKNOWN` | Available evidence does not establish the actual execution outcome. |
+The following are separate:
+- `attempt_status` — lifecycle state;
+- `execution_result` — actual attempt outcome;
+- `evidence_assessment` — whether supporting evidence is sufficient and reliable;
+- `result_assessment` — conformity with objective, criteria and mandatory scope.
 
-### 4.2 Uncertainty and late results
+An attempt result is established from the original authorized scope, applicable authorized amendments, mandatory elements, dependencies, permitted alternatives and evidence. It is not selected by latest attempt, latest episode, majority, recency or executor authority alone. No automatic mapping from the set of EXECUTION_ITEM states to attempt_status is introduced; State Manager applies the Transition Contract, and the attempt result is separately established and assessed.
 
-A timeout is not proof of failure or physical termination.
+PARTIALLY_COMPLETED is a result characteristic, not an attempt lifecycle state. An unresolved mandatory item prevents a full-success conclusion where its required result cannot be established. Failure of an optional item does not necessarily prevent success where the mandatory objective is met.
 
-`TIMED_OUT` and `OUTCOME_UNKNOWN` must retain the possibility that execution continued or completed outside ORCHESTRA's direct observation.
+### 5.3 Retry relationship
 
-When reliable late evidence arrives:
+A retry is a new TASK_ATTEMPT with a new ID, its own immutable initial snapshot and its own lifecycle. `retry_of_task_attempt_id` points to the earlier attempt being retried; it is not the previous execution-item link.
 
-- the original timeout or uncertainty event remains preserved;
-- a separate event records the newly received evidence;
-- the evidence is checked against the attempt identity, executor and original request;
-- the attempt may transition only through a transition explicitly permitted by the Transition Contract;
-- the parent TASK_OPERATION is evaluated under its own lifecycle rules.
+Retry relationships may branch. Every referenced attempt must belong to the same TASK; self-reference and cycles are prohibited. A retry does not erase or overwrite the earlier attempt. Any retry after OUTCOME_UNKNOWN must satisfy the strict conditions in TRANSITION CONTRACT v0.2.2; uncertainty is not silently treated as failure or cancellation.
 
-A late result must not silently reopen a terminal TASK_OPERATION or TASK. It must not create a new attempt automatically.
-
-After `SUCCEEDED`, `FAILED` or `CANCELLED`, contradictory evidence is preserved as a separate observation and handled through the applicable conflict-resolution process. It does not rewrite the terminal state through an ordinary transition.
-
-### 4.3 Retry relationship
-
-A retry is a new TASK_ATTEMPT under the same TASK_OPERATION, with a new `task_attempt_id` and a new `attempt_sequence`.
-
-A new attempt receives its own immutable execution snapshot and execution history.
-
-A new attempt is not created merely because configuration or registry information changes after a command has been dispatched.
-
-Before another attempt is authorized, the operation must be assessed under the Transition Contract's rules for retries, idempotency, uncertainty, late results and potential external side effects.
-
-TASK_ATTEMPT does not own retry policy and does not authorize retries independently.
-
-## 5. Relationships
+## 6. Relationships
 
 | Relationship | Authoritative representation |
 |---|---|
-| TASK_ATTEMPT → TASK_OPERATION | Required direct parent relationship through `task_operation_id`. |
-| TASK_ATTEMPT → TASK | Required task-context reference through `task_id`, validated against the parent operation. |
-| TASK_ATTEMPT → TASK_STAGE | No direct relationship; stage context is resolved through TASK_OPERATION. |
-| TASK_ATTEMPT → TASK_EVENT | TASK_EVENT identifies the affected attempt and records its authoritative append-only lifecycle history. |
-| TASK_ATTEMPT → TASK_ARTIFACT | Controlled artifact relationships for inputs, outputs and execution evidence. |
-| TASK_ATTEMPT → TASK_FEEDBACK | Separate feedback and assessment relationships; no embedded feedback history. |
-| TASK_ATTEMPT → RESOURCE_ASSIGNMENT | Controlled reference in the execution snapshot where a task-specific assignment applies. |
-| TASK_ATTEMPT → Capability Registry | Controlled references and applicable version information in the execution snapshot. |
-| TASK_ATTEMPT → Resource Registry | Controlled references and applicable version information in the execution snapshot. |
-| TASK_ATTEMPT → External executor | External execution identifiers and request references, where applicable. |
+| TASK_ATTEMPT → TASK | Required ownership/context relationship through task_id. |
+| TASK_ATTEMPT → TASK_STAGE / TASK_OPERATION | Scope anchor and members in execution_snapshot; not a direct parent FK to one TASK_OPERATION. |
+| TASK_ATTEMPT → TASK_ATTEMPT_EXECUTION_ITEM | One-to-many; each item identifies its parent attempt and exact source object. |
+| TASK_ATTEMPT → TASK_EVENT | TASK_EVENT records every successful change to the attempt, including applied scope amendments. |
+| TASK_ATTEMPT → RESOURCE_ASSIGNMENT | Separate assignment references; assignment does not prove actual participation. |
+| TASK_ATTEMPT → TASK_ARTIFACT / EVIDENCE | Through result/evidence references and version-bound relationships. |
+| TASK_ATTEMPT → RESULT_REVIEW | Separate review records; review does not create a new execution episode or automatically change parent results. |
+| TASK_ATTEMPT → TASK_OPERATION | An operation may participate in multiple attempts through scope snapshots and execution items; no direct attempt foreign key is stored on TASK_OPERATION. |
 
-The task context is derived from the operation's parentage. A TASK_ATTEMPT does not establish a second task hierarchy.
+## 7. Integrity and version rules
 
-## 6. Deliberately excluded from the main record
+1. Every attempt belongs to exactly one existing TASK.
+2. The scope anchor identified by scope_type/scope_id must exist and belong to task_id.
+3. Every scope member must be within the anchor and belong to the same TASK.
+4. The complete scope and its mandatory/optional semantics must be reconstructable from the immutable snapshot and authorized amendments.
+5. TASK_ATTEMPT_EXECUTION_ITEM may be registered only against a source member included in the exact attempt scope version recorded in that item.
+6. Scope amendments are append-only, authorized and versioned; they do not mutate prior snapshots or started execution items.
+7. retry_of_task_attempt_id must reference another attempt in the same TASK; retry cycles are prohibited.
+8. Actual episode facts belong to EXECUTION_ITEM. Attempt-level actual_start_at/actual_end_at are aggregate projections, not replacements for episode facts.
+9. actual_duration is elapsed wall-clock time; actual_effort is aggregated only across comparable units.
+10. Result, evidence assessment and result assessment are distinct; a status alone does not establish a result.
+11. TASK_ATTEMPT does not automatically change TASK, TASK_STAGE or TASK_OPERATION state/result.
+12. state_version, record_version and schema_version are distinct. current_scope_version is a fourth, independent version dimension.
+13. record_version increments once per successful transaction changing the attempt record; state_version increments only on lifecycle transition; current_scope_version increments only when a scope amendment is successfully applied.
+14. Each TASK_ATTEMPT has its own immutable registered_at in TIMESTAMPTZ UTC.
+15. Every successful record change is preserved through TASK_EVENT. Attempt update and corresponding event are atomic within the internal transaction boundary.
+16. Physical deletion of a registered attempt is prohibited in ordinary processing; archiving does not remove history or references.
 
-### 6.1 TASK_OPERATION facts
+## 8. Open technical details
 
-The following remain operation-level facts:
+The following remain for physical and implementation design:
+1. Physical SQL types, constraints, indexes and serialization of scope snapshots and amendments.
+2. Immutable snapshot storage, canonical serialization, hash algorithm and retention.
+3. Atomic scope-version allocation and optimistic concurrency for amendments.
+4. Physical validation of scope membership against the exact attempt_scope_version.
+5. Safe parallel execution, locking and idempotency across multiple execution items.
+6. Aggregation/read-model implementation for actual timing and effort.
+7. Physical references and access control for result and evidence records.
+8. Transactional integration of TASK_ATTEMPT changes with TASK_EVENT.
+9. Recovery, backup, RPO/RTO and operational monitoring.
 
-- operation definition and description;
-- operation ordering and dependencies;
-- required capability;
-- planned start and end;
-- estimated duration;
-- planned effort;
-- acceptance criteria and execution constraints;
-- retry policy and logical operation lifecycle.
-
-Actual execution facts are recorded at attempt level.
-
-### 6.2 TASK_EVENT facts
-
-The following event-specific facts are not duplicated as normative attempt columns:
-
-- transition initiator and reason;
-- `from_state` and `to_state`;
-- state version before and after;
-- event occurrence and registration timestamps;
-- correlation and causation links;
-- event idempotency information.
-
-These belong to TASK_EVENT in accordance with its field model and the Transition Contract.
-
-### 6.3 TASK_ARTIFACT and TASK_FEEDBACK facts
-
-The following are not embedded in TASK_ATTEMPT:
-
-- artifact file content;
-- artifact storage location as an uncontrolled raw path;
-- full result payloads;
-- independent result assessment records;
-- feedback text and feedback lifecycle;
-- delivery acknowledgements and recipient-specific delivery history.
-
-These remain within their designated supporting-record boundaries.
-
-### 6.4 Duplicate and competing fields
-
-The following are deliberately excluded:
-
-- `task_stage_id` as a duplicate parent relationship;
-- `attempt_references` on TASK_OPERATION;
-- a separate attempt event-history table;
-- duplicated executor and resource identities in ungoverned parallel fields;
-- mutable copies of registry records;
-- separate attempt-level lifecycle timestamps that duplicate TASK_EVENT without an independent factual purpose;
-- deletion and retention control fields that belong to TD-009.
-
-## 7. Integrity rules
-
-1. Every TASK_ATTEMPT belongs to exactly one existing TASK_OPERATION.
-2. Every TASK_ATTEMPT has one immutable `task_attempt_id`.
-3. Every TASK_ATTEMPT has one positive `attempt_sequence`, unique within its parent TASK_OPERATION and never reused.
-4. `task_id` is mandatory and must match the TASK identified through the parent TASK_OPERATION.
-5. TASK_ATTEMPT does not directly belong to TASK_STAGE. Stage context is resolved through TASK_OPERATION.
-6. `execution_mode` and `executor_type` are mandatory governed references.
-7. `executor_id` is conditional and must be consistent with the selected execution mode and executor model.
-8. The execution snapshot is mandatory, finalized before dispatch and immutable thereafter.
-9. Snapshot references must identify the applicable authoritative registry information or its controlled version.
-10. Registry changes after snapshot creation do not silently change the historical execution conditions of the attempt.
-11. `DISPATCHED` is not evidence that execution has started.
-12. `RUNNING` requires reliable confirmation of execution start.
-13. Timeout does not establish failure or physical termination.
-14. Late evidence is recorded as additional evidence and events; earlier history is not overwritten.
-15. A new retry creates a new TASK_ATTEMPT under the same TASK_OPERATION and receives a new attempt sequence.
-16. TASK_ATTEMPT does not independently authorize retries or change the parent operation's lifecycle.
-17. Actual execution timestamps, duration, effort and parameters are attempt-level facts.
-18. Result and evidence content is not duplicated from TASK_ARTIFACT.
-19. Successful lifecycle transitions are performed by State Manager under TRANSITION CONTRACT v0.2.1.
-20. Each successful state transition updates `attempt_status` and `state_version`, creates the corresponding TASK_EVENT and increments `record_version` as a record change.
-21. Event registration and the corresponding successful state change must comply with TASK_EVENT atomicity requirements.
-22. `record_version` increments on every successful record modification; `state_version` increments only on successful lifecycle transitions.
-23. `metadata` cannot override normative fields, ownership, relationships, state authority or snapshot immutability.
-24. Attempt history must remain traceable even if the parent operation is later cancelled.
-
-## 8. Open technical details and integration checks
-
-The logical model defines the required fields, relationships and invariants. The following matters remain open for subsequent technical design:
-
-1. Exact SQL types and physical FK definitions.
-2. Physical enforcement of TASK_ATTEMPT-to-TASK_OPERATION and TASK context consistency.
-3. Physical uniqueness enforcement for `attempt_sequence` within each TASK_OPERATION.
-4. Exact governed vocabularies for execution mode and executor type.
-5. Exact structure, serialization, validation and versioning of `execution_snapshot`.
-6. The minimum snapshot content required for each execution mode and capability category.
-7. The exact relationship between RESOURCE_ASSIGNMENT and the immutable attempt snapshot.
-8. The reference and versioning format for Capability Registry and Resource Registry information.
-9. Exact schema and uniqueness scope of `dispatch_idempotency_key`.
-10. External execution identifier uniqueness and mapping across external systems.
-11. The controlled units and measurement rules for `actual_duration` and `actual_effort`.
-12. The permitted structure and governance of `execution_parameters`.
-13. Physical relationship structures and cardinalities for TASK_ARTIFACT and TASK_FEEDBACK.
-14. Consistency of `state_version` and `record_version` types across TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT.
-15. Transaction isolation, concurrent updates and atomic record-version increments.
-16. Retention, privacy, access control and deletion rules under TD-009.
-17. Integration of late evidence and conflict resolution with TASK_EVENT and the external event/inbox mechanisms.
-
-These matters are not silently decided by this logical field model and do not weaken the architectural requirements already established by ORC-001 and the Transition Contract.
+These open physical details do not reopen the agreed logical relationships or field inventory.
 
 ## 9. Completion boundary
 
-This document defines the logical TASK_ATTEMPT field model at the TD-003 technical-design level.
+This document defines the consolidated 35-field logical model for TASK_ATTEMPT v0.2.1. It is aligned with ORC-001 v0.2.4, TRANSITION CONTRACT v0.2.2, TASK_OPERATION v0.1.3 and TASK_ATTEMPT_EXECUTION_ITEM v0.1.1.
 
-It establishes:
-
-- mandatory direct ownership by one TASK_OPERATION;
-- mandatory TASK context consistent with that operation;
-- unique attempt sequencing within the operation;
-- governed execution mode and executor identification;
-- an immutable execution-condition snapshot;
-- dispatch and external execution traceability;
-- actual execution facts and measurements;
-- references to results and evidence;
-- lifecycle, state-version and record-version requirements;
-- relationships and integrity boundaries with the other task-management entities.
-
-This document does not complete the integration check of the four core entities, the remaining supporting-record models, physical database design, implementation, testing or deployment.
-
-No implementation, database or Supabase changes are implied.
+It does not claim that physical storage, application code, Supabase schema, tests or deployment have been implemented.
 
 ## 10. Revision history
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1.0 | 2026-12-18 | Initial logical TASK_ATTEMPT field model; established parentage, execution identity, immutable execution snapshot, dispatch references, actual execution facts, result/evidence references, lifecycle/versioning rules, integrity requirements and open physical-design questions. |
+| 0.2.0 | 2026-12-19 | Published broad-scope amendment; the original field inventory and older one-operation relationship still required full consolidation. |
+| 0.2.1 | 2026-12-19 | Consolidated 35 fields; replaced obsolete task_operation_id and attempt_sequence with scope anchor/version/mode and retry relation; added attempt result dimensions and schema_version; formalized scope snapshots, amendments, execution-item membership and cross-model relationships. |
 
-**Document status:** APPROVED — USER-APPROVED TECHNICAL DESIGN.  
-**GitHub publication:** completed in `main`.  
+**Document status:** APPROVED WORKING FIELD MODEL — logical cross-model consolidation.  
 **Implementation/database changes:** none.
-
-
----
-
-## 11. User-agreed amendment — broad TASK_ATTEMPT scope
-
-This section supersedes earlier statements in this file that TASK_ATTEMPT represents only one TASK_OPERATION and belongs directly to exactly one TASK_OPERATION.
-
-TASK_ATTEMPT represents one attempt to execute a defined scope: a whole TASK, one TASK_STAGE, one TASK_OPERATION, or a defined set of stages and/or operations within one TASK.
-
-Required scope fields:
-- task_id — required task context;
-- scope_type — identifies the scope category;
-- scope_id — identifies the primary scope anchor;
-- execution_snapshot — immutable snapshot of the complete initial execution scope, mandatory/optional elements, dependencies, permitted alternatives and applicable conditions.
-
-One attempt may cover multiple stages and operations within the same TASK. A retry is a new TASK_ATTEMPT with a new ID. Scope amendments are versioned, justified and authorized; they do not rewrite the initial snapshot. Newly authorized scope does not silently alter already-started execution items.
-
-## 12. Execution items and actual participation
-
-Actual execution episodes are recorded in the separate TASK_ATTEMPT_EXECUTION_ITEM entity. TASK_ATTEMPT remains the aggregate attempt and does not itself stand in for every actual execution episode.
-
-RESOURCE_ASSIGNMENT is not proof of actual participation. Expected executor and actual executor are distinct. Discrepancies between assignment and actual participation are preserved and reviewed, not corrected retroactively.
-
-The detailed logical model is maintained in GY-GY_ORCHESTRA_TASK_ATTEMPT_EXECUTION_ITEM_FIELD_MODEL.md v0.1.0.
-
-## 13. Result semantics and attempt outcome
-
-The overall attempt outcome considers mandatory elements, dependencies, permitted alternatives, evidence sufficiency and conformity with the initial execution_snapshot plus authorized amendments.
-
-Keep separate:
-- execution_result — actual outcome;
-- evidence_assessment — sufficiency and reliability of supporting evidence;
-- result_assessment — conformity with objective, criteria and mandatory scope;
-- result references/materials.
-
-PARTIALLY_COMPLETED is a result characteristic, not a lifecycle state. A mandatory element with unknown outcome prevents an overall success conclusion where its required result cannot be established. Optional element failure does not necessarily prevent success where the mandatory objective is met.
-
-Result responsibility is not automatically propagated: EXECUTION_ITEM, TASK_ATTEMPT, TASK_OPERATION, TASK_STAGE and TASK each establish their own result. A lower-level result is input to the parent assessment, not an automatic parent transition.
-
-## 14. Common versioning and event requirements
-
-TASK_ATTEMPT uses record_version BIGINT, state_version BIGINT, schema_version and its own registered_at. record_version increments once per successful transaction changing the record; state_version increments only on lifecycle transition. Every successful change is recorded through TASK_EVENT. A transition and its event are atomic within the internal transaction boundary.
-
-## 15. Lifecycle alignment
-
-The current user-agreed TASK_ATTEMPT lifecycle and transition matrix are specified in TRANSITION CONTRACT v0.2.2, §14.2. That matrix supersedes earlier narrower transition descriptions in this field model. The earlier field table and its field count must be fully reconciled against scope_type, scope_id, immutable execution_snapshot, version fields, actual execution item links and audit requirements before this model can be treated as a final field inventory.
-
-This v0.2.0 amendment does not claim that every field, SQL type, index or physical constraint has been finalized.
