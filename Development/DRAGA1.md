@@ -4398,3 +4398,20 @@ TASK_DELIVERY FIELD MODEL охватывает основную передачу
 The initial check confirmed the expected contents in all 11 files. The Transition Contract lifecycle sections were then inspected directly, including TASK_DELIVERY, TASK_DELIVERY_ATTEMPT and TASK_DELIVERY_CONFIRMATION.
 
 **Final publication status:** the approved documentation update was performed in main and the changed files were read back. No Supabase, SQL, application code, automated tests or deployment were changed.
+
+
+### 69.11. Публикация ORC-001 v0.2.4 и окончательное обновление контрольных реестров
+
+Основная спецификация ORC-001 обновлена и опубликована:
+- Путь: Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md
+- Версия: 0.2.4
+- Commit: d2a97f419f2817ab79efea600aea7f8cdfc2b615
+- Blob: a97d550832d9d2085c8f641ec83bf316c954cb5d
+
+В спецификацию включены согласованные изменения области TASK_ATTEMPT, TASK_ATTEMPT_EXECUTION_ITEM, реестра TASK_EVENT из 27 типов, TASK_ARTIFACT и TASK_DELIVERY с двумя supporting records. Подробные логические модели остаются в отдельных документах. Полная 27-сущностная матрица применимости событий, точные ограничения полей и полная сквозная проверка остаются открытыми.
+
+После публикации ORC-001 обновлены:
+- DOCUMENTATION INVENTORY v3.5.0, §20.2; commit d5211ca928ea8210ac7cc202a516107387023d5d; blob c0c3e190bf9910b7940e7c9a96ff46f6663595b.
+- DECISION LOG v3.7.0, §18.7; commit 42ead480513dfc1cca81024e558e4c1c225c7a9c; blob 08247b1aff69f6a9b4b96444948cd212e58d2aab.
+
+Таким образом, §69 фиксирует не только дополнительный amendment, но и опубликованную основную редакцию ORC-001 v0.2.4, связанные архитектурные и логические модели, а также обновлённые контрольные реестры.
