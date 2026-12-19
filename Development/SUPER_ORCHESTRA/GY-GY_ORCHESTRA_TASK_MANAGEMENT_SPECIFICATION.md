@@ -1,11 +1,11 @@
 # GY-GY ORCHESTRA — TASK MANAGEMENT SPECIFICATION
 
 **Document ID:** `ORC-001`  
-**Version:** `0.2.4`  
+**Version:** `0.2.5`  
 **Date:** `2026-12-19`  
-**Status:** `APPROVED ARCHITECTURAL DOCUMENT — USER-AGREED AMENDMENT INCORPORATED; FIELD-MODEL SYNCHRONIZATION PENDING`  
+**Status:** `APPROVED ARCHITECTURAL DOCUMENT — USER-AGREED AMENDMENT INCORPORATED; RELATED MODEL VERSION REFERENCES SYNCHRONIZED; FULL CROSS-DOCUMENT CONSISTENCY AUDIT PENDING`  
 **Parent architecture:** `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.5.1  
-**Normative lifecycle contract:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.1  
+**Normative lifecycle contract:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.3  
 **Related architectures:** `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.5; `GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` v0.3.0
 
 ---
@@ -51,11 +51,13 @@ ORCHESTRA makes task-specific execution decisions using authoritative informatio
 
 ## 3. Core execution hierarchy
 
-The core execution model consists of four entities with the following direct ownership relationships:
+The core execution model consists of four entities with the following ownership and scope relationships:
 
 - TASK_STAGE, when present, belongs directly to one TASK;
 - TASK_OPERATION belongs directly to exactly one TASK or to exactly one TASK_STAGE;
-- TASK_ATTEMPT belongs directly to exactly one TASK_OPERATION.
+- TASK_ATTEMPT belongs directly to exactly one TASK through task_id. Its execution scope is independently identified by scope_type and scope_id and may cover the whole TASK, one TASK_STAGE, one TASK_OPERATION, or a defined subset within one TASK.
+
+TASK_ATTEMPT scope references do not establish a direct parent-child ownership relationship between TASK_ATTEMPT and TASK_OPERATION.
 
 TASK may contain direct TASK_OPERATION records, TASK_STAGE records containing operations, or both. A TASK_OPERATION contained in a TASK_STAGE is not simultaneously a direct child of TASK. TASK_STAGE is an optional grouping level, not a mandatory intermediate parent.
 
@@ -89,7 +91,11 @@ An operation is not equivalent to a provider request: technical retries internal
 
 ### 3.4 TASK_ATTEMPT
 
-TASK_ATTEMPT represents one concrete attempt to execute an operation.
+TASK_ATTEMPT represents one concrete, bounded attempt to execute a defined scope within one TASK.
+
+Its scope may be a whole TASK, one TASK_STAGE, one TASK_OPERATION, or an explicitly defined subset anchored to a TASK or TASK_STAGE.
+
+Actual execution episodes within the attempt are recorded separately through TASK_ATTEMPT_EXECUTION_ITEM records.
 
 It captures the execution conditions applicable to that attempt and the outcome evidence associated with it.
 
@@ -160,7 +166,7 @@ ORCHESTRA is the sole owner of ORCHESTRA TASK lifecycle state changes.
 
 External systems may submit requests, commands, facts, results and feedback through defined interfaces, but do not directly mutate lifecycle state.
 
-The detailed state lists, transition matrices, initiator permissions, invariants, cancellation, pause and resume, idempotency, concurrency and late-result rules are defined by the normative `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.1.
+The detailed state lists, transition matrices, initiator permissions, invariants, cancellation, pause and resume, idempotency, concurrency and late-result rules are defined by the normative `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.3.
 
 This specification does not reproduce or override those rules.
 
@@ -310,6 +316,7 @@ This consolidated revision was reviewed and approved as an architectural documen
 | 0.2.1 | 2026-12-12 | Reconciled registry ownership boundaries with CAPABILITY REGISTRY v0.1.4 and RESOURCE REGISTRY v0.2.0; explicitly assigned RESOURCE_ASSIGNMENT ownership, task-specific lifecycle and history to ORCHESTRA / ORC-001; retained field-level schema and detailed lifecycle contract as deferred design work; no change to Transition Contract v0.2.0. |
 | 0.2.2 | 2026-12-13 | Synchronized the parent architecture reference to ORCHESTRA v0.5.1 and clarified the boundary between the ORCHESTRA task lifecycle and external interaction/obligation lifecycles. No new external-obligation state machine or change to Transition Contract v0.2.0. |
 | 0.2.3 | 2026-12-18 | Aligned the core execution model with Transition Contract v0.2.1: TASK_STAGE is optional; TASK_OPERATION belongs directly to TASK or to TASK_STAGE; clarified direct, staged and mixed task structures and synchronized Capability Registry and Resource Registry references. |
+| 0.2.5 | 2026-12-19 | Synchronized TASK_ATTEMPT ownership and execution-scope wording with the user-agreed amendment and Transition Contract v0.2.3; updated normative references to current TASK_EVENT, TASK_ATTEMPT, TASK_OPERATION, TASK_ATTEMPT_EXECUTION_ITEM and TASK_DELIVERY field models; retained the full cross-document consistency audit as open. |
 
 
 ---
@@ -345,7 +352,7 @@ TASK_ARTIFACT remains outside the TASK_EVENT registry and uses its specialized a
 
 TASK_EVENT is the single authoritative append-only history for these managed entity types. Each event identifies one changed entity. Multi-entity internal transactions produce one event per changed entity and link them with transaction_id. Entity change and corresponding event are atomic within the applicable internal transaction boundary.
 
-The common event structure contains the 24 fields defined in TASK_EVENT FIELD MODEL v0.2.0. Universal event types are ENTITY_REGISTERED, ENTITY_UPDATED, STATE_TRANSITIONED, RELATIONSHIP_ADDED, RELATIONSHIP_REMOVED, CORRECTION_REGISTERED and ENTITY_ARCHIVED. A domain event that already describes a state transition carries that change in change_set; no duplicate STATE_TRANSITIONED is emitted for the same change.
+The common event structure contains the 24 fields defined in TASK_EVENT FIELD MODEL v0.3.0. Universal event types are ENTITY_REGISTERED, ENTITY_UPDATED, STATE_TRANSITIONED, RELATIONSHIP_ADDED, RELATIONSHIP_REMOVED, CORRECTION_REGISTERED and ENTITY_ARCHIVED. A domain event that already describes a state transition carries that change in change_set; no duplicate STATE_TRANSITIONED is emitted for the same change.
 
 record_version BIGINT increments once per successful transaction changing the record. state_version BIGINT increments only on lifecycle transition. schema_version belongs to the entity record; event_schema_version belongs to the event; event_catalog_version identifies the event catalogue. These versions are independent.
 
@@ -386,11 +393,11 @@ Late confirmations are linked to the original delivery/attempt and recorded as n
 
 The detailed logical models and event catalogue are maintained in:
 - TASK EVENT AND CONTROL INTEGRITY ARCHITECTURE v0.2.0;
-- TASK_EVENT FIELD MODEL v0.2.0;
-- TRANSITION CONTRACT v0.2.2;
-- TASK_ATTEMPT FIELD MODEL v0.2.0;
-- TASK_OPERATION FIELD MODEL v0.1.2;
-- TASK_ATTEMPT_EXECUTION_ITEM FIELD MODEL v0.1.0;
-- TASK_DELIVERY FIELD MODEL v0.1.0.
+- TASK_EVENT FIELD MODEL v0.3.0;
+- TRANSITION CONTRACT v0.2.3;
+- TASK_ATTEMPT FIELD MODEL v0.2.1;
+- TASK_OPERATION FIELD MODEL v0.1.3;
+- TASK_ATTEMPT_EXECUTION_ITEM FIELD MODEL v0.1.1;
+- TASK_DELIVERY FIELD MODEL v0.2.0.
 
 The above documents are logical architecture/technical design. Physical schema, SQL, Supabase, application code, automated tests, deployment, external provider integration and operational recovery are not implied or claimed. The complete 27-entity event applicability matrix, exact field constraints, EVENT_INTAKE lifecycle closure and full cross-document consistency audit remain open.
