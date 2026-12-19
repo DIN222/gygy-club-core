@@ -4356,3 +4356,45 @@ TASK_DELIVERY FIELD MODEL охватывает основную передачу
 Внесённые изменения ограничены перечисленными Markdown-документами в Development/SUPER_ORCHESTRA/ и настоящим аккумулятором. Supabase и программный код не изменялись. Документы и модели являются архитектурными/логическими результатами; они не доказывают реализацию или эксплуатационную готовность.
 
 **Итоговый статус:** сохранённая контрольная точка §68 дополнена результатами решений, согласованных после неё. Новые документы и изменения опубликованы в main; нормативная консолидация ORC-001 и полная сквозная проверка остаются незавершёнными.
+
+
+### 69.9. Обновление реестра документации и журнала решений
+
+После фактической публикации архитектурных и технических документов обновлены контрольные документы:
+
+1. DOCUMENTATION INVENTORY:
+   - Путь: Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md
+   - Версия: 3.5.0
+   - Commit: b3d69329a038acc89f777e42bd84bacf7d7f7aec
+   - Blob: c03bec35b7ac1c4933aa9fd21cf89253ab2ecdda
+   - Добавлен §20 с опубликованными документами и оставшимися пробелами.
+
+2. DECISION LOG:
+   - Путь: Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md
+   - Версия: 3.7.0
+   - Commit: dc0e3fefae234368318f6c1a377cb03881d3e9e1
+   - Blob: 3ed7b6dd98162170fe1e47ea35f567ca7a2713c1
+   - Добавлен §18 с согласованными решениями и открытыми работами.
+
+Оба документа обновлены после публикации соответствующих исходных материалов; их записи не подменяют фактическое состояние реализации.
+
+### 69.10. Повторная проверка GitHub
+
+После внесения выполнено повторное чтение всех 11 затронутых/созданных файлов в branch main. Подтверждены наличие ожидаемых разделов, версии, реестр 27 типов и модели TASK_DELIVERY / TASK_ATTEMPT_EXECUTION_ITEM.
+
+Контрольные blob SHA:
+- ORC-001 amendment: b950d74c847f926896ae424c57835428363b93fd
+- TASK_EVENT Architecture: ad0a5d563e80c987f8a610e12d238cbff07b401a
+- TASK_EVENT Field Model: 8ac66736beeed03eeb9d0ba30612b4dc0d10d735
+- Transition Contract: 5218a6e11217a5834d7ea44557425d20e838dab2
+- TASK_ATTEMPT Field Model: 4c7b8a89559e45b8ee38175d72ebc415af3e8d47
+- TASK_OPERATION Field Model: 89ed756250b114c38836785f6924b70b9f0ebe21
+- TASK_ATTEMPT_EXECUTION_ITEM Field Model: 8937abb976fb9490a131b8568e9bd933ad4e1bad
+- TASK_DELIVERY Field Model: eb651c1e56a1b478320c520808de57b6f25dc8c6
+- Documentation Inventory: c03bec35b7ac1c4933aa9fd21cf89253ab2ecdda
+- Decision Log: 3ed7b6dd98162170fe1e47ea35f567ca7a2713c1
+- DRAGA1 after §69 addition: eccb0b1e433c2bdbda510852b19562de50e2a5f5
+
+The initial check confirmed the expected contents in all 11 files. The Transition Contract lifecycle sections were then inspected directly, including TASK_DELIVERY, TASK_DELIVERY_ATTEMPT and TASK_DELIVERY_CONFIRMATION.
+
+**Final publication status:** the approved documentation update was performed in main and the changed files were read back. No Supabase, SQL, application code, automated tests or deployment were changed.
