@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 3.6.0  
-**Date:** 2026-12-17  
+**Version:** 3.7.0  
+**Date:** 2026-12-19  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
 
@@ -664,3 +664,61 @@ No new decision is recorded here to resolve those open questions, approve the ar
 **Publication:** `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_ARCHITECTURE.md`, v0.1.2; DRAFT.  
 **Documentation synchronization:** Documentation Inventory v3.4.0 updated to index the document and reconcile current ORC-001 references.  
 **Implementation:** No application code, database, Supabase, infrastructure or deployment changes were made.
+
+
+---
+
+## 18. ORC-001 / TD-003 user-agreed amendments published on 2026-12-19
+
+The following decisions were consolidated and published following explicit user authorization. Publication records architectural and logical technical design only; it is not evidence of implementation.
+
+### 18.1. TASK_ATTEMPT and actual execution
+
+- TASK_ATTEMPT may cover TASK, TASK_STAGE, TASK_OPERATION or a defined set of stages/operations within one TASK; it is not restricted to one TASK_OPERATION.
+- Required task context and scope identification; immutable initial execution_snapshot; authorized/versioned scope amendments.
+- TASK_ATTEMPT_EXECUTION_ITEM is a separate entity for one actual episode of one source TASK_STAGE or TASK_OPERATION.
+- Parent hierarchy, previous episode and sequence are separate relationships.
+- Assignment is not proof of actual participation.
+- Results, evidence assessment and result assessment are distinct; parent results are not changed automatically by child results.
+
+### 18.2. TASK_EVENT registry and event model
+
+- Managed entity registry expanded to 27 types, including TASK_ATTEMPT_EXECUTION_ITEM, TASK_DELIVERY_ATTEMPT and TASK_DELIVERY_CONFIRMATION.
+- TASK_ARTIFACT remains outside TASK_EVENT and uses a specialized artifact/storage history.
+- Common TASK_EVENT record has 24 logical fields, with required/conditional rules and structured change_set.
+- record_version, state_version, schema_version, event_schema_version and event_catalog_version have distinct meanings.
+- The full 27-entity event applicability matrix remains open and must not be treated as completed.
+
+### 18.3. TASK_ARTIFACT
+
+- One logical artifact represents one independently identifiable material.
+- Content versions are separate from physical storage instances.
+- Copying does not create a new logical artifact/content version; content changes create a new version.
+- Legal deletion, permission withdrawal, temporary unavailability and irreversible loss are separate cases.
+- TASK_ARTIFACT remains outside the TASK_EVENT entity registry.
+
+### 18.4. TASK_DELIVERY
+
+- One TASK_DELIVERY is one logical transfer to one recipient; different recipients require separate deliveries.
+- Initial manifest is immutable after first dispatch; additions are separate versioned amendments with hash, basis and authorization.
+- TASK_DELIVERY_ATTEMPT records each send attempt independently.
+- TASK_DELIVERY_CONFIRMATION records each external confirmation independently.
+- No separate TASK_DELIVERY_ACCEPTANCE entity; substantive acceptance is performed through VERIFICATION.
+- Delivery lifecycle, aggregate delivery result and substantive acceptance are separate.
+- Partial delivery, late confirmation, contradictory evidence, retry, archive and recipient-change rules are recorded in the amendment and field model.
+
+### 18.5. Published documents
+
+- ORC-001 v0.2.4 architectural amendment v0.1.0.
+- TASK EVENT AND CONTROL INTEGRITY ARCHITECTURE v0.2.0.
+- TASK_EVENT FIELD MODEL v0.2.0.
+- TRANSITION CONTRACT v0.2.2.
+- TASK_ATTEMPT FIELD MODEL v0.2.0.
+- TASK_OPERATION FIELD MODEL v0.1.2.
+- TASK_ATTEMPT_EXECUTION_ITEM FIELD MODEL v0.1.0.
+- TASK_DELIVERY FIELD MODEL v0.1.0.
+- DRAGA1 §69 records the preserved checkpoint, new documents, commit references and remaining gaps.
+
+### 18.6. Open work
+
+The 27×event applicability matrix, complete TASK_ATTEMPT field rebaseline, common version audit across the four core records, TASK_ARTIFACT model audit, exact delivery field constraints, TASK_EVENT genesis hash convention, EVENT_INTAKE lifecycle and full end-to-end consistency review remain open. No implementation or deployment is claimed.
