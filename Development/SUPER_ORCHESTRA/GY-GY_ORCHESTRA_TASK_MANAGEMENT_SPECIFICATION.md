@@ -1,11 +1,11 @@
 # GY-GY ORCHESTRA — TASK MANAGEMENT SPECIFICATION
 
 **Document ID:** `ORC-001`  
-**Version:** `0.2.5`  
-**Date:** `2026-12-19`  
-**Status:** `APPROVED ARCHITECTURAL DOCUMENT — USER-AGREED AMENDMENT INCORPORATED; RELATED MODEL VERSION REFERENCES SYNCHRONIZED; FULL CROSS-DOCUMENT CONSISTENCY AUDIT PENDING`  
+**Version:** `0.2.6`  
+**Date:** `2026-12-21`  
+**Status:** `APPROVED ARCHITECTURAL DOCUMENT — USER-AGREED AMENDMENT AND CONTROLLED NORMATIVE ALIGNMENT INCORPORATED; FULL CROSS-DOCUMENT CONSISTENCY AUDIT PENDING`  
 **Parent architecture:** `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.5.1  
-**Normative lifecycle contract:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.3  
+**Normative lifecycle contract:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.4  
 **Related architectures:** `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.5; `GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` v0.3.0
 
 ---
@@ -93,7 +93,7 @@ An operation is not equivalent to a provider request: technical retries internal
 
 TASK_ATTEMPT represents one concrete, bounded attempt to execute a defined scope within one TASK.
 
-Its scope may be a whole TASK, one TASK_STAGE, one TASK_OPERATION, or an explicitly defined subset anchored to a TASK or TASK_STAGE.
+Its scope may be a whole TASK, one TASK_STAGE, one TASK_OPERATION, or a defined set of TASK_STAGE and/or TASK_OPERATION records within the same TASK. Every attempt is directly owned by its TASK through task_id and identifies its execution scope through the required scope_type and scope_id. The complete initial scope and applicable conditions are captured in an immutable execution_snapshot.
 
 Actual execution episodes within the attempt are recorded separately through TASK_ATTEMPT_EXECUTION_ITEM records.
 
@@ -288,11 +288,11 @@ Deferral of a design decision does not mean that the corresponding architectural
 This specification is intended to complement, not replace:
 
 - `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.5.1;
-- `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.1;
+- `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.4;
 - `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.5;
 - `GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` v0.3.0.
 
-The Transition Contract is normative for the lifecycle of TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT.
+The Transition Contract is normative for lifecycle states and permitted transitions of TASK, TASK_STAGE, TASK_OPERATION, TASK_ATTEMPT, TASK_ATTEMPT_EXECUTION_ITEM, TASK_DELIVERY, TASK_DELIVERY_ATTEMPT and TASK_DELIVERY_CONFIRMATION.
 
 The parent architecture v0.5.1 clarifies that the lifecycle of an ORCHESTRA task, the lifecycle of an external interaction and the lifecycle of an external obligation are related but distinct. ORC-001 defines and governs the ORCHESTRA task entities and their lifecycle only. It does not define a separate state machine for external obligations, and completion, cancellation or termination of an ORCHESTRA task does not by itself establish that an external interaction or obligation has ended. Relevant external commitments, evidence and outstanding matters remain associated with the interaction context; follow-up work may be organized through a new task linked to the originating interaction and prior task.
 
@@ -317,6 +317,7 @@ This consolidated revision was reviewed and approved as an architectural documen
 | 0.2.2 | 2026-12-13 | Synchronized the parent architecture reference to ORCHESTRA v0.5.1 and clarified the boundary between the ORCHESTRA task lifecycle and external interaction/obligation lifecycles. No new external-obligation state machine or change to Transition Contract v0.2.0. |
 | 0.2.3 | 2026-12-18 | Aligned the core execution model with Transition Contract v0.2.1: TASK_STAGE is optional; TASK_OPERATION belongs directly to TASK or to TASK_STAGE; clarified direct, staged and mixed task structures and synchronized Capability Registry and Resource Registry references. |
 | 0.2.5 | 2026-12-19 | Synchronized TASK_ATTEMPT ownership and execution-scope wording with the user-agreed amendment and Transition Contract v0.2.3; updated normative references to current TASK_EVENT, TASK_ATTEMPT, TASK_OPERATION, TASK_ATTEMPT_EXECUTION_ITEM and TASK_DELIVERY field models; retained the full cross-document consistency audit as open. |
+| 0.2.6 | 2026-12-21 | Synchronized TASK_ATTEMPT scope wording with amendment v0.2.4 §2; added the detailed TASK_DELIVERY model and event-catalogue normative boundaries; aligned the Transition Contract reference and lifecycle scope with v0.2.4 and its managed delivery/execution entities; retained the full cross-document consistency audit as open. |
 
 
 ---
@@ -388,6 +389,24 @@ TASK_DELIVERY_ATTEMPT lifecycle: CREATED, DISPATCHED, IN_TRANSIT, DELIVERED, FAI
 TASK_DELIVERY_CONFIRMATION lifecycle: REGISTERED, UNDER_VALIDATION, VALIDATED, REJECTED, DISPUTED, WITHDRAWN. Allowed transitions: REGISTERED → UNDER_VALIDATION/WITHDRAWN; UNDER_VALIDATION → VALIDATED/REJECTED/DISPUTED; VALIDATED → DISPUTED/WITHDRAWN; REJECTED → DISPUTED/WITHDRAWN; DISPUTED → VALIDATED/REJECTED/WITHDRAWN. REGISTERED is not trusted merely because it was received. REJECTED means the confirmation cannot substantiate its claim, not that delivery did not occur. DISPUTED is an explicit lifecycle state. WITHDRAWN preserves the original record and history.
 
 Late confirmations are linked to the original delivery/attempt and recorded as new facts/events. Conflicts are not resolved automatically by recency, count or authority. Archiving does not delete history or prohibit late confirmation intake; the physical archival intake mechanism remains for technical design.
+
+**Detailed delivery model and normative boundaries**
+
+The detailed TASK_DELIVERY model is maintained in `GY-GY_ORCHESTRA_TASK_DELIVERY_FIELD_MODEL.md` v0.2.0. It governs manifest versioning and item versions, artifact-version references, mandatory/optional item status, item-level progress, aggregate result derivation, delivery-attempt and confirmation records, confirmation assessments, provenance, timestamps, archival and late-confirmation handling.
+
+The delivery event catalogue and event application rules are maintained in `GY-GY_ORCHESTRA_TASK_EVENT_AND_CONTROL_INTEGRITY_ARCHITECTURE.md` v0.2.0, Sections 13–14.
+
+Within their respective scopes:
+- ORC-001 defines TASK_DELIVERY ownership, architectural boundaries and aggregate lifecycle responsibility.
+- The Transition Contract governs permitted lifecycle states and transitions.
+- The TASK_DELIVERY Field Model governs detailed delivery records, manifest structure and supporting data.
+- The TASK Event and Control Integrity Architecture governs delivery event classification, registration and history.
+
+A failure of an individual delivery attempt does not automatically fail the parent delivery. `FAILED` at the TASK_DELIVERY level requires established inability to achieve the mandatory delivery objective and the absence of further permitted or planned attempts.
+
+Optional item failure does not prevent `FULLY_DELIVERED` where all mandatory items are satisfied. Material uncertainty concerning mandatory items prevents a full-delivery conclusion.
+
+Terminal delivery states are not reopened. Later contradictory information or confirmation is preserved as a new fact and routed through controlled review. Archival does not delete delivery history or prevent the registration and assessment of late confirmations.
 
 ### 11.7. Related technical models and implementation boundary
 
