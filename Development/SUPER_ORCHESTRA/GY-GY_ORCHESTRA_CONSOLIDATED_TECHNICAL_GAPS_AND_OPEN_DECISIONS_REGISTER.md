@@ -216,7 +216,11 @@ No document may duplicate another document's normative ownership.
 
 ## 7. End-to-end verification
 
-The eight flow families in TD-001 §3.4 and TD-PROGRESS-001 §3.4 remain the authoritative end-to-end review scope:
+The eight flow families listed in TD-PROGRESS-001 §3.4 are the authoritative end-to-end review scope. Their analytical review has been completed and is documented in E2E-REVIEW-001 v0.1.0.
+
+The review used ten working scenarios. Scenario 7 provides a cross-cutting review of authority, security, evidence and audit; Scenario 8 provides an integrated system-cycle check; Scenarios 9 and 10 separately review the data lifecycle and authorized human decision flow.
+
+The eight flow families are:
 
 1. Inbound external interaction: communication, identity/context, processing and routing.
 2. Outbound interaction: preparation, authorization, transmission and delivery confirmation.
@@ -227,9 +231,12 @@ The eight flow families in TD-001 §3.4 and TD-PROGRESS-001 §3.4 remain the aut
 7. Data lifecycle: retention, archival, retrieval, deletion and recovery.
 8. Human decision and confirmation: authorized request, verification, decision and evidence.
 
-For each flow, closure requires participating components, data and authority ownership, M1–M5 application, state/event transitions, failure and unknown-outcome behavior, evidence continuity, TD ownership and unresolved decisions.
+For each flow, the analytical review considered participating components, data and authority ownership, M1–M5 application, state/event transitions, failure and unknown-outcome behavior, evidence continuity, TD ownership and unresolved decisions.
 
-TD-PROGRESS-001 remains the controlling progress record for the end-to-end review.
+**Review result:** analytical coverage of all eight flow families is complete. This does not close GAP-01–GAP-14 or DEC-01–DEC-16. Technical closure still requires the evidence specified in this register and the relevant primary TD documents.
+
+TD-PROGRESS-001 remains the controlling progress record. E2E-REVIEW-001 is the supporting analytical evidence document.
+
 
 ## 8. Source alignment and corrections
 
@@ -264,8 +271,12 @@ Technical design remains in progress.
 - TD-003 and TD-004 have substantial existing models, but their consolidated technical packages are incomplete.
 - TD-005–TD-010 remain allocated technical design work requiring dedicated specifications or approved equivalent artifacts.
 - M1–M5 have been analyzed at the architectural level; technical enforcement and implementation details remain open.
-- The eight end-to-end flow families remain to be reviewed.
+- The analytical review of all eight end-to-end flow families is complete and documented in E2E-REVIEW-001 v0.1.0.
+- GAP-01–GAP-14 remain subject to their technical closure requirements.
+- DEC-01–DEC-16 remain OPEN until the responsible TD documents record approved solutions and closure evidence.
+- The primary TD ownership allocation in TD-ALLOCATION-001 §4 remains unchanged.
 - Source references and baselines require the controlled alignment described in §8.
 - No implementation, testing, infrastructure, Supabase or deployment readiness is implied.
 
 **Authorization boundary:** This register organizes technical design work only. It does not authorize implementation, database/Supabase changes, SQL, application-code changes, infrastructure changes, live-system modification, testing or deployment.
+
