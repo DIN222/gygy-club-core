@@ -183,7 +183,7 @@ The checklist is not marked complete merely because the corresponding topic appe
 
 The next TD-001 work should proceed in this order:
 
-1. **Reference rebaseline:** ORC-001 and Transition Contract references in TD-001 synchronized to v0.2.6 and v0.2.4 after semantic review; review of all other registry baselines remains part of the final normative-alignment pass.
+1. **Reference rebaseline:** ORC-001 v0.2.7 and Transition Contract v0.2.5 are the current normative baselines; verify all remaining registry/source baselines and references as part of the final normative-alignment pass.
 2. **Requirement traceability:** create a requirement-to-component-to-TD mapping for all fourteen §15.3 areas and all §16 completion criteria.
 3. **Cross-cutting coverage matrix:** map M1–M5 against eight components and relevant TD documents.
 4. **End-to-end flow review:** verify the eight flow families in §3.4.
