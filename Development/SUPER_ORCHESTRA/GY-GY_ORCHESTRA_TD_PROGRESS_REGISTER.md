@@ -186,12 +186,21 @@ The next TD-001 work should proceed in this order:
 1. **Reference rebaseline:** ORC-001 v0.2.7 and Transition Contract v0.2.5 are the current normative baselines; verify all remaining registry/source baselines and references as part of the final normative-alignment pass.
 2. **Requirement traceability:** create a requirement-to-component-to-TD mapping for all fourteen §15.3 areas and all §16 completion criteria.
 3. **Cross-cutting coverage matrix:** map M1–M5 against eight components and relevant TD documents.
-4. **End-to-end flow review:** verify the eight flow families in §3.4.
+4. **End-to-end flow review:** the analytical review of the eight flow families in §3.4 is complete and recorded in E2E-REVIEW-001 v0.1.0. This does not close the technical gaps or open decisions associated with those flows.
 5. **Integrity/boundary review:** execute the checks in §3.6.
 6. **Open-decision register:** record each unresolved technical choice with owner, dependencies, decision criteria and closure evidence.
 7. **Final TD-001 review:** record findings, resolve critical gaps, obtain user approval and publish the approved version.
 
 TD-001 must not be rewritten from scratch. Existing agreed technical architecture is preserved; only evidenced gaps, stale references and necessary clarifications are changed.
+
+
+### End-to-end analytical review checkpoint — 2026-12-21
+
+The analytical review of all eight flow families listed in §3.4 has been completed and recorded in E2E-REVIEW-001 v0.1.0.
+
+The review used ten working scenarios, including a cross-cutting review of authority, security, evidence and audit, an integrated system-cycle review, a data-lifecycle review and an authorized human-decision review.
+
+This checkpoint confirms analytical coverage only. GAP-01–GAP-14 remain subject to their technical closure requirements, and DEC-01–DEC-16 remain OPEN. No TD ownership was changed. TD-001 remains DRAFT; Stage 4 remains IN PROGRESS. No implementation, testing, infrastructure or deployment readiness is implied.
 
 ### 3.9. Cross-document consistency checkpoint — 2026-12-21
 
