@@ -1,7 +1,7 @@
 # TD-001 — TECHNICAL ARCHITECTURE OF ORCHESTRA
 
-**Version:** 0.2.0  
-**Date:** 2026-12-15  
+**Version:** 0.2.1  
+**Date:** 2026-12-21  
 **Status:** DRAFT — revised edition with approved responsibility-boundary clarifications  
 **Work stage:** SUPER ORCHESTRA, Stage 4 — Technical Realization Design  
 **Repository:** DIN222/gygy-club-core  
@@ -75,8 +75,8 @@ Technical decisions must support their requirements without changing the agreed 
 
 The following documents apply:
 
-- **ORCHESTRA Transition Contract v0.2.0** — task lifecycle management;
-- **ORCHESTRA Task Management Specification v0.2.2** — ORC-001 responsibility and task management model;
+- **ORCHESTRA Transition Contract v0.2.4** — task lifecycle management;
+- **ORCHESTRA Task Management Specification v0.2.6** — ORC-001 responsibility and task management model;
 - **Capability Registry Architecture** — registry boundaries and authoritative capability/binding information;
 - **Resource Registry Architecture** — registry boundaries and authoritative resource information;
 - **Source Registry Architecture** — registry boundaries and authoritative source information.
@@ -412,7 +412,7 @@ The system must distinguish:
 - actual start of execution;
 - execution result and its confirmation.
 
-Assignment acceptance is recorded as a separate fact or event in the relevant assignment record. It does not introduce a new TASK state and does not change the state model established by Transition Contract v0.2.0.
+Assignment acceptance is recorded as a separate fact or event in the relevant assignment record. It does not introduce a new TASK state and does not change the state model established by Transition Contract v0.2.4.
 
 The task lifecycle is governed by the approved specifications and Transition Contract. No assignment event may independently bypass the TASK, TASK_STAGE, TASK_OPERATION, or TASK_ATTEMPT transition rules.
 
@@ -758,7 +758,7 @@ The mechanisms include retry, alternative routing, process hold, threat containm
 - STOP — stopping a dangerous or impermissible action.
 - CONTAIN — containing a threat or its consequences.
 
-These mechanisms apply in accordance with Transition Contract v0.2.0 and do not replace formal task states.
+These mechanisms apply in accordance with Transition Contract v0.2.4 and do not replace formal task states.
 
 ### 12.6. Audit & Evidence
 
@@ -879,7 +879,7 @@ An unknown outcome must not automatically be treated as success or failure, and 
 
 ### 14.6. Normative consistency
 
-Task lifecycle management and permissible transitions are defined by Transition Contract v0.2.0.
+Task lifecycle management and permissible transitions are defined by Transition Contract v0.2.4.
 
 HOLD, STOP, CONTAIN, and recovery do not create an alternative task state model.
 
