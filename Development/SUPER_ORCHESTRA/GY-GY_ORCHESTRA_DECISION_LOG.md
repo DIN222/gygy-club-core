@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — ARCHITECTURAL DECISION LOG
 
-**Version:** 3.7.0  
-**Date:** 2026-12-19  
+**Version:** 3.8.0  
+**Date:** 2026-12-20  
 **Status:** WORKING RECORD — DRAFT  
 **Related index:** `GY-GY_ORCHESTRA_DOCUMENTATION_INVENTORY.md`
 
@@ -79,7 +79,7 @@ SFW-002–SFW-006 remain DRAFT and their qualification/approval decisions remain
 5. Define formal lifecycle state machines for RESOURCE, RESOURCE_INSTANCE, CAPABILITY_BINDING, BINDING_INSTANCE, QUALIFICATION and AVAILABILITY within their respective registry ownership boundaries.
 6. Define immutable TASK_ATTEMPT execution snapshot fields.
 7. Define EVIDENCE / EXECUTION_EVIDENCE and RESULT_ASSESSMENT contracts.
-8. Define RESOURCE_ASSIGNMENT and combined/hybrid execution contracts under ORCHESTRA / ORC-001 ownership.
+8. RESOURCE_ASSIGNMENT architecture is consolidated in ORC-RA-001 v0.1.0 under ORCHESTRA / ORC-001 ownership; define the field-level schema, exact lifecycle transition matrix, registry snapshot contract and combined/hybrid execution integration in the subsequent TD-004 design.
 9. Finalize HUMAN identity links and privacy rules with the Club identity architecture.
 10. Validate INTERNAL / EXTERNAL classification against concrete execution contracts.
 11. Define CONSTRAINT scope, precedence, exception and override rules.
@@ -732,3 +732,43 @@ The main ORC-001 TASK MANAGEMENT SPECIFICATION was updated to v0.2.4 and now inc
 - Version: 0.2.4
 - Commit: d2a97f419f2817ab79efea600aea7f8cdfc2b615
 - Blob: a97d550832d9d2085c8f641ec83bf316c954cb5d
+
+---
+
+## 19. User-agreed RESOURCE_ASSIGNMENT and actual-participation architecture — 2026-12-20
+
+The user agreed all 27 architectural questions for RESOURCE_ASSIGNMENT and authorized consolidation and publication.
+
+### 19.1. Agreed architectural decision
+
+RESOURCE_ASSIGNMENT is a standalone ORC-001 management entity for assigning a selected RESOURCE or RESOURCE_INSTANCE to exactly one TASK, TASK_STAGE or TASK_OPERATION target. It owns the task-specific assignment decision, basis, lifecycle, history and versions. RESOURCE REGISTRY and CAPABILITY REGISTRY remain authoritative for their respective resource, instance, capability, binding, qualification and availability facts.
+
+### 19.2. Consolidated cross-entity block
+
+The agreed architecture is documented as one integrated block, **RESOURCE ASSIGNMENT AND ACTUAL PARTICIPATION**, while retaining separate entities and ownership:
+
+- RESOURCE_ASSIGNMENT — assignment decision and lifecycle;
+- TASK_ATTEMPT — immutable snapshot of assignments and execution conditions for an attempt;
+- TASK_ATTEMPT_EXECUTION_ITEM — actual execution episode and actual executor where established;
+- TASK_EVENT — managed event history;
+- EVIDENCE and related assessments — support for actual-use and discrepancy claims;
+- RESOURCE REGISTRY / CAPABILITY REGISTRY — authoritative registry facts.
+
+Assignment, acceptance, actual participation and successful execution are separate facts. A reference to RESOURCE_ASSIGNMENT in TASK_ATTEMPT_EXECUTION_ITEM does not prove actual participation.
+
+### 19.3. Publication and status
+
+- **Document:** `GY-GY_ORCHESTRA_RESOURCE_ASSIGNMENT_ARCHITECTURE.md`
+- **Document ID:** `ORC-RA-001`
+- **Version:** 0.1.0
+- **Status:** USER-AGREED ARCHITECTURAL PRINCIPLES — CONSOLIDATED DRAFT
+- **Path:** `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_ASSIGNMENT_ARCHITECTURE.md`
+- **Creation commit:** `8125b11a525091d6379314b357f21e0bf532e79a`
+- **DRAGA1 record:** §77
+- **Documentation Inventory:** v3.6.0
+
+### 19.4. Remaining work and non-claims
+
+TD-004 remains subsequent technical-design work. Its open scope includes the field-level RESOURCE_ASSIGNMENT schema, exact lifecycle transition matrix, registry fact/version snapshots, availability and qualification checks, execution-evidence relationships, assignment history and interface/integrity contracts. This decision does not claim completion of TD-004, functional specification, implementation, database or Supabase changes, tests or deployment.
+
+No normative ownership allocation was changed. The prior approved boundary remains: RESOURCE / RESOURCE_INSTANCE — RESOURCE REGISTRY; CAPABILITY / CAPABILITY_BINDING / BINDING_INSTANCE — CAPABILITY REGISTRY; task-specific RESOURCE_ASSIGNMENT — ORCHESTRA / ORC-001.
