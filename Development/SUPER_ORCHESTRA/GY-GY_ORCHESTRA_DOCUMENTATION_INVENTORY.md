@@ -1,6 +1,6 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 3.6.0  
+**Version:** 3.7.0  
 **Date:** 2026-12-20  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
@@ -43,6 +43,7 @@ This inventory is not evidence that any described mechanism has been implemented
 | SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v1.0.0; APPROVED ARCHITECTURE | Approved architecture for SOURCE identity, classification, provenance, quality, rights, lifecycle and governance; detailed implementation contracts remain separate |
 | RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.3.0; APPROVED ARCHITECTURAL BASELINE — DETAILED DESIGN OPEN | Approved architecture for RESOURCE and RESOURCE_INSTANCE; CAPABILITY_BINDING / BINDING_INSTANCE remain in Capability Registry; RESOURCE_ASSIGNMENT belongs to ORCHESTRA / ORC-001. Field-level schemas and lifecycle contracts remain future design work |
 | RESOURCE ASSIGNMENT AND ACTUAL PARTICIPATION ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_ASSIGNMENT_ARCHITECTURE.md` | v0.1.0; USER-AGREED ARCHITECTURAL PRINCIPLES — CONSOLIDATED DRAFT | Consolidates RESOURCE_ASSIGNMENT, TASK_ATTEMPT assignment snapshot, TASK_ATTEMPT_EXECUTION_ITEM actual participation, TASK_EVENT and EVIDENCE relationships without merging entity ownership; TD-004 field-level and technical contracts remain open |
+| TD Progress Register | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TD_PROGRESS_REGISTER.md` | v0.1.0; WORKING REGISTER — DRAFT | Consolidates TD-001–TD-010 versions/statuses, available material, remaining work, dependencies, detailed TD-001 closure requirements and Stage 4 completion gate; does not approve TD documents or implementation |
 | SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v2.5.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, boundaries, artifact/result/error contracts, resolver and authorization principles, risk governance, reviewer selection/handoff, evidence IMPACT/UNCERTAINTY/FRESHNESS and OFFICE-governed freshness-policy impact/coverage/detection-latency principles confirmed; detailed schemas, thresholds, resolver protocol and TASK/ATTEMPT mapping remain open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
 | Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v3.8.0; WORKING RECORD — DRAFT | Records approved baselines and user-confirmed decisions, including ORCHESTRA architecture v0.5.1, registry ownership allocation and the consolidated RESOURCE_ASSIGNMENT architecture decision |
 
@@ -608,3 +609,23 @@ The architecture is a consolidated DRAFT based on user-agreed principles. It pro
 DRAGA1 §77 records the detailed consolidation and publication. Existing DRAGA1 §§36.7, 39.1 and 71.4 remain as historical/contextual records and are not rewritten. The inventory row for RESOURCE_ASSIGNMENT now distinguishes the completed architectural consolidation from still-open field-level and technical contracts.
 
 No ORC-001 normative specification, registry architecture, database, Supabase project, application code, test suite or deployment was changed by this publication.
+
+
+## 22. TD-001–TD-010 progress register and TD-001 gap baseline — 2026-12-20
+
+Published `GY-GY_ORCHESTRA_TD_PROGRESS_REGISTER.md` v0.1.0 in `Development/SUPER_ORCHESTRA/`.
+
+The new working register:
+- consolidates the observed versions and statuses of TD-001–TD-010;
+- distinguishes dedicated TD documents from existing normative sources and working models;
+- records what is available and what remains for each TD direction;
+- expands TD-001 §15.3 into fourteen closure requirements with evidence expectations;
+- establishes a TD-001 reference-rebaseline, traceability, cross-cutting mechanism, end-to-end flow and integrity review work package;
+- records the evidence checklist derived from TD-001 §16;
+- maps cross-document dependencies and defines the Stage 4 completion gate.
+
+Repository verification identified current ORC-001 v0.2.5 and Transition Contract v0.2.3. TD-001 v0.2.0 still contains older references to ORC-001 v0.2.2 and Transition Contract v0.2.0; these are recorded as an explicit TD-001 synchronization task, not silently treated as resolved.
+
+TD-002 v0.1.0 remains APPROVED with explicit physical-design questions open. TD-003 has substantial working models, including TASK_ATTEMPT v0.2.1, TASK_OPERATION v0.1.3, TASK_EVENT v0.3.0, TASK_ATTEMPT_EXECUTION_ITEM v0.1.1 and TASK_DELIVERY v0.2.0, but its consolidated technical package and cross-model audit remain open. TD-004 has the user-agreed consolidated RESOURCE_ASSIGNMENT architecture ORC-RA-001 v0.1.0; its field-level technical model and contracts remain open. TD-005–TD-010 remain allocated directions without dedicated standalone TD specifications located during this inspection.
+
+This update indexes the new working register only. TD-001–TD-010 source documents were not modified by this inventory update. No application code, database, Supabase, infrastructure, tests, deployment or running system was changed.
