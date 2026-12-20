@@ -1,30 +1,38 @@
-# DRAGA — ACTIVE ARCHITECTURAL KNOWLEDGE WORKSPACE
+# DRAGA — PERMANENT WORK ARCHIVE AND CHRONOLOGY
 
-**Project:** GY-GY Club / SUPER ORCHESTRA  
+**Project:** GY-GY Club / ORCHESTRA / SUPER ORCHESTRA  
 **Repository:** DIN222/gygy-club-core  
 **Path:** `Development/DRAGA.md`  
-**Status:** CLEANED WORKING REGISTER — UNTRANSFERRED APPROVED KNOWLEDGE AND OPEN WORK ONLY  
-**Last consolidated:** 2026-12-13
+**Status:** PERMANENT ARCHIVE — VERIFIED WORK CHRONOLOGY, TRANSFER RECORDS AND OPEN LEGACY WORK UNITS  
+**Functional model updated:** 2026-12-21
 
 ## 1. Purpose and operating rule
 
-DRAGA contains only:
-- approved knowledge that has not yet been consolidated into its authoritative SUPER ORCHESTRA documents;
-- material whose validation or source verification remains genuinely open;
-- current unresolved questions and the next work point.
+DRAGA is the permanent archive of the work chronology and verified transfer history generated through the DRAGA1 working process. It preserves a concise but sufficient record to reconstruct how a result was formed, what changed, which decisions were made, what was transferred, where the authoritative result is stored and what remains unresolved.
 
-Material already represented in authoritative documents is not repeated here. Historical discussion, superseded checkpoints, duplicate extracts and completed review detail are removed from the active DRAGA rather than retained as an archive.
+DRAGA records, as applicable:
+- source conversations, dates, source documents and other provenance;
+- the principal stages of analysis and consolidation;
+- material changes, approved decisions and their status;
+- the content and boundaries of the transferred result;
+- the exact repository path, document version, publication date and commit identifier;
+- unresolved questions, dependencies, gaps and the remaining work;
+- preservation and recovery notes for important intermediate artifacts, matrices and control records.
 
-**Governing rule: Preserve the extracted knowledge, not the exhausted source material.**
+DRAGA does not duplicate the full detailed working history of DRAGA1 or reproduce the complete contents of authoritative documents. It preserves enough chronology and provenance to reconstruct the path to the result and verify the transfer. Historical records are not deleted merely because a result has been transferred; corrections are made transparently and preserve the trace of the earlier record.
 
-Cleanup follows the approved cycle: EXTRACTION → VALIDATION → CONSOLIDATION → CLEANUP. Cleanup occurs only after the knowledge is validated and its required consolidation is complete.
+**Governing relationship:** DRAGA1 is the temporary, continuously used working store; DRAGA is the permanent chronology archive; GitHub is the authoritative repository for completed and published results.
+
+**Governing cycle:** DRAGA1 accumulation → review and classification → consolidation → explicit publication authorization → GitHub publication and verification → chronology record in DRAGA → confirmation that the corresponding DRAGA1 working unit may be cleared.
+
+A transfer is not complete merely because content was approved or a document was prepared. Publication, verification, archival recording and cleanup authorization are distinct states. No GitHub change or DRAGA1 cleanup is implied by architectural approval.
 
 ## 2. Untransferred approved knowledge — experts and knowledge governance
 
 **Block status**
 - **A — CAPABILITY classification and boundaries:** extracted into authoritative specifications and catalogue audit; closed as a DRAGA extraction item.
 - **C — Expert review and expert-panel governance:** transferred to `GY-GY_EXPERT_SYSTEM_GOVERNANCE_ARCHITECTURE.md`; the repository document is authoritative. The DRAGA entry is retained only as a compact transfer record.
-- **D — Archive disaster recovery and knowledge governance:** content reviewed and agreed; transfer to the appropriate authoritative architecture documents remains pending.
+- **D — Archive disaster recovery and knowledge governance:** transferred to the approved standalone architecture on 2026-12-14; the detailed transfer record and authoritative destination are documented in subsection D below.
 - **E — Cross-cutting authority and evidence principles:** content reviewed and agreed; transfer to the appropriate authoritative architecture documents remains pending.
 
 This section distinguishes completed extraction and transfer from material that is agreed but not yet consolidated. “Agreed” does not mean “transferred”; DRAGA remains the interim working record until the authoritative documents are updated and verified.
@@ -388,9 +396,9 @@ The detailed group map, comparison conclusions and open-pair descriptions are ma
 
 Approval of architectural knowledge or this cleanup register does not authorize changes to application code, Supabase, deployment, infrastructure or external services. Such changes require separate explicit authorization.
 
-## 8. Current DRAGA review checkpoint — 2026-12-06
+## 8. Historical DRAGA review checkpoint — 2026-12-06
 
-The current review of the DRAGA lifecycle and retained content has been completed.
+This section records the state of the DRAGA review as of 2026-12-06. It is a historical checkpoint, not a statement of the present DRAGA lifecycle or current transfer status.
 
 **Review outcome**
 - Section 5 was reduced to a concise status and references; detailed Service Management review results remain in the authoritative SUPER ORCHESTRA documents.
@@ -1870,7 +1878,7 @@ This confirmation concerns standalone architecture-document publication only. It
 
 ### 26.1 Purpose
 
-Prevent completed and approved architectural work from being lost between working conversations, DRAGA and authoritative repository documents. DRAGA is the working preservation register for this purpose; its recording and consolidation rules must be followed as part of the work, not postponed until the end of a large review.
+Prevent completed and approved work from being lost between working conversations, DRAGA1, DRAGA and authoritative repository documents. DRAGA is the permanent chronology archive; DRAGA1 is the detailed temporary working store. Their recording and reconciliation rules must be followed throughout the work, not postponed until the end of a large review.
 
 ### 26.2 Mandatory recording rules
 
@@ -1879,7 +1887,7 @@ Prevent completed and approved architectural work from being lost between workin
 3. **Record provenance and status.** Each entry must identify, where available, the subject, source conversation or document, date, exact approval status and authoritative destination.
 4. **Separate evidence from conclusions.** Preserve source formulations, comparison records, control checks, conclusions and unresolved questions as distinguishable information.
 5. **Run preservation checkpoints.** At the end of each logical block, reconcile what was completed with what is actually present in DRAGA or the authoritative repository document. Do not rely on memory or a completion count.
-6. **Verify consolidation before cleanup.** Transfer the material to its authoritative document, compare the transferred content with the preserved source, and only then remove the consolidated material from the active DRAGA register.
+6. **Verify consolidation before cleanup.** Transfer the material to its authoritative document, compare the transferred content with the preserved source, record the exact publication evidence and chronology in DRAGA, and only then consider clearing the corresponding completed working unit from DRAGA1. DRAGA archive records are retained; they are not removed as working material.
 7. **Mark gaps honestly.** If an original formulation or source record cannot be located, record it as a recovery gap. Never silently replace it with a newly written formulation or present a reconstruction as the original.
 8. **Do not equate approval with publication.** User approval of content, preservation in DRAGA, publication in an authoritative repository document and implementation are separate states and must be recorded separately.
 
@@ -1899,6 +1907,46 @@ The following Group 10 results are recorded as completed and accepted work. The 
 
 ### 26.4 Current preservation rule
 
-**No completed work may remain solely in conversation history.** A work unit is considered fully preserved only when its result and the source material needed to verify it are present in DRAGA or in its authoritative repository document, with a traceable source and status.
+**No completed work may remain solely in conversation history.** A work unit is considered fully preserved only when its result is present in its authoritative repository document or retained working store, and its provenance, chronology and transfer status are traceable in DRAGA.
 
 This section establishes a documentation and preservation control. It does not itself publish the Group 10 architecture document, recreate missing source matrices, approve functional specifications, authorize implementation, or change application code, databases, Supabase, infrastructure or deployment.
+
+## 27. DRAGA1 → DRAGA → GitHub operating model — 2026-12-21
+
+### 27.1 Functional roles
+
+- **DRAGA1 — temporary working store:** accumulates detailed working information across chats until individual working units are ready for consolidation and transfer. It may simultaneously contain completed candidates, unfinished blocks, disconnected information, open questions, contradictions and material requiring verification.
+- **DRAGA — permanent archive:** receives a concise but sufficient chronology of the processing and transfer of each completed unit. It retains provenance, key transformations and decisions, the transferred result, exact publication evidence and any residual work or gaps.
+- **GitHub — authoritative result repository:** stores the completed, prepared and explicitly authorized documents and other approved artifacts. A prepared result is not published until the user separately authorizes the repository change and publication is verified.
+
+### 27.2 Transfer verification and cleanup boundary
+
+A completed DRAGA1 working unit may be considered for cleanup only after all of the following are confirmed:
+1. the result has actually been published in GitHub;
+2. the exact repository path, version, date and commit are recorded;
+3. the concise but sufficient chronology has been preserved in DRAGA;
+4. important matrices, intermediate artifacts, identifiers and source links are preserved or their absence is explicitly recorded;
+5. dependencies and links to remaining DRAGA1 material have been checked and the unfinished remainder has been separated;
+6. the user has separately confirmed cleanup of that specific working unit.
+
+If publication has not occurred, or any verification/archival condition remains incomplete, the working unit remains in DRAGA1. Clearing DRAGA1 does not mean clearing or shortening the permanent DRAGA archive.
+
+### 27.3 Open legacy working units in DRAGA
+
+Sections **§§2–5** are retained as open legacy working units requiring further processing under the current procedure. This is a description of their present work state, not an architectural contradiction and not a claim that the contents are ready for transfer.
+
+Required sequence:
+- inventory the material and its internal blocks;
+- verify current relevance, provenance and whether any result is already present in an authoritative repository document;
+- classify each part as already consolidated, still active, incomplete, disconnected or requiring clarification;
+- consolidate each independently complete result and identify its authoritative destination;
+- retain unfinished or unverified material until its status is resolved;
+- record verified transfer chronology in DRAGA without deleting the archive record.
+
+The presence of these units does not prevent approval of the DRAGA/DRAGA1 functional model. No material in §§2–5 is to be treated as complete or removed solely because this model has been adopted.
+
+### 27.4 Historical checkpoints and corrections
+
+Earlier sections of this file may contain working-register language, historical status statements or checkpoints that no longer describe the current operating model. They remain part of the record unless individually reconciled. A current status correction must be explicit, source-aware and must not silently rewrite the historical fact that an earlier checkpoint was recorded.
+
+The archive model does not authorize bulk deletion, wholesale rewriting or automatic transfer of the legacy contents of DRAGA or DRAGA1.
