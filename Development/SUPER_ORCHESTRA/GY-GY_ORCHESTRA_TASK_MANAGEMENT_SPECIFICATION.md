@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — TASK MANAGEMENT SPECIFICATION
 
 **Document ID:** `ORC-001`  
-**Version:** `0.2.6`  
+**Version:** `0.2.7`  
 **Date:** `2026-12-21`  
 **Status:** `APPROVED ARCHITECTURAL DOCUMENT — USER-AGREED AMENDMENT AND CONTROLLED NORMATIVE ALIGNMENT INCORPORATED; FULL CROSS-DOCUMENT CONSISTENCY AUDIT PENDING`  
 **Parent architecture:** `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.5.1  
@@ -318,6 +318,7 @@ This consolidated revision was reviewed and approved as an architectural documen
 | 0.2.3 | 2026-12-18 | Aligned the core execution model with Transition Contract v0.2.1: TASK_STAGE is optional; TASK_OPERATION belongs directly to TASK or to TASK_STAGE; clarified direct, staged and mixed task structures and synchronized Capability Registry and Resource Registry references. |
 | 0.2.5 | 2026-12-19 | Synchronized TASK_ATTEMPT ownership and execution-scope wording with the user-agreed amendment and Transition Contract v0.2.3; updated normative references to current TASK_EVENT, TASK_ATTEMPT, TASK_OPERATION, TASK_ATTEMPT_EXECUTION_ITEM and TASK_DELIVERY field models; retained the full cross-document consistency audit as open. |
 | 0.2.6 | 2026-12-21 | Synchronized TASK_ATTEMPT scope wording with amendment v0.2.4 §2; added the detailed TASK_DELIVERY model and event-catalogue normative boundaries; aligned the Transition Contract reference and lifecycle scope with v0.2.4 and its managed delivery/execution entities; retained the full cross-document consistency audit as open. |
+| 0.2.7 | 2026-12-21 | Corrected the remaining detailed-model reference in §11.7 to Transition Contract v0.2.5 after the ATT-020 placement correction; no lifecycle model or delivery semantics changed. |
 
 
 ---
@@ -413,7 +414,7 @@ Terminal delivery states are not reopened. Later contradictory information or co
 The detailed logical models and event catalogue are maintained in:
 - TASK EVENT AND CONTROL INTEGRITY ARCHITECTURE v0.2.0;
 - TASK_EVENT FIELD MODEL v0.3.0;
-- TRANSITION CONTRACT v0.2.3;
+- TRANSITION CONTRACT v0.2.5;
 - TASK_ATTEMPT FIELD MODEL v0.2.1;
 - TASK_OPERATION FIELD MODEL v0.1.3;
 - TASK_ATTEMPT_EXECUTION_ITEM FIELD MODEL v0.1.1;
