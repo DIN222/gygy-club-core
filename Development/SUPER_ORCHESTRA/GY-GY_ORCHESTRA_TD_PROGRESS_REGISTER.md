@@ -1,10 +1,10 @@
 # GY-GY ORCHESTRA — TD PROGRESS REGISTER AND STAGE 4 GAP CONTROL
 
 **Document ID:** TD-PROGRESS-001  
-**Version:** 0.1.1  
+**Version:** 0.1.2  
 **Date:** 2026-12-21  
 **Status:** WORKING REGISTER — DRAFT  
-**Parent:** TD-001 — Technical Architecture of ORCHESTRA v0.2.1  
+**Parent:** TD-001 — Technical Architecture of ORCHESTRA v0.2.2  
 **Stage:** SUPER ORCHESTRA Stage 4 — Technical Realization Design  
 **Repository:** DIN222/gygy-club-core  
 **Location:** `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TD_PROGRESS_REGISTER.md`
@@ -40,7 +40,7 @@ The following table reflects the repository state inspected on 2026-12-20. Where
 
 | TD | Subject | Document/version/status | What is already available | Remaining work |
 |---|---|---|---|---|
-| **TD-001** | Overall Technical Architecture | v0.2.1 — DRAFT | Overall ORCHESTRA technical model; eight logical components; five cross-cutting mechanisms; component responsibilities and interactions; technical gaps allocated in §15.3; completion criteria in §16 | Resolve source-version alignment; complete coverage and integrity review; verify all §16 criteria; close/allocate all open technical decisions; align all ten TD scopes and dependencies; obtain approval |
+| **TD-001** | Overall Technical Architecture | v0.2.2 — DRAFT | Overall ORCHESTRA technical model; eight logical components; five cross-cutting mechanisms; component responsibilities and interactions; technical gaps allocated in §15.3; completion criteria in §16 | Resolve source-version alignment; complete coverage and integrity review; verify all §16 criteria; close/allocate all open technical decisions; align all ten TD scopes and dependencies; obtain approval |
 | **TD-002** | Data Model and Storage Architecture | v0.1.0 — APPROVED (2026-12-16) | Common data principles; normative ownership; identifiers and keys; relationships; history/versioning; physical-model and storage requirements; integrity; registry interaction; migration, archive and recovery requirements | Decide database/storage technology; physical schemas; identifier formats; indexing/search; partitioning/data placement; migration/synchronization; backup/recovery technology; resolve six open design areas in §17; preserve registry authority |
 | **TD-003** | Task and Execution Data Architecture | Dedicated consolidated TD parent document not yet located; component models exist | ORC-001 v0.2.5; Transition Contract v0.2.3; TASK_ATTEMPT model v0.2.1; TASK_OPERATION v0.1.3; TASK_EVENT v0.3.0; TASK_ATTEMPT_EXECUTION_ITEM v0.1.1; TASK_DELIVERY v0.2.0; TASK_ARTIFACT v0.1.0; supporting architecture and DRAGA records | Create/complete the consolidated TD-003 technical architecture; complete TASK and TASK_STAGE models; reconcile all model fields and types; complete TASK_FEEDBACK and supporting records; complete 27-entity TASK_EVENT applicability matrix; close EVENT_INTAKE and genesis-hash questions; verify versioning, timestamps, state_version, immutable snapshots, concurrency and cross-model consistency |
 | **TD-004** | Resource Assignment and Registry Integration | Dedicated TD-004 technical specification not yet located; ORC-RA-001 v0.1.0 — USER-AGREED ARCHITECTURAL PRINCIPLES / CONSOLIDATED DRAFT | 27 agreed RESOURCE_ASSIGNMENT principles; consolidated relationships to TASK_ATTEMPT, TASK_ATTEMPT_EXECUTION_ITEM, TASK_EVENT and EVIDENCE; RESOURCE and CAPABILITY registry ownership boundaries | Field-level assignment model; complete lifecycle/transition matrix; RESOURCE and RESOURCE_INSTANCE references; CAPABILITY_BINDING / BINDING_INSTANCE references; immutable snapshot composition; historical interpretation; constraints and conflict handling; technical contracts and cross-model validation |
@@ -55,19 +55,19 @@ The following table reflects the repository state inspected on 2026-12-20. Where
 
 ### 3.1. Current baseline and immediate status corrections
 
-TD-001 v0.2.1 remains **DRAFT**. Its §15.3 correctly identifies fourteen technical design areas. The ORC-001 and Transition Contract references within TD-001 have been reconciled with the current normative baselines; the broader technical coverage, integrity review and completion evidence remain open.
+TD-001 v0.2.2 remains **DRAFT**. Its §15.3 correctly identifies fourteen technical design areas. The ORC-001 and Transition Contract references within TD-001 have been reconciled with the current normative baselines; the broader technical coverage, integrity review and completion evidence remain open.
 
 At inspection:
 - ORCHESTRA Architecture v0.5.1 — APPROVED.
-- ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.6 — APPROVED ARCHITECTURAL DOCUMENT; full cross-document consistency audit pending.
-- Transition Contract v0.2.4 — approved baseline with user-agreed amendments; ATT-020 clarification incorporated; normative field-model synchronization pending.
+- ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.7 — APPROVED ARCHITECTURAL DOCUMENT; full cross-document consistency audit pending.
+- Transition Contract v0.2.5 — approved baseline with user-agreed amendments; ATT-020 clarification incorporated; normative field-model synchronization pending.
 - Capability Registry Architecture v0.1.5 — user-confirmed architectural amendment; open points remain.
 - Resource Registry Architecture v0.3.0 — approved architectural baseline; detailed design open.
 - Source Registry Architecture v1.0.0 — approved architecture.
 - TD-002 v0.1.0 — APPROVED.
 - TD-ALLOCATION-001 v0.1.0 — APPROVED allocation baseline.
 
-The former stale references have been reconciled after substantive comparison with ORC-001 v0.2.5, its user-agreed amendment v0.1.0, and Transition Contract v0.2.3. TD-001 §2.3 now identifies ORC-001 v0.2.6 and Transition Contract v0.2.4; the related references in §§7.4, 12.5 and 14.6 also identify Transition Contract v0.2.4. This closes the identified reference-rebaseline item only; it does not close the broader TD-001 consistency or completion review.
+The former stale references have been reconciled after substantive comparison with ORC-001 v0.2.5, its user-agreed amendment v0.1.0, and Transition Contract v0.2.3. TD-001 §2.3 now identifies ORC-001 v0.2.7 and Transition Contract v0.2.5; the related references in §§7.4, 12.5 and 14.6 also identify Transition Contract v0.2.5. This closes the identified reference-rebaseline item only; it does not close the broader TD-001 consistency or completion review.
 
 ### 3.2. Outstanding technical areas from TD-001 §15.3
 
@@ -198,13 +198,19 @@ TD-001 must not be rewritten from scratch. Existing agreed technical architectur
 The following controlled alignment was completed after comparing ORC-001 v0.2.5, the user-agreed ORC-001 v0.2.4 amendment (document v0.1.0), Transition Contract v0.2.3, the TASK_DELIVERY Field Model v0.2.0, the TASK Event and Control Integrity Architecture v0.2.0, and TD-001 v0.2.0.
 
 **Changes incorporated in this publication package:**
-- Transition Contract v0.2.4 §14.2 now lists the already-approved ATT-020 transition `TIMED_OUT → CANCELLED` and states the evidence threshold; no new transition ID or matrix decision was created.
-- ORC-001 v0.2.6 aligns §3.4 with the amended TASK_ATTEMPT scope model; adds §11.6 delivery-model authority boundaries; and aligns §12 with Transition Contract v0.2.4 and the full applicable lifecycle-entity scope.
+- Transition Contract v0.2.5 §14.2 now lists the already-approved ATT-020 transition `TIMED_OUT → CANCELLED` and states the evidence threshold; no new transition ID or matrix decision was created.
+- ORC-001 v0.2.6 aligns §3.4 with the amended TASK_ATTEMPT scope model; adds §11.6 delivery-model authority boundaries; and aligns §12 with Transition Contract v0.2.5 and the full applicable lifecycle-entity scope.
 - TD-001 v0.2.1 updates the five stale normative references in §§2.3, 7.4, 12.5 and 14.6 after reviewing their surrounding meaning.
 
 **Compatibility findings:** the additions do not change the ownership of TASK_ATTEMPT or TASK_DELIVERY, do not create a new state machine or technical mechanism, do not merge delivery with substantive acceptance/VERIFICATION, and do not transfer external-obligation or financial authority to ORC-001. TASK_DELIVERY Field Model v0.2.0 and TASK Event and Control Integrity Architecture v0.2.0 remain the detailed sources for their respective field/event scopes; neither was modified.
 
 **Still open:** the complete cross-document consistency audit; field-level normative synchronization where explicitly pending; all TD-001 §16.2/§16.3 coverage and integrity evidence; the TD-001 §3.7 progress checklist (no criterion is marked complete by this checkpoint); remaining TD-003 and TD-004 model work; and the other TD-001–TD-010 design dependencies. Stage 4 remains IN PROGRESS; TD-001 remains DRAFT. No implementation, Supabase, SQL, code, tests, infrastructure or deployment work was performed.
+
+### 3.10. Publication correction checkpoint — 2026-12-21
+
+A post-publication read-back identified that the ATT-020 clarification had been inserted into the TASK_ATTEMPT_EXECUTION_ITEM transition list rather than the TASK_ATTEMPT transition list in Transition Contract §14.2. The clarification has been moved to the correct TASK_ATTEMPT list in Transition Contract v0.2.5, and the EXECUTION_ITEM list has been restored. ORC-001 v0.2.7 updates its remaining Transition Contract reference; TD-001 v0.2.2 updates its normative references to ORC-001 v0.2.7 and Transition Contract v0.2.5.
+
+This correction changes no approved transition ID, ownership boundary, delivery rule or architecture decision. The earlier §3.9 checkpoint remains a dated historical record of the first publication state. Current baselines are listed in §3.1. No TD-001 completion criterion has been marked complete by this correction.
 
 ## 4. TD-001–TD-010 dependency control
 
@@ -242,6 +248,7 @@ Stage 4 completion does not mean that implementation, tests, deployment or opera
 |---|---|---|
 | 0.1.0 | 2026-12-20 | Initial working register for TD-001–TD-010; consolidated current document state, detailed TD-001 gap list, traceability requirements, dependencies and Stage 4 completion gate. |
 | 0.1.1 | 2026-12-21 | Recorded the ORC-001 / Transition Contract / TD-001 semantic consistency checkpoint; synchronized current normative versions and TD-001 references; preserved DRAFT status and all outstanding completion criteria. |
+| 0.1.2 | 2026-12-21 | Recorded and corrected the post-publication ATT-020 placement error; synchronized current Transition Contract, ORC-001 and TD-001 baselines; preserved DRAFT status and all outstanding completion criteria. |
 
 ---
 
