@@ -1,6 +1,6 @@
 # TD-001 — TECHNICAL ARCHITECTURE OF ORCHESTRA
 
-**Version:** 0.2.2  
+**Version:** 0.2.3  
 **Date:** 2026-12-21  
 **Status:** DRAFT — revised edition with approved responsibility-boundary clarifications  
 **Work stage:** SUPER ORCHESTRA, Stage 4 — Technical Realization Design  
@@ -392,7 +392,7 @@ The component selects and organizes routes for requests, tasks, and operations a
 4. Assessing available capabilities, executors, and resources.
 5. Forming sequential, parallel, and conditional processes.
 6. Establishing dependencies between operations.
-7. Assigning executors and coordinating their participation.
+7. Coordinating executor participation and routing; formal task-specific RESOURCE_ASSIGNMENT is owned and recorded by ORC-001 in accordance with §9.4.
 8. Monitoring progress through stages and receipt of results.
 9. Detecting deviations and delays.
 10. Organizing route changes when conditions change.
@@ -587,6 +587,10 @@ Therefore:
 - closing a task does not mean an obligation has been closed;
 - ending a party's participation does not automatically terminate related obligations;
 - changing terms requires recording the grounds and confirmation by authorized parties.
+
+A change in the state of a TASK, TASK_STAGE, TASK_OPERATION, TASK_ATTEMPT, or interaction — including cancellation, timeout, failure, or closure — does not by itself establish the performance, termination, waiver, release, breach, settlement, or acceptance of an obligation.
+
+Any change to the obligation lifecycle must be separately recorded by C7 on the basis of obligation-specific evidence and authorized grounds.
 
 ### 10.5. Responsibility boundaries
 
