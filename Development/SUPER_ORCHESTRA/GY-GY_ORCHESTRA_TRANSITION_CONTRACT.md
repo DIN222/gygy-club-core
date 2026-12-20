@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — TRANSITION CONTRACT
 
 **Документ:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md`  
-**Версия:** 0.2.4  
+**Версия:** 0.2.5  
 **Дата:** 2026-12-21  
 **Статус:** APPROVED BASELINE WITH USER-AGREED AMENDMENTS v0.2.2 AND v0.2.3; ATT-020 CLARIFICATION INCORPORATED — normative field-model synchronization pending  
 **Родительская спецификация:** `GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md`  
@@ -973,7 +973,8 @@ ORCHESTRA контролирует переходы, проверяет усло
 | 0.2.1 | 2026-12-18 | TASK_STAGE установлен как необязательный уровень группировки; TASK_OPERATION может принадлежать непосредственно TASK либо TASK_STAGE; уточнены агрегирование завершения TASK, контрольные инварианты, критерии приёмки и структурная проверка четырёх автоматов. Утверждена пользователем 2026-12-18 |
 | 0.2.2 | 2026-12-19 | Расширена область TASK_ATTEMPT на TASK, TASK_STAGE, TASK_OPERATION и определённые наборы стадий/операций; введена самостоятельная фиксация фактических эпизодов через TASK_ATTEMPT_EXECUTION_ITEM; добавлены модели жизненного цикла TASK_DELIVERY, TASK_DELIVERY_ATTEMPT и TASK_DELIVERY_CONFIRMATION. |
 | 0.2.3 | 2026-12-19 | Устранены противоречащие ранние формулировки о прямой принадлежности TASK_ATTEMPT к TASK_OPERATION; закреплена непосредственная принадлежность TASK_ATTEMPT к TASK через task_id с отдельным определением области исполнения; синхронизированы структурная проверка, итоговое архитектурное положение и история редакций. |
-| 0.2.4 | 2026-12-21 | Синхронизирован сводный перечень переходов TASK_ATTEMPT в §14.2 с уже существующим ATT-020 и правилами поздних результатов: TIMED_OUT → CANCELLED допускается только при достоверном подтверждении прекращения исполнения; тайм-аут или отсутствие ответа сами по себе не доказывают отмену. |
+| 0.2.4 | 2026-12-21 | Предпринята синхронизация сводного перечня переходов ATTEMPT с уже существующим ATT-020; контрольная сверка выявила ошибочное размещение уточнения в перечне EXECUTION_ITEM. Исправлено в v0.2.5. |
+| 0.2.5 | 2026-12-21 | Уточнение ATT-020 размещено в §14.2 TASK_ATTEMPT lifecycle; перечень TASK_ATTEMPT_EXECUTION_ITEM восстановлен без изменения. Для TIMED_OUT → CANCELLED требуется достоверное подтверждение прекращения исполнения; истечение срока ожидания или отсутствие ответа недостаточны. |
 
 ---
 
@@ -999,7 +1000,7 @@ TASK_ATTEMPT представляет одну попытку исполнени
 - CREATED → DISPATCHED, CANCELLED; прямой CREATED → RUNNING допустим при подтверждённом фактическом старте и зафиксированной причине.
 - DISPATCHED → RUNNING, FAILED, TIMED_OUT, OUTCOME_UNKNOWN, CANCELLED. Отмена после dispatch допустима только если подтверждено, что исполнение не началось и отправленное задание действительно прекращено.
 - RUNNING → SUCCEEDED, FAILED, TIMED_OUT, OUTCOME_UNKNOWN, CANCELLED.
-- TIMED_OUT → SUCCEEDED, FAILED, OUTCOME_UNKNOWN при поздних достаточных доказательствах.
+- TIMED_OUT → SUCCEEDED, FAILED, OUTCOME_UNKNOWN, CANCELLED при поздних достаточных доказательствах. Для TIMED_OUT → CANCELLED обязательно достоверное подтверждение прекращения исполнения. Само истечение срока ожидания, отсутствие ответа или невозможность получить новый статус не являются основанием для отмены.
 - OUTCOME_UNKNOWN → SUCCEEDED, FAILED, CANCELLED при достаточных доказательствах и соблюдении условий отмены.
 
 SUCCEEDED, FAILED и CANCELLED не открываются повторно. Пересмотр выполняется через RESULT_REVIEW. TIMED_OUT не равен FAILED. OUTCOME_UNKNOWN не равен FAILED, CANCELLED или INTERRUPTED. Неопределённость обязательного элемента препятствует установлению общего успеха, если обязательный результат не доказан.
@@ -1013,7 +1014,7 @@ TASK_ATTEMPT_EXECUTION_ITEM фиксирует один фактический �
 Допустимые переходы:
 - CREATED → RUNNING, FAILED, CANCELLED; прямой запуск требует подтверждённого фактического старта и основания.
 - RUNNING → SUCCEEDED, FAILED, INTERRUPTED, TIMED_OUT, OUTCOME_UNKNOWN.
-- TIMED_OUT → SUCCEEDED, FAILED, OUTCOME_UNKNOWN, CANCELLED при поздних достаточных доказательствах. Для TIMED_OUT → CANCELLED обязательно достоверное подтверждение прекращения исполнения. Само истечение срока ожидания, отсутствие ответа или невозможность получить новый статус не являются основанием для отмены.
+- TIMED_OUT → SUCCEEDED, FAILED, OUTCOME_UNKNOWN при поздних достаточных доказательствах.
 - OUTCOME_UNKNOWN → SUCCEEDED, FAILED, CANCELLED при достаточных доказательствах и соблюдении условий отмены.
 
 INTERRUPTED не возвращается в RUNNING. Продолжение оформляется новым EXECUTION_ITEM с новым ID и ссылкой previous_execution_item_id. TIMED_OUT не равен FAILED. OUTCOME_UNKNOWN не равен FAILED, CANCELLED или INTERRUPTED. CANCELLED требует подтверждённого прекращения и невозможности возобновления; отсутствие ответа недостаточно. Поздний результат относится к исходному эпизоду. Противоречивые доказательства сохраняются без автоматического выбора по времени, количеству или авторитетности источника.
