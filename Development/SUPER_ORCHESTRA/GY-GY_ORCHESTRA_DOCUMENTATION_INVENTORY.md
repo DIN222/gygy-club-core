@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — DOCUMENTATION INVENTORY AND COMPLETION REGISTER
 
-**Version:** 3.5.0  
-**Date:** 2026-12-19  
+**Version:** 3.6.0  
+**Date:** 2026-12-20  
 **Status:** WORKING INVENTORY — DRAFT  
 **Repository:** `DIN222/gygy-club-core`  
 **Branch inspected:** `main`  
@@ -42,6 +42,7 @@ This inventory is not evidence that any described mechanism has been implemented
 | TASK MANAGEMENT ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_ARCHITECTURE.md` | v0.1.2; DRAFT — NOT APPROVED | Published 2026-12-17; defines the ORCHESTRA task-management architecture across 20 sections. Normative basis: ORC-001 v0.2.2 and Transition Contract v0.2.0. Open models, integration contracts and consistency items remain listed in §20; publication does not imply approval or implementation |
 | SOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_SOURCE_REGISTRY_ARCHITECTURE.md` | v1.0.0; APPROVED ARCHITECTURE | Approved architecture for SOURCE identity, classification, provenance, quality, rights, lifecycle and governance; detailed implementation contracts remain separate |
 | RESOURCE REGISTRY ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` | v0.3.0; APPROVED ARCHITECTURAL BASELINE — DETAILED DESIGN OPEN | Approved architecture for RESOURCE and RESOURCE_INSTANCE; CAPABILITY_BINDING / BINDING_INSTANCE remain in Capability Registry; RESOURCE_ASSIGNMENT belongs to ORCHESTRA / ORC-001. Field-level schemas and lifecycle contracts remain future design work |
+| RESOURCE ASSIGNMENT AND ACTUAL PARTICIPATION ARCHITECTURE | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_RESOURCE_ASSIGNMENT_ARCHITECTURE.md` | v0.1.0; USER-AGREED ARCHITECTURAL PRINCIPLES — CONSOLIDATED DRAFT | Consolidates RESOURCE_ASSIGNMENT, TASK_ATTEMPT assignment snapshot, TASK_ATTEMPT_EXECUTION_ITEM actual participation, TASK_EVENT and EVIDENCE relationships without merging entity ownership; TD-004 field-level and technical contracts remain open |
 | SFW-001–SFW-006 | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CAPABILITY_SFW-001_...` through `...SFW-006_...` | SFW-001 v2.5.0; others v0.1.0; DRAFT | SFW-001 ATOMIC qualification, boundaries, artifact/result/error contracts, resolver and authorization principles, risk governance, reviewer selection/handoff, evidence IMPACT/UNCERTAINTY/FRESHNESS and OFFICE-governed freshness-policy impact/coverage/detection-latency principles confirmed; detailed schemas, thresholds, resolver protocol and TASK/ATTEMPT mapping remain open. SFW-002–SFW-006 remain DRAFT pending their individual decisions |
 | Architectural Decision Log | `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DECISION_LOG.md` | v3.6.0; WORKING RECORD — DRAFT | Records approved baselines and user-confirmed decisions, including ORCHESTRA architecture v0.5.1 and the normative ownership allocation across SOURCE, RESOURCE and CAPABILITY registries and ORCHESTRA / ORC-001 |
 
@@ -167,7 +168,7 @@ This allocation is an architectural responsibility boundary. It does not by itse
 | TASK_ATTEMPT execution snapshot | Required and described conceptually | Define field-level immutable snapshot contract and consistency with Transition Contract |
 | EVIDENCE / EXECUTION_EVIDENCE | Conceptual separation exists | Define evidence object, provenance, attachment and retention contract |
 | RESULT_ASSESSMENT | Conceptual separation from evidence exists | Define assessment record, criteria, authority and revision history |
-| RESOURCE_ASSIGNMENT | Entity identified; details open under ORCHESTRA / ORC-001 ownership | Define assignment schema, lifecycle and relation to TASK hierarchy |
+| RESOURCE_ASSIGNMENT | Consolidated architecture v0.1.0 published; 27 architectural questions agreed | Define field-level schema, exact lifecycle transition matrix, registry snapshot and technical/interface contracts under ORCHESTRA / ORC-001 ownership |
 | HYBRID execution | Rule recorded: one primary executor per TASK_ATTEMPT; combined work represented by linked operations/attempts | Formalize dependency and correlation contract |
 | HUMAN subject identity | Identity principles recorded | Define controlled identity links, external specialist registration and privacy rules with Club identity architecture |
 | INTERNAL / EXTERNAL execution classification | Criteria substantially described in Registry Architecture | Validate against concrete execution contracts and data-flow cases |
@@ -593,3 +594,17 @@ The main ORC-001 specification was updated after the 20.1 inventory entry:
 | TASK MANAGEMENT SPECIFICATION (ORC-001) | Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md | 0.2.4 | User-agreed task execution, TASK_EVENT, TASK_ARTIFACT and TASK_DELIVERY amendments incorporated; detailed field synchronization and full cross-document audit remain pending |
 
 The v0.2.4 amendment explicitly supersedes earlier narrow TASK_ATTEMPT wording and points to the related technical models. It does not claim implementation.
+
+---
+
+## 21. Resource Assignment and Actual Participation Architecture publication — 2026-12-20
+
+Published and verified `GY-GY_ORCHESTRA_RESOURCE_ASSIGNMENT_ARCHITECTURE.md` v0.1.0 (Document ID `ORC-RA-001`) in `Development/SUPER_ORCHESTRA/`.
+
+The document consolidates the user-agreed 27-question RESOURCE_ASSIGNMENT architecture with its cross-entity relationships to RESOURCE / RESOURCE_INSTANCE, CAPABILITY_BINDING, TASK_ATTEMPT snapshots, TASK_ATTEMPT_EXECUTION_ITEM actual execution episodes, TASK_EVENT and EVIDENCE. It deliberately preserves separate entity ownership and distinguishes assignment, acceptance, actual participation and execution result.
+
+The architecture is a consolidated DRAFT based on user-agreed principles. It provides the conceptual basis for the already allocated TD-004 work area; it does not claim that TD-004, field-level schemas, transition matrices, technical interfaces, implementation, testing or deployment are complete.
+
+DRAGA1 §77 records the detailed consolidation and publication. Existing DRAGA1 §§36.7, 39.1 and 71.4 remain as historical/contextual records and are not rewritten. The inventory row for RESOURCE_ASSIGNMENT now distinguishes the completed architectural consolidation from still-open field-level and technical contracts.
+
+No ORC-001 normative specification, registry architecture, database, Supabase project, application code, test suite or deployment was changed by this publication.
