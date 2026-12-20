@@ -1,0 +1,271 @@
+# GY-GY ORCHESTRA — CONSOLIDATED TECHNICAL GAPS AND OPEN DECISIONS REGISTER
+
+**Document ID:** TD-GAP-001  
+**Version:** 0.1.0  
+**Date:** 2026-12-21  
+**Status:** WORKING DRAFT — NOT APPROVED  
+**Parent:** TD-001 — Technical Architecture v0.2.2  
+**Related control register:** TD-PROGRESS-001 v0.1.2  
+**Allocation authority:** TD-ALLOCATION-001 v0.1.0  
+**Scope:** TD-001–TD-010, including cross-cutting mechanisms M1–M5  
+**Location:** `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CONSOLIDATED_TECHNICAL_GAPS_AND_OPEN_DECISIONS_REGISTER.md`
+
+---
+
+## 1. Purpose and document hierarchy
+
+This register consolidates detailed technical gaps and unresolved design decisions identified during the review of TD-001–TD-010, including the review of five cross-cutting mechanisms M1–M5 across eight logical components.
+
+It complements, and does not replace, the existing control documents.
+
+| Document | Control purpose |
+|---|---|
+| TD-001 | Overall technical architecture, requirements and completion criteria |
+| TD-ALLOCATION-001 | Primary ownership of the fourteen technical design areas, dependencies and responsibility boundaries |
+| TD-PROGRESS-001 | Overall TD progress, source baselines, work sequence and Stage 4 completion control |
+| TD-GAP-001 | Detailed gaps, open technical decisions, closure evidence and traceability |
+
+The primary TD owner for each area is determined by TD-ALLOCATION-001 §4. This register does not reassign ownership or replace the allocation authority.
+
+The existence of a gap record does not establish approval of a proposed technical solution.
+
+## 2. Status vocabulary
+
+- **DEFINED** — architectural requirement is established by an authoritative source.
+- **REQUIRES DETAILING** — the requirement is established, but the technical model or enforcement mechanism is incomplete.
+- **OPEN** — a technical decision or required design element remains unresolved.
+- **IN REVIEW** — evidence, source alignment or cross-document consistency is being checked.
+- **CLOSED** — required technical content and closure evidence have been reviewed and accepted.
+
+No item is CLOSED merely because it appears in an architecture document.
+
+## 3. Consolidated register of fourteen technical areas
+
+| ID | Area from TD-001 §15.3 | Primary TD owner | Status | Detailed closure subject |
+|---|---|---|---|---|
+| GAP-01 | Physical data model and storage structures | TD-002 | REQUIRES DETAILING | Physical schemas, storage technology, identifiers, indexes, partitioning, migration, synchronization, backup and recovery |
+| GAP-02 | TASK, TASK_STAGE, TASK_OPERATION, TASK_ATTEMPT | TD-003 | REQUIRES DETAILING | Field models, types, constraints, timestamps, state_version, concurrency, immutable snapshots and cross-model consistency |
+| GAP-03 | TASK_EVENT, TASK_ARTIFACT, TASK_DELIVERY, TASK_FEEDBACK | TD-003 | REQUIRES DETAILING | Supporting schemas, relationships, event applicability, artifact/evidence history, delivery lifecycle and feedback |
+| GAP-04 | RESOURCE_ASSIGNMENT and registry snapshots | TD-004 | REQUIRES DETAILING | Field model, lifecycle, snapshot composition, temporal interpretation, conflicts and actual-participation evidence |
+| GAP-05 | Technical interfaces and integration contracts | TD-005 | REQUIRES DETAILING | Interface catalogue, request/response/error contracts, identity and authority context, versioning and compatibility |
+| GAP-06 | Event exchange and result delivery | TD-006 | REQUIRES DETAILING | Exchange topology, delivery guarantees, acknowledgements, ordering, correlation, durable delivery and recovery |
+| GAP-07 | Transaction integrity and consistency | TD-007 | REQUIRES DETAILING | Transaction boundaries, atomic entity-state and TASK_EVENT persistence, concurrency, consistency and recovery |
+| GAP-08 | Idempotency, retries and duplicate protection | TD-007 | REQUIRES DETAILING | Idempotency scopes and keys, retry classification, limits, duplicate detection and unknown outcomes |
+| GAP-09 | Execution environment and compute resources | TD-008 | REQUIRES DETAILING | Execution topology, isolation, runtime dependencies, capacity, workload placement, portability and recovery |
+| GAP-10 | Routing and coordination | TD-010 | REQUIRES DETAILING | Routing decision model, sequential/parallel coordination, handoff, fallback, recipient failure and observability |
+| GAP-11 | Authorization, access and secrets management | TD-009 | REQUIRES DETAILING | Authorization model, enforcement points, context propagation, service identities, secrets lifecycle and revocation |
+| GAP-12 | Storage, archiving, retention, privacy and deletion | TD-009 | REQUIRES DETAILING | Policy, privacy, retention and deletion controls, coordinated with TD-002 physical storage and archive structures |
+| GAP-13 | Recovery, monitoring and operational control | TD-010 | REQUIRES DETAILING | Failure classification, diagnostics, containment, recovery scenarios, integrity verification and return-to-service |
+| GAP-14 | Communication channels and external integration implementation | TD-010 | REQUIRES DETAILING | Channel adapters, connection lifecycle, provider independence, failover and external error handling |
+
+### 3.1. GAP-12 responsibility clarification
+
+TD-ALLOCATION-001 §4 identifies TD-009 as the primary owner of Area 12. This allocation remains unchanged.
+
+The technical responsibility is divided as follows:
+
+- **TD-002:** physical data structures, storage organization, archive structures, migration and storage integrity.
+- **TD-009:** retention policy, privacy, access protection, deletion conditions and mechanisms.
+- **TD-010:** operational recovery, restoration process and confirmation of restored service.
+
+This is a responsibility split, not an allocation error. No change to TD-ALLOCATION-001 is required solely because of this clarification.
+
+## 4. Cross-cutting mechanisms M1–M5
+
+All five mechanisms apply to all eight logical components under TD-001 §12.7.
+
+The 40 intersections have been examined in the analytical review. The review identified 26 intersections with direct component-level coverage and 14 where the universal requirement applies but the component-specific technical application requires further detailing.
+
+These figures are analytical classifications, not approved implementation results or normative requirements. Direct architectural coverage does not mean technical implementation is complete.
+
+### 4.1. M1 — Authority & Permissions
+
+**Primary owner:** TD-009.  
+**Related TD documents:** TD-003, TD-004, TD-005, TD-006, TD-008, TD-010.
+
+Outstanding technical requirements:
+
+- distinguish identification, identity confirmation and authorization;
+- define permission scope, conditions, restrictions and expiry;
+- define enforcement points before critical actions;
+- propagate authority context between components;
+- revalidate permissions after handoff or material context change;
+- define service identities and delegated representation;
+- define revocation, suspension and expiry;
+- preserve evidence of the permission used for an action.
+
+**Boundary:** technical availability, participant registration, channel identity or analytical recommendation does not create authority.
+
+### 4.2. M2 — Security & Information Protection
+
+**Primary owner:** TD-009.  
+**Related TD documents:** TD-002, TD-005, TD-006, TD-007, TD-008, TD-010.
+
+Outstanding technical requirements:
+
+- identity and trust boundaries;
+- authorization enforcement and least privilege;
+- protection of data in storage, transit and execution;
+- secrets, credentials, tokens and key lifecycle;
+- trusted/untrusted input separation;
+- protection of derived structures, caches, replicas, exports and backups;
+- incident detection, containment and secure recovery;
+- security evidence and controlled audit access.
+
+**Boundary:** fallback, recovery or integration must not bypass security controls.
+
+### 4.3. M3 — Provenance & Reliability
+
+**Primary technical owners:** TD-002 and TD-003.  
+**Related TD documents:** TD-004, TD-005, TD-006, TD-009, TD-010.
+
+Outstanding technical requirements:
+
+- source identity and source version;
+- creation, receipt, confirmation and modification timestamps;
+- preservation of original material;
+- transformation lineage, including translation, extraction and summarization;
+- distinction between independent sources and repeated copies;
+- representation of conflicting and incomplete information;
+- preservation of uncertainty and correction history;
+- links between evidence, task context, registry snapshots and results.
+
+**Boundary:** repeated statements do not become independent confirmation; reliability does not establish identity or authority.
+
+### 4.4. M4 — Errors & Recovery
+
+**Primary technical owners:** TD-007 and TD-010.  
+**Related TD documents:** TD-003, TD-006, TD-008, TD-009, TD-002.
+
+Outstanding technical requirements:
+
+- classify transient errors, refusals, partial completion and unknown outcomes;
+- distinguish retrying a message from repeating an operation;
+- define safe retry and stop conditions;
+- preserve Transition Contract semantics;
+- define HOLD, STOP and CONTAIN handling;
+- define component and system recovery;
+- verify actual operation state after recovery;
+- preserve event history and prevent duplicate or unintended execution.
+
+**Boundary:** timeout, silence or missing acknowledgement does not prove that execution did not occur.
+
+### 4.5. M5 — Audit & Evidence
+
+**Primary architectural component:** C8 Data, History and Observability.  
+**Related TD documents:** TD-002, TD-003, TD-004, TD-006, TD-007, TD-009, TD-010.
+
+Outstanding technical requirements:
+
+- record actor, time, object, action and grounds;
+- preserve permission context and source/input references;
+- link outcomes to evidence and confirmations;
+- record errors, cancellations, corrections and recovery;
+- distinguish task, communication, obligation and registry histories;
+- preserve authoritative TASK_EVENT integrity;
+- define audit access, retention and protection;
+- enable reconstruction of significant action sequences.
+
+**Boundary:** an event, an evidence item and a confirmed outcome are distinct things.
+
+## 5. Open technical decisions
+
+The following decisions are proposed as the consolidated decision register. They remain OPEN until the responsible TD document records the selected solution and its rationale.
+
+| ID | Open decision | Primary owner | Dependencies |
+|---|---|---|---|
+| DEC-01 | Database and storage technology | TD-002 | TD-003, TD-004, TD-007 |
+| DEC-02 | Physical schemas, keys and identifier formats | TD-002 | TD-003, TD-004 |
+| DEC-03 | Indexing, search, partitioning and data placement | TD-002 | TD-003, TD-009 |
+| DEC-04 | Migration, synchronization and backup technology | TD-002 | TD-007, TD-009, TD-010 |
+| DEC-05 | TASK and supporting-record field models | TD-003 | TD-002, TD-007 |
+| DEC-06 | TASK_EVENT applicability and supporting history model | TD-003 | TD-002, TD-006, TD-007 |
+| DEC-07 | RESOURCE_ASSIGNMENT snapshot structure and lifecycle | TD-004 | TD-002, TD-003 |
+| DEC-08 | Interface protocol and contract versioning | TD-005 | TD-006, TD-009, TD-010 |
+| DEC-09 | Event exchange topology and delivery guarantees | TD-006 | TD-005, TD-007 |
+| DEC-10 | Transaction boundaries and concurrency strategy | TD-007 | TD-002, TD-003, TD-006 |
+| DEC-11 | Idempotency keys and retry policy | TD-007 | TD-003, TD-006 |
+| DEC-12 | Execution topology and compute placement | TD-008 | TD-004, TD-009, TD-010 |
+| DEC-13 | Authorization model and enforcement points | TD-009 | TD-003, TD-004, TD-005, TD-008, TD-010 |
+| DEC-14 | Retention, archive and deletion rules | TD-009 | TD-002, TD-010 |
+| DEC-15 | Operational monitoring and recovery model | TD-010 | TD-007, TD-008, TD-009 |
+| DEC-16 | Channel adapters and external connection lifecycle | TD-010 | TD-005, TD-006, TD-009 |
+
+For each decision, closure evidence must include the selected solution, rationale, material alternatives, dependencies, affected source documents and approval reference.
+
+A decision is not closed by merely selecting a technology in discussion.
+
+## 6. Cross-document dependency control
+
+The following dependencies are inherited from TD-ALLOCATION-001 §6 and TD-PROGRESS-001 §4. They are repeated here for traceability, not to create a competing dependency model.
+
+| Dependency | Required coordination |
+|---|---|
+| TD-002 ↔ TD-003 | Common data types, identifiers, versioning, relationships and storage |
+| TD-002 ↔ TD-004 | Registry entity references, assignment snapshots and historical interpretation |
+| TD-003 ↔ TD-004 | Task/attempt model, resource assignment and actual participation |
+| TD-003 ↔ TD-007 | Authoritative task state, TASK_EVENT atomicity and retry semantics |
+| TD-005 ↔ TD-006 | Interface contracts and event exchange/delivery |
+| TD-006 ↔ TD-007 | Delivery guarantees must not violate authoritative transaction integrity |
+| TD-008 ↔ TD-009 | Runtime isolation, service identity and security enforcement |
+| TD-008 ↔ TD-010 | Execution environment, monitoring and recovery |
+| TD-009 ↔ TD-010 | Security controls and operational incident response |
+| TD-005 ↔ TD-010 | External interface contracts and channel implementation |
+
+No document may duplicate another document's normative ownership.
+
+## 7. End-to-end verification
+
+The eight flow families in TD-001 §3.4 and TD-PROGRESS-001 §3.4 remain the authoritative end-to-end review scope:
+
+1. Inbound external interaction: communication, identity/context, processing and routing.
+2. Outbound interaction: preparation, authorization, transmission and delivery confirmation.
+3. Task execution: creation, decomposition, assignment, attempt execution and result capture.
+4. Registry interaction: lookup, qualification, availability and snapshot capture.
+5. Event and result delivery: authoritative event persistence, external delivery and acknowledgement.
+6. Exception and recovery: unknown outcome, retry, containment, restoration and verification.
+7. Data lifecycle: retention, archival, retrieval, deletion and recovery.
+8. Human decision and confirmation: authorized request, verification, decision and evidence.
+
+For each flow, closure requires participating components, data and authority ownership, M1–M5 application, state/event transitions, failure and unknown-outcome behavior, evidence continuity, TD ownership and unresolved decisions.
+
+TD-PROGRESS-001 remains the controlling progress record for the end-to-end review.
+
+## 8. Source alignment and corrections
+
+The following source-control work remains outstanding:
+
+1. TD-PROGRESS-001 §3.8 item 1: ORC-001 v0.2.7 and Transition Contract v0.2.5 are the current normative baselines; verify all remaining registry/source baselines and references.
+2. Review TD-ALLOCATION-001 v0.1.0 references to older parent and normative versions. Preserve its allocation decisions unless substantive review establishes a need to change them.
+3. Preserve TD-PROGRESS-001 §2 as the dated repository snapshot of 2026-12-20.
+4. Preserve TD-PROGRESS-001 §3.9 as the historical checkpoint of 2026-12-21.
+5. Preserve TD-PROGRESS-001 §3.10 as the publication correction checkpoint.
+6. Reconcile TD-002 references with current ORC-001, Transition Contract and TD-001 baselines during source review.
+7. Verify normative field-model synchronization still identified as pending in the Transition Contract status.
+
+### 8.1. Completion-checklist distinction
+
+TD-001 §16.2 establishes the normative completion criteria.
+
+TD-PROGRESS-001 §3.7 contains an expanded 21-item evidence checklist, including additional evidence and classification requirements.
+
+These lists must remain distinguishable. This register does not amend or replace either list.
+
+## 9. Closure rules
+
+A gap or decision may be marked CLOSED only when the primary owner has produced the required technical content, the authoritative source and version are identified, dependencies are reviewed, no competing ownership or contradiction remains, required scenarios are completed, closure evidence is recorded and the relevant document has the appropriate approval status.
+
+## 10. Current conclusion
+
+Technical design remains in progress.
+
+- TD-001 remains DRAFT.
+- TD-002 is APPROVED, but physical design decisions remain open.
+- TD-003 and TD-004 have substantial existing models, but their consolidated technical packages are incomplete.
+- TD-005–TD-010 remain allocated technical design work requiring dedicated specifications or approved equivalent artifacts.
+- M1–M5 have been analyzed at the architectural level; technical enforcement and implementation details remain open.
+- The eight end-to-end flow families remain to be reviewed.
+- Source references and baselines require the controlled alignment described in §8.
+- No implementation, testing, infrastructure, Supabase or deployment readiness is implied.
+
+**Authorization boundary:** This register organizes technical design work only. It does not authorize implementation, database/Supabase changes, SQL, application-code changes, infrastructure changes, live-system modification, testing or deployment.
