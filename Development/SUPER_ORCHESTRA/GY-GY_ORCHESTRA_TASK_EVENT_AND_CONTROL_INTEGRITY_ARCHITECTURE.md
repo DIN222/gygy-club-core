@@ -7,7 +7,7 @@
 **Parent:** TD-003 — Task and Execution Data Architecture  
 **Scope:** Decisions №139–186  
 **Normative baselines:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.7; TRANSITION CONTRACT v0.2.5  
-**Related working technical model:** GY-GY_ORCHESTRA_TASK_EVENT_FIELD_MODEL.md v0.1.1  
+**Related technical model:** GY-GY_ORCHESTRA_TASK_EVENT_FIELD_MODEL.md v0.3.0  
 **Location:** `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_EVENT_AND_CONTROL_INTEGRITY_ARCHITECTURE.md`
 
 ---
