@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — TD PROGRESS REGISTER AND STAGE 4 GAP CONTROL
 
 **Document ID:** TD-PROGRESS-001  
-**Version:** 0.1.4  
+**Version:** 0.1.5  
 **Date:** 2026-12-21  
 **Status:** WORKING REGISTER — DRAFT  
 **Parent:** TD-001 — Technical Architecture of ORCHESTRA v0.2.4  
@@ -262,6 +262,30 @@ The checkpoint records the following:
 
 This is an analytical coordination checkpoint only. It does not approve or close any DEC, approve TD-001, complete Stage 4, or imply implementation, testing, infrastructure, Supabase or deployment readiness.
 
+
+### 3.13. DEC-01 publication checkpoint — 2026-12-21
+
+**DEC-01 — Database and Storage Technology Decision Analysis v0.1.1** has been published at `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_DEC-01_DATABASE_AND_STORAGE_TECHNOLOGY_DECISION_ANALYSIS.md`.
+
+The publication record is:
+- Document version: **v0.1.1**.
+- Document status: **REVIEW DRAFT — NOT APPROVED**.
+- Decision status: **OPEN**.
+- Primary owner: TD-002.
+- Parent technical architecture: TD-001 v0.2.4.
+
+This checkpoint records publication of the analytical document only. It does not close DEC-01, select or approve a database/storage technology, or authorize procurement or implementation. PostgreSQL remains a preliminary candidate for further evaluation only; it is not a selected or approved platform.
+
+The analysis document records the requirements, logical data classes, candidate storage categories, combined-storage hypothesis, admission conditions and preliminary comparison criteria. The criteria weights remain preliminary, and no measured benchmark or completed quantitative scoring is claimed.
+
+The checkpoint preserves the following status:
+- DEC-01 remains **OPEN** pending the required decision evidence and explicit decision approval.
+- DEC-02–DEC-16 remain **OPEN**.
+- TD-001 v0.2.4 remains DRAFT.
+- Stage 4 — Technical Realization Design remains IN PROGRESS.
+
+Publication of DEC-01 v0.1.1 does not imply implementation, database creation, SQL/Supabase changes, infrastructure, testing or deployment readiness.
+
 ## 4. TD-001–TD-010 dependency control
 
 | Dependency | Coordination requirement |
@@ -301,6 +325,7 @@ Stage 4 completion does not mean that implementation, tests, deployment or opera
 | 0.1.2 | 2026-12-21 | Recorded and corrected the post-publication ATT-020 placement error; synchronized current Transition Contract, ORC-001 and TD-001 baselines; preserved DRAFT status and all outstanding completion criteria. | 
 | 0.1.3 | 2026-12-21 | Recorded publication and verification of TD-TRACEABILITY-001 v0.1.0; confirmed 17/17 architectural coverage criteria as Defined while preserving open technical gaps, decisions and Stage 4 IN PROGRESS status. |
 | 0.1.4 | 2026-12-21 | Recorded analytical refinement of DEC-01–DEC-16; synchronized dependency classification and closure-evidence standard with TD-GAP-001 v0.1.1 and TD-TRACEABILITY-001 v0.1.1; preserved OPEN decisions, unchanged GAP statuses and Stage 4 IN PROGRESS status. |
+| 0.1.5 | 2026-12-21 | Recorded publication of DEC-01 analysis v0.1.1; explicitly preserved DEC-01 and DEC-02–DEC-16 as OPEN, with no technology selection or implementation authorization. |
 
 ---
 
