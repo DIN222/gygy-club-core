@@ -36,8 +36,8 @@ This document is a traceability instrument. It does not replace TD-001, TD-ALLOC
 | ORC-001 Task Management Specification | v0.2.7 — APPROVED ARCHITECTURAL DOCUMENT | Task management responsibility and lifecycle model |
 | ORCHESTRA Transition Contract | v0.2.5 — approved baseline with user-agreed amendments | Authoritative task transition constraints |
 | TD-ALLOCATION-001 | v0.1.0 — APPROVED | Primary ownership of the fourteen technical design areas |
-| TD-GAP-001 | v0.1.1 — WORKING DRAFT — NOT APPROVED | Working register of technical gaps and open decisions |
-| TD-PROGRESS-001 | v0.1.4 — WORKING REGISTER — DRAFT | Work sequence, progress and historical checkpoints |
+| TD-GAP-001 | v0.1.1 — WORKING DRAFT — NOT APPROVED | 3fd2f471cfc72f6db47fbe4220013ae83af7bd82 |
+| TD-PROGRESS-001 | v0.1.4 — WORKING REGISTER — DRAFT | a05bc3cb262687788b435a2d3e9a4e0743ce37b0 |
 | E2E-REVIEW-001 | v0.1.0 | Analytical evidence from end-to-end scenario review |
 | TD-002 | v0.1.0 — APPROVED | Common data model and storage architecture |
 | Capability Registry Architecture | v0.1.5 | Capability and binding authority boundaries |
@@ -215,8 +215,6 @@ Each DEC closure package must identify:
 11. explicit status (OPEN / IN REVIEW / CLOSED) and supporting evidence.
 
 At the design stage, verifiability means that acceptance criteria are technically clear and testable later. It does not require implemented code, executed tests or deployment as a condition for closing an architecture-level technical decision.
-
-| 0.1.1 | 2026-12-21 | Synchronized DEC-01–DEC-16 dependency traceability with TD-GAP-001 v0.1.1; separated primary and coordination dependencies; added common closure evidence and six cross-decision boundaries; updated working-register versions; preserved OPEN statuses and existing architectural assessments. |
 
 ## 6. Cross-cutting mechanisms M1–M5
 
@@ -529,4 +527,11 @@ The blob identifiers identify the exact source revisions inspected. They are not
 
 ---
 
-**End of TD-TRACEABILITY-001 v0.1.0 — REVIEW DRAFT — NOT APPROVED.**
+### 13.3. Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1.0 | 2026-12-21 | Initial traceability matrix linking TD-001 criteria, components, technical areas, gaps, decisions, mechanisms and end-to-end flows. |
+| 0.1.1 | 2026-12-21 | Synchronized DEC-01–DEC-16 dependency traceability with TD-GAP-001 v0.1.1; separated primary and coordination dependencies; added common closure evidence and six cross-decision boundaries; updated working-register versions; preserved OPEN statuses and existing architectural assessments. |
+
+**End of TD-TRACEABILITY-001 v0.1.1 — REVIEW DRAFT — NOT APPROVED.**
