@@ -245,7 +245,7 @@ These open physical details do not reopen the agreed logical relationships or fi
 
 ## 9. Completion boundary
 
-This document defines the consolidated 35-field logical model for TASK_ATTEMPT v0.2.2. It is aligned with ORC-001 v0.2.7, TRANSITION CONTRACT v0.2.5, TASK_OPERATION v0.1.3 and TASK_ATTEMPT_EXECUTION_ITEM v0.1.1.
+This document defines the consolidated 35-field logical model for TASK_ATTEMPT v0.2.2. It is aligned with ORC-001 v0.2.7, TRANSITION CONTRACT v0.2.5, TASK_OPERATION v0.1.4 and TASK_ATTEMPT_EXECUTION_ITEM v0.1.2.
 
 It does not claim that physical storage, application code, Supabase schema, tests or deployment have been implemented.
 
