@@ -5,7 +5,7 @@
 **Date:** `2026-12-21`  
 **Status:** `APPROVED ARCHITECTURAL DOCUMENT — USER-AGREED AMENDMENT AND CONTROLLED NORMATIVE ALIGNMENT INCORPORATED; FULL CROSS-DOCUMENT CONSISTENCY AUDIT PENDING`  
 **Parent architecture:** `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.5.1  
-**Normative lifecycle contract:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.4  
+**Normative lifecycle contract:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.5  
 **Related architectures:** `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.5; `GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` v0.3.0
 
 ---
@@ -166,7 +166,7 @@ ORCHESTRA is the sole owner of ORCHESTRA TASK lifecycle state changes.
 
 External systems may submit requests, commands, facts, results and feedback through defined interfaces, but do not directly mutate lifecycle state.
 
-The detailed state lists, transition matrices, initiator permissions, invariants, cancellation, pause and resume, idempotency, concurrency and late-result rules are defined by the normative `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.3.
+The detailed state lists, transition matrices, initiator permissions, invariants, cancellation, pause and resume, idempotency, concurrency and late-result rules are defined by the normative `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.5.
 
 This specification does not reproduce or override those rules.
 
@@ -288,7 +288,7 @@ Deferral of a design decision does not mean that the corresponding architectural
 This specification is intended to complement, not replace:
 
 - `GY-GY_ORCHESTRA_ARCHITECTURE.md` v0.5.1;
-- `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.4;
+- `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.2.5;
 - `GY-GY_ORCHESTRA_CAPABILITY_REGISTRY_ARCHITECTURE.md` v0.1.5;
 - `GY-GY_ORCHESTRA_RESOURCE_REGISTRY_ARCHITECTURE.md` v0.3.0.
 

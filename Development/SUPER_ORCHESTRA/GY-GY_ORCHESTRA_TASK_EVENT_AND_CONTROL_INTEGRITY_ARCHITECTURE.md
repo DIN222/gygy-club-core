@@ -6,7 +6,7 @@
 **Status:** USER-AGREED ARCHITECTURAL RESULT — AMENDED; NORMATIVE DOCUMENT SYNCHRONIZATION PENDING  
 **Parent:** TD-003 — Task and Execution Data Architecture  
 **Scope:** Decisions №139–186  
-**Normative baselines:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.3; TRANSITION CONTRACT v0.2.1  
+**Normative baselines:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.7; TRANSITION CONTRACT v0.2.5  
 **Related working technical model:** GY-GY_ORCHESTRA_TASK_EVENT_FIELD_MODEL.md v0.1.1  
 **Location:** `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TASK_EVENT_AND_CONTROL_INTEGRITY_ARCHITECTURE.md`
 
@@ -18,9 +18,21 @@ This document consolidates the user-agreed architectural decisions №139–186 
 
 It records an agreed architectural result. It is not a physical database schema, SQL migration, implementation specification, operational procedure, or evidence that any mechanism has been implemented, tested or deployed.
 
-The document does not silently amend ORC-001 v0.2.3, TRANSITION CONTRACT v0.2.1 or the existing TASK_EVENT field model. Those documents remain the currently published baselines until their controlled revisions are prepared and approved. This consolidation identifies the architectural changes that those later revisions must incorporate.
+The document does not replace or independently amend ORC-001 or the Transition Contract.
 
-The existing TASK_EVENT FIELD MODEL v0.1.1 is a working draft limited to TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT. It predates the expanded scope and the later decisions on broad TASK_ATTEMPT scope. It therefore requires subsequent alignment; it must not be read as already implementing or fully expressing the decisions in this document.
+The current normative baselines are:
+- ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.7;
+- TRANSITION CONTRACT v0.2.5.
+
+ORC-001 v0.2.7 incorporates the agreed expanded TASK_ATTEMPT execution model, the 27-type TASK_EVENT managed entity registry and the delivery architecture.
+
+TRANSITION CONTRACT v0.2.5 incorporates the agreed lifecycle transition rules, including the ATT-020 clarification and the lifecycle models for delivery-related entities. The Transition Contract governs lifecycle rules only for the entities within its stated scope; it is not the field-model authority for all 27 registered entity types.
+
+Further synchronization remains necessary for the complete TASK_EVENT applicability matrix, individual field models, control-entity models, documentation inventory and related technical-design records.
+
+This document remains the consolidated architectural source for the decisions and control principles within its stated scope. It does not imply that all related field models or physical mechanisms have been completed or implemented.
+
+The current TASK_EVENT FIELD MODEL v0.3.0 is a consolidated logical technical model. Its normative references and its coverage of the complete 27-type event applicability matrix still require controlled synchronization; it must not be read as a completed physical schema or as evidence that all technical mechanisms have been implemented.
 
 ### 1.1 Terms used
 
@@ -80,7 +92,11 @@ These are separate facts with separate records and histories. None may be inferr
 
 ### 3.1 Registry composition
 
-The agreed registry contains 13 entity types:
+The following 13-type registry represents the historical architectural baseline established before the subsequent expansion of the TASK_EVENT managed entity registry. It is retained to preserve the development history of the architecture and is not the current authoritative registry.
+
+The current authoritative TASK_EVENT managed entity registry contains 27 types and is defined in §12 of this document.
+
+The historical registry contained 13 entity types:
 
 | Group | Entity types |
 |---|---|
@@ -89,11 +105,13 @@ The agreed registry contains 13 entity types:
 | Control entities | `RECOVERY`, `INTEGRITY_CHECK`, `QUEUED_OPERATION`, `INTEGRITY_INCIDENT` |
 | Intake entity | `EVENT_INTAKE` |
 
-The registry therefore expands from 12 to 13 types by adding EVENT_INTAKE.
+At that historical stage, the registry expanded from 12 to 13 types by adding EVENT_INTAKE.
 
 ### 3.2 Explicit exclusion of TASK_ARTIFACT
 
-TASK_ARTIFACT is deliberately not included in this 13-type registry at this stage. It remains a supporting material/artifact record. EVIDENCE may refer to TASK_ARTIFACT, but this reference does not make TASK_ARTIFACT a TASK_EVENT entity type.
+TASK_ARTIFACT remains outside the TASK_EVENT managed entity registry, including the current 27-type registry defined in §12.
+
+It remains a supporting material/artifact record with its specialized artifact and storage history. EVIDENCE may refer to TASK_ARTIFACT, but this reference does not make TASK_ARTIFACT a TASK_EVENT entity type.
 
 The exclusion is intentional and must not be interpreted as a prohibition on a later, separately justified architectural change.
 
@@ -899,7 +917,7 @@ The following invariants apply across the architecture:
 The following items remain for subsequent technical design. Their open status does not invalidate the architectural decisions recorded above:
 
 1. Exact SQL types, table layouts, foreign keys, indexes, constraints and transaction isolation.
-2. Final field-level TASK_EVENT model, including the expanded 13-type registry, global sequence, actor model, timestamps, schema version and change-set representation.
+2. Final field-level TASK_EVENT model, including the current 27-type managed entity registry defined in §12, the full event applicability matrix, global sequence, actor model, timestamps, schema version and change-set representation.
 3. Final EVENT_INTAKE field model and lifecycle enumeration. In particular, the exact disposition of the earlier candidate lifecycle label `VALIDATION_FAILED` requires explicit normalization; this document does not claim that its removal has already been separately approved.
 4. Exact terminality and transition rules for the processing outcome `UNRESOLVED`; it is not to be treated as successful closure.
 5. Exact field-level model and lifecycle definitions for the independent control log, RECOVERY, INTEGRITY_CHECK, QUEUED_OPERATION and INTEGRITY_INCIDENT.
@@ -909,7 +927,7 @@ The following items remain for subsequent technical design. Their open status do
 9. Numeric backup schedule, RPO, RTO and recovery-test frequency.
 10. Retention, privacy, lawful deletion exceptions and archival policy.
 11. Exact independent-verification criteria and role/competence controls for each risk class.
-12. Synchronization of this architectural result with ORC-001, Transition Contract, TASK_EVENT field model, documentation inventory and decision log.
+12. Further synchronization of this architectural result with ORC-001 v0.2.7, Transition Contract v0.2.5, TASK_EVENT field model, documentation inventory and decision log, including verification that all subsequent revisions preserve the agreed 27-type registry and associated history boundaries.
 
 These items must be resolved in the appropriate technical or normative documents. They must not be filled with invented values or treated as already implemented.
 
@@ -923,7 +941,7 @@ The following remain separate work:
 - revise the TASK_EVENT field model to incorporate the expanded registry and later integration decisions;
 - produce/align field models for EVENT_INTAKE, the independent control log and supporting control entities;
 - reconcile the broader TASK_ATTEMPT and EXECUTION_ITEM model with the currently published technical draft;
-- update ORC-001 and Transition Contract only through their own controlled revision process;
+- verify and maintain continued alignment with ORC-001 v0.2.7 and Transition Contract v0.2.5 through their respective controlled revision processes where further changes are required;
 - synchronize the documentation inventory and decision log;
 - complete physical design, implementation, tests, recovery exercises and deployment.
 
@@ -932,6 +950,12 @@ No database, Supabase project, application code, infrastructure or deployment is
 ---
 
 ## 21. Decision coverage index
+
+This index preserves the historical scope of the individual architectural decisions.
+
+Earlier registry milestones, including the 12-type and 13-type stages, are historical. The current authoritative TASK_EVENT managed entity registry contains 27 types as defined in §12.
+
+Historical decision descriptions are retained and must not be interpreted as superseding the current registry.
 
 | Decision | Consolidated coverage |
 |---|---|

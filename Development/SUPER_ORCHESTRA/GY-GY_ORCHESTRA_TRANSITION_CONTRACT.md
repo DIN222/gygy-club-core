@@ -3,7 +3,7 @@
 **Документ:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md`  
 **Версия:** 0.2.5  
 **Дата:** 2026-12-21  
-**Статус:** APPROVED BASELINE WITH USER-AGREED AMENDMENTS v0.2.2 AND v0.2.3; ATT-020 CLARIFICATION INCORPORATED — normative field-model synchronization pending  
+**Статус:** APPROVED BASELINE v0.2.5; USER-AGREED AMENDMENTS v0.2.2 AND v0.2.3 INCORPORATED; ATT-020 CLARIFICATION INCORPORATED — normative field-model synchronization pending  
 **Родительская спецификация:** `GY-GY_ORCHESTRA_TASK_MANAGEMENT_SPECIFICATION.md`  
 **Область действия:** ORC-001 — управление задачами и их жизненным циклом  
 **Базовый источник матриц:** `GY-GY_ORCHESTRA_TRANSITION_CONTRACT.md` v0.1.0 от 2026-12-04  
@@ -959,7 +959,7 @@ ORCHESTRA контролирует переходы, проверяет усло
 
 Контракт является проектной технической спецификацией. Его утверждение не означает, что соответствующие механизмы уже реализованы в коде или инфраструктуре.
 
-**Статус документа:** APPROVED BASELINE — утверждённая редакция v0.2.3 от 2026-12-19.  
+**Статус документа:** APPROVED BASELINE — текущая утверждённая редакция v0.2.5 от 2026-12-21.  
 **Программная реализация:** не входит в данный документ и не считается выполненной.
 
 ---
