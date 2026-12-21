@@ -4,7 +4,7 @@
 **Version:** 0.1.4  
 **Date:** 2026-12-21  
 **Status:** WORKING REGISTER — DRAFT  
-**Parent:** TD-001 — Technical Architecture of ORCHESTRA v0.2.2  
+**Parent:** TD-001 — Technical Architecture of ORCHESTRA v0.2.4  
 **Stage:** SUPER ORCHESTRA Stage 4 — Technical Realization Design  
 **Repository:** DIN222/gygy-club-core  
 **Location:** `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TD_PROGRESS_REGISTER.md`
