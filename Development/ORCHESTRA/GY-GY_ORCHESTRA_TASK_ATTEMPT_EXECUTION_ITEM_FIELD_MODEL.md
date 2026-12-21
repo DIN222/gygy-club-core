@@ -150,7 +150,7 @@ Every successful change is recorded in TASK_EVENT. A state transition and its co
 
 ## 6. Completion boundary
 
-This document defines the consolidated 47-field logical model for TASK_ATTEMPT_EXECUTION_ITEM v0.1.2, aligned with TASK_ATTEMPT v0.2.1, TASK_OPERATION v0.1.3, ORC-001 v0.2.7 and TRANSITION CONTRACT v0.2.5.
+This document defines the consolidated 47-field logical model for TASK_ATTEMPT_EXECUTION_ITEM v0.1.2, aligned with TASK_ATTEMPT v0.2.2, TASK_OPERATION v0.1.4, ORC-001 v0.2.7 and TRANSITION CONTRACT v0.2.5.
 
 Physical snapshot storage, SQL constraints, sequence allocation, parallel locking, implementation, automated tests and deployment remain separate technical tasks. No implementation or database changes are implied.
 
