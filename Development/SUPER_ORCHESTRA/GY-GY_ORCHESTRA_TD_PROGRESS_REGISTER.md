@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — TD PROGRESS REGISTER AND STAGE 4 GAP CONTROL
 
 **Document ID:** TD-PROGRESS-001  
-**Version:** 0.1.2  
+**Version:** 0.1.3  
 **Date:** 2026-12-21  
 **Status:** WORKING REGISTER — DRAFT  
 **Parent:** TD-001 — Technical Architecture of ORCHESTRA v0.2.2  
@@ -221,6 +221,23 @@ A post-publication read-back identified that the ATT-020 clarification had been 
 
 This correction changes no approved transition ID, ownership boundary, delivery rule or architecture decision. The earlier §3.9 checkpoint remains a dated historical record of the first publication state. Current baselines are listed in §3.1. No TD-001 completion criterion has been marked complete by this correction.
 
+
+### 3.11. TD traceability matrix checkpoint — 2026-12-21
+
+TD-TRACEABILITY-001 v0.1.0, **GY-GY ORCHESTRA — TD TRACEABILITY MATRIX**, has been published in `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_TD_TRACEABILITY_MATRIX.md`.
+
+The matrix was checked against TD-001 v0.2.4 and the relevant technical allocation, gap, progress and end-to-end review documents. Its architectural coverage assessment records all seventeen TD-001 §16.2 criteria as **Defined**. This status confirms architectural coverage only; it does not mean that technical design details, implementation or tests are complete.
+
+The checkpoint preserves the following work status:
+- GAP-01–GAP-14 remain subject to technical detailing and closure evidence.
+- DEC-01–DEC-16 remain OPEN.
+- The fourteen technical design areas retain their primary TD ownership under TD-ALLOCATION-001.
+- The analytical review of M1–M5 and the eight normative end-to-end flow families does not close technical gaps or decisions.
+- TD-001 remains DRAFT.
+- Stage 4 — Technical Realization Design remains IN PROGRESS.
+
+The matrix publication does not approve TD-001, close Stage 4, or imply implementation, testing, infrastructure, deployment or operational readiness. No TD ownership or source-document authority was changed by this checkpoint.
+
 ## 4. TD-001–TD-010 dependency control
 
 | Dependency | Coordination requirement |
@@ -258,6 +275,7 @@ Stage 4 completion does not mean that implementation, tests, deployment or opera
 | 0.1.0 | 2026-12-20 | Initial working register for TD-001–TD-010; consolidated current document state, detailed TD-001 gap list, traceability requirements, dependencies and Stage 4 completion gate. |
 | 0.1.1 | 2026-12-21 | Recorded the ORC-001 / Transition Contract / TD-001 semantic consistency checkpoint; synchronized current normative versions and TD-001 references; preserved DRAFT status and all outstanding completion criteria. |
 | 0.1.2 | 2026-12-21 | Recorded and corrected the post-publication ATT-020 placement error; synchronized current Transition Contract, ORC-001 and TD-001 baselines; preserved DRAFT status and all outstanding completion criteria. |
+| 0.1.3 | 2026-12-21 | Recorded publication and verification of TD-TRACEABILITY-001 v0.1.0; confirmed 17/17 architectural coverage criteria as Defined while preserving open technical gaps, decisions and Stage 4 IN PROGRESS status. |
 
 ---
 
