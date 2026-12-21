@@ -1,0 +1,156 @@
+# GY-GY ORCHESTRA — TASK_EVENT FIELD MODEL
+
+**Document ID:** TD-003-WM-EVT-001  
+**Version:** 0.3.1  
+**Date:** 2026-12-21  
+**Status:** CONSOLIDATED LOGICAL TECHNICAL MODEL  
+**Parent:** TD-003 — Task and Execution Data Architecture  
+**Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.7; TRANSITION CONTRACT v0.2.5; ORC-001 v0.2.4 ARCHITECTURAL AMENDMENT; TASK EVENT AND CONTROL INTEGRITY ARCHITECTURE v0.2.0
+
+## 1. Purpose and authority
+
+TASK_EVENT is the single authoritative append-only history for the managed entities in §2. Current entity records represent current state and do not create competing histories. A successful managed-entity change and its corresponding TASK_EVENT registration are atomic. Corrections are appended as new facts; existing events are not silently overwritten or deleted.
+
+ORCHESTRA detects, analyzes and recommends. Authorized actors decide where approval is required. Technical mechanisms validate authority and execute approved changes. AI has no automatic governance authority. This is a logical field model, not a physical database schema or evidence of implementation, testing or deployment.
+
+## 2. Managed entity registry
+
+TASK_EVENT manages exactly these 27 entity types:
+
+1. TASK
+2. TASK_STAGE
+3. TASK_OPERATION
+4. TASK_ATTEMPT
+5. TASK_ATTEMPT_EXECUTION_ITEM
+6. EVIDENCE
+7. EVIDENCE_ASSESSMENT
+8. EVIDENCE_USAGE
+9. EVIDENCE_CONFLICT
+10. RECOVERY
+11. INTEGRITY_CHECK
+12. QUEUED_OPERATION
+13. INTEGRITY_INCIDENT
+14. EVENT_INTAKE
+15. RESOURCE_ASSIGNMENT
+16. RESULT_REVIEW
+17. CONFLICT
+18. DECISION
+19. IMPLEMENTATION
+20. IMPLEMENTATION_ATTEMPT
+21. VERIFICATION
+22. RESOLUTION_CHAIN
+23. DECISION_REOPENING
+24. TASK_DELIVERY
+25. TASK_FEEDBACK
+26. TASK_DELIVERY_ATTEMPT
+27. TASK_DELIVERY_CONFIRMATION
+
+TASK_ARTIFACT is deliberately outside this registry and uses specialized artifact/storage history. RECOVERY HISTORY and INTEGRITY CHECK HISTORY are histories of their respective entities, not additional entity types. The independent control log is not an alternative entity-state history.
+
+## 3. Common logical event record — 24 fields
+
+| # | Field | Logical type | Requirement |
+|---:|---|---|---|
+| 1 | task_event_id | UUID | Required, unique, immutable |
+| 2 | event_type | Controlled catalogue value | Required |
+| 3 | entity_type | One of the 27 registered types | Required |
+| 4 | entity_id | UUID/reference | Required |
+| 5 | global_sequence | BIGINT | Required |
+| 6 | entity_sequence | BIGINT | Required |
+| 7 | entity_record_version_before | BIGINT | Conditional |
+| 8 | entity_record_version_after | BIGINT | Conditional |
+| 9 | entity_state_version_before | BIGINT | Conditional |
+| 10 | entity_state_version_after | BIGINT | Conditional |
+| 11 | event_schema_version | Controlled version | Required |
+| 12 | change_set | Structured object | Required |
+| 13 | event_actor_type | Controlled actor type | Required |
+| 14 | event_actor_id | Actor reference | Conditional |
+| 15 | event_reason | Text/controlled reference | Conditional |
+| 16 | event_source | Controlled source reference | Required |
+| 17 | correlation_id | UUID/reference | Conditional |
+| 18 | causation_event_id | TASK_EVENT reference | Conditional |
+| 19 | transaction_id | UUID/reference | Conditional |
+| 20 | occurred_at | TIMESTAMPTZ UTC | Conditional |
+| 21 | recorded_at | TIMESTAMPTZ UTC | Required |
+| 22 | event_hash | Hash value | Required |
+| 23 | previous_entity_event_hash | Hash value/reference | Required for every non-genesis event; genesis follows a separately approved genesis convention |
+| 24 | event_catalog_version | Controlled version | Required |
+
+The pair entity_type + entity_id identifies exactly one affected entity. The common record does not impose a fixed set of entity-specific foreign-key columns. Ownership and parentage are validated against the field model of the affected entity.
+
+## 4. Version and sequence semantics
+
+- record_version increments once per successful transaction changing an entity record.
+- state_version increments only on a successful lifecycle transition.
+- If record data and state change together, both increments and event registration are atomic.
+- Before/after version fields are populated only when the affected entity supports the corresponding version.
+- Creation has no prior record or state. Initial version values follow the affected entity model; a fictitious prior record must not be created.
+- global_sequence orders registration in the global stream; it does not establish causality.
+- entity_sequence orders events for one entity.
+- Causality is represented by causation_event_id; process correlation by correlation_id.
+- Both sequence allocations must be concurrency-safe. Gaps or version discontinuities are investigated, not silently repaired.
+
+## 5. Event classification and event types
+
+Three concepts remain distinct: event classification (governance/analytical class), universal event type (reusable type where the action occurs), and domain event type (specific to an entity/process).
+
+Seven universal event types are recognized: ENTITY_REGISTERED, ENTITY_UPDATED, STATE_TRANSITIONED, RELATIONSHIP_ADDED, RELATIONSHIP_REMOVED, CORRECTION_REGISTERED and ENTITY_ARCHIVED.
+
+They apply conditionally, not automatically to every entity. ENTITY_REGISTERED is used for initial registration. ENTITY_UPDATED is not duplicated where a domain event already describes the same data change. STATE_TRANSITIONED is not duplicated where the domain event already captures the transition. Relationship events apply only to independently managed relationships. ENTITY_ARCHIVED applies only where archiving is permitted.
+
+The seven event types do not replace the event-classification taxonomy. Mapping between classification values and event types remains governed by the controlled event catalogue.
+
+## 6. Change-set and actor requirements
+
+change_set is structured data, not a free-form narrative and not a full-record snapshot. It identifies, as applicable: affected entity type/ID; change type and changed fields; prior/new values; record/state versions before/after; relationship identifiers; exact manifest, manifest-item and artifact-version references for delivery changes; basis, authorization and supporting evidence references.
+
+Initiating actor, executing actor, represented/principal actor and authority basis remain distinguishable. They must not be inferred from one another or collapsed into a single identity. Where more than one role participates, the structured change set or governed actor/authority references preserve the distinctions. Secrets and protected credentials must never be stored in clear text.
+
+## 7. Hash-chain integrity
+
+event_hash and previous_entity_event_hash support per-entity tamper-evident chaining. Independent protected control hashes/checkpoints remain outside the primary event history.
+
+previous_entity_event_hash is required for every non-genesis event in the entity hash chain. The genesis event follows a separately approved genesis convention. No arbitrary predecessor hash or fabricated event may be introduced.
+
+The genesis representation details, hash algorithm, canonical serialization, key management and independent checkpoint procedure are not prescribed here. They remain open architecture/physical-design decisions. Snapshots may support recovery but do not replace event history.
+
+## 8. Delivery event applicability
+
+The three delivery entities are included in the 27-type registry.
+
+TASK_DELIVERY events: DELIVERY_PREPARED, DELIVERY_DISPATCHED, DELIVERY_IN_TRANSIT, DELIVERY_RECEIVED, DELIVERY_ACKNOWLEDGED, DELIVERY_FAILED, DELIVERY_OUTCOME_UNKNOWN, DELIVERY_CANCELLED, DELIVERY_ROUTE_CHANGED, DELIVERY_MANIFEST_AMENDED.
+
+DELIVERY_RECEIVED may record an item-level receipt fact or overall receipt. For an item-level fact, change_set identifies the exact manifest_item_id and manifest_item_version_id. Overall DELIVERED requires evidence for all mandatory items. DELIVERY_ACKNOWLEDGED requires valid confirmation for the whole mandatory scope.
+
+TASK_DELIVERY_ATTEMPT events: DELIVERY_ATTEMPT_DISPATCHED, DELIVERY_ATTEMPT_IN_TRANSIT, DELIVERY_ATTEMPT_DELIVERED, DELIVERY_ATTEMPT_FAILED, DELIVERY_ATTEMPT_OUTCOME_UNKNOWN, DELIVERY_ATTEMPT_CANCELLED. A failed attempt does not automatically fail its parent delivery. A retry is a new attempt. No response alone does not establish failure.
+
+TASK_DELIVERY_CONFIRMATION events: DELIVERY_CONFIRMATION_VALIDATION_STARTED, DELIVERY_CONFIRMATION_VALIDATED, DELIVERY_CONFIRMATION_REJECTED, DELIVERY_CONFIRMATION_DISPUTED, DELIVERY_CONFIRMATION_WITHDRAWN. Its lifecycle remains REGISTERED, UNDER_VALIDATION, VALIDATED, REJECTED, DISPUTED, WITHDRAWN. Allowed transitions are defined by Transition Contract v0.2.2.
+
+## 9. Entity-specific integrity
+
+- entity_type must be one of the 27 registered values; entity_id must resolve to an entity of that exact type.
+- Entity-specific ownership and parentage are validated against the relevant field model.
+- TASK_ATTEMPT may cover TASK, TASK_STAGE, TASK_OPERATION or a set of stages/operations within one TASK; the obsolete single-operation parent assumption must not be imposed.
+- TASK_DELIVERY context references must resolve to the same TASK and respect broad TASK_ATTEMPT scope.
+- Manifest-item events reference exact manifest and artifact versions.
+- Cross-entity changes create separate events and use transaction/correlation/causation references as applicable.
+
+## 10. Deliberately excluded
+
+TASK_EVENT does not own TASK_ARTIFACT content/storage history, external provider histories, external consumer inbox/acknowledgment state, resource/capability registry histories, full copies of entity records or competing entity-state histories.
+
+## 11. Open design matters
+
+The following remain open and must be resolved before physical implementation: complete event-type/classification catalogue and mapping; per-entity event applicability matrix for all 27 entity types; SQL types, indexes, constraints and FK enforcement; sequence allocation and concurrency control; hash algorithm, canonical serialization, genesis convention and key management; event publication, inbox and consumer acknowledgment contracts; retention, privacy, lawful deletion and independent checkpoints.
+
+This version consolidates the common event record and the 27-type registry. It does not claim that the 27-entity applicability matrix is complete.
+
+## 12. Revision history
+
+| Version | Date | Status | Changes |
+|---|---|---|---|
+| 0.1.0 | 2026-12-17 | Working logical model | Initial field model |
+| 0.1.1 | 2026-12-18 | User-agreed working model | Clarified parentage and TASK_OPERATION relationship variants |
+| 0.2.0 | 2026-12-19 | Expanded working model | Added 27 entity types and delivery event applicability |
+| 0.3.0 | 2026-12-19 | Consolidated logical technical model | Replaced obsolete four-entity common model with 24-field record; clarified event classes/types, actor roles, sequencing, hash-chain boundary and item-level delivery events |
+| 0.3.1 | 2026-12-21 | Synchronized normative references with ORC-001 v0.2.7 and Transition Contract v0.2.5; clarified non-genesis predecessor-hash requirement and reserved genesis handling. |
