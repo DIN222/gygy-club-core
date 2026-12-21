@@ -1,7 +1,7 @@
 # GY-GY ORCHESTRA — TD PROGRESS REGISTER AND STAGE 4 GAP CONTROL
 
 **Document ID:** TD-PROGRESS-001  
-**Version:** 0.1.3  
+**Version:** 0.1.4  
 **Date:** 2026-12-21  
 **Status:** WORKING REGISTER — DRAFT  
 **Parent:** TD-001 — Technical Architecture of ORCHESTRA v0.2.2  
@@ -238,6 +238,30 @@ The checkpoint preserves the following work status:
 
 The matrix publication does not approve TD-001, close Stage 4, or imply implementation, testing, infrastructure, deployment or operational readiness. No TD ownership or source-document authority was changed by this checkpoint.
 
+### 3.12. DEC-01–DEC-16 analytical refinement checkpoint — 2026-12-21
+
+A consolidated cross-review of all sixteen open technical decisions was completed. The review examined scope, primary ownership, dependencies, coordination needs, responsibility boundaries and closure evidence.
+
+The synchronized working documents are:
+- TD-GAP-001 v0.1.1 — expanded decision scope and closure criteria;
+- TD-TRACEABILITY-001 v0.1.1 — aligned decision traceability and dependency classification.
+
+The checkpoint records the following:
+- DEC-01–DEC-16 all remain **OPEN**; no technical solution or technology choice has been selected or approved.
+- Primary ownership remains unchanged under TD-ALLOCATION-001 §4.
+- Primary dependencies are distinguished from additional coordination dependencies.
+- Six cross-decision boundaries are documented in TD-GAP-001 §5.3 and TD-TRACEABILITY-001 §5.3.
+- A common closure-evidence package is documented in both working documents.
+- No additional DEC-17 was identified.
+- GAP-01–GAP-14 statuses and closure requirements are unchanged.
+- The DEC dependency model does not replace the TD-document dependency network in this register §4 or TD-ALLOCATION-001 §6.
+- TD-001 v0.2.4 remains DRAFT.
+- Stage 4 — Technical Realization Design remains IN PROGRESS.
+
+**Historical-reference clarification:** the TD-001 v0.2.2 reference in the dated §3.1 baseline and earlier historical checkpoints records the version observed at those checkpoints. It is retained for historical traceability and does not supersede the current parent version TD-001 v0.2.4 identified in this document header and this checkpoint.
+
+This is an analytical coordination checkpoint only. It does not approve or close any DEC, approve TD-001, complete Stage 4, or imply implementation, testing, infrastructure, Supabase or deployment readiness.
+
 ## 4. TD-001–TD-010 dependency control
 
 | Dependency | Coordination requirement |
@@ -274,8 +298,9 @@ Stage 4 completion does not mean that implementation, tests, deployment or opera
 |---|---|---|
 | 0.1.0 | 2026-12-20 | Initial working register for TD-001–TD-010; consolidated current document state, detailed TD-001 gap list, traceability requirements, dependencies and Stage 4 completion gate. |
 | 0.1.1 | 2026-12-21 | Recorded the ORC-001 / Transition Contract / TD-001 semantic consistency checkpoint; synchronized current normative versions and TD-001 references; preserved DRAFT status and all outstanding completion criteria. |
-| 0.1.2 | 2026-12-21 | Recorded and corrected the post-publication ATT-020 placement error; synchronized current Transition Contract, ORC-001 and TD-001 baselines; preserved DRAFT status and all outstanding completion criteria. |
+| 0.1.2 | 2026-12-21 | Recorded and corrected the post-publication ATT-020 placement error; synchronized current Transition Contract, ORC-001 and TD-001 baselines; preserved DRAFT status and all outstanding completion criteria. | 
 | 0.1.3 | 2026-12-21 | Recorded publication and verification of TD-TRACEABILITY-001 v0.1.0; confirmed 17/17 architectural coverage criteria as Defined while preserving open technical gaps, decisions and Stage 4 IN PROGRESS status. |
+| 0.1.4 | 2026-12-21 | Recorded analytical refinement of DEC-01–DEC-16; synchronized dependency classification and closure-evidence standard with TD-GAP-001 v0.1.1 and TD-TRACEABILITY-001 v0.1.1; preserved OPEN decisions, unchanged GAP statuses and Stage 4 IN PROGRESS status. |
 
 ---
 
