@@ -2,7 +2,7 @@
 ## DATA MODEL AND STORAGE ARCHITECTURE
 
 **Document ID:** TD-002  
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Status:** APPROVED  
 **Approval date:** 2026-12-16  
 **Repository:** DIN222/gygy-club-core  
@@ -49,12 +49,12 @@ TD-002 must be consistent with the following documents and their actual approval
 | Document | Version | Status |
 |---|---:|---|
 | ORCHESTRA Architecture | 0.5.1 | APPROVED |
-| Transition Contract | 0.2.0 | APPROVED |
-| ORC-001 TASK MANAGEMENT | 0.2.2 | APPROVED ARCHITECTURAL DOCUMENT |
+| Transition Contract | 0.2.5 | APPROVED BASELINE WITH USER-AGREED AMENDMENTS |
+| ORC-001 TASK MANAGEMENT | 0.2.7 | APPROVED ARCHITECTURAL DOCUMENT |
 | CAPABILITY REGISTRY Architecture | 0.1.5 | USER-CONFIRMED AMENDMENT; OPEN POINTS REMAIN |
 | RESOURCE REGISTRY Architecture | 0.3.0 | APPROVED ARCHITECTURAL BASELINE |
 | SOURCE REGISTRY Architecture | 1.0.0 | APPROVED ARCHITECTURE |
-| TD-001 Technical Architecture | 0.2.0 | DRAFT |
+| TD-001 Technical Architecture | 0.2.4 | DRAFT |
 | TD-ALLOCATION-001 | 0.1.0 | APPROVED |
 | Technical Contract Register | 0.1.0 | APPROVED |
 | Club Common Data Architecture | Draft 0.1 | FOR REVIEW |
@@ -546,11 +546,19 @@ Such changes require separate explicit authorization.
 
 ---
 
+## 20. Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1.0 | 2026-12-16 | Initial approved release of the common data model and storage architecture. |
+| 0.1.1 | 2026-12-21 | Corrected the normative references in §2 to ORC-001 v0.2.7, Transition Contract v0.2.5 and TD-001 v0.2.4. No architectural requirements, responsibility boundaries, open design questions or implementation decisions were changed. The document remains APPROVED. |
+
 ## Document status
 
 **Status:** APPROVED  
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Approval date:** 2026-12-16  
+**Reference alignment revision date:** 2026-12-21  
 **Repository publication:** Authorized and completed only upon successful commit to the target repository path.  
 **Technical implementation:** Not performed.  
 **Testing:** Not performed.
