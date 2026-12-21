@@ -36,8 +36,8 @@ This document is a traceability instrument. It does not replace TD-001, TD-ALLOC
 | ORC-001 Task Management Specification | v0.2.7 — APPROVED ARCHITECTURAL DOCUMENT | Task management responsibility and lifecycle model |
 | ORCHESTRA Transition Contract | v0.2.5 — approved baseline with user-agreed amendments | Authoritative task transition constraints |
 | TD-ALLOCATION-001 | v0.1.0 — APPROVED | Primary ownership of the fourteen technical design areas |
-| TD-GAP-001 | v0.1.1 — WORKING DRAFT — NOT APPROVED | 3fd2f471cfc72f6db47fbe4220013ae83af7bd82 |
-| TD-PROGRESS-001 | v0.1.4 — WORKING REGISTER — DRAFT | a05bc3cb262687788b435a2d3e9a4e0743ce37b0 |
+| TD-GAP-001 | v0.1.1 — WORKING DRAFT — NOT APPROVED | 54d6cebc90e873f5fe1096d20bbe7f1cb4e7831c |
+| TD-PROGRESS-001 | v0.1.4 — WORKING REGISTER — DRAFT | 9afea5febaa2ca08a47d63b418c95eda0c3f3b21 |
 | E2E-REVIEW-001 | v0.1.0 | Analytical evidence from end-to-end scenario review |
 | TD-002 | v0.1.0 — APPROVED | Common data model and storage architecture |
 | Capability Registry Architecture | v0.1.5 | Capability and binding authority boundaries |
