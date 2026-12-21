@@ -1,6 +1,6 @@
 # TD-001 — TECHNICAL ARCHITECTURE OF ORCHESTRA
 
-**Version:** 0.2.3  
+**Version:** 0.2.4  
 **Date:** 2026-12-21  
 **Status:** DRAFT — revised edition with approved responsibility-boundary clarifications  
 **Work stage:** SUPER ORCHESTRA, Stage 4 — Technical Realization Design  
@@ -494,7 +494,7 @@ The component provides search, assessment, and organization of the use of resour
 6. Providing resource-related information needed for production, supply, and logistics planning by the responsible functional directions.
 7. Obtaining information about actual resource use, resource-related costs, and outcomes from authoritative sources.
 8. Transferring resource information and engagement options to Routing and Coordination and the relevant functional owners.
-9. Preserving the history of resource assessments, proposals, assignments, and actual resource use.
+9. Preserving the history of resource assessments and proposals, and maintaining references to task-specific RESOURCE_ASSIGNMENT records and their execution evidence, which remain owned by ORC-001.
 
 ### 9.3. Use of registries
 
