@@ -1,11 +1,11 @@
 # GY-GY ORCHESTRA — CONSOLIDATED TECHNICAL GAPS AND OPEN DECISIONS REGISTER
 
 **Document ID:** TD-GAP-001  
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Date:** 2026-12-21  
 **Status:** WORKING DRAFT — NOT APPROVED  
-**Parent:** TD-001 — Technical Architecture v0.2.2  
-**Related control register:** TD-PROGRESS-001 v0.1.2  
+**Parent:** TD-001 — Technical Architecture v0.2.4
+**Related control register:** TD-PROGRESS-001 v0.1.4
 **Allocation authority:** TD-ALLOCATION-001 v0.1.0  
 **Scope:** TD-001–TD-010, including cross-cutting mechanisms M1–M5  
 **Location:** `Development/SUPER_ORCHESTRA/GY-GY_ORCHESTRA_CONSOLIDATED_TECHNICAL_GAPS_AND_OPEN_DECISIONS_REGISTER.md`
@@ -170,30 +170,107 @@ Outstanding technical requirements:
 
 ## 5. Open technical decisions
 
-The following decisions are proposed as the consolidated decision register. They remain OPEN until the responsible TD document records the selected solution and its rationale.
+The following decisions form the consolidated decision register. All remain OPEN until the responsible TD document records the selected solution and the required closure evidence. Primary ownership remains governed by TD-ALLOCATION-001 §4.
 
-| ID | Open decision | Primary owner | Dependencies |
+| Decision | Decision subject | Primary TD owner | Primary dependencies |
 |---|---|---|---|
 | DEC-01 | Database and storage technology | TD-002 | TD-003, TD-004, TD-007 |
 | DEC-02 | Physical schemas, keys and identifier formats | TD-002 | TD-003, TD-004 |
 | DEC-03 | Indexing, search, partitioning and data placement | TD-002 | TD-003, TD-009 |
 | DEC-04 | Migration, synchronization and backup technology | TD-002 | TD-007, TD-009, TD-010 |
-| DEC-05 | TASK and supporting-record field models | TD-003 | TD-002, TD-007 |
-| DEC-06 | TASK_EVENT applicability and supporting history model | TD-003 | TD-002, TD-006, TD-007 |
+| DEC-05 | TASK and supporting-record field models | TD-003 | TD-002, TD-004, TD-007 |
+| DEC-06 | TASK_EVENT applicability and supporting history model | TD-003 | TD-002, TD-004, TD-006, TD-007 |
 | DEC-07 | RESOURCE_ASSIGNMENT snapshot structure and lifecycle | TD-004 | TD-002, TD-003 |
 | DEC-08 | Interface protocol and contract versioning | TD-005 | TD-006, TD-009, TD-010 |
 | DEC-09 | Event exchange topology and delivery guarantees | TD-006 | TD-005, TD-007 |
-| DEC-10 | Transaction boundaries and concurrency strategy | TD-007 | TD-002, TD-003, TD-006 |
+| DEC-10 | Transaction boundaries and concurrency strategy | TD-007 | TD-002, TD-003, TD-004, TD-006 |
 | DEC-11 | Idempotency keys and retry policy | TD-007 | TD-003, TD-006 |
 | DEC-12 | Execution topology and compute placement | TD-008 | TD-004, TD-009, TD-010 |
-| DEC-13 | Authorization model and enforcement points | TD-009 | TD-003, TD-004, TD-005, TD-008, TD-010 |
+| DEC-13 | Authorization model and enforcement points | TD-009 | TD-003, TD-004, TD-005, TD-006, TD-008, TD-010 |
 | DEC-14 | Retention, archive and deletion rules | TD-009 | TD-002, TD-010 |
 | DEC-15 | Operational monitoring and recovery model | TD-010 | TD-007, TD-008, TD-009 |
 | DEC-16 | Channel adapters and external connection lifecycle | TD-010 | TD-005, TD-006, TD-009 |
 
-For each decision, closure evidence must include the selected solution, rationale, material alternatives, dependencies, affected source documents and approval reference.
+### 5.1. Additional coordination dependencies
 
-A decision is not closed by merely selecting a technology in discussion.
+The following dependencies are relevant to design coordination but do not change the primary dependency set or transfer decision ownership.
+
+| Decision | Additional coordination |
+|---|---|
+| DEC-01 | TD-009, TD-010 |
+| DEC-02 | TD-007 |
+| DEC-03 | TD-007, TD-010 |
+| DEC-04 | TD-006 |
+| DEC-07 | TD-007 |
+| DEC-08 | TD-003, TD-004 |
+| DEC-09 | TD-010 |
+| DEC-11 | TD-005 |
+| DEC-12 | TD-007 |
+| DEC-14 | TD-006, TD-007 |
+| DEC-15 | TD-006 |
+| DEC-16 | TD-007 |
+
+### 5.2. Decision scope and closure criteria
+
+All sixteen decisions remain **OPEN**. The refinements below clarify what must be resolved; they do not select technologies or approve solutions.
+
+**DEC-01 — Database and storage technology (TD-002).** Define storage classes and intended uses; transaction and consistency requirements; reliability, availability and recovery needs; workload and scale assumptions; portability and replaceability; operational constraints and total ownership cost. Evaluate compatibility with TD-003/004 models and TD-007 integrity requirements. No database or storage product is selected by this register.
+
+**DEC-02 — Physical schemas, keys and identifier formats (TD-002).** Define schemas, keys, global/local uniqueness, identifier format and lifecycle, referential integrity, registry references, schema evolution and compatibility, deletion behavior for related records, and concurrency constraints coordinated with TD-007. A physical database key must not become the architectural identity of an entity.
+
+**DEC-03 — Indexing, search, partitioning and data placement (TD-002).** Treat three explicit subdomains: (a) indexing and search access patterns; (b) partitioning/sharding criteria and operational consequences; (c) physical data placement and locality. Base the design on TD-003/004 workloads, TD-009 access/security constraints, TD-007 transaction implications and TD-010 operational requirements.
+
+**DEC-04 — Migration, synchronization and backup technology (TD-002).** Treat separately: (a) migration between schemas/models/versions; (b) synchronization of changes, version agreement and conflict resolution; (c) backup, restoration and verification of integrity/freshness. Preserve boundaries: TD-002 owns data/storage design; TD-006 event exchange; TD-007 transactional consistency; TD-009 security/retention policy; TD-010 operational restoration.
+
+**DEC-05 — TASK and supporting-record field models (TD-003).** Scope this decision to TASK, TASK_STAGE, TASK_OPERATION and TASK_ATTEMPT: fields/types/requiredness/defaults/constraints; IDs, record versions and state_version; timestamp semantics; relationships, uniqueness and referential integrity; immutable TASK_ATTEMPT execution-context snapshot; alignment with Transition Contract; and cross-model consistency. TASK_EVENT, TASK_ARTIFACT, TASK_DELIVERY and TASK_FEEDBACK are handled in DEC-06. TD-004 coordination is required for assignment references and snapshots.
+
+**DEC-06 — TASK_EVENT applicability and supporting history model (TD-003).** Define TASK_EVENT, TASK_ARTIFACT, TASK_DELIVERY and TASK_FEEDBACK models; event type/classification catalogue; applicability matrix across managed entities; links to entities, attempts, artifacts and evidence; authoritative state-change events versus technical delivery messages; sequencing, versioning, correction and history; and consistency with Transition Contract and TD-007. TASK_EVENT remains authoritative for task-state history and must not become a competing lifecycle owner or a universal transport log. Include TD-004 assignment and attempt history linkage.
+
+**DEC-07 — RESOURCE_ASSIGNMENT snapshot structure and lifecycle (TD-004).** Define the complete field model, identity/versioning, lifecycle and transition matrix (including cancellation, revocation, suspension, resumption, completion and early termination), registry references and version/fact snapshots, TASK_ATTEMPT linkage, and execution evidence. Distinguish assigned, accepted and actually participated. Preserve immutable historical snapshots. ORC-001 owns RESOURCE_ASSIGNMENT records and lifecycle; Resource Registry owns RESOURCE/RESOURCE_INSTANCE; Capability Registry owns CAPABILITY_BINDING/BINDING_INSTANCE.
+
+**DEC-08 — Interface protocol and contract versioning (TD-005).** Define the interface catalogue and boundaries; request/response/error schemas; identity and authority context; contract versioning, backward compatibility, change and deprecation lifecycle; and behavior for incompatible versions or unavailable partners. Keep interface contracts distinct from event/result delivery (TD-006) and channel adapters/operations (TD-010).
+
+**DEC-09 — Event exchange topology and delivery guarantees (TD-006).** Define publish/consume topology, internal/external exchange and multiple recipients; delivery guarantees; separate receipt, processing and acceptance; ordering, correlation and out-of-order handling; durable persistence; retries, duplicates, unavailable recipients, rejected/dead-letter handling and sender/recipient recovery. Transport delivery must not become an alternative task history; receipt does not prove execution or acceptance. Coordinate operational recovery with TD-010.
+
+**DEC-10 — Transaction boundaries and concurrency strategy (TD-007).** Define transaction boundaries per managed entity; atomic entity-state change with the corresponding authoritative TASK_EVENT and version increments; concurrent update handling; locking/optimistic version checks; coordinated multi-entity transactions; ordering; partial failures and unknown transaction outcomes; recovery; and separation of internal transactions from external side effects. An event must not claim success for an uncommitted state change. Include RESOURCE_ASSIGNMENT coordination with TD-004.
+
+**DEC-11 — Idempotency keys and retry policy (TD-007).** Define key scopes, creation/propagation/retention; distinguish message retry, request retry, operation retry and a new TASK_ATTEMPT; duplicate request detection and side-effect prevention; same key with different payload; retryable/non-retryable errors; limits/backoff; external systems without idempotency support; and missing confirmation/OUTCOME_UNKNOWN handling. Missing acknowledgement is not proof that execution did not occur; retries must respect Transition Contract. Coordinate key propagation with TD-005.
+
+**DEC-12 — Execution topology and compute placement (TD-008).** Define five subdomains: (a) local/cloud/external/hybrid topology; (b) compute classes and capacity (CPU/GPU/memory/load/scaling); (c) isolation, runtime and dependencies; (d) placement, portability and provider independence; (e) failure and recovery. TD-008 owns compute environment design only; registries own resource identity, qualification and availability; ORC-001 owns task-specific RESOURCE_ASSIGNMENT. Coordinate transaction/recovery constraints with TD-007/010.
+
+**DEC-13 — Authorization model and enforcement points (TD-009).** Define identity/authentication/authorization distinctions; subject/action/object/scope/conditions; mandatory enforcement points; context propagation across task, resource, interface, runtime, routing and event flows; revalidation after route/executor change and recovery; least privilege, service identities and delegation; expiry/revocation/revalidation; denial/refusal/escalation; and audit of actor, grounds and permission context. TD-006 must carry sufficient actor/authority context but does not own authorization. Technical capability, resource availability, participant registration or AI recommendation does not create authority.
+
+**DEC-14 — Retention, archive and deletion rules (TD-009).** Define data classes and retention rules; distinguish authoritative records/events/evidence from derived views, caches, replicas, exports, attachments, backups and logs; specify retention periods and valid exceptions; archive/access/recovery; deletion, anonymization and restriction; propagation to related copies; preservation of required history without indefinite default retention; and restoration behavior that does not reintroduce data whose deletion should persist. TD-002 owns physical storage/archive, TD-009 policy/privacy/retention/deletion, TD-010 operational restore, TD-007 transactional consistency and TD-006 event delivery.
+
+**DEC-15 — Operational monitoring and recovery model (TD-010).** Define signals for state, availability, readiness, performance, errors, latency and degradation; distinguish infrastructure monitoring from functional-result confirmation; require independent evidence where possible; incident classification, priority, alerts, diagnostics and escalation; containment/isolation/stop/failover/recovery; separate service, data and incomplete-operation recovery; post-recovery verification of actual state/history/links/duplicates/side effects; root-cause/resolution verification; and audit of incident/recovery actions. TD-010 does not own business outcomes, authority, resource assignment or authoritative task history.
+
+**DEC-16 — Channel adapters and external connection lifecycle (TD-010).** Define provider-neutral adapters; connection lifecycle (create/configure/test/activate/pause/recover/revoke); credentials/authentication/renewal/revocation; inbound/outbound handling; quotas/rate limits/timeouts; retry, duplicate, lost-connection and failover behavior; and logging. Distinguish interface contracts (TD-005), event/result delivery (TD-006), adapter implementation/operations (TD-010) and security/access (TD-009). A channel does not grant authority.
+
+### 5.3. Cross-decision boundaries
+
+1. **DEC-01 / DEC-10:** storage technology and physical persistence (TD-002) are distinct from transaction boundaries and concurrency strategy (TD-007).
+2. **DEC-02 / DEC-05 / DEC-06 / DEC-07:** common physical keys and identifiers (TD-002) are distinct from domain-specific entity models (TD-003/004).
+3. **DEC-04 / DEC-09 / DEC-14:** data migration/synchronization/backup (TD-002), event delivery (TD-006), and retention/deletion policy (TD-009) are separate responsibilities.
+4. **DEC-08 / DEC-09 / DEC-16:** interface contracts (TD-005), event exchange/delivery (TD-006), and channel adapters (TD-010) must not be conflated.
+5. **DEC-10 / DEC-11:** transaction integrity (TD-007) is distinct from idempotency and retry policy (TD-007), though they must be consistent.
+6. **DEC-13 / DEC-15 / DEC-16:** authorization remains owned by TD-009 and must be revalidated where recovery or channel lifecycle changes context; TD-010 does not acquire authorization authority.
+
+### 5.4. Common closure evidence package
+
+Each DEC closure package must identify:
+1. selected solution and the authoritative document/section where it is recorded;
+2. rationale and normative/source basis;
+3. alternatives considered and why they were rejected or deferred;
+4. scope, assumptions, exclusions and responsibility boundaries;
+5. required models, schemas, interfaces, rules or transition matrices;
+6. normal, failure, uncertain-outcome and recovery behavior as applicable;
+7. consistency with M1–M5 and the eight logical components;
+8. dependencies and affected documents, with version traceability;
+9. technical acceptance/verification criteria suitable for later implementation and testing;
+10. review and approval reference;
+11. explicit status (OPEN / IN REVIEW / CLOSED) and supporting evidence.
+
+At the design stage, verifiability means that acceptance criteria are technically clear and testable later. It does not require implemented code, executed tests or deployment as a condition for closing an architecture-level technical decision.
 
 ## 6. Cross-document dependency control
 
@@ -266,17 +343,18 @@ A gap or decision may be marked CLOSED only when the primary owner has produced 
 
 Technical design remains in progress.
 
-- TD-001 remains DRAFT.
+- TD-001 v0.2.4 remains DRAFT.
 - TD-002 is APPROVED, but physical design decisions remain open.
 - TD-003 and TD-004 have substantial existing models, but their consolidated technical packages are incomplete.
 - TD-005–TD-010 remain allocated technical design work requiring dedicated specifications or approved equivalent artifacts.
 - M1–M5 have been analyzed at the architectural level; technical enforcement and implementation details remain open.
 - The analytical review of all eight end-to-end flow families is complete and documented in E2E-REVIEW-001 v0.1.0.
-- GAP-01–GAP-14 remain subject to their technical closure requirements.
-- DEC-01–DEC-16 remain OPEN until the responsible TD documents record approved solutions and closure evidence.
-- The primary TD ownership allocation in TD-ALLOCATION-001 §4 remains unchanged.
-- Source references and baselines require the controlled alignment described in §8.
+- GAP-01–GAP-14 remain subject to their existing technical closure requirements and statuses.
+- DEC-01–DEC-16 remain OPEN; the refined primary and coordination dependencies and closure evidence are recorded in §5.
+- Primary TD ownership in TD-ALLOCATION-001 §4 remains unchanged. The DEC dependency model does not replace the TD-document dependency model in §6 or TD-PROGRESS-001 §4.
+- The six cross-decision boundaries and common closure evidence package are recorded in §5.3–§5.4.
+- Source references and baselines remain subject to the controlled alignment described in §8.
 - No implementation, testing, infrastructure, Supabase or deployment readiness is implied.
 
-**Authorization boundary:** This register organizes technical design work only. It does not authorize implementation, database/Supabase changes, SQL, application-code changes, infrastructure changes, live-system modification, testing or deployment.
+Authorization boundary:** This register organizes technical design work only. It does not authorize implementation, database/Supabase changes, SQL, application-code changes, infrastructure changes, live-system modification, testing or deployment.
 
