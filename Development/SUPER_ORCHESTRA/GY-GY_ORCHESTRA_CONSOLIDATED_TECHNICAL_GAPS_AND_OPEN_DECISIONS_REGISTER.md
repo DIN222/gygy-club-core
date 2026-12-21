@@ -356,5 +356,12 @@ Technical design remains in progress.
 - Source references and baselines remain subject to the controlled alignment described in §8.
 - No implementation, testing, infrastructure, Supabase or deployment readiness is implied.
 
-Authorization boundary:** This register organizes technical design work only. It does not authorize implementation, database/Supabase changes, SQL, application-code changes, infrastructure changes, live-system modification, testing or deployment.
+## 11. Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1.0 | 2026-12-21 | Initial consolidated register of fourteen technical gaps, cross-cutting mechanisms, open decisions, dependencies, end-to-end review and closure rules. |
+| 0.1.1 | 2026-12-21 | Expanded DEC-01–DEC-16 scope and closure criteria; separated primary dependencies from coordination dependencies; added cross-decision boundaries and a common closure-evidence standard; synchronized parent/control-register references; preserved all DEC items as OPEN and all GAP statuses. |
+
+**Authorization boundary:** This register organizes technical design work only. It does not authorize implementation, database/Supabase changes, SQL, application-code changes, infrastructure changes, live-system modification, testing or deployment.
 
