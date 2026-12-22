@@ -1,11 +1,11 @@
 # GY-GY ORCHESTRA — TASK_DELIVERY FIELD MODEL
 
 **Document ID:** TD-003-WM-DLV-001  
-**Version:** 0.2.2  
+**Version:** 0.2.3  
 **Date:** 2026-12-22  
 **Status:** CONSOLIDATED LOGICAL TECHNICAL MODEL  
 **Parent:** TD-003 — Task and Execution Data Architecture  
-**Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.8; TRANSITION CONTRACT v0.2.6; ORC-001 v0.2.4 ARCHITECTURAL AMENDMENT; TASK_EVENT FIELD MODEL v0.3.3; TASK_ARTIFACT FIELD MODEL v0.1.1
+**Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.8; TRANSITION CONTRACT v0.2.7; ORC-001 v0.2.4 ARCHITECTURAL AMENDMENT; TASK_EVENT FIELD MODEL v0.3.4; TASK_ARTIFACT FIELD MODEL v0.1.1
 
 ## 1. Purpose and boundaries
 
@@ -216,7 +216,44 @@ Within `IN_PROGRESS`, `DISPATCHED` (dispatch command sent) and `IN_TRANSIT` (tra
 
 `EXPIRED` is a lifecycle fact, not an outcome conclusion. Any remaining uncertainty is preserved independently in `attempt_result` and its supporting evidence; it must not be collapsed into `FAILED` or relabelled as `OUTCOME_UNKNOWN` solely because the deadline expired. `attempt_status` and `attempt_result` remain separate dimensions.
 
-The exact allowed transition matrix, transition guards, and conditions for late evidence are not approved by this structure decision and remain open for a separate transition-matrix review. No transition may be inferred merely from the order in which the states are listed.
+The approved allowed transition matrix is:
+
+| From | To | Required guard |
+|---|---|---|
+| PREPARED | READY | All mandatory recipient, route, payload/version, authorization, security and integrity checks have passed; readiness is confirmed by an authorized mechanism or actor |
+| PREPARED | CANCELLED | Preparation is confirmed terminated and continuation is not possible |
+| PREPARED | EXPIRED | The preparation deadline has expired and continuation within this attempt is no longer permitted |
+| READY | IN_PROGRESS | Execution has actually started; a launch request alone is insufficient |
+| READY | CANCELLED | Launch is confirmed stopped before execution; continuation is not possible |
+| READY | EXPIRED | The launch window has expired and this attempt may no longer be started |
+| IN_PROGRESS | DELIVERED | Reliable evidence establishes delivery for the exact manifest scope under the applicable criteria |
+| IN_PROGRESS | FAILED | Failure is established by sufficient evidence under the applicable criteria |
+| IN_PROGRESS | OUTCOME_UNKNOWN | Available evidence cannot establish the outcome; absence of response alone does not establish FAILED |
+| IN_PROGRESS | CANCELLED | Execution is confirmed terminated and continuation is not possible |
+| IN_PROGRESS | EXPIRED | The attempt deadline has expired and continuation within this attempt is no longer permitted; expiry does not itself prove that the external operation stopped or establish its outcome |
+| OUTCOME_UNKNOWN | DELIVERED | New, sufficient evidence establishes delivery |
+| OUTCOME_UNKNOWN | FAILED | New, sufficient evidence establishes failure |
+| OUTCOME_UNKNOWN | CANCELLED | Termination and impossibility of continuation are confirmed |
+
+No other lifecycle transitions are permitted by this matrix. `CREATED` is registration, not a lifecycle state. `DISPATCHED` and `IN_TRANSIT` are execution-phase refinements within `IN_PROGRESS`, not lifecycle states. The first lifecycle state after registration is `PREPARED`.
+
+Transition guards and evidence are mandatory. `PREPARED → READY` requires all mandatory checks to pass and readiness to be confirmed by an authorized mechanism or actor. ORCHESTRA/AI may analyze and recommend but do not independently authorize readiness, launch, cancellation or retry. `READY → IN_PROGRESS` requires evidence that execution actually began. A launch command alone does not establish this transition.
+
+`FAILED` requires sufficient evidence of established failure. No response, a timeout while awaiting a response, or temporary external unavailability alone is insufficient. Where execution may still be continuing, retain `IN_PROGRESS`; where the outcome cannot be established, use `OUTCOME_UNKNOWN`.
+
+`DELIVERED` requires reliable evidence sufficient for the applicable delivery criteria and exact manifest scope. Transmission, receipt, access and acceptance are four distinct confirmation facts; none automatically implies another. The required evidence combination depends on the delivery criteria. Acceptance does not bypass substantive `VERIFICATION` where required.
+
+`OUTCOME_UNKNOWN` is not proof that execution stopped. No blind retry is permitted. A retry is a new `TASK_DELIVERY_ATTEMPT`, with its own identifier and sequence, a reference to the previous attempt and a recorded reason. A retry after `OUTCOME_UNKNOWN` requires an authorized decision and a check that duplicate or conflicting delivery will not result. ORCHESTRA/AI may recommend but may not independently authorize or launch the retry.
+
+`CANCELLED` requires confirmed termination and impossibility of continuation. A cancellation request alone does not change lifecycle state. Before launch, the same confirmation requirement applies to transitions from `PREPARED` or `READY`.
+
+`EXPIRED` is a closed lifecycle state. Expiry means the attempt's applicable time window has ended and continuation within that attempt is no longer permitted; it does not prove failure, non-delivery or that an external operation physically stopped. Any remaining uncertainty is preserved independently in `attempt_result`. Late evidence is appended to the original attempt and assessed without reopening or changing `EXPIRED`; contradictory evidence requires separate review/correction.
+
+`DELIVERED`, `FAILED` and `CANCELLED` are also closed states. Late evidence does not reopen them or rewrite history; it is appended and, where contradictory, referred for separate review/correction. No transition out of any closed state is allowed.
+
+Within `IN_PROGRESS`, `DISPATCHED` means the dispatch command was actually sent; `IN_TRANSIT` means transfer in progress is evidenced. These phase refinements update the attempt record and its event history, but do not create lifecycle transitions or increment `state_version` unless the lifecycle state itself changes. A record-only change increments `record_version`. A lifecycle transition increments both `record_version` and `state_version` atomically.
+
+Every accepted lifecycle transition must be validated by State Manager and recorded atomically with its corresponding TASK_EVENT. A child attempt transition does not automatically change the parent `TASK_DELIVERY` state.
 
 No response alone does not establish `FAILED`. `CANCELLED` requires confirmed termination and no possibility of continuation. Closed attempts are not reopened; late evidence is appended and assessed against the original attempt.
 
@@ -344,4 +381,4 @@ SQL types, indexes, FK constraints, atomic manifest registration/dispatch snapsh
 | 0.1.0 | 2026-12-19 | Initial logical field model | Initial delivery, attempt and confirmation structures |
 | 0.2.0 | 2026-12-19 | Consolidated logical technical model | Adds immutable manifest versions and item-version records; permits preparation-time manifest revisions; preserves normative confirmation lifecycle; separates confirmation assessments; defines item-progress reconstruction and leaves provider-specific uniqueness scope open |
 | 0.2.1 | 2026-12-21 | Synchronized current normative and related-model references; clarified immutability and permanent addressability of manifest versions captured by dispatch attempts. |
-| 0.2.2 | 2026-12-22 | Synchronized TASK_DELIVERY_ATTEMPT lifecycle structure with DRAGA1 §76: separated registration from lifecycle, added PREPARED/READY/IN_PROGRESS/EXPIRED, represented DISPATCHED/IN_TRANSIT as execution-phase refinements, preserved independent outcome uncertainty, and defined four distinct confirmation facts. Allowed transition matrix remains open. |
+| 0.2.2 | 2026-12-22 | Synchronized TASK_DELIVERY_ATTEMPT lifecycle structure with DRAGA1 §76: separated registration from lifecycle, added PREPARED/READY/IN_PROGRESS/EXPIRED, represented DISPATCHED/IN_TRANSIT as execution-phase refinements, preserved independent outcome uncertainty, and defined four distinct confirmation facts. |\n| 0.2.3 | 2026-12-22 | Added the approved allowed transition matrix and guards; defined readiness, launch, failure, delivery, uncertainty, cancellation, expiry, terminal-state, late-evidence, retry, authority and versioning rules. |

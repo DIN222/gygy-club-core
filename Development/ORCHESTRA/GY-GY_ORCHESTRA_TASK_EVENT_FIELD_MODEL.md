@@ -1,11 +1,11 @@
 # GY-GY ORCHESTRA — TASK_EVENT FIELD MODEL
 
 **Document ID:** TD-003-WM-EVT-001  
-**Version:** 0.3.3  
+**Version:** 0.3.4  
 **Date:** 2026-12-22  
 **Status:** CONSOLIDATED LOGICAL TECHNICAL MODEL  
 **Parent:** TD-003 — Task and Execution Data Architecture  
-**Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.8; TRANSITION CONTRACT v0.2.6; ORC-001 v0.2.4 ARCHITECTURAL AMENDMENT; TASK EVENT AND CONTROL INTEGRITY ARCHITECTURE v0.2.0
+**Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.8; TRANSITION CONTRACT v0.2.7; ORC-001 v0.2.4 ARCHITECTURAL AMENDMENT; TASK EVENT AND CONTROL INTEGRITY ARCHITECTURE v0.2.0
 
 ## 1. Purpose and authority
 
@@ -148,9 +148,35 @@ A domain event that already describes a lifecycle transition carries the transit
 
 The four confirmation types — TRANSMISSION_CONFIRMED, RECEIPT_CONFIRMED, ACCESS_CONFIRMED and ACCEPTANCE_CONFIRMED — are distinct facts. One does not imply another. Each confirmation record retains its source, provenance, scope, occurrence/registration times and validation lifecycle. The parent TASK_DELIVERY state is assessed against its own mandatory manifest criteria; attempt-level confirmation does not automatically set the parent state.
 
+
+
+### 8.2.1. TASK_DELIVERY_ATTEMPT transition-to-event mapping
+
+The approved lifecycle transition matrix is defined in Transition Contract v0.2.7 and the TASK_DELIVERY_ATTEMPT field model v0.2.3. This section maps transition facts to TASK_EVENT without creating duplicate events:
+
+| Lifecycle fact / transition | Event representation | State effect |
+|---|---|---|
+| Attempt record created | ENTITY_REGISTERED | Registration only; no lifecycle state is inferred |
+| PREPARED established | DELIVERY_ATTEMPT_PREPARED | Establishes initial lifecycle state PREPARED |
+| PREPARED → READY | STATE_TRANSITIONED | Lifecycle transition after all mandatory checks and authorized readiness confirmation |
+| READY → IN_PROGRESS | DELIVERY_ATTEMPT_STARTED | Lifecycle transition only when execution actually begins |
+| DISPATCHED / IN_TRANSIT phase refinement | Typed phase fact in a domain event or ENTITY_UPDATED; use STATE_TRANSITIONED only if a separately governed phase transition is defined | Record/history update only; no lifecycle state_version increment |
+| IN_PROGRESS → DELIVERED | STATE_TRANSITIONED, unless a dedicated domain event already records the same transition | Lifecycle transition supported by delivery evidence |
+| IN_PROGRESS → FAILED | DELIVERY_ATTEMPT_FAILED | Lifecycle transition supported by established failure evidence |
+| IN_PROGRESS → OUTCOME_UNKNOWN | DELIVERY_ATTEMPT_OUTCOME_UNKNOWN | Lifecycle transition preserving unresolved outcome |
+| IN_PROGRESS → CANCELLED / OUTCOME_UNKNOWN → CANCELLED / pre-launch cancellation | DELIVERY_ATTEMPT_CANCELLED | Lifecycle transition only after confirmed termination and impossibility of continuation |
+| PREPARED / READY / IN_PROGRESS → EXPIRED | DELIVERY_ATTEMPT_EXPIRED | Lifecycle transition recording expiry, not a failure conclusion |
+| OUTCOME_UNKNOWN → DELIVERED / FAILED | Corresponding delivery/failure domain event or STATE_TRANSITIONED with typed evidence reference | Lifecycle transition based on new evidence; no duplicate event for the same fact |
+| Error recorded without lifecycle change | DELIVERY_ATTEMPT_ERROR_RECORDED | History-only; lifecycle state unchanged |
+| Late evidence or correction after a closed state | CORRECTION_REGISTERED or a dedicated evidence/confirmation event, linked to the original attempt | Append-only; does not reopen or rewrite the closed attempt |
+
+A domain event that already records a lifecycle transition is authoritative for that transition; do not also create a duplicate STATE_TRANSITIONED event. Where a universal event represents a transition, its change_set identifies prior/new lifecycle values, evidence/basis, actor/authority, timestamps and before/after state_version and record_version as applicable. A record-only phase refinement changes record_version but not state_version. A lifecycle transition changes both versions atomically. ENTITY_REGISTERED does not itself set PREPARED; PREPARED is established by its own domain event/recorded lifecycle fact.
+
+The mapping does not change the existing 27-type registry and does not require a separate physical event table for each semantic fact. The controlled event catalogue remains the source for final event-type registration and classification.
+
 ### 8.3. TASK_DELIVERY_CONFIRMATION event applicability
 
-TASK_DELIVERY_CONFIRMATION events: DELIVERY_CONFIRMATION_VALIDATION_STARTED, DELIVERY_CONFIRMATION_VALIDATED, DELIVERY_CONFIRMATION_REJECTED, DELIVERY_CONFIRMATION_DISPUTED, DELIVERY_CONFIRMATION_WITHDRAWN. Its lifecycle remains REGISTERED, UNDER_VALIDATION, VALIDATED, REJECTED, DISPUTED, WITHDRAWN. Allowed transitions are defined by Transition Contract v0.2.6.
+TASK_DELIVERY_CONFIRMATION events: DELIVERY_CONFIRMATION_VALIDATION_STARTED, DELIVERY_CONFIRMATION_VALIDATED, DELIVERY_CONFIRMATION_REJECTED, DELIVERY_CONFIRMATION_DISPUTED, DELIVERY_CONFIRMATION_WITHDRAWN. Its lifecycle remains REGISTERED, UNDER_VALIDATION, VALIDATED, REJECTED, DISPUTED, WITHDRAWN. Allowed transitions are defined by Transition Contract v0.2.7.
 
 ## 9. Entity-specific integrity
 
@@ -181,4 +207,4 @@ This version consolidates the common event record and the 27-type registry. It d
 | 0.3.0 | 2026-12-19 | Consolidated logical technical model | Replaced obsolete four-entity common model with 24-field record; clarified event classes/types, actor roles, sequencing, hash-chain boundary and item-level delivery events |
 | 0.3.1 | 2026-12-21 | Synchronized normative references with ORC-001 v0.2.7 and Transition Contract v0.2.5; clarified non-genesis predecessor-hash requirement and reserved genesis handling. |
 | 0.3.2 | 2026-12-22 | Clarified that TASK_FEEDBACK's registry entry is not a completed individual field model; recorded the agreed architectural baseline in DRAGA1 §75 and aligned the normative reference to ORC-001 v0.2.8. |
-| 0.3.3 | 2026-12-22 | Synchronized the 13 TASK_DELIVERY_ATTEMPT event meanings with DRAGA1 §76; mapped registration, lifecycle/domain events, generic state transitions and four distinct confirmation facts without duplicating events or changing the 27-entity registry. |
+| 0.3.3 | 2026-12-22 | Synchronized the 13 TASK_DELIVERY_ATTEMPT event meanings with DRAGA1 §76; mapped registration, lifecycle/domain events, generic state transitions and four distinct confirmation facts without duplicating events or changing the 27-entity registry. |\n| 0.3.4 | 2026-12-22 | Added transition-to-event mapping for the approved TASK_DELIVERY_ATTEMPT matrix, including state-changing versus history-only facts, late corrections, and record_version/state_version semantics; retained the 27-entity registry. |
