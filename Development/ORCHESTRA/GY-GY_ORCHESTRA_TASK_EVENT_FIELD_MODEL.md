@@ -47,6 +47,8 @@ TASK_EVENT manages exactly these 27 entity types:
 
 TASK_ARTIFACT is deliberately outside this registry and uses specialized artifact/storage history. RECOVERY HISTORY and INTEGRITY CHECK HISTORY are histories of their respective entities, not additional entity types. The independent control log is not an alternative entity-state history.
 
+TASK_FEEDBACK is included as entity type 25 of the 27-type registry. This registry entry confirms its managed-entity classification only; it does not by itself constitute a completed individual field model, relationship specification, lifecycle transition matrix or event-applicability mapping. The architectural design of TASK_FEEDBACK is complete at the agreed level in DRAGA1 §75 (27 agreed architectural questions). Its detailed field-level and technical model remains allocated to TD-003 and must be reconciled with ORC-001 §4.4 and the approved architectural boundaries without reopening the agreed architectural questions.
+
 ## 3. Common logical event record — 24 fields
 
 | # | Field | Logical type | Requirement |
