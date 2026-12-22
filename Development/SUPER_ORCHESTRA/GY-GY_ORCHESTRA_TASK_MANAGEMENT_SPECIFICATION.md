@@ -144,11 +144,15 @@ Delivery is distinct from successful execution: an operation may succeed while r
 
 ### 4.4 TASK_FEEDBACK
 
-TASK_FEEDBACK records feedback received about a task, result or delivery.
+TASK_FEEDBACK is an independently managed record of feedback received about a task, result or delivery. Its architectural purpose, boundaries and governing principles are consolidated in DRAGA1 §75, which records 27 agreed architectural questions.
 
-Feedback may originate from a user, a functional system or an authorized evaluation mechanism.
+Feedback may originate from a user, a functional system, an authorized evaluation mechanism or another permitted source. The record preserves its own identity, feedback_id, provenance, lifecycle and history, and identifies its author, recipient, subject and relevant task/result/delivery context. Feedback content may include observations, assessments, requests, objections or other responses; registration does not establish that the content is true or verified.
 
-Feedback is evidence for assessment and learning. It does not retroactively rewrite the original execution history or automatically change governance decisions.
+TASK_FEEDBACK is distinct from RESULT_REVIEW, EVIDENCE, a complaint or dispute, and DECISION. It is an input to assessment and learning, not a substitute for verification or an authoritative decision. It does not retroactively rewrite execution facts, automatically change task or delivery lifecycle, reopen a decision, authorize a repeat attempt or transfer decision-making authority to ORCHESTRA or AI.
+
+The feedback record's lifecycle is independent of the lifecycle and result of the related task, execution or delivery. Classification, routing, consideration, response, follow-up and closure are separate processing concerns; a feedback outcome is not itself a lifecycle state. Corrections and late feedback are retained with provenance and history rather than silently replacing prior records. Consideration and disposition remain with the designated authorized actors.
+
+The architectural processing flow and preliminary event concepts are recorded in DRAGA1 §75. Exact field-level schema, constraints, relationship cardinalities, transition table, final event catalogue, access/retention enforcement and implementation details remain subject to TD-003. This section does not claim that those functional or technical deliverables are complete.
 
 ### 4.5 Supporting record history
 
