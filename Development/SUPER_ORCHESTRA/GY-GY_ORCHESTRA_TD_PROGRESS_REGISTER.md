@@ -1,8 +1,8 @@
 # GY-GY ORCHESTRA — TD PROGRESS REGISTER AND STAGE 4 GAP CONTROL
 
 **Document ID:** TD-PROGRESS-001  
-**Version:** 0.1.5  
-**Date:** 2026-12-21  
+**Version:** 0.1.6  
+**Date:** 2026-12-22  
 **Status:** WORKING REGISTER — DRAFT  
 **Parent:** TD-001 — Technical Architecture of ORCHESTRA v0.2.4  
 **Stage:** SUPER ORCHESTRA Stage 4 — Technical Realization Design  
@@ -326,6 +326,7 @@ Stage 4 completion does not mean that implementation, tests, deployment or opera
 | 0.1.3 | 2026-12-21 | Recorded publication and verification of TD-TRACEABILITY-001 v0.1.0; confirmed 17/17 architectural coverage criteria as Defined while preserving open technical gaps, decisions and Stage 4 IN PROGRESS status. |
 | 0.1.4 | 2026-12-21 | Recorded analytical refinement of DEC-01–DEC-16; synchronized dependency classification and closure-evidence standard with TD-GAP-001 v0.1.1 and TD-TRACEABILITY-001 v0.1.1; preserved OPEN decisions, unchanged GAP statuses and Stage 4 IN PROGRESS status. |
 | 0.1.5 | 2026-12-21 | Recorded publication of DEC-01 analysis v0.1.1; explicitly preserved DEC-01 and DEC-02–DEC-16 as OPEN, with no technology selection or implementation authorization. |
+| 0.1.6 | 2026-12-22 | Recorded the TASK_FEEDBACK architectural closure in DRAGA1 §75 (27/27 agreed questions) and clarified that TD-003 retains the detailed field, relationship, lifecycle and event design; Stage 4 remains IN PROGRESS. |
 
 ---
 
