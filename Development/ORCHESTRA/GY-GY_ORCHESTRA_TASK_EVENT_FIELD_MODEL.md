@@ -1,11 +1,11 @@
 # GY-GY ORCHESTRA — TASK_EVENT FIELD MODEL
 
 **Document ID:** TD-003-WM-EVT-001  
-**Version:** 0.3.1  
-**Date:** 2026-12-21  
+**Version:** 0.3.2  
+**Date:** 2026-12-22  
 **Status:** CONSOLIDATED LOGICAL TECHNICAL MODEL  
 **Parent:** TD-003 — Task and Execution Data Architecture  
-**Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.7; TRANSITION CONTRACT v0.2.5; ORC-001 v0.2.4 ARCHITECTURAL AMENDMENT; TASK EVENT AND CONTROL INTEGRITY ARCHITECTURE v0.2.0
+**Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.8; TRANSITION CONTRACT v0.2.5; ORC-001 v0.2.4 ARCHITECTURAL AMENDMENT; TASK EVENT AND CONTROL INTEGRITY ARCHITECTURE v0.2.0
 
 ## 1. Purpose and authority
 
@@ -156,3 +156,4 @@ This version consolidates the common event record and the 27-type registry. It d
 | 0.2.0 | 2026-12-19 | Expanded working model | Added 27 entity types and delivery event applicability |
 | 0.3.0 | 2026-12-19 | Consolidated logical technical model | Replaced obsolete four-entity common model with 24-field record; clarified event classes/types, actor roles, sequencing, hash-chain boundary and item-level delivery events |
 | 0.3.1 | 2026-12-21 | Synchronized normative references with ORC-001 v0.2.7 and Transition Contract v0.2.5; clarified non-genesis predecessor-hash requirement and reserved genesis handling. |
+| 0.3.2 | 2026-12-22 | Clarified that TASK_FEEDBACK's registry entry is not a completed individual field model; recorded the agreed architectural baseline in DRAGA1 §75 and aligned the normative reference to ORC-001 v0.2.8. |
