@@ -1,11 +1,11 @@
 # GY-GY ORCHESTRA — TASK_EVENT FIELD MODEL
 
 **Document ID:** TD-003-WM-EVT-001  
-**Version:** 0.3.2  
+**Version:** 0.3.3  
 **Date:** 2026-12-22  
 **Status:** CONSOLIDATED LOGICAL TECHNICAL MODEL  
 **Parent:** TD-003 — Task and Execution Data Architecture  
-**Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.8; TRANSITION CONTRACT v0.2.5; ORC-001 v0.2.4 ARCHITECTURAL AMENDMENT; TASK EVENT AND CONTROL INTEGRITY ARCHITECTURE v0.2.0
+**Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.8; TRANSITION CONTRACT v0.2.6; ORC-001 v0.2.4 ARCHITECTURAL AMENDMENT; TASK EVENT AND CONTROL INTEGRITY ARCHITECTURE v0.2.0
 
 ## 1. Purpose and authority
 
@@ -118,15 +118,39 @@ The genesis representation details, hash algorithm, canonical serialization, key
 
 ## 8. Delivery event applicability
 
-The three delivery entities are included in the 27-type registry.
+The three delivery entities remain within the existing 27-type registry. The following mapping preserves the 13 semantic event meanings agreed for TASK_DELIVERY_ATTEMPT in DRAGA1 §76. It does not add a managed entity type or require 13 separate physical event tables.
+
+### 8.1. TASK_DELIVERY events
 
 TASK_DELIVERY events: DELIVERY_PREPARED, DELIVERY_DISPATCHED, DELIVERY_IN_TRANSIT, DELIVERY_RECEIVED, DELIVERY_ACKNOWLEDGED, DELIVERY_FAILED, DELIVERY_OUTCOME_UNKNOWN, DELIVERY_CANCELLED, DELIVERY_ROUTE_CHANGED, DELIVERY_MANIFEST_AMENDED.
 
-DELIVERY_RECEIVED may record an item-level receipt fact or overall receipt. For an item-level fact, change_set identifies the exact manifest_item_id and manifest_item_version_id. Overall DELIVERED requires evidence for all mandatory items. DELIVERY_ACKNOWLEDGED requires valid confirmation for the whole mandatory scope.
+DELIVERY_RECEIVED may record an item-level receipt fact or overall receipt. For an item-level fact, change_set identifies the exact manifest_item_id and manifest_item_version_id. Overall DELIVERED requires evidence for all mandatory items. DELIVERY_ACKNOWLEDGED requires valid confirmation for the whole mandatory scope. Substantive acceptance remains separate and is established through VERIFICATION where required.
 
-TASK_DELIVERY_ATTEMPT events: DELIVERY_ATTEMPT_DISPATCHED, DELIVERY_ATTEMPT_IN_TRANSIT, DELIVERY_ATTEMPT_DELIVERED, DELIVERY_ATTEMPT_FAILED, DELIVERY_ATTEMPT_OUTCOME_UNKNOWN, DELIVERY_ATTEMPT_CANCELLED. A failed attempt does not automatically fail its parent delivery. A retry is a new attempt. No response alone does not establish failure.
+### 8.2. TASK_DELIVERY_ATTEMPT — 13 semantic event meanings
 
-TASK_DELIVERY_CONFIRMATION events: DELIVERY_CONFIRMATION_VALIDATION_STARTED, DELIVERY_CONFIRMATION_VALIDATED, DELIVERY_CONFIRMATION_REJECTED, DELIVERY_CONFIRMATION_DISPUTED, DELIVERY_CONFIRMATION_WITHDRAWN. Its lifecycle remains REGISTERED, UNDER_VALIDATION, VALIDATED, REJECTED, DISPUTED, WITHDRAWN. Allowed transitions are defined by Transition Contract v0.2.2.
+| # | Semantic event meaning | TASK_EVENT representation | Entity affected | State effect |
+|---:|---|---|---|---|
+| 1 | DELIVERY_ATTEMPT_CREATED | ENTITY_REGISTERED | TASK_DELIVERY_ATTEMPT | Registration only; does not establish PREPARED or another lifecycle state |
+| 2 | DELIVERY_ATTEMPT_PREPARED | DELIVERY_ATTEMPT_PREPARED (domain event) | TASK_DELIVERY_ATTEMPT | Records preparation; lifecycle state is PREPARED when its entry criteria are met |
+| 3 | DELIVERY_ATTEMPT_STARTED | DELIVERY_ATTEMPT_STARTED (domain event) | TASK_DELIVERY_ATTEMPT | Records start and entry into IN_PROGRESS when the start is established |
+| 4 | DELIVERY_ATTEMPT_STATUS_CHANGED | STATE_TRANSITIONED (universal event) | TASK_DELIVERY_ATTEMPT | Records a lifecycle transition only where a domain event does not already represent that same transition |
+| 5 | TRANSMISSION_CONFIRMED | ENTITY_REGISTERED on the related TASK_DELIVERY_CONFIRMATION; confirmation_type = TRANSMISSION_CONFIRMED | TASK_DELIVERY_CONFIRMATION | Records the transmission fact; no automatic attempt or parent state change |
+| 6 | RECEIPT_CONFIRMED | ENTITY_REGISTERED on the related TASK_DELIVERY_CONFIRMATION; confirmation_type = RECEIPT_CONFIRMED | TASK_DELIVERY_CONFIRMATION | Records the receipt fact; contributes to delivery assessment only within its verified scope |
+| 7 | ACCESS_CONFIRMED | ENTITY_REGISTERED on the related TASK_DELIVERY_CONFIRMATION; confirmation_type = ACCESS_CONFIRMED | TASK_DELIVERY_CONFIRMATION | Records the access fact; does not imply receipt or acceptance |
+| 8 | ACCEPTANCE_CONFIRMED | ENTITY_REGISTERED on the related TASK_DELIVERY_CONFIRMATION; confirmation_type = ACCEPTANCE_CONFIRMED | TASK_DELIVERY_CONFIRMATION | Records the acceptance fact; does not automatically change delivery or acknowledgment state and does not bypass VERIFICATION |
+| 9 | DELIVERY_ATTEMPT_FAILED | DELIVERY_ATTEMPT_FAILED (domain event) | TASK_DELIVERY_ATTEMPT | Records established failure and the corresponding transition when its conditions are met |
+| 10 | DELIVERY_ATTEMPT_OUTCOME_UNKNOWN | DELIVERY_ATTEMPT_OUTCOME_UNKNOWN (domain event) | TASK_DELIVERY_ATTEMPT | Records unresolved outcome and the corresponding transition when its conditions are met |
+| 11 | DELIVERY_ATTEMPT_ERROR_RECORDED | DELIVERY_ATTEMPT_ERROR_RECORDED (domain event) | TASK_DELIVERY_ATTEMPT | History-only unless a separate, explicitly recorded lifecycle transition is established |
+| 12 | DELIVERY_ATTEMPT_CANCELLED | DELIVERY_ATTEMPT_CANCELLED (domain event) | TASK_DELIVERY_ATTEMPT | Records confirmed termination and the corresponding transition when its conditions are met |
+| 13 | DELIVERY_ATTEMPT_EXPIRED | DELIVERY_ATTEMPT_EXPIRED (domain event) | TASK_DELIVERY_ATTEMPT | Records expiry; does not by itself establish failure or a particular outcome |
+
+A domain event that already describes a lifecycle transition carries the transition in its change_set; a duplicate STATE_TRANSITIONED event is not created for the same fact. ENTITY_UPDATED may be used for non-state data changes only where no domain event already captures that change. Each independently changed managed entity receives its own TASK_EVENT.
+
+The four confirmation types — TRANSMISSION_CONFIRMED, RECEIPT_CONFIRMED, ACCESS_CONFIRMED and ACCEPTANCE_CONFIRMED — are distinct facts. One does not imply another. Each confirmation record retains its source, provenance, scope, occurrence/registration times and validation lifecycle. The parent TASK_DELIVERY state is assessed against its own mandatory manifest criteria; attempt-level confirmation does not automatically set the parent state.
+
+### 8.3. TASK_DELIVERY_CONFIRMATION event applicability
+
+TASK_DELIVERY_CONFIRMATION events: DELIVERY_CONFIRMATION_VALIDATION_STARTED, DELIVERY_CONFIRMATION_VALIDATED, DELIVERY_CONFIRMATION_REJECTED, DELIVERY_CONFIRMATION_DISPUTED, DELIVERY_CONFIRMATION_WITHDRAWN. Its lifecycle remains REGISTERED, UNDER_VALIDATION, VALIDATED, REJECTED, DISPUTED, WITHDRAWN. Allowed transitions are defined by Transition Contract v0.2.6.
 
 ## 9. Entity-specific integrity
 
@@ -157,3 +181,4 @@ This version consolidates the common event record and the 27-type registry. It d
 | 0.3.0 | 2026-12-19 | Consolidated logical technical model | Replaced obsolete four-entity common model with 24-field record; clarified event classes/types, actor roles, sequencing, hash-chain boundary and item-level delivery events |
 | 0.3.1 | 2026-12-21 | Synchronized normative references with ORC-001 v0.2.7 and Transition Contract v0.2.5; clarified non-genesis predecessor-hash requirement and reserved genesis handling. |
 | 0.3.2 | 2026-12-22 | Clarified that TASK_FEEDBACK's registry entry is not a completed individual field model; recorded the agreed architectural baseline in DRAGA1 §75 and aligned the normative reference to ORC-001 v0.2.8. |
+| 0.3.3 | 2026-12-22 | Synchronized the 13 TASK_DELIVERY_ATTEMPT event meanings with DRAGA1 §76; mapped registration, lifecycle/domain events, generic state transitions and four distinct confirmation facts without duplicating events or changing the 27-entity registry. |

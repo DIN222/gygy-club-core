@@ -1,11 +1,11 @@
 # GY-GY ORCHESTRA — TASK_DELIVERY FIELD MODEL
 
 **Document ID:** TD-003-WM-DLV-001  
-**Version:** 0.2.1  
-**Date:** 2026-12-21  
+**Version:** 0.2.2  
+**Date:** 2026-12-22  
 **Status:** CONSOLIDATED LOGICAL TECHNICAL MODEL  
 **Parent:** TD-003 — Task and Execution Data Architecture  
-**Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.7; TRANSITION CONTRACT v0.2.5; ORC-001 v0.2.4 ARCHITECTURAL AMENDMENT; TASK_EVENT FIELD MODEL v0.3.1; TASK_ARTIFACT FIELD MODEL v0.1.1
+**Normative sources:** ORC-001 TASK MANAGEMENT SPECIFICATION v0.2.8; TRANSITION CONTRACT v0.2.6; ORC-001 v0.2.4 ARCHITECTURAL AMENDMENT; TASK_EVENT FIELD MODEL v0.3.3; TASK_ARTIFACT FIELD MODEL v0.1.1
 
 ## 1. Purpose and boundaries
 
@@ -167,7 +167,7 @@ One record represents one concrete attempt to send one exact manifest version th
 | attempt_sequence | BIGINT | Required |
 | manifest_version_id | UUID/FK | Required |
 | delivery_route_version | Version/reference | Required |
-| attempt_status | Controlled value | Required |
+| attempt_status | Controlled lifecycle value | Required once the lifecycle begins; null only during the registration-only phase |
 | attempt_result | Controlled result | Conditional |
 | dispatch_idempotency_key | Text/key | Required before dispatch |
 | dispatch_request_hash | Hash value | Required before dispatch |
@@ -177,11 +177,15 @@ One record represents one concrete attempt to send one exact manifest version th
 | error_code | Text/controlled value | Conditional |
 | error_description | Safe text | Conditional |
 | error_reference | Controlled reference | Conditional |
+| prepared_at | TIMESTAMPTZ UTC | Conditional |
+| ready_at | TIMESTAMPTZ UTC | Conditional |
 | started_at | TIMESTAMPTZ UTC | Conditional |
+| dispatched_at | TIMESTAMPTZ UTC | Conditional |
 | in_transit_at | TIMESTAMPTZ UTC | Conditional |
 | delivered_at | TIMESTAMPTZ UTC | Conditional |
 | failed_at | TIMESTAMPTZ UTC | Conditional |
 | timeout_at | TIMESTAMPTZ UTC | Conditional |
+| expired_at | TIMESTAMPTZ UTC | Conditional |
 | occurred_at | TIMESTAMPTZ UTC | Conditional |
 | registered_at | TIMESTAMPTZ UTC | Required |
 | state_version | BIGINT | Required |
@@ -195,21 +199,34 @@ One record represents one concrete attempt to send one exact manifest version th
 
 Unique: delivery_attempt_id and (task_delivery_id, attempt_sequence). Provider external IDs and idempotency keys require provider/channel-specific uniqueness scopes to be explicitly defined before physical implementation; no universal scope is invented here.
 
-Attempt lifecycle: CREATED, DISPATCHED, IN_TRANSIT, DELIVERED, FAILED, OUTCOME_UNKNOWN, CANCELLED.
+The agreed lifecycle structure is:
 
-Allowed transitions:
-- CREATED → DISPATCHED, CANCELLED.
-- DISPATCHED → IN_TRANSIT, DELIVERED, FAILED, OUTCOME_UNKNOWN, CANCELLED.
-- IN_TRANSIT → DELIVERED, FAILED, OUTCOME_UNKNOWN.
-- OUTCOME_UNKNOWN → DELIVERED, FAILED, CANCELLED.
+- `PREPARED` — the attempt has been prepared.
+- `READY` — required pre-launch checks are complete and the attempt is ready to start.
+- `IN_PROGRESS` — execution/transfer has started.
+- `DELIVERED` — reliable evidence establishes delivery for the exact manifest scope of this attempt under the applicable delivery criteria.
+- `FAILED` — failure has been established under the applicable criteria.
+- `OUTCOME_UNKNOWN` — the outcome cannot be established from available evidence.
+- `CANCELLED` — termination has been confirmed and continuation is not possible.
+- `EXPIRED` — the applicable deadline has expired; this does not by itself establish failure or non-delivery.
 
-Direct DISPATCHED → DELIVERED is permitted with reliable evidence. No response alone does not establish FAILED. CANCELLED requires confirmed termination and no possibility of continuation. Closed attempts are not reopened. attempt_status is lifecycle; attempt_result is the established outcome.
+`CREATED` is the fact that the attempt record was registered. It is not a lifecycle state and does not replace `PREPARED`. Registration is recorded through `ENTITY_REGISTERED`; a registration-only record may therefore exist before `attempt_status` receives its first lifecycle value. `attempt_status` is null only during that registration-only phase and becomes required when the lifecycle begins.
+
+Within `IN_PROGRESS`, `DISPATCHED` (dispatch command sent) and `IN_TRANSIT` (transfer in progress) are technical execution-phase refinements. They do not replace the architectural `IN_PROGRESS` state. Their timestamps and phase details may be recorded without creating additional lifecycle states.
+
+`EXPIRED` is a lifecycle fact, not an outcome conclusion. Any remaining uncertainty is preserved independently in `attempt_result` and its supporting evidence; it must not be collapsed into `FAILED` or relabelled as `OUTCOME_UNKNOWN` solely because the deadline expired. `attempt_status` and `attempt_result` remain separate dimensions.
+
+The exact allowed transition matrix, transition guards, and conditions for late evidence are not approved by this structure decision and remain open for a separate transition-matrix review. No transition may be inferred merely from the order in which the states are listed.
+
+No response alone does not establish `FAILED`. `CANCELLED` requires confirmed termination and no possibility of continuation. Closed attempts are not reopened; late evidence is appended and assessed against the original attempt.
 
 Idempotency: same key + same request hash is a duplicate request and must not trigger another send; same key + different request hash is a conflict. The uniqueness scope and provider-specific behavior must be fixed before implementation. Late responses remain linked to the original attempt.
 
 ## 6. TASK_DELIVERY_CONFIRMATION
 
-One record represents one received external confirmation. Multiple confirmations are preserved independently.
+One record represents one received external confirmation. Multiple confirmations are preserved independently. The `confirmation_type` values include four distinct facts: `TRANSMISSION_CONFIRMED`, `RECEIPT_CONFIRMED`, `ACCESS_CONFIRMED`, and `ACCEPTANCE_CONFIRMED`. These facts are not interchangeable and none automatically implies another. Each confirmation is linked to the relevant delivery and, where known, the exact attempt.
+
+`TRANSMISSION_CONFIRMED` establishes that transmission was confirmed; `RECEIPT_CONFIRMED` establishes receipt; `ACCESS_CONFIRMED` establishes access; `ACCEPTANCE_CONFIRMED` establishes acceptance under the applicable acceptance basis. Acceptance remains distinct from delivery and acknowledgment and does not bypass substantive `VERIFICATION` where that is required.
 
 | Field | Logical type | Requirement |
 |---|---|---|
@@ -327,3 +344,4 @@ SQL types, indexes, FK constraints, atomic manifest registration/dispatch snapsh
 | 0.1.0 | 2026-12-19 | Initial logical field model | Initial delivery, attempt and confirmation structures |
 | 0.2.0 | 2026-12-19 | Consolidated logical technical model | Adds immutable manifest versions and item-version records; permits preparation-time manifest revisions; preserves normative confirmation lifecycle; separates confirmation assessments; defines item-progress reconstruction and leaves provider-specific uniqueness scope open |
 | 0.2.1 | 2026-12-21 | Synchronized current normative and related-model references; clarified immutability and permanent addressability of manifest versions captured by dispatch attempts. |
+| 0.2.2 | 2026-12-22 | Synchronized TASK_DELIVERY_ATTEMPT lifecycle structure with DRAGA1 §76: separated registration from lifecycle, added PREPARED/READY/IN_PROGRESS/EXPIRED, represented DISPATCHED/IN_TRANSIT as execution-phase refinements, preserved independent outcome uncertainty, and defined four distinct confirmation facts. Allowed transition matrix remains open. |
