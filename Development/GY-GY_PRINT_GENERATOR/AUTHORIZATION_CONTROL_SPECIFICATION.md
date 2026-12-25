@@ -1,7 +1,7 @@
 # GY-GY PRINT GENERATOR — AUTHORIZATION CONTROL SPECIFICATION
 
 - **Document:** AUTHORIZATION_CONTROL_SPECIFICATION
-- **Version:** 0.1.0
+- **Version:** 0.1.1
 - **Date:** 2026-12-25
 - **Status:** Functional model consolidated; technical design not completed
 - **Repository:** `DIN222/gygy-club-core`
@@ -652,28 +652,115 @@ No implicit execution is allowed after block release, retry exhaustion, fallback
 
 Final technical state enums and transition tables must be specified during technical design; the labels above are functional requirements, not a complete state machine.
 
-## 7. Traceability matrix
+## 7. Decision-to-functional-block traceability
 
-| Decision range | Functional block |
-|---|---|
-| 2.1–2.8 | A. Explicit permission, scope, lifecycle, authority, event log, authorization gate |
-| 2.9–2.12 | Source reconciliation required; do not infer missing decision text |
-| 2.13–2.19 | B. Reservations, amendments, multiple authorizations, scope isolation, delegation |
-| 2.20–2.27 | C. System blocks, independent block reasons, release authority, revalidation, resumption |
-| 2.28–2.35 | D. Retry policy, retry exhaustion, engine fallback and disclosure |
-| 2.36–2.47 | E. Cost/resource limits, reservations, accounting, ledger and alerts |
-| 2.48–2.50 | F. Atomic admission, operation/attempt identity, revocation barrier |
-| 2.51–2.58 | G. Legal block validation/scope, data handling, erasure, external confirmation, legal closure |
-| 2.59–2.64 | H. Independent authorization axes, atomic admission, start boundary, consumption point, transition validation |
-| 2.65–2.67 | I. JOB closure, independent closure axes, post-closure events |
-| 2.68 | J. Final invariants |
+### 7.1 Decision allocation matrix
 
-Cross-cutting implementation concerns:
-- K. Event integrity, ordering, idempotency and audit.
-- L. Resource/quantity reconciliation under concurrency and UNKNOWN.
-- M. User-facing disclosure, confirmations, alerts and reports.
+| Decision range | Decision coverage | Target block(s) |
+|---|---|---|
+| 2.1–2.3 | Explicit authorization, scope and lifecycle | A, B |
+| 2.4–2.5 | Revocation and validity period | C |
+| 2.6–2.8 | Separation of authority, event log and AUTHORIZATION GATE | A, B |
+| 2.9–2.13 | Quantity limits, atomic reservation and UNKNOWN reconciliation | D |
+| 2.14–2.16 | Authorization amendments, multiple authorizations and scope isolation | A, E |
+| 2.17–2.19 | Delegation, validity and revocation | F |
+| 2.20–2.27 | System blocks, release authority, revalidation and resumption | C, G |
+| 2.28–2.35 | Retry, retry exhaustion and engine fallback | H |
+| 2.36–2.43 | Budget, reservations, financial reconciliation and closure | I |
+| 2.44–2.47 | Unified ledger, alerts and limit exhaustion | I |
+| 2.48 | Atomic admission and race-condition control | D, K |
+| 2.49 | GENERATION OPERATION / ATTEMPT identity separation | K |
+| 2.50 | Revocation barrier between authorization and execution | C, K |
+| 2.51–2.58 | Legal blocks, scope, erasure, confirmation and legal closure | J |
+| 2.59 | Independent authorization status dimensions | B |
+| 2.60 | ATOMIC EXECUTION ADMISSION | D, K |
+| 2.61 | FINANCIAL CLOSURE & LATE ADJUSTMENT | I, L |
+| 2.62 | Admission boundary and actual execution start | K |
+| 2.63 | Consumption point for a reserved authorization unit | D, K |
+| 2.64 | Validation of allowed state transitions | B |
+| 2.65–2.67 | JOB closure, independent closure dimensions and post-closure events | L |
+| 2.68 | General architectural invariants | M |
 
-This matrix is a functional traceability aid. It is not yet a full one-row-per-requirement verification matrix.
+**Allocation result: 68 of 68 numbered decisions (2.1–2.68) are assigned to one or more functional blocks.**
+
+This confirms allocation coverage only. It does not mean that every decision's original wording has been independently recovered or that every requirement has already been traced to a technical component and test.
+
+**Source-reconciliation qualification:** the exact approved content of decisions 2.10–2.12 remains unrecovered in the source material available for this document. Their range is allocated to block D as part of 2.9–2.13, but this allocation does not reconstruct or validate their missing decision text. The source-reconciliation gap remains open.
+
+### 7.2 Functional block coverage
+
+**A — Authorization issuance and scope**
+
+Decision coverage: 2.1, 2.2, 2.6, 2.14.
+
+**B — Lifecycle and status dimensions**
+
+Decision coverage: 2.3, 2.7, 2.59, 2.64.
+
+**C — Revocation, expiry and blocks**
+
+Decision coverage: 2.4, 2.5, 2.20–2.27, 2.50.
+
+**D — Quantity limits and atomic reservations**
+
+Decision coverage: 2.9–2.13, 2.48, 2.60, 2.63.
+
+**E — Multiple authorizations**
+
+Decision coverage: 2.15–2.16.
+
+**F — Delegation**
+
+Decision coverage: 2.17–2.19.
+
+**G — Revalidation and resumption**
+
+Decision coverage: 2.25–2.28.
+
+**H — Retry and engine fallback**
+
+Decision coverage: 2.28–2.35.
+
+**I — Budget and financial accounting**
+
+Decision coverage: 2.36–2.47, 2.61.
+
+**J — Legal restrictions and erasure**
+
+Decision coverage: 2.51–2.58.
+
+**K — Admission and actual execution start**
+
+Decision coverage: 2.8, 2.48–2.50, 2.60, 2.62–2.63.
+
+**L — JOB closure and post-closure events**
+
+Decision coverage: 2.42–2.43, 2.61, 2.65–2.67.
+
+**M — Architectural invariants**
+
+Decision coverage: 2.68.
+
+### 7.3 Overlapping block relationships
+
+A decision may be assigned to more than one block where it establishes a rule spanning multiple functional responsibilities. In particular:
+
+- 2.25–2.28 connect revalidation/resumption with retry control.
+- 2.48 and 2.60 connect quantity/resource reservation with atomic admission and event ordering.
+- 2.50 connects authorization revocation with the execution barrier.
+- 2.61 connects financial closure with post-closure reconciliation.
+- 2.62–2.63 distinguish admission, actual start and authorization-unit consumption.
+
+These overlaps are intentional and do not duplicate or multiply the underlying decision.
+
+### 7.4 Limits of this traceability matrix
+
+This is a decision-to-functional-block allocation matrix. It is not yet a full requirement-level verification matrix. Technical design must extend traceability from each decision to:
+- the responsible entities and data fields;
+- operations and state transitions;
+- API and integration contracts;
+- failure and recovery behavior;
+- acceptance criteria and automated tests.
 
 ## 8. Functional validation performed
 
