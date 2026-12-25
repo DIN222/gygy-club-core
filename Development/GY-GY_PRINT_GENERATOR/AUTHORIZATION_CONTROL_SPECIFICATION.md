@@ -1,0 +1,730 @@
+# GY-GY PRINT GENERATOR — AUTHORIZATION CONTROL SPECIFICATION
+
+- **Document:** AUTHORIZATION_CONTROL_SPECIFICATION
+- **Version:** 0.1.0
+- **Date:** 2026-12-25
+- **Status:** Functional model consolidated; technical design not completed
+- **Repository:** `DIN222/gygy-club-core`
+- **Branch:** `main`
+- **Related baseline:** [GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE.md](./GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE.md), v0.6.2
+
+> This document records the agreed functional authorization model. It is not an implementation specification, executable policy, API contract, database schema, or permission to begin coding. The exact wording of decisions 2.9–2.12 was not recoverable from the source material available during this consolidation. Those four entries are explicitly marked as source-reconciliation gaps rather than reconstructed by assumption. The document must not be treated as a complete verbatim transcript of the discussion.
+
+## 1. Purpose and scope
+
+The AUTHORIZATION control model ensures that every actual generation operation is explicitly authorized, remains within the authorized scope and resource limits, and has a traceable execution history. It separates the user's permission from system admission, actual engine start, consumption, result creation, acceptance, and closure.
+
+The model covers:
+- authorization creation, scope, validity, amendment, revocation and delegation;
+- authorization checks and execution admission;
+- quantity and resource reservations and reconciliation;
+- system-imposed and legal blocks;
+- resumption, technical retry and engine fallback;
+- cost accounting and financial closure;
+- execution, financial and legal closure dimensions;
+- append-only event history and auditability.
+
+The model applies to GY-GY PRINT GENERATOR from its first implementation phase. Implementation may be simplified only where the agreed invariants remain intact.
+
+## 2. Core terms and identity boundaries
+
+- **JOB:** the authorized generation work package, bound to an exact GENERATION SPECIFICATION revision.
+- **GENERATION OPERATION:** one logical generation action within a JOB.
+- **ATTEMPT:** one concrete technical execution attempt of a GENERATION OPERATION.
+- **RESUMPTION:** continuation of the same logical operation after interruption or blocking; it is not a new creative variant.
+- **TECHNICAL RETRY:** a new ATTEMPT for the same operation, with unchanged requirements.
+- **RESULT:** an independently identified output. Generation success, quality checks and user acceptance remain distinct.
+- **AUTHORIZATION:** an explicit permission issued by the JOB OWNER or a properly empowered delegate, for a specific JOB and exact specification revision.
+- **RESERVATION:** temporary allocation of an authorized quantity or resource budget before execution. Reservation is not consumption.
+- **ADMISSION:** the system's atomic decision that an operation may proceed after all required checks and reservations.
+- **ACTUAL START:** a confirmed fact that the engine began execution. It is the authorization-quantity consumption point.
+- **BLOCK:** an independent restriction preventing execution; it does not silently rewrite or revoke the user's authorization.
+
+Identity boundaries are mandatory: JOB, GENERATION OPERATION, ATTEMPT, AUTHORIZATION, RESULT, reservation, admission and actual start are not interchangeable records or events.
+
+## 3. Agreed functional decisions
+
+### 3.1 Explicit permission, scope and lifecycle
+
+**2.1 — EXPLICIT USER AUTHORIZATION**
+- Every JOB that entails actual generation requires explicit user authorization.
+- Authorization cannot be inferred from receiving a request, specification readiness, selecting a variant, or agreeing to another task.
+- It applies to one specific JOB and exact GENERATION SPECIFICATION revision.
+- One explicit action may authorize multiple variants only when they are enumerated in that exact specification.
+
+**2.2 — AUTHORIZATION SCOPE**
+Authorization has three independent dimensions:
+1. CONTENT SCOPE — what may be created.
+2. EXECUTION SCOPE — which engines, methods and permitted substitutions may be used.
+3. QUANTITY SCOPE — how many creative variants/results are permitted.
+Technical attempts are not creative variants. Permission for three variants does not permit a fourth. Technical retries that do not change requirements do not create an additional creative variant.
+
+**2.3 — AUTHORIZATION LIFECYCLE**
+The agreed lifecycle labels are PENDING, AUTHORIZED, REVOKED, EXPIRED, CONSUMED and BLOCKED. CONSUMED means the permitted quantity is exhausted, not that generation succeeded. Transition history must be retained. The final technical representation (including whether PENDING is an object status or workflow state, and the relationship among expiry, revocation and consumption) remains a technical-design item.
+
+**2.4 — AUTHORIZATION REVOCATION PROPAGATION**
+- Revocation prevents new operations under that authorization.
+- Running operations receive a stop instruction.
+- Actual execution state is recorded independently; the system must not claim immediate stop without confirmation.
+- Completed operations and existing RESULTs remain preserved.
+- Unused quantity is not automatically transferred.
+- Revocation does not itself delete data.
+
+**2.5 — AUTHORIZATION VALIDITY**
+Two validity modes are agreed:
+- LIMITED AUTHORIZATION — valid until a specified expiry.
+- UNTIL REVOKED — valid until revoked, exhausted, or the relevant task is completed.
+Both are bound to a specific JOB and specification revision. Validity is rechecked before every new operation.
+
+**2.6 — AUTHORITY SEPARATION**
+- JOB OWNER issues and revokes permission for their JOB.
+- AUTHORIZED DELEGATE may act only within explicitly delegated powers.
+- SYSTEM may block execution for technical, security or legal reasons, but cannot grant permission on the user's behalf.
+- ADMINISTRATOR does not gain generation-authorization authority merely by holding an administrative role.
+
+**2.7 — AUTHORIZATION EVENT LOG + APPEND-ONLY**
+Maintain a distinct AUTHORIZATION EVENT LOG for issuance, status changes, revocation, expiry, blocking/unblocking, actor, time and reason. Ordinary operations are append-only and do not rewrite or delete prior events. Mandatory legal erasure takes precedence; the log must not retain content that the law requires to be erased.
+
+**2.8 — AUTHORIZATION GATE**
+Before every new GENERATION OPERATION, an AUTHORIZATION GATE must verify:
+- existence and authenticity of permission;
+- initiator's authority;
+- JOB and exact specification revision;
+- lifecycle and validity;
+- blocks and revocation;
+- remaining quantity;
+- CONTENT SCOPE and EXECUTION SCOPE.
+If a mandatory check fails, execution is prohibited: FAIL = NO EXECUTION.
+
+**2.9–2.12 — SOURCE RECONCILIATION REQUIRED**
+The exact agreed text/substance of decisions 2.9, 2.10, 2.11 and 2.12 was not present in the recoverable working record used for this publication. No requirement has been invented to fill this gap. These four decision IDs remain reserved and must be reconciled against DRAGA1 or the original discussion before this specification can be declared source-complete. The surrounding agreed material does establish atomic quantity reservation (2.9 is referenced in the later model), but it does not establish the exact independent wording and scope of all four decisions.
+
+### 3.2 Quantity, multiple permissions and delegation
+
+**2.13 — AUTHORIZATION RESERVATION RECONCILIATION**
+- A reservation is not automatically released while execution state is UNKNOWN.
+- Reconcile with the engine first.
+- If launch did not occur, release the reservation.
+- If execution began, account for actual consumption.
+- If state cannot be established, retain the reservation until uncertainty is resolved.
+- A repeated command must not cause duplicate execution or consumption.
+
+**2.14 — AUTHORIZATION AMENDMENT**
+- Never rewrite the original authorization.
+- Record amendments as separate events/revisions while preserving original scope and history.
+- Material scope changes require explicit renewed confirmation.
+- Do not recalculate already executed operations retroactively.
+- Track quantity increases separately from content/method scope expansion.
+
+**2.15 — MULTIPLE AUTHORIZATIONS PER JOB**
+- One JOB may have multiple independent authorizations.
+- Each has its own ID, scope and history.
+- Every operation refers unambiguously to the authorization used.
+- Revoking one does not automatically revoke others.
+- Remaining quantities from separate authorizations are not combined without an explicit basis.
+
+**2.16 — AUTHORIZATION SCOPE ISOLATION**
+- Each authorization applies only to explicitly linked operations.
+- Scopes are not automatically summed.
+- Conflicts are not resolved arbitrarily.
+- If an operation cannot be linked unambiguously to one valid authorization, block it pending clarification.
+- A new authorization does not retroactively change conditions for operations already underway.
+
+**2.17 — DELEGATED AUTHORIZATION SCOPE**
+- JOB OWNER may explicitly delegate limited powers.
+- Delegation is bound to the JOB, specification revision and permitted actions.
+- A delegate cannot expand or further delegate powers without separate permission.
+- Revocation prevents new delegate actions.
+- Already-running operations follow revocation/stop rules.
+- Record actions with delegate identity and authority basis.
+
+**2.18 — DELEGATION VALIDITY**
+- Delegation has its own validity period: limited term or until revoked.
+- Revocation of the parent authorization automatically ends dependent delegation.
+- Expiry prevents new actions while preserving history.
+- Delegation cannot outlast its parent authorization.
+- Both validity periods are checked before every new operation.
+
+**2.19 — DELEGATION REVOCATION PROPAGATION**
+- Once revocation is registered, new delegate operations are blocked.
+- Running operations receive a stop instruction; actual state is recorded separately.
+- Existing RESULTs remain preserved.
+- Quantity reservations and actual consumption are reconciled separately.
+- Revoking delegation does not revoke the JOB OWNER's underlying authorization.
+
+### 3.3 System blocks and resumption
+
+**2.20 — SYSTEM-IMPOSED AUTHORIZATION BLOCK**
+- SYSTEM may block execution for technical, security or legal reasons.
+- A system block is not the same as user revocation.
+- Record reason, initiator, time and scope.
+- While active, no new operation may start.
+- Removing the block neither creates new permission nor expands existing scope.
+- Running operations are handled according to the block reason.
+- Resumption requires confirmation that the cause has been resolved.
+
+**2.21 — INDEPENDENT BLOCK REASONS**
+- Record each block reason independently.
+- Removing one does not remove any other.
+- Execution is permitted only after every active block has been cleared.
+- Each block retains its own status, basis and history.
+- Consolidation must not destroy provenance.
+
+**2.22 — BLOCK RELEASE AUTHORITY**
+- Only the role/subsystem responsible for a block reason may release it.
+- A user may request review but cannot personally remove technical, security or legal restrictions.
+- Release requires confirmation that the cause has been resolved.
+- For multiple blocks, each responsible authority clears its own block.
+- Decisions are logged.
+
+**2.23 — BLOCK-AWARE RESERVATION MANAGEMENT**
+- A new block prohibits operation launch.
+- A not-yet-started operation retains its reservation until a safe outcome is known.
+- If launch did not occur, release the reservation.
+- If launch occurred, account for actual execution.
+- UNKNOWN retains the reservation pending reconciliation.
+- Clearing a block never starts an operation automatically; the AUTHORIZATION GATE must run again.
+
+**2.24 — AUTHORIZATION BLOCK PRECEDENCE**
+- Legal blocks take precedence over security and ordinary technical restrictions.
+- Security blocks take precedence over ordinary technical restrictions.
+- A block cannot be cleared by an actor lacking the required authority.
+- All independent reasons remain effective simultaneously.
+- Conflict or uncertainty results in BLOCKED.
+- Precedence governs handling priority; it does not merge independent reasons.
+
+**2.25 — POST-BLOCK AUTHORIZATION REVALIDATION**
+After the last active block is cleared, recheck:
+- parent authorization;
+- validity and remaining quantity;
+- JOB and exact specification revision;
+- initiator/delegate authority;
+- absence of other blocks;
+- reservation validity;
+- whether requirements changed during the block.
+If any check fails, execution remains blocked.
+
+**2.26 — NO IMPLICIT RESUMPTION**
+- Clearing a block and passing revalidation do not automatically restart an operation.
+- Use READY FOR RESUMPTION as the intermediate state.
+- Continuing requires a separate confirmation within the existing authorization.
+- If authorization expired, was revoked or exhausted, obtain new permission.
+- Prior confirmation is not perpetual.
+
+**2.27 — RESUMPTION AUTHORIZATION BOUNDARY**
+- Resumption confirmation permits only continuation of the same operation.
+- It does not authorize new creative variants.
+- It cannot change PROMPT, STYLE, OUTPUT PROFILE or other material requirements.
+- It does not expand any authorization scope.
+- Material change requires a new specification revision, JOB and authorization.
+- Confirmation and its scope are logged.
+
+### 3.4 Retry and engine fallback
+
+**2.28 — RESUMPTION VS TECHNICAL RETRY**
+- RESUMPTION continues an operation interrupted by a block/stop.
+- TECHNICAL RETRY is a new technical attempt with unchanged requirements.
+- Both remain within the original JOB and specification.
+- Each receives its own ATTEMPT and ID.
+- Neither creates a creative variant by itself.
+- Both pass the AUTHORIZATION GATE again.
+- Reconcile a prior UNKNOWN attempt before retrying.
+
+**2.29 — TECHNICAL RETRY LIMIT**
+- Retry count is limited by a reliability policy.
+- Policy defines limits, intervals and permitted causes.
+- Exceeding the limit stops automatic retries.
+- System reports cause and actual state.
+- A new creative variant must not be disguised as a retry.
+- Additional user permission does not override reliability controls or quantity scope.
+
+**2.30 — RETRY EXHAUSTION HANDLING**
+- After retry limit exhaustion, mark the operation RETRY EXHAUSTED.
+- Preserve JOB and all created RESULTs.
+- Produce a report of causes and actual state.
+- Do not launch further execution automatically.
+- User chooses a new strategy.
+- Technical substitution within existing permission may create a new ATTEMPT.
+- Material requirement/scope change requires a new specification and authorization.
+
+**2.31 — ENGINE FALLBACK AUTHORIZATION**
+- Automatic engine substitution is allowed only within pre-authorized EXECUTION SCOPE.
+- Substitution preserves creative and file requirements.
+- If engine change affects expected output characteristics, notify the user before launch.
+- Going beyond authorization requires new confirmation.
+- Record every transition in ATTEMPT and provenance.
+- Failure of one engine does not automatically authorize another.
+
+**2.32 — ENGINE FALLBACK DISCLOSURE**
+- Disclose the reason for substitution before it occurs.
+- Identify original and fallback engines.
+- State known capability/limitation differences and affected requirements.
+- If impact is unknown or potentially material, pause for user decision.
+- Preserve notice and decision in JOB history.
+
+**2.33 — FALLBACK RESULT ACCEPTANCE SEPARATION**
+- A fallback engine's output is not automatically accepted.
+- Successful generation, QC and USER ACCEPTANCE are independent.
+- Create a distinct RESULT ID.
+- Provenance records engine and substitution reason.
+- User independently accepts or rejects.
+- Rejection does not erase history or automatically authorize another variant.
+
+**2.34 — ENGINE FALLBACK CHAIN CONTROL**
+- Fallback engines form a predefined sequence.
+- Chain is limited by EXECUTION SCOPE.
+- Move to the next engine only after recording the prior stage's outcome.
+- Infinite switching is prohibited.
+- Record each transition, reason and prior attempt outcome.
+- Exhaustion is recorded distinctly or through RETRY EXHAUSTED; exact state representation remains for technical design.
+- Extending the chain beyond authorization requires confirmation.
+
+**2.35 — ENGINE AVAILABILITY CHANGE HANDLING**
+- Check engine availability before launch.
+- Unavailability before start is not a completed operation.
+- A failure after start is recorded against the actual ATTEMPT.
+- Fallback is allowed only within the authorized chain.
+- UNKNOWN requires reconciliation.
+- If all permitted engines are unavailable, the system must not choose a new one autonomously.
+
+### 3.5 Budget and resource controls
+
+**2.36 — EXECUTION COST & RESOURCE BOUNDARY**
+- Engine permission does not mean unlimited expenditure.
+- JOB may define budget, time and compute-resource limits.
+- Check limits before launch.
+- Exceeding a limit blocks new execution.
+- A more expensive engine is prohibited without permission.
+- Changes to budget/resources require confirmation.
+- Expenses are tracked separately from creative-variant quantity.
+
+**2.37 — ATOMIC RESOURCE BUDGET RESERVATION**
+- Reserve estimated budget and required resources before launch.
+- Reservation is atomic.
+- Concurrent operations cannot reserve the same remaining balance.
+- Actual expenditure is tracked separately from reservations.
+- Confirmed non-launch releases reservation.
+- UNKNOWN retains reservation pending reconciliation.
+- Unused balance returns to available budget after completion.
+
+**2.38 — EXECUTION COST VARIANCE CONTROL**
+- Show estimated cost before launch.
+- Track actual expenditure during execution.
+- A forecast overrun blocks further expenditure.
+- Incurred costs remain visible.
+- Switching to a more expensive engine requires permission.
+- Record planned/actual cost and variance reason.
+- If cost cannot be reliably determined, continue only within a predefined safe limit.
+
+**2.39 — UNKNOWN COST RECONCILIATION**
+- Unknown cost is not zero.
+- Do not release reservation automatically.
+- Request provider data.
+- Until reconciliation, block additional launches that may incur further cost.
+- Record confirmed expenses separately.
+- Release remaining reservation only after reliable reconciliation.
+- If exact data remain unavailable, record estimate and uncertainty; further action requires a user decision within the budget.
+
+**2.40 — PARTIAL EXECUTION COST ACCOUNTING**
+- Account for expenditure regardless of whether RESULT is complete or partial.
+- A partial RESULT does not imply automatic refund.
+- Do not hide costs of incomplete work behind FAILED.
+- Separate successful/failed portions and retries where provider data permit.
+- Show JOB total and ATTEMPT detail.
+- Partial execution and acceptance of a partial result are independent.
+
+**2.41 — FINANCIAL RECONCILIATION & AUDIT**
+- Reconcile internal accounting with provider data.
+- Preserve source data and reconciliation results.
+- Never silently correct discrepancies.
+- Record adjustments as separate events with reasons.
+- Preserve original expenditure entries.
+- A material unresolved discrepancy blocks new JOB expenditure.
+- Report amount and reason to user.
+
+**2.42 — JOB FINANCIAL CLOSURE**
+- Close the JOB financial dimension only after reconciling ATTEMPTs, reservations, expenses and provider data.
+- Resolve uncertain amounts or explicitly mark them unresolved.
+- Financial closure does not mean RESULT acceptance.
+- No new JOB expenditure is allowed after closure.
+- Late corrections are separate events and do not rewrite closed accounting.
+- Provide the user with a final statement.
+
+**2.43 — POST-CLOSURE FINANCIAL ADJUSTMENT**
+- Ordinary operations do not rewrite a closed financial record.
+- Late provider information becomes a separate FINANCIAL ADJUSTMENT EVENT.
+- Adjustment references original entry and includes reason, amount, source and time.
+- Preserve original statement; provide a current view including adjustments.
+- Adjustment does not authorize new generation expenditure.
+- Notify user of material adjustment.
+
+**2.44 — JOB AUTHORIZATION & RESOURCE LEDGER**
+Maintain one JOB-level summary while keeping permission and resource ledgers distinct:
+- quantity: authorized, reserved, consumed, remaining;
+- finance: limit, reserved, actual expenditure, remaining;
+- each operation links to its authorization, ATTEMPT and resource reservation;
+- summary does not replace event logs or merge authorizations;
+- user can inspect state before and after operations.
+
+**2.45 — AUTHORIZATION & RESOURCE THRESHOLD ALERTS**
+- Warn as quantity, financial and compute limits approach.
+- Thresholds are independently configurable.
+- Warning does not change a limit.
+- Show forecast remaining capacity and consequences.
+- At a limit, block new operations regardless of whether warning was viewed.
+- Record alerts and responses in JOB history.
+
+**2.46 — AUTHORIZATION EXHAUSTION NOTICE**
+- Notify user when a limit is exhausted.
+- Identify the specific cause: quantity, budget, compute limit or validity period.
+- Show completed, incomplete and blocked operations.
+- Never expand scope automatically.
+- User may amend permission or issue a new authorization.
+- Preserve notice in JOB history.
+
+**2.47 — MULTI-LIMIT EXHAUSTION HANDLING**
+- Track each exhausted limit independently.
+- Do not merge multiple causes into one.
+- Resume only when every blocking limit has been addressed.
+- Changing one limit does not clear others.
+- Present the overall state while preserving each limit's history.
+
+### 3.6 Concurrency, legal controls and closure integrity
+
+**2.48 — ATOMIC EXECUTION ADMISSION & REVOCATION RACE CONTROL**
+- Authorization check, quantity/resource reservation and admission form one coordinated procedure.
+- Do not start if authorization is revoked, expired, blocked or exhausted before admission.
+- Concurrent start, revocation, expiry and block events must not permit execution under invalid permission.
+- Partially completed reservations are safely released if admission fails.
+- UNKNOWN is never treated as successful admission.
+- Record decisions/transitions in authorization and execution logs.
+- Exact atomicity/synchronization mechanism is a technical-design item.
+
+**2.49 — OPERATION–ATTEMPT IDENTITY SEPARATION**
+- GENERATION OPERATION is a logical operation within JOB.
+- ATTEMPT is one technical execution attempt.
+- Technical retry creates a new ATTEMPT, not a new GENERATION OPERATION.
+- RESUMPTION continues the same logical operation and links to prior ATTEMPTs.
+- A new creative variant creates a new GENERATION OPERATION within separately authorized quantity.
+- Each ATTEMPT has its own state, engine, costs, errors and provenance.
+- All ATTEMPTs for an operation share its GENERATION OPERATION ID.
+
+**2.50 — AUTHORIZATION REVOCATION EXECUTION BARRIER**
+- Revocation has an unambiguous effective point.
+- After that point, new and not-yet-admitted operations cannot start.
+- Operations already past atomic admission are recorded separately and handled under stop rules.
+- Revocation registration and admission recording must be coordinated.
+- Never report an operation stopped without actual-state confirmation.
+- Concurrent events receive an unambiguous order in the log.
+
+**2.51 — LEGAL BLOCK EXECUTION RESPONSE**
+- Legal block overrides user permission and ordinary technical authorization.
+- Once registered, it blocks new operations.
+- Running operations follow the stop policy applicable to the legal basis.
+- If immediate cessation is required, do not wait for ordinary generation completion.
+- If stop cannot be instantaneous, record command, time and actual state.
+- SYSTEM cannot independently cancel the legal block.
+- Only an authorized source/mechanism may release it after confirming the basis.
+
+**2.52 — LEGAL BLOCK SOURCE VALIDATION**
+- Legal block must identify its source and basis.
+- Verify source authority and applicability to affected data, JOB or operations.
+- An unverified message does not automatically become a legal block.
+- Where uncertain, a separate temporary security block may be applied pending verification.
+- Record source, basis, scope, receipt time and validation outcome.
+- Release requires confirmation from the proper source or authorized mechanism.
+
+**2.53 — LEGAL BLOCK SCOPE ISOLATION**
+- Apply a legal block only to specified data, JOBs, RESULTs, operations or material categories.
+- Blocking one object does not automatically block unrelated objects.
+- Identify derived materials through provenance and assess applicability.
+- Where scope is unclear, temporarily block affected operations pending clarification.
+- Releasing one object's restriction does not release others.
+- Record scope and all changes.
+
+**2.54 — LEGAL BLOCK DATA HANDLING**
+- Blocking execution does not automatically delete data.
+- If retention is legally required, store data under restricted access.
+- If deletion is required, apply mandatory LEGAL ERASURE.
+- Data prohibited from use must not participate in generation, training, processing or transfer.
+- Keep separate statuses for access block, processing restriction, retention and deletion.
+- Log actions on source and derived materials to the extent legally permitted.
+
+**2.55 — LEGAL RETENTION–ERASURE CONFLICT RESOLUTION**
+- Detect conflicts between retention and erasure requirements.
+- Do not resolve the conflict arbitrarily.
+- Until resolved, prohibit ordinary use of affected data.
+- A confirmed mandatory retention requirement limits erasure only to the necessary scope and period.
+- After the retention basis ends, erase without undue delay.
+- Exceptions and deadlines require documented basis.
+- Preserve the decision sequence in the log.
+
+**2.56 — LEGAL ERASURE VERIFICATION**
+- Erasure is complete only after checking all affected storage locations.
+- Check originals, derivatives, versions, indexes, caches, temporary files and available backups.
+- If any data remain, do not report complete erasure.
+- Record deleted and remaining objects, reasons and deadlines.
+- After confirmed deletion, do not restore erased materials from internal backups.
+- Provide a factual completion report.
+
+**2.57 — EXTERNAL PROVIDER ERASURE CONFIRMATION**
+- If materials were sent to an external engine/provider, include them in the erasure chain.
+- Send deletion request according to applicable rules and contractual capabilities.
+- Store provider confirmation separately from Generator's internal confirmation.
+- No response is not proof of deletion.
+- Report inability to confirm deletion.
+- Prohibit further transfer of affected data until resolved unless a separate lawful basis exists.
+
+**2.58 — LEGAL COMPLIANCE CLOSURE**
+- Legal block, processing restriction and erasure each have their own status.
+- Legal closure occurs only after mandatory actions are complete or legally permissible exceptions are documented.
+- Internal deletion and external-provider confirmation are assessed separately.
+- Missing provider confirmation must not be presented as successful completion.
+- Late information is recorded as separate events without rewriting history.
+- User receives a report of the actual status of each required action.
+
+**2.59 — AUTHORIZATION STATUS DIMENSION SEPARATION**
+Three independent axes:
+1. AUTHORIZATION LIFECYCLE — PENDING, AUTHORIZED, REVOKED, EXPIRED.
+2. AUTHORIZATION AVAILABILITY — AVAILABLE, BLOCKED.
+3. AUTHORIZATION QUANTITY STATE — UNUSED, PARTIALLY CONSUMED, CONSUMED.
+Additionally:
+- quantity exhaustion is not revocation or expiry;
+- blocking does not change lifecycle;
+- clearing a block does not restore consumed quantity;
+- independent block reasons remain separate;
+- AUTHORIZATION GATE evaluates all axes with all other admission conditions.
+
+**2.60 — ATOMIC EXECUTION ADMISSION**
+- Before launch, check authorization, all three scopes, initiator authority and active blocks.
+- Reserve quantity, budget and compute resources through one coordinated procedure.
+- Admission has an unambiguous outcome: ADMITTED or REJECTED.
+- Launch is allowed only after ADMITTED.
+- If any mandatory reservation fails, reject admission and safely release partial reservations.
+- UNKNOWN retains reservations pending reconciliation.
+- Atomicity/synchronization implementation is for technical design.
+
+**2.61 — FINANCIAL CLOSURE & LATE ADJUSTMENT**
+- Initial financial statement is immutable after closure.
+- Late information is recorded as a separate FINANCIAL ADJUSTMENT EVENT.
+- Each adjustment references the original operation and expense record.
+- Preserve original and adjusted amounts, source, time and basis.
+- Current statement reflects all confirmed adjustments.
+- Adjustment does not reopen JOB or authorize new expenditure.
+- Unresolved discrepancies remain explicitly visible.
+
+**2.62 — ADMITTED-TO-EXECUTION BOUNDARY**
+- ADMITTED records successful admission and resource reservation.
+- READY TO START is a separate intermediate state.
+- FINAL START VALIDATION occurs immediately before actual launch.
+- Revocation, expiry or block before start prevents launch.
+- Concurrent events receive an unambiguous recorded order.
+- Unknown launch state is UNKNOWN START STATE.
+- UNKNOWN retains reservations pending reconciliation.
+- Do not repeat launch command until prior command state is known.
+
+**2.63 — AUTHORIZATION RESERVATION CONSUMPTION POINT**
+- Reservation is not consumption of an authorized unit.
+- Consumption is recorded only after reliable confirmation that the engine actually began execution.
+- Confirmation links to the specific GENERATION OPERATION and ATTEMPT.
+- Confirmed non-launch releases reservation.
+- UNKNOWN retains reservation pending reconciliation.
+- Duplicate confirmation for one ATTEMPT cannot cause double consumption.
+- Record all transitions as separate events.
+
+**2.64 — AUTHORIZATION STATE TRANSITION VALIDATION**
+- Permit transitions only from valid source states.
+- Block invalid combinations of the three status axes.
+- REVOKED and EXPIRED cannot return to AUTHORIZED through an ordinary status edit.
+- CONSUMED cannot return to UNUSED.
+- Clearing a block changes only AVAILABILITY.
+- Scope expansion uses a separate amendment or new authorization.
+- Validate and record transitions in an append-only log.
+- Correct erroneous records with separate events, never by rewriting history.
+
+**2.65 — JOB CLOSURE WITH UNRESOLVED OPERATIONS**
+- Do not declare JOB fully closed while any operation has unresolved UNKNOWN state.
+- Reconcile unfinished ATTEMPTs with engine or explicitly classify them as unresolved.
+- Reconcile quantity and resource reservations.
+- Account for expenses or mark them uncertain.
+- Legal blocks and erasure obligations survive JOB closure independently.
+- If closure cannot be completed, mark CLOSURE BLOCKED.
+- Report unresolved operations and reasons to user.
+- Late financial corrections follow 2.61 and do not reopen JOB.
+- Generation completion, financial closure and legal closure are separate outcomes.
+
+**2.66 — JOB CLOSURE DIMENSION SEPARATION**
+Three independent JOB closure axes:
+1. EXECUTION CLOSURE — all operations/ATTEMPTs completed or classified.
+2. FINANCIAL CLOSURE — expenses, reservations and obligations reconciled.
+3. LEGAL COMPLIANCE CLOSURE — legal requirements completed or permissible exceptions documented.
+Additionally:
+- closing one axis does not close the others;
+- each axis has its own status and history;
+- overall JOB status reflects all three;
+- CLOSURE BLOCKED identifies the affected axis and reason;
+- late financial/legal events do not rewrite prior closure history.
+
+**2.67 — CLOSURE REOPENING & POST-CLOSURE EVENTS**
+- Ordinary status changes do not reopen a closed JOB axis.
+- New information is recorded as separate POST-CLOSURE EVENTS.
+- Each event references the original closed record.
+- Original closure outcome remains immutable.
+- Current view may reflect later events separately.
+- Late adjustment does not authorize new operations or costs.
+- Resumed work uses a separate JOB and new authorization.
+- New legal obligations are handled independently without rewriting prior closure history.
+
+**2.68 — AUTHORIZATION MODEL FINAL INVARIANTS**
+1. No GENERATION OPERATION executes without valid authorization.
+2. No operation exceeds CONTENT, EXECUTION or QUANTITY SCOPE.
+3. Quantity and resource limits are never exceeded.
+4. Every ATTEMPT remains linked to its GENERATION OPERATION and JOB.
+5. Successful generation does not automatically mean RESULT acceptance.
+6. Only properly authorized actors release blocks.
+7. UNKNOWN is neither confirmed success nor confirmed failure.
+8. Closed records are not rewritten through ordinary operations.
+9. Mandatory legal erasure takes precedence over ordinary retention and processing.
+10. Material decisions and transitions have traceable history.
+
+## 4. Functional entities and responsibility boundaries
+
+| Entity / record | Responsibility | Must remain distinct from |
+|---|---|---|
+| AUTHORIZATION | Permission, scope, lifecycle, validity | Admission, start, consumption |
+| AUTHORIZATION EVENT | Append-only authorization history | Current-state projection |
+| DELEGATION | Limited delegated authority and validity | Parent authorization |
+| BLOCK / BLOCK REASON | Independent execution restriction | Revocation and lifecycle |
+| GENERATION OPERATION | Logical creative operation | ATTEMPT |
+| ATTEMPT | Concrete engine execution attempt | Operation and RESULT |
+| QUANTITY RESERVATION | Temporary reservation of creative quantity | Actual consumption |
+| RESOURCE RESERVATION | Budget/compute reservation | Actual expenditure |
+| ADMISSION RECORD | Atomic authorization/resource gate outcome | Actual engine start |
+| START CONFIRMATION | Evidence of actual engine start | Admission |
+| COST / RECONCILIATION EVENT | Expense facts and adjustments | Authorization quantity |
+| CLOSURE RECORD | Closure state for a separate axis | Other closure axes |
+| LEGAL ERASURE RECORD | Internal/external erasure actions and evidence | Ordinary block or JOB closure |
+
+These are functional boundaries. Physical tables, aggregates, services and event schemas remain to be designed.
+
+## 5. Control flow and mandatory execution gates
+
+The logical control sequence is:
+
+1. Resolve JOB, exact specification revision, operation and initiator.
+2. Validate authorization lifecycle, availability, validity, authority and all scopes.
+3. Validate legal/security/technical blocks and resource limits.
+4. Atomically reserve authorized quantity and required resources.
+5. Record ADMITTED or REJECTED.
+6. Record READY TO START where applicable.
+7. Perform FINAL START VALIDATION to handle revocation/block/expiry races.
+8. Issue engine command and reconcile its outcome.
+9. Record actual start only on reliable confirmation; then consume the reserved quantity.
+10. Track ATTEMPT state, cost, engine provenance, output and errors.
+11. Keep generation/QC/user acceptance independent.
+12. Reconcile all operations, reservations, costs and legal obligations before their respective closure axes can close.
+
+No implicit execution is allowed after block release, retry exhaustion, fallback discovery, resumption readiness or a late adjustment.
+
+## 6. Status dimensions — do not collapse
+
+| Dimension | Examples / agreed labels | Independence rule |
+|---|---|---|
+| Authorization lifecycle | PENDING, AUTHORIZED, REVOKED, EXPIRED | Does not encode block or quantity exhaustion |
+| Authorization availability | AVAILABLE, BLOCKED | Block release does not restore quantity |
+| Quantity state | UNUSED, PARTIALLY CONSUMED, CONSUMED | Consumption is based on confirmed actual start |
+| Admission | ADMITTED, REJECTED | Does not prove actual engine start |
+| Start | READY TO START, UNKNOWN START STATE, confirmed started | Separate from admission |
+| Operation / attempt | Includes RETRY EXHAUSTED and UNKNOWN handling | Logical operation differs from attempt |
+| RESULT quality | Defined by Generator quality profiles | Does not imply user acceptance |
+| Financial closure | Open/closed with adjustment history | Does not imply execution or legal closure |
+| Legal compliance | Independent block/retention/erasure/closure states | Can continue after JOB completion |
+| JOB closure | Execution, financial, legal axes | Overall closure depends on all applicable axes |
+
+Final technical state enums and transition tables must be specified during technical design; the labels above are functional requirements, not a complete state machine.
+
+## 7. Traceability matrix
+
+| Decision range | Functional block |
+|---|---|
+| 2.1–2.8 | A. Explicit permission, scope, lifecycle, authority, event log, authorization gate |
+| 2.9–2.12 | Source reconciliation required; do not infer missing decision text |
+| 2.13–2.19 | B. Reservations, amendments, multiple authorizations, scope isolation, delegation |
+| 2.20–2.27 | C. System blocks, independent block reasons, release authority, revalidation, resumption |
+| 2.28–2.35 | D. Retry policy, retry exhaustion, engine fallback and disclosure |
+| 2.36–2.47 | E. Cost/resource limits, reservations, accounting, ledger and alerts |
+| 2.48–2.50 | F. Atomic admission, operation/attempt identity, revocation barrier |
+| 2.51–2.58 | G. Legal block validation/scope, data handling, erasure, external confirmation, legal closure |
+| 2.59–2.64 | H. Independent authorization axes, atomic admission, start boundary, consumption point, transition validation |
+| 2.65–2.67 | I. JOB closure, independent closure axes, post-closure events |
+| 2.68 | J. Final invariants |
+
+Cross-cutting implementation concerns:
+- K. Event integrity, ordering, idempotency and audit.
+- L. Resource/quantity reconciliation under concurrency and UNKNOWN.
+- M. User-facing disclosure, confirmations, alerts and reports.
+
+This matrix is a functional traceability aid. It is not yet a full one-row-per-requirement verification matrix.
+
+## 8. Functional validation performed
+
+The model was reviewed against seven end-to-end scenarios:
+A. Ordinary generation.
+B. Two concurrent launches.
+C. Authorization revocation during generation.
+D. Engine failure / UNKNOWN state.
+E. Engine substitution.
+F. System-imposed block.
+G. Financial closure.
+
+A functional cross-contour review covered:
+- REQUEST & SPECIFICATION;
+- TASK/JOB;
+- GENERATION OPERATION / ATTEMPT;
+- ENGINE MANAGEMENT;
+- QUALITY CONTROL;
+- RESULT / FEED & ARCHIVE;
+- DATA & SECURITY;
+- FILE & PRINT PRODUCTION;
+- INTEGRATION / ORCHESTRA.
+
+No critical functional contradiction was identified in the reviewed material. This is a logical review, not proof of implementation correctness, security certification, concurrency correctness or legal compliance.
+
+Three explicit review cautions:
+1. Do not collapse user authorization, operation admission, actual engine start, actual quantity consumption and execution completion. They are five different facts.
+2. Quantity and financial/resource reservations participate in one coordinated admission procedure but remain different accounting dimensions.
+3. Legal compliance closure is not reducible to JOB closure; legal obligations may continue after generation and financial reconciliation finish.
+
+## 9. Open technical-design work
+
+Before implementation, define and verify at minimum:
+
+1. Canonical data model and ownership for AUTHORIZATION, DELEGATION, BLOCK, reservations, admission, start confirmation, events and closure records.
+2. Formal state machines and allowed transitions for all independent status dimensions.
+3. Transaction/locking/idempotency strategy for atomic admission and race handling.
+4. Exact ordering semantics for concurrent admission, revocation, expiry and block events.
+5. Provider protocol for start confirmation, stop requests, status reconciliation and UNKNOWN resolution.
+6. Quantity reservation lifecycle and its relation to creative variant accounting.
+7. Budget/compute reservation, provider billing reconciliation and safe limits for unknown costs.
+8. Retry policy parameters, retry exhaustion, fallback chain and resumption contracts.
+9. Legal-block source verification, jurisdiction/scope handling, retention/erasure workflows and external-provider evidence.
+10. Append-only event integrity, correction events, retention and legally required erasure boundaries.
+11. User-facing authorization, amendment, revocation, resumption, fallback, alerts and closure disclosures.
+12. Automated acceptance tests for the seven reviewed scenarios plus failure injection, race conditions, duplicate commands and post-closure events.
+13. Recovery and operational procedures for unresolved UNKNOWN states.
+14. Reconcile the exact approved content of decisions 2.9–2.12 from DRAGA1/original discussion and update this document before claiming source completeness.
+
+## 10. Readiness and change control
+
+**Current status:** FUNCTIONAL MODEL CONSOLIDATED — TECHNICAL DESIGN NOT COMPLETED — SOURCE RECONCILIATION REQUIRED FOR 2.9–2.12.
+
+This document does not establish READY FOR IMPLEMENTATION. That status requires completed technical design, resolved source gaps, defined contracts and schemas, testable transition rules, and a successful readiness review.
+
+Any later amendment must:
+- preserve the original decision history;
+- identify the affected decision IDs and dependent sections;
+- distinguish confirmed decisions from proposals and unresolved items;
+- update traceability and validation evidence;
+- retain the document's version/change history.
+
+The publication of this specification records the functional decisions; it does not authorize coding, deployment, external data processing, or expansion of user authorization.
