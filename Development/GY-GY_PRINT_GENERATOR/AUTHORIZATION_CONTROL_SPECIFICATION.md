@@ -96,8 +96,17 @@ Before every new GENERATION OPERATION, an AUTHORIZATION GATE must verify:
 - CONTENT SCOPE and EXECUTION SCOPE.
 If a mandatory check fails, execution is prohibited: FAIL = NO EXECUTION.
 
-**2.9–2.12 — SOURCE RECONCILIATION REQUIRED**
-The exact agreed text/substance of decisions 2.9, 2.10, 2.11 and 2.12 was not present in the recoverable working record used for this publication. No requirement has been invented to fill this gap. These four decision IDs remain reserved and must be reconciled against DRAGA1 or the original discussion before this specification can be declared source-complete. The surrounding agreed material does establish atomic quantity reservation (2.9 is referenced in the later model), but it does not establish the exact independent wording and scope of all four decisions.
+**2.9 — ATOMIC AUTHORIZATION CONSUMPTION**
+The agreed functional substance has been recovered from the saved working summary; the exact original wording is not available, so this is a controlled reconstruction rather than a verbatim quotation:
+- When several operations may run concurrently, the remaining QUANTITY SCOPE must be reserved atomically.
+- Two operations must never reserve the same authorized quantity unit.
+- Reservation and actual consumption are separate facts and must be accounted for independently.
+- A reservation associated with a failed/non-started launch is handled under the reservation-release and reconciliation rules; UNKNOWN does not permit automatic release.
+- The quantity limit must not be exceeded under parallel execution.
+- Technical ATTEMPT count and creative-variant quantity are tracked separately.
+
+**2.10–2.12 — SOURCE RECONCILIATION REQUIRED**
+The exact titles and approved substance of decisions 2.10, 2.11 and 2.12 have not been recovered from the available primary or saved records. No requirements are inferred from similarly numbered ORCHESTRA, TASK Management or other documents. These three decision IDs remain open for source reconciliation and must be restored from the original discussion or user-provided source before the specification is declared source-complete.
 
 ### 3.2 Quantity, multiple permissions and delegation
 
