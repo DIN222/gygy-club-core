@@ -1,0 +1,178 @@
+# GY-GY ORCHESTRA AI — EXPERIENCE AND KNOWLEDGE ARCHITECTURE
+
+**Document ID:** ORC-AI-EXP-001  
+**Version:** 0.1.0  
+**Date:** 2026-12-25  
+**Status:** Working architectural addition — user-agreed principles; detailed design OPEN  
+**Scope:** ORCHESTRA AI, operational experience, knowledge validation and cross-location learning  
+**Placement:** `Development/ORCHESTRA/`
+
+---
+
+## 1. Purpose
+
+This document establishes the architectural principles and responsibility boundaries for the accumulation, analysis, validation, exchange and adaptation of operational experience and knowledge by ORCHESTRA and its AI-enabled capabilities.
+
+GY-GY Club is the first practical environment in which these principles are explored and validated. The intended scope is not limited to GY-GY Club: experience may be generalized and, where permitted and applicable, made available to other locations, systems and organizations.
+
+The working designation **ORCHESTRA AI** refers to the AI-enabled analytical and learning-support capabilities operating in the ORCHESTRA context. It does not, by itself, establish a separate autonomous governance authority or prescribe a particular AI model, provider or implementation.
+
+## 2. Architectural objective
+
+ORCHESTRA must support a continuous, bidirectional experience cycle:
+
+1. Experience is generated in a functional block, project, organization or location.
+2. Relevant and permitted records are made available for analysis.
+3. ORCHESTRA AI identifies observations, possible patterns, hypotheses, limitations and candidate practices.
+4. Evidence and practical outcomes are assessed; confidence and applicability are recorded.
+5. Suitable knowledge may be generalized without losing its provenance and original context.
+6. Authorized knowledge may be offered to other locations.
+7. A receiving location evaluates and adapts it to its own conditions.
+8. Results of local application, including failures and corrections, may return to the shared learning process, subject to rights and access rules.
+
+This is a two-way exchange, not a one-way distribution of practices from GY-GY Club.
+
+## 3. Responsibility boundaries
+
+### 3.1. ORCHESTRA
+
+ORCHESTRA is responsible for coordinating the experience and knowledge lifecycle across connected functional blocks and locations, including:
+
+- organizing authorized information flows;
+- coordinating collection and transfer of relevant experience records;
+- maintaining traceability between sources, analysis, recommendations, adaptations and outcomes;
+- facilitating exchange between locations;
+- coordinating validation and feedback processes;
+- respecting the authority and data ownership of participating domains.
+
+ORCHESTRA does not become the owner or universal authoritative source of every record or item of knowledge it coordinates.
+
+### 3.2. ORCHESTRA AI
+
+ORCHESTRA AI provides analytical and learning-support capabilities, including:
+
+- structuring and comparing experience records;
+- identifying recurring observations and potential patterns;
+- formulating hypotheses and identifying counter-evidence;
+- assessing evidence quality, uncertainty and limitations;
+- proposing candidate practices and conditions of applicability;
+- supporting comparison between locations;
+- recommending adaptations and identifying risks of transfer;
+- analyzing feedback and outcomes from local application.
+
+ORCHESTRA AI may propose, explain and recommend. It does not independently approve organizational rules, grant permissions, change governance, impose practices on locations or make decisions reserved to authorized people or domain owners.
+
+### 3.3. Functional blocks and originating locations
+
+Each functional block or location remains responsible for:
+
+- its authoritative operational records and source data;
+- the accuracy and context of records it contributes;
+- local rules, processes and operational decisions;
+- determining whether a proposed practice is applicable locally;
+- approving local adoption where required;
+- reporting material outcomes, limitations and corrections.
+
+Contribution of experience does not automatically transfer ownership, control or unrestricted access to the underlying data.
+
+### 3.4. Authorized people and governance
+
+Authorized people retain decisions concerning:
+
+- approval or amendment of rules and policies;
+- permissions to access, disclose, transfer or reuse information;
+- adoption of practices where human approval is required;
+- acceptance of material risks or changes to operating conditions;
+- actions affecting rights, obligations, finances, safety or other reserved authority.
+
+Analytical confidence, repeated success or an AI recommendation does not itself constitute authorization.
+
+### 3.5. INTELLIGENCE CORE relationship
+
+ORCHESTRA AI is not intended to duplicate or replace GY-GY INTELLIGENCE CORE.
+
+INTELLIGENCE CORE remains the common club-level intellectual infrastructure and provider-independent access layer for intellectual tools. ORCHESTRA AI is the ORCHESTRA-context capability that applies suitable intelligence to coordination, operational experience, knowledge analysis and cross-location learning.
+
+The precise technical allocation and service contracts between these architectural subjects remain OPEN.
+
+## 4. Experience and knowledge maturity
+
+Experience must not be presented as equally reliable merely because it has been recorded. The following maturity categories are proposed as an architectural classification:
+
+1. **OBSERVATION** — a recorded event or outcome. It is evidence of an occurrence, not yet proof of a general pattern.
+2. **HYPOTHESIS** — a possible explanation or recurring pattern identified for further examination.
+3. **CORROBORATED EXPERIENCE** — a pattern supported by multiple relevant observations or other suitable evidence in sufficiently comparable conditions.
+4. **VALIDATED PRACTICE** — a practice that has undergone a defined practical assessment and has demonstrated acceptable results within stated conditions.
+5. **LOCALLY ADAPTED PRACTICE** — a validated practice adapted and assessed in a receiving location, with the changes and local results recorded.
+
+These categories describe the maturity of a particular knowledge claim or practice. They are not a universal quality score, do not guarantee future success and do not automatically make a practice mandatory.
+
+A single item may contain claims with different maturity levels. Uncertainty, contrary evidence, known limitations and the date or conditions of validation must remain visible.
+
+## 5. Provenance, evidence and traceability
+
+Knowledge intended for reuse or transfer must retain, as applicable:
+
+- originating location, functional domain and source record;
+- time period and conditions in which the experience arose;
+- relevant actors or systems, subject to access and privacy rules;
+- evidence supporting the observation or conclusion;
+- methods, assumptions and material limitations;
+- number and nature of relevant repetitions or assessments, where known;
+- uncertainty, contrary evidence and unresolved questions;
+- maturity category and the basis for assigning it;
+- changes made during generalization or adaptation;
+- receiving location and local validation outcome;
+- corrections, superseding conclusions and revision history.
+
+Generalization must not silently erase the source context. An adapted practice must remain linked to the source knowledge and must have its own adaptation and validation history.
+
+Unknown or unavailable evidence must be marked as such and must not be invented.
+
+## 6. Cross-location exchange and adaptation
+
+The experience accumulated by ORCHESTRA is intended to be:
+
+- available, where authorized, as a common resource for participating GY-GY Club functional blocks;
+- capable of being generalized for use beyond GY-GY Club;
+- transferable to other potential locations and environments where applicable;
+- enriched by permitted feedback and experience received from those locations.
+
+Transfer is controlled. Before knowledge is disclosed or reused, the applicable rights, permissions, confidentiality, privacy, security and contractual restrictions must be respected. Raw records and personal or organization-specific data must not be transferred merely because an abstract lesson may be useful.
+
+A receiving location is not required to adopt a transferred practice. It evaluates local relevance, constraints and risks. Material adaptations are recorded as a distinct local version; they do not overwrite the source practice.
+
+Feedback from a receiving location may enrich the shared knowledge base only to the extent that the contributing location is authorized to provide it. The source and context of that feedback remain traceable.
+
+## 7. Continuous learning without autonomous governance
+
+ORCHESTRA AI may improve its analyses and recommendations through accumulated experience and feedback. Such improvement must not silently alter:
+
+- approved architecture or governance rules;
+- access rights, permissions or consent conditions;
+- local policies and operating procedures;
+- user-defined requirements or constraints;
+- decisions reserved to authorized people.
+
+Any proposed change to these matters follows the applicable approval process. The distinction between learning from experience and acquiring authority to change the system is mandatory.
+
+## 8. Architectural exclusions and OPEN matters
+
+This document does not yet define:
+
+- a technical knowledge store, database schema or event model;
+- detailed evidence thresholds or statistical confidence formulas;
+- automated learning or model-training methods;
+- the precise approval workflow for each maturity transition;
+- a universal scoring or ranking system for practices;
+- data retention periods or detailed access-control rules;
+- commercial, licensing or contractual terms for cross-organization knowledge exchange;
+- whether ORCHESTRA AI is implemented as one agent, several services or a coordinated set of tools.
+
+These matters require subsequent architecture, governance, functional and technical work. They must not be inferred as already implemented.
+
+## 9. Architectural result
+
+The agreed architectural direction is that ORCHESTRA coordinates a bidirectional, traceable experience and knowledge lifecycle across functional blocks and potential locations. ORCHESTRA AI analyzes and helps validate, generalize and adapt that experience, while local domains retain responsibility for their records and decisions, and authorized people retain governance authority.
+
+GY-GY Club is the first practical learning environment, not the limit of the intended applicability of the approach.
