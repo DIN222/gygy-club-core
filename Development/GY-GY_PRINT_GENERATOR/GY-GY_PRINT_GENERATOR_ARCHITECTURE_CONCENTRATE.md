@@ -1,9 +1,10 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.1
+- **Version:** 0.2
 - **Date:** 2026-12-25
 - **Status:** Working architectural concentrate; not a technical specification
+- **Updated:** 2026-12-25
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 
 ## 1. Purpose and architectural position
@@ -225,3 +226,46 @@ For each subsequent discussion batch:
 - retain detailed working history in DRAGA1 until the corresponding permanent documentation has been transferred and verified.
 
 No implementation or technical schema should be inferred solely from a conceptual agreement.
+
+
+## 12. ORCHESTRA integration and task-driven configuration
+
+**Agreed architectural principle:** the Generator remains connected to ORCHESTRA through a standard standing connection in a normal standby mode. The Generator does not independently organize its interaction with the external environment or directly manage the required external connections and resources.
+
+### 12.1 Standby and task-configured modes
+
+- **STANDBY:** the Generator maintains its standard connection to ORCHESTRA and remains ready to receive and process a user request.
+- **TASK CONFIGURATION:** when a user request arrives, the Generator's task-formation mechanism prepares a task specification describing what is required to execute the creative task. This specification is used to adjust the standard interaction/configuration through ORCHESTRA for the particular task.
+
+The task-driven configuration adapts the existing standing connection; it is not treated as an unrelated connection being built from scratch for every request.
+
+### 12.2 Separation of responsibilities
+
+| Element | Responsibility |
+|---|---|
+| GENERATOR CORE | Controls the Generator's creative process and the internal logic of the task |
+| Task-formation mechanism | Forms the task specification and describes the execution needs arising from the creative request |
+| ORCHESTRA | Organizes interaction with the external environment and configures the required connections, execution resources, and mechanisms on the basis of the task specification |
+| GENERATION ENGINES | Perform the actual image-generation or other assigned execution operations |
+| GENERATION RESULT / VARIANT | Preserve the resulting outputs and creative alternatives under the Generator's domain model |
+
+**Core rule:** the Generator specifies what it needs to accomplish the creative task; ORCHESTRA organizes how the external environment and required resources are made available.
+
+ORCHESTRA does not determine the artistic intent or substitute its own creative decisions for the Generator's domain logic. The Generator does not take over ORCHESTRA's responsibility for external-system interaction and connection organization.
+
+### 12.3 Initial integration scope
+
+**Agreed for the initial stage:**
+- the task specification is sufficient as the Generator's request to ORCHESTRA;
+- no additional mandatory configuration-approval mechanism is introduced at this stage;
+- the practical adequacy of the interaction is to be evaluated after the initial operational stage;
+- only then will the need for additional negotiation, confirmation, or configuration-control mechanisms be assessed.
+
+This defers unnecessary complexity without preventing later architectural extension.
+
+### 12.4 Interface terminology
+
+The Generator-to-ORCHESTRA interaction requires a defined system connection interface and contract. The exact formal name, structure, and technical protocol are **OPEN**. The previously discussed term SYSTEM CONNECTION INTERFACE is a candidate description, not an approved canonical component name.
+
+The internal GENERATION ENGINE CONTRACT remains a separate concept: it concerns connections to execution engines within the Generator's execution domain and must not be conflated with the system-level connection to ORCHESTRA.
+
