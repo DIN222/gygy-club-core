@@ -1,7 +1,7 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.2
+- **Version:** 0.3
 - **Date:** 2026-12-25
 - **Status:** Working architectural concentrate; not a technical specification
 - **Updated:** 2026-12-25
@@ -269,3 +269,18 @@ The Generator-to-ORCHESTRA interaction requires a defined system connection inte
 
 The internal GENERATION ENGINE CONTRACT remains a separate concept: it concerns connections to execution engines within the Generator's execution domain and must not be conflated with the system-level connection to ORCHESTRA.
 
+### 12.5 Failure diagnosis and user-facing service messages
+
+**Agreed architectural principle:** internal diagnosis must preserve the actual reason why ORCHESTRA could not provide the configuration or resources required for a task. A generic user-facing message must not replace, erase, or terminate that internal diagnosis.
+
+- ORCHESTRA returns the actual known reason for an unavailable, incomplete, or failed configuration to the Generator.
+- The Generator uses that information to determine an appropriate service message for the user.
+- The user-facing message does not have to disclose every internal technical detail. Where disclosure is premature, undesirable, or could expose internal provider/resource constraints, the Generator may use a neutral formulation, for example: “Generation error. Please try again later.”
+- Such a neutral message is not a claim that the cause is known, nor does it mean that diagnosis has ended. It provides time for ORCHESTRA to investigate and establish the cause.
+- The actual reason, diagnostic status, and investigation outcome must remain available internally for follow-up and resolution.
+- The Generator must not invent or misrepresent a cause. If the cause is not yet established, the user-facing message must not present an unverified explanation as fact.
+- Once the cause is sufficiently established, a more specific user-facing explanation may be provided when appropriate.
+
+**Responsibility boundary:** ORCHESTRA is responsible for reporting and investigating the state of the external environment and the reasons it cannot provide the required configuration. The Generator is responsible for translating the returned information into a clear and appropriate service message for the user, without taking over ORCHESTRA's diagnostic responsibility.
+
+The exact diagnostic status model, reason codes, message catalog, and criteria for disclosing particular details remain **OPEN** for later specification.
