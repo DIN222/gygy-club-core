@@ -1,7 +1,7 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.3
+- **Version:** 0.4
 - **Date:** 2026-12-25
 - **Status:** Working architectural concentrate; not a technical specification
 - **Updated:** 2026-12-25
@@ -312,3 +312,93 @@ The need for a resource is assessed in relation to the requirements of the parti
 **Responsibility boundary:** the Generator specifies the task requirements and assesses whether the resulting configuration can satisfy the creative task. ORCHESTRA organizes and reports the available execution environment and the configuration adjustments. Neither system may silently change the user's creative intent or material conditions.
 
 The detailed resource classification, equivalence criteria for substitutions, configuration lifecycle, and technical representation remain **OPEN** for later specification.
+
+## 13. Request interpretation and generation authorization
+
+**Agreed architectural principles:**
+
+- **PROMPT** is the user's task description; together with the selected **STYLE**, it forms the concise user-facing input to the Generator. The first-version interaction must not be burdened with mandatory administrative task cards or unnecessary forms.
+- **ORIGINAL REQUEST** is preserved separately and unchanged as the source of the task.
+- **INTERPRETED REQUEST** records the Generator/AI interpretation of the original request.
+- **GENERATION SPECIFICATION** describes the requirements and parameters prepared for execution on the basis of that interpretation.
+- **REQUEST REFINEMENT HISTORY** records material clarifications and refinements, including who initiated each change (user or AI), its reason, the previous and new values, its effect on the specification, and the time of change.
+- Missing information is distinguished by importance: critical, desirable, or optional. A material ambiguity that can change the intended result requires clarification from the user. A non-material gap may be handled using a reasonable assumption, which must be made explicit.
+- The Generator determines whether the task is sufficiently defined and can be marked **READY FOR GENERATION**. This readiness assessment is not permission to start execution.
+- Actual generation requires a separate user authorization: **AUTHORIZED FOR GENERATION**.
+
+The Generator may select reasonable technical execution settings without asking the user where those settings do not alter the user's intent, purpose, or material requirements.
+
+## 14. A3 DTF print-oriented generation and quality control
+
+**Agreed target profile:** **A3 DTF PRINT QUALITY** is the Generator's standing print-oriented quality target.
+
+- The target sheet format is A3, with **300 DPI** as the reference resolution.
+- Reference pixel dimensions at 300 DPI:
+  - portrait: **3508 × 4961 px**;
+  - landscape: **4961 × 3508 px**.
+- The Generator creates the image with print use in mind from the outset; it is not merely an ordinary web image that is converted to print format after generation.
+- The Generator selects portrait or landscape composition according to the creative content and composition.
+- PNG with transparency is used where the design requires a transparent background.
+- Technical suitability must be checked and reported. The system must not claim guaranteed compliance where the selected generation engine or output does not actually support it.
+
+**Generation quality control** is a required Generator responsibility before the result is handed to EDITOR or ATELIER. The checks include format, dimensions, resolution, detail, transparency where required, contours, small elements, technical defects, and suitability for DTF use.
+
+Each result retains a **GENERATION QUALITY HISTORY**, including checks, detected defects, corrections, rechecks, the engine, and relevant execution parameters.
+
+Validation status:
+- **PASSED** — the checked requirements are met;
+- **PASSED WITH WARNINGS** — usable with disclosed limitations or warnings;
+- **FAILED** — the result does not meet the applicable requirements.
+
+A failed result is retained; it is not automatically destroyed.
+
+Two independent failure dimensions are distinguished and may coexist:
+- **CREATIVE FAILURE** — the result does not meet the user's intent, style, or creative requirements;
+- **TECHNICAL FAILURE** — the result has technical defects or does not meet the applicable technical requirements.
+
+## 15. PRINT MASTER, placement, and production handoff
+
+**Agreed responsibility boundary:**
+
+| System | Responsibility |
+|---|---|
+| GENERATOR | Creates the graphic content and source print; selects the composition/orientation and performs initial quality control |
+| EDITOR | Manually modifies graphic content, elements, composition, or proportions; a content edit creates a new PRINT MASTER version |
+| ATELIER | Places the print on a product model; adjusts its size, position, and orientation; previews placement and prepares the production handoff within its workflow |
+| PRINT CORE | Handles the production process |
+
+Changing the size, position, or orientation in ATELIER does not modify the source print file. A product mockup/placement preview and the final production file are different representations and must not be conflated.
+
+The following three domain objects are agreed:
+
+1. **PRINT MASTER** — the source graphic print, including its version, characteristics, and provenance.
+2. **PLACEMENT CONFIGURATION** — the configuration for placing a particular PRINT MASTER version on a particular product/model and zone, including size, orientation, position, and scale.
+3. **PRINT PRODUCTION FILE** — the production-ready file prepared from the print, its placement configuration, and applicable production requirements.
+
+Related agreed rules:
+
+- **ONE PRINT MASTER — MULTIPLE PLACEMENTS:** one PRINT MASTER may have multiple independent placement configurations across products and placement zones.
+- **PRINT MASTER VERSION CONTROL:** editing the graphic content creates a new PRINT MASTER version. Existing placements remain linked to the version from which they were created. Moving a placement to a newer version is a user decision, not an automatic migration.
+- **PLACEMENT PREVIEW:** a visualization of the print on a product model; it is not itself the production file.
+- **PLACEMENT VARIANTS:** multiple independent placement alternatives may be created, compared, and selected by the user. Placement variants are not new versions of the graphic content.
+- **PLACEMENT CONFIGURATION TRANSFER:** a placement configuration may be transferred as a starting point to another product model. Compatibility, dimensions, zone, and effective quality must be checked again; the source configuration remains unchanged.
+- **PLACEMENT TEMPLATES:** reusable configurations may be created from successful placements and applied to other prints, subject to compatibility checks.
+- **PERSONAL TEMPLATES** and **CLUB TEMPLATES** are distinct. A personal template does not become shared merely because it exists; sharing requires the owner's initiative/permission.
+- **PLACEMENT TEMPLATE VALIDATION** distinguishes **PREVIEWED**, **TECHNICALLY VALIDATED**, **PRODUCTION TESTED**, and **PRODUCTION VERIFIED**. These statuses must not be treated as interchangeable.
+
+ATELIER may adjust print size for a particular placement. Effective resolution is assessed using the actual print area on the product (for example, chest, back, or sleeve). Reducing the print size increases effective DPI; enlarging it decreases effective DPI. 300 DPI is the target, not an unconditional hard block. If effective resolution falls below 300 DPI, ATELIER warns the user; it does not automatically prohibit the placement.
+
+**ATELIER → GENERATOR TECHNICAL FEEDBACK:** technical issues discovered during placement, preparation, or production may be returned to the Generator for analysis and improvement proposals. The Generator does not automatically alter the source PRINT MASTER. The original remains preserved; a new version is created only by the user's decision.
+
+**PLACEMENT EXPERIENCE FEEDBACK LOOP:** actual production experience may be collected, assessed, and used to improve future recommendations and templates. Such feedback does not silently or automatically modify existing templates or placements.
+
+## 16. Creative continuity and development of alternatives
+
+**Agreed architectural principles:**
+
+- **ITERATIVE GENERATION & CREATIVE CONTINUITY:** a repeated generation may use a previous result as a reference and preserve selected successful characteristics. Each new generation remains a separate result; earlier results are retained and never overwritten.
+- **CREATIVE CONTINUITY CONTROLS:** the user may select which characteristics should be preserved, such as composition, colors, style, elements, proportions, or the overall concept.
+- **PARALLEL CREATIVE BRANCHES:** independent creative branches may develop from a common source. They do not replace one another; the user decides which branch or result to continue.
+- **MERGE OF CREATIVE RESULTS:** selected characteristics from multiple results may be combined into a new independent result. The source results remain unchanged, and the new result retains provenance links to all contributing sources.
+
+These mechanisms support creative exploration without forcing a single linear sequence or automatically selecting a winning result.
