@@ -104,28 +104,28 @@ Repeated delivery of the same command with the same idempotency key must not cre
 If the previous execution has an UNKNOWN state, the system must first reconcile its actual state. Automatic retry is prohibited until reconciliation establishes whether the previous operation produced an effect or result. If the actual state cannot be established, uncertainty and duplication risk must be recorded before a new execution is authorized.
 ## 6. GENERATOR FEED
 
-**Agreed:** GENERATOR FEED is a persistent working selection of results explicitly chosen by the user. It is distinct from MY ARCHIVE and is not a public gallery or a repository of every automatically generated output.
+**Agreed:** GENERATOR FEED is a persistent working selection of creative VARIANTs explicitly chosen by the user. It is distinct from MY ARCHIVE and is not a public gallery or a repository of every automatically generated output.
 
 ### 6.1 First-version presentation
 
-Agreed interface direction:
-- approximately 4–5 result cards visible at once on a wide screen;
-- horizontal row with left/right arrow controls;
-- horizontal scrolling by mouse or touch gesture;
-- responsive adaptation to narrower screens;
-- feed contents persist between visits and sessions.
+The first version uses approximately 4–5 visible cards on a wide screen, arranged in a horizontal row with left/right arrow controls and horizontal scrolling by mouse or touch. The layout adapts to narrower screens.
 
-**First-version scope:** one chronological feed. Session grouping, filters, sorting, and other display modes are future options, not first-version UI requirements. The data model should retain links to the originating PROMPT, JOB, and creative session so future grouping and filtering can be added without redesigning the underlying records.
+FEED contents persist between visits and sessions. The first version uses one chronological FEED. Session grouping, filters, sorting, and other display modes are future options, not first-version requirements.
+
+The data model retains links to the originating PROMPT, JOB, creative session, VARIANT, and associated RESULTs so future grouping and filtering can be added without redesigning the underlying records.
 
 ### 6.2 Adding a VARIANT
 
-The user explicitly chooses “Поместить в ленту”. The feed receives a GENERATOR FEED ITEM that refers to the existing GENERATION RESULT. Adding an item to the feed does not create another copy of the image and does not transfer ownership of the underlying result.
+The user explicitly chooses to place a VARIANT in FEED. The FEED receives a GENERATOR FEED ITEM referring to the existing VARIANT. Adding an item does not create another copy of the underlying material and does not transfer ownership.
 
 Distinction:
-- GENERATION RESULT — the generated material;
-- GENERATOR FEED ITEM — its membership/presence in the working feed;
-- VARIANT — the creative alternative to which a result may belong.
+- RESULT — generated or derived material;
+- VARIANT — creative branch containing or referencing associated RESULTs;
+- GENERATOR FEED ITEM — membership of a VARIANT in the working FEED.
 
+### 6.3 Removing a FEED item
+
+Removing a GENERATOR FEED ITEM removes only the FEED membership. It does not delete the VARIANT, its RESULTs, or an independent MY ARCHIVE membership.
 ## 7. Result lifecycle and interactions with other systems
 
 ### 7.1. General actions
