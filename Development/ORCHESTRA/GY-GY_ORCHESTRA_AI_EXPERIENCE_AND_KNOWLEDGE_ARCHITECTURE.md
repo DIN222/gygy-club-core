@@ -176,3 +176,49 @@ These matters require subsequent architecture, governance, functional and techni
 The agreed architectural direction is that ORCHESTRA coordinates a bidirectional, traceable experience and knowledge lifecycle across functional blocks and potential locations. ORCHESTRA AI analyzes and helps validate, generalize and adapt that experience, while local domains retain responsibility for their records and decisions, and authorized people retain governance authority.
 
 GY-GY Club is the first practical learning environment, not the limit of the intended applicability of the approach.
+
+## 10. Critical analysis, independent AI validation and controlled implementation under uncertainty
+
+### 10.1. Self-critique and knowledge correction
+
+ORCHESTRA AI should be capable of examining its own conclusions, detecting contradictions, unsupported assumptions, possible errors and limitations, and reassessing previously formed knowledge when new evidence becomes available.
+
+The correction process must preserve traceability. A superseded or corrected conclusion is not silently erased: its previous version, reason for reassessment, new evidence and affected conclusions remain identifiable. Where practical, ORCHESTRA AI should identify downstream recommendations or decisions that relied on the reassessed knowledge and flag them for review.
+
+### 10.2. Independent multi-AI validation
+
+For critical analytical conclusions, when appropriate independent human expertise is unavailable or cannot reasonably be obtained, ORCHESTRA may organize independent reviews by three or four AI systems.
+
+To make these reviews useful, participating systems should, where feasible:
+- work independently on the same relevant source material and question;
+- avoid seeing one another's conclusions before submitting their own assessment;
+- use different models and, preferably, different providers or methodological approaches;
+- state their evidence, assumptions, uncertainties, limitations and possible counterarguments.
+
+ORCHESTRA AI compares the assessments, identifies agreement and disagreement, examines the strength of the supporting reasons and may initiate further checks where material differences remain.
+
+The final synthesis must not be a simple majority vote. Agreement among several AI systems is not, by itself, proof of correctness: systems may share sources, assumptions, blind spots or failure modes. The record should distinguish independently corroborated points, unresolved disagreements, evidence gaps and the resulting level of confidence. If meaningful independence cannot be established, that limitation must be disclosed.
+
+Multi-AI review improves analytical scrutiny; it does not confer governance authority or replace practical validation.
+
+### 10.3. Controlled implementation under uncertainty
+
+The absence of complete knowledge or a suitable external expert does not automatically require the project to stop. Where the available evidence and risk assessment provide sufficient grounds for the next step, a decision may be made to proceed with a controlled implementation or practical trial.
+
+For such decisions:
+- the current decision, its rationale, assumptions and known limitations are recorded;
+- unresolved matters are explicitly classified, for example as OPEN or FUTURE VALIDATION;
+- the scope and conditions of implementation are bounded in proportion to the uncertainty and potential consequences;
+- relevant outcomes, failures, unexpected effects and operational evidence are collected;
+- the decision is revisited when meaningful practical experience or new evidence becomes available.
+
+Questions that cannot yet be resolved reliably in theory may be deferred to a later development stage and answered through real operational experience. Deferral must remain visible and traceable; it must not be represented as proof that the issue has been resolved.
+
+The objective is not to lower the quality standard for decisions, but to use an appropriate path for obtaining evidence. Where theoretical analysis and available expertise cannot establish the answer, a controlled practical implementation may be the necessary means of generating the missing knowledge.
+
+### 10.4. Decision principle
+
+**Sufficient grounds for the next controlled step, explicit uncertainty, traceable decisions and planned practical reassessment** form the basis for proceeding under uncertainty.
+
+A critical conclusion may therefore be used to support a bounded next step without being presented as universally or permanently proven. The scope of action must remain proportionate to the strength of the evidence and the consequences of being wrong.
+
