@@ -222,3 +222,71 @@ The objective is not to lower the quality standard for decisions, but to use an 
 
 A critical conclusion may therefore be used to support a bounded next step without being presented as universally or permanently proven. The scope of action must remain proportionate to the strength of the evidence and the consequences of being wrong.
 
+## 11. Experience-driven adaptive planning
+
+### 11.1. Purpose
+
+**EXPERIENCE-DRIVEN ADAPTIVE PLANNING** is an ORCHESTRA planning method that combines accumulated experience, the current state of the environment and observed events to formulate, monitor and revise plans over time.
+
+A plan is treated as a reasoned working model of how an objective may be achieved under stated conditions, not as an immutable script. Its assumptions and expected outcomes must be compared with actual developments.
+
+### 11.2. Planning and adaptation cycle
+
+The method follows a recurring cycle:
+
+1. **Experience review** — retrieve relevant prior cases, decisions, outcomes, failures, successful practices and known limitations.
+2. **Current-state assessment** — establish the actual situation, available resources, constraints, dependencies and changes since the previous assessment.
+3. **Plan formulation** — define or reaffirm the objective, select a feasible sequence of actions, identify expected outcomes, assumptions, risks and alternative paths.
+4. **Authorized execution** — carry out the actions permitted by the applicable roles, permissions and decision boundaries.
+5. **Observation and comparison** — monitor actual events and compare them with the plan's expectations, milestones and assumptions.
+6. **Reassessment** — determine whether the plan remains suitable, whether circumstances or available opportunities have changed, and whether the original assumptions still hold.
+7. **Adaptation** — continue, reorder, revise or replace planned actions; pause or stop when necessary; or submit a proposed change of objective to the authority responsible for that objective.
+8. **Experience capture** — record actual results, deviations, causes where known, unexpected effects and lessons for subsequent planning.
+
+The cycle repeats as the situation develops. Material plan revisions and the reasons for them must remain traceable; the previous plan and its execution history are not silently overwritten.
+
+### 11.3. Different planning horizons
+
+The method may operate across connected planning horizons:
+
+- **Strategic** — long-term direction and objectives. ORCHESTRA AI may identify changed assumptions or propose reconsideration, but does not independently change objectives reserved to authorized people.
+- **Tactical** — routes, priorities, dependencies, resource allocation and sequencing used to pursue those objectives. These may be revised as evidence and circumstances change, within the applicable authority.
+- **Operational** — immediate next actions based on the latest known state, constraints and permissions.
+
+A change in circumstances does not necessarily require a change of objective; it may require only a different route. Conversely, evidence that the objective itself is no longer appropriate must be surfaced as a reasoned proposal for the responsible authority, not silently redefined by the planning system.
+
+### 11.4. Deviations and emerging opportunities
+
+Monitoring must not be limited to detecting failures or deviations. ORCHESTRA should also identify:
+- changed conditions that invalidate or weaken the plan's assumptions;
+- newly available or unavailable resources;
+- dependencies, delays or risks that alter the feasible sequence;
+- unexpected outcomes that may require investigation;
+- opportunities that were not visible when the plan was formed and may offer a more effective route.
+
+An unexpected opportunity is a candidate for assessment, not an automatic instruction to change course. Its relevance, consequences, resource requirements and authorization conditions must be considered before action.
+
+### 11.5. Relationship to experience and knowledge validation
+
+Adaptive planning uses the experience and knowledge lifecycle described in this document, but does not treat every recorded outcome as a proven rule. Observations, hypotheses, corroborated experience and validated practices must retain their maturity and uncertainty labels when used in planning.
+
+Actual results from plan execution feed back into the experience record. Repeated or significant differences between expected and actual outcomes may trigger self-critique, independent review, knowledge reassessment or a controlled practical validation process under Section 10.
+
+### 11.6. Authority and implementation boundaries
+
+ORCHESTRA coordinates planning, monitoring and adaptation. ORCHESTRA AI may analyze the situation, generate alternatives, forecast possible consequences and recommend revisions.
+
+Neither the planning method nor an AI recommendation grants authority to:
+- execute actions beyond existing permissions or delegated limits;
+- change approved objectives, policies, rights or user requirements;
+- bypass required human decisions;
+- treat an unverified forecast as an observed fact.
+
+Where the next action is outside the system's authority, materially changes the objective or constraints, or carries consequences requiring approval, the system must pause the affected decision path and request the appropriate authorization.
+
+### 11.7. Architectural status and OPEN matters
+
+The method is adopted as an architectural planning approach. Its detailed implementation remains OPEN, including planning data structures, monitoring frequency, event and deviation thresholds, forecasting techniques, optimization criteria, risk limits, approval workflows and the degree of automation permitted for different action classes.
+
+The method may draw on case-based planning, continual planning, adaptive planning and model-predictive control. These are relevant methodological foundations, not a decision to implement any one algorithm or technology unchanged.
+
