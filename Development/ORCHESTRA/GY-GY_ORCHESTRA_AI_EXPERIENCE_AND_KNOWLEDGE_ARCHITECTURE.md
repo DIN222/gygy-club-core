@@ -290,3 +290,71 @@ The method is adopted as an architectural planning approach. Its detailed implem
 
 The method may draw on case-based planning, continual planning, adaptive planning and model-predictive control. These are relevant methodological foundations, not a decision to implement any one algorithm or technology unchanged.
 
+## 12. Plan monitoring and replanning triggers
+
+### 12.1. Purpose
+
+**PLAN MONITORING & REPLANNING TRIGGERS** define how ORCHESTRA determines when an active plan requires attention and what level of response is proportionate to the signal received.
+
+Monitoring is intended to keep plans aligned with actual conditions without causing unnecessary replanning in response to every minor event. A signal initiates assessment; it does not automatically authorize a change of plan or execution of a new action.
+
+### 12.2. Trigger categories
+
+ORCHESTRA should support three complementary trigger categories:
+
+1. **EVENT-DRIVEN** — a relevant event occurs, such as a resource becoming unavailable, a dependency changing, a material obstacle emerging, an assumption being invalidated, or a potentially useful new opportunity becoming available.
+2. **TIME-DRIVEN** — a previously established review point is reached. The plan is reassessed even when no notable event has been reported, so that silent changes, stale assumptions or accumulating deviations are not overlooked.
+3. **CONDITION-DRIVEN** — an observed condition or performance indicator crosses an applicable limit, departs materially from an expected range, or no longer satisfies an assumption on which the plan depends.
+
+The categories may overlap. One development may generate several signals; ORCHESTRA should correlate them where possible rather than treating every signal as an unrelated reason to replan.
+
+### 12.3. Proportionate response levels
+
+A detected trigger is evaluated for relevance, materiality, reliability and potential consequences. The initial response should be selected proportionately:
+
+- **MONITOR** — continue observing the situation. The signal is not currently sufficient to justify a plan reassessment, but may be retained for trend analysis or later correlation.
+- **REASSESS** — review the current state, affected assumptions, dependencies, risks and expected outcomes to determine whether the plan remains suitable.
+- **REPLAN** — formulate a revised route, sequence, resource arrangement or other plan changes when reassessment shows that the current plan is no longer suitable or that a materially better authorized path should be considered.
+
+REPLAN means preparing or proposing an updated plan; it does not by itself authorize execution. Applicable permissions, delegated authority and human approval requirements remain in force.
+
+### 12.4. Significance and noise control
+
+ORCHESTRA should assess the significance of a signal rather than react mechanically to its mere occurrence. Relevant considerations may include:
+
+- the extent to which the signal affects an objective, milestone, dependency or critical assumption;
+- the duration, frequency and trend of the deviation;
+- the reliability and completeness of the underlying information;
+- the availability of alternatives or recovery paths;
+- the potential consequences of acting, waiting or making no change;
+- whether several individually minor signals form a materially important pattern.
+
+A small delay or isolated fluctuation does not necessarily require replanning. A change that breaks a critical dependency, makes a required resource unavailable or invalidates a central assumption may justify immediate reassessment.
+
+Where information is incomplete, ORCHESTRA should preserve that uncertainty and, where appropriate, gather further observations instead of presenting an uncertain signal as a confirmed cause.
+
+### 12.5. Opportunities and objective boundaries
+
+Triggers may identify opportunities as well as threats or failures. A new opportunity may justify reassessing the route, but it does not automatically change the objective, priorities or commitments.
+
+ORCHESTRA AI may explain the opportunity, compare it with the current plan and recommend whether a revised plan should be considered. Changes to objectives or other decisions reserved to an authorized person must be submitted to that authority.
+
+### 12.6. Traceability and learning
+
+For material triggers and responses, the system should retain, as applicable:
+
+- the signal, its source and detection time;
+- the relevant plan, assumptions, conditions or indicators;
+- the assessment of significance and information reliability;
+- the selected response level and its rationale;
+- any reassessment findings or proposed plan revision;
+- the authorization and execution outcome, where applicable;
+- subsequent actual results and lessons.
+
+This record supports diagnosis, review of planning quality and the experience-driven learning cycle in Section 11. Repeated false alarms, missed signals and ineffective responses should themselves become candidates for analysis and improvement.
+
+### 12.7. Architectural status and OPEN matters
+
+The three trigger categories and the proportionate response levels MONITOR, REASSESS and REPLAN are adopted as architectural principles.
+
+Detailed implementation remains OPEN, including indicator definitions, thresholds, review schedules, event classification, signal correlation, escalation rules, monitoring responsibility, notification mechanisms and the degree of automated reassessment or replanning. These details must be established in subsequent functional and technical design and must not be inferred as already implemented.
