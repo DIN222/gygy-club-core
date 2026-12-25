@@ -284,3 +284,16 @@ The internal GENERATION ENGINE CONTRACT remains a separate concept: it concerns 
 **Responsibility boundary:** ORCHESTRA is responsible for reporting and investigating the state of the external environment and the reasons it cannot provide the required configuration. The Generator is responsible for translating the returned information into a clear and appropriate service message for the user, without taking over ORCHESTRA's diagnostic responsibility.
 
 The exact diagnostic status model, reason codes, message catalog, and criteria for disclosing particular details remain **OPEN** for later specification.
+
+### 12.6 Partial configuration and execution decision
+
+**Agreed architectural principle:** a partially available configuration does not automatically require stopping the task. The Generator evaluates whether the available configuration is sufficient to execute the user's task without changing its creative intent, specified parameters, or agreed execution conditions.
+
+- **Sufficient partial configuration:** if the available resources and connections are sufficient to execute the task as specified, the Generator may proceed without asking the user to approve the mere fact that some unused or non-essential configuration elements are unavailable.
+- **Insufficient partial configuration:** if execution is impossible, or would require changing the creative intent, specified parameters, or material execution conditions, the Generator must not make that compromise on the user's behalf. It pauses the affected execution path and asks the user how to proceed.
+- ORCHESTRA reports which required configuration elements are available or unavailable and provides the known reasons and relevant constraints.
+- The Generator makes the task-level assessment within its creative responsibility; ORCHESTRA remains responsible for organizing the external environment and reporting its configuration state.
+- Any alternative that changes the user's creative intent, specified parameters, or material conditions requires the user's choice before proceeding.
+
+The exact sufficiency criteria and the handling of different classes of optional, required, and substitutable resources remain **OPEN** for technical and operational specification.
+
