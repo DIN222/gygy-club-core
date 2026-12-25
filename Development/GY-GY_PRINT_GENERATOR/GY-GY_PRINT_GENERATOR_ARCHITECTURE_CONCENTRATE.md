@@ -1,7 +1,7 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.6.1
+- **Version:** 0.6.2
 - **Date:** 2026-12-25
 - **Status:** Consolidated architectural baseline; not a technical specification
 - **Updated:** 2026-12-25
@@ -63,42 +63,45 @@ Proposed architectural elements requiring further specification:
 
 The STYLE ENGINE is not a separate hand-built program for every style. Some styles may be handled by an AI engine with appropriate instructions; others may require specialized algorithms or engines.
 
-## 4. Preliminary domain model
+## 4. Domain model
 
-**Status: proposed; relationships and definitions require further agreement.**
+Core entities and responsibilities:
 
-| Candidate entity | Preliminary responsibility |
+| Entity | Responsibility |
 |---|---|
-| REQUEST | User's originating idea, description, references, constraints, and context |
-| GENERATION JOB | A specific execution initiated on the basis of a request |
-| GENERATION OPERATION | A concrete operation within a job, with its executor, inputs, parameters, state, and outputs |
-| GENERATION RESULT | A recorded output of an operation or job |
-| VARIANT | A creative alternative/candidate |
-| ITERATION | A recorded step in the development of a creative task |
+| ORIGINAL REQUEST | User's originating idea, description, references, constraints, and context |
+| INTERPRETED REQUEST | Recorded interpretation of the original request |
+| GENERATION SPECIFICATION | Exact creative, output, and execution requirements authorized for a JOB |
+| JOB | One authorized generation task based on an exact specification revision |
+| ATTEMPT | One execution attempt within a JOB |
+| OPERATION | A concrete executable operation within an ATTEMPT |
+| RESULT | A recorded output of an operation or job |
+| VARIANT | A creative branch or alternative |
+| ITERATION | A recorded development step |
+| GENERATOR FEED ITEM | Membership of a VARIANT in FEED |
+| MY ARCHIVE ITEM | Membership of a VARIANT or selected RESULT/revision in MY ARCHIVE |
 
-Preliminary distinctions:
-- VARIANT represents an alternative realization within a creative step.
-- ITERATION represents a sequential step in the development of an idea.
-- A change of STYLE alone does not necessarily create a new ITERATION.
-- One REQUEST may lead to multiple JOBs.
-- One JOB may contain multiple OPERATIONs.
-- One OPERATION may produce multiple RESULTs.
-- A VARIANT may have multiple associated result files, for example preview and full-resolution output.
+VARIANT is a creative branch, not an execution. ITERATION is a development step, not an ATTEMPT. ATTEMPT is an execution attempt, not a new creative idea. OPERATION is an executable activity within an ATTEMPT. RESULT is an actual output, not an execution status.
 
-These are working hypotheses, not an approved database schema. Cardinalities, ownership, identifiers, versioning, and lifecycle rules remain open.
+One ORIGINAL REQUEST may lead to multiple specification revisions and JOBs. One JOB may contain multiple ATTEMPTs; one ATTEMPT may contain multiple OPERATIONs; one OPERATION may produce zero, one, or multiple RESULTs. A VARIANT may have multiple associated RESULTs. These are logical relationships, not a physical database schema.
+## 5. Interrupted jobs, retries, and engine/provider changes
 
-## 5. Interrupted jobs and engine/provider changes
+An interrupted JOB is retained and is not overwritten. Already created RESULTs are preserved. Unfinished operations receive an appropriate state and reason.
 
-**Agreed behavior:**
-- an interrupted JOB is retained and is not overwritten;
-- already created GENERATION RESULTs are preserved;
-- unfinished operations receive an appropriate interrupted/cancelled/failed state and reason;
-- continuing the work may create a new JOB linked to the original REQUEST and, where applicable, the earlier JOB;
-- the provider, engine version, and relevant execution parameters are recorded;
-- the user decides whether and how to continue.
+1. A technical failure, interruption, or retry without changing requirements creates a new ATTEMPT within the same JOB.
+2. A material change to PROMPT, STYLE, output requirements, or other essential creative requirements requires a new GENERATION SPECIFICATION revision and a new JOB.
+3. Replacing an engine/provider within the existing authorization boundary creates a new ATTEMPT in the same JOB, provided the substitution preserves authorized requirements and execution conditions.
+4. Continuing from an existing RESULT creates a new ATTEMPT with an explicit reference to the exact source RESULT and revision.
+5. Provider, engine version, relevant execution parameters, and substitution decisions are recorded for each ATTEMPT.
+6. Earlier JOBs, ATTEMPTs, OPERATIONs, and RESULTs are not rewritten.
 
-The system must not silently choose a previous result or automatically continue from a presumed point. It should show the available results and explain the failure, then let the user choose the continuation point and inputs.
+### 5.1. Retry and repeated command delivery
 
+Repeated delivery of the same command with the same idempotency key must not create a second effect. A new authorized execution attempt receives a new ATTEMPT ID, its own OPERATION IDs, and new idempotency keys. Repeated delivery and a new execution attempt are different events.
+
+### 5.2. UNKNOWN execution state
+
+If the previous execution has an UNKNOWN state, the system must first reconcile its actual state. Automatic retry is prohibited until reconciliation establishes whether the previous operation produced an effect or result. If the actual state cannot be established, uncertainty and duplication risk must be recorded before a new execution is authorized.
 ## 6. GENERATOR FEED
 
 **Agreed:** GENERATOR FEED is a persistent working selection of results explicitly chosen by the user. It is distinct from MY ARCHIVE and is not a public gallery or a repository of every automatically generated output.
@@ -114,7 +117,7 @@ Agreed interface direction:
 
 **First-version scope:** one chronological feed. Session grouping, filters, sorting, and other display modes are future options, not first-version UI requirements. The data model should retain links to the originating PROMPT, JOB, and creative session so future grouping and filtering can be added without redesigning the underlying records.
 
-### 6.2 Adding a result
+### 6.2 Adding a VARIANT
 
 The user explicitly chooses “Поместить в ленту”. The feed receives a GENERATOR FEED ITEM that refers to the existing GENERATION RESULT. Adding an item to the feed does not create another copy of the image and does not transfer ownership of the underlying result.
 
@@ -125,66 +128,50 @@ Distinction:
 
 ## 7. Result lifecycle and interactions with other systems
 
-### 7.1 General actions
+### 7.1. General actions
 
 | User action | Intended effect |
 |---|---|
-| Transfer to EDITOR | Pass the specifically selected result, not the entire JOB |
-| Place in MY ARCHIVE / personal cabinet | Add the result to the user's personal archive |
-| Transfer to ATELIER | Make the selected design and exact version available for product configuration |
-| Remove from GENERATOR FEED | Remove only the feed item; do not delete the underlying result |
-| Remove from MY ARCHIVE | Remove archive membership; do not automatically destroy the underlying material |
-| Delete GENERATION RESULT | Separate, consequential operation requiring explicit user choice |
+| Transfer to EDITOR | Pass the selected RESULT and exact revision, not the entire JOB |
+| Place in MY ARCHIVE | Add the selected VARIANT or RESULT/revision to the archive |
+| Transfer to ATELIER | Make the selected PRINT MASTER version available for product configuration |
+| Remove from GENERATOR FEED | Remove only FEED membership |
+| Remove from MY ARCHIVE | Remove only archive membership |
+| Delete RESULT | Separate consequential operation subject to deletion rules and explicit authorization |
+| Create PRINT MASTER | Create a separate production object based on an exact RESULT/revision |
 
-Storage, collection membership, and publication are distinct processes.
+Storage, collection membership, publication, production preparation, and deletion are distinct.
 
-### 7.2 EDITOR
+### 7.2. EDITOR
 
-The Generator passes a selected GENERATION RESULT to EDITOR. EDITOR creates its own editable project. Editing must not modify or overwrite the original GENERATION RESULT.
+The Generator passes a selected RESULT and its exact revision to EDITOR. EDITOR creates its own editable project. Editing must not modify or overwrite the original RESULT.
 
-**Agreed user-control principle:** after editing, the user determines the status of the resulting work. The interface should offer understandable alternatives, such as:
-1. save as a new independent work with its own identity and version history;
-2. save as a derivative version linked to the source design;
-3. continue working in the current EDITOR project without separately registering a result yet.
+A content edit accepted as a production source creates a new PRINT MASTER version or derivative object with explicit provenance. The user determines whether the result is an independent work, a derivative version linked to its source, or remains an EDITOR working project.
 
-These are user-facing options to be refined. The system should preserve provenance information in accordance with user rights and applicable settings, without imposing a creative status on the user.
+### 7.3. ATELIER
 
-### 7.3 ATELIER
+ATELIER receives a reference to a specific PRINT MASTER version. Transfer does not transfer ownership, publish the design, grant automatic permission to manufacture, modify the source RESULT or PRINT MASTER, or create an accepted production obligation.
 
-ATELIER receives a reference to a specific design and version for product configuration and production workflows.
+### 7.4. PRINT MASTER relationship
 
-Transfer does not by itself:
-- transfer ownership;
-- publish the design;
-- grant automatic permission to manufacture;
-- modify the source material.
-
-Use must respect the relevant rights and confirmations. The relationship with PRINT OBJECT identity, authorship, rights, versions, and lifecycle requires alignment with the common Club architecture.
-
+PRINT MASTER is a separate production-domain object. It references the exact source RESULT and revision, or the exact derivative source and its provenance. The source RESULT remains unchanged. A new content revision creates a new PRINT MASTER version. Existing placement configurations remain linked to the exact version from which they were created unless the user explicitly changes that reference.
 ## 8. Deletion and dependent objects
 
-**Agreed:** the decision to delete the GENERATION RESULT remains with the user, including where related objects exist. The system must not silently prohibit deletion or decide the fate of dependent objects on the user's behalf.
+Before deletion, the system identifies whether the operation removes collection membership, logically deletes an object, or permanently erases data; shows known dependencies, including EDITOR projects, ATELIER configurations, MY ARCHIVE, PRINT MASTER, and accepted production obligations; explains consequences; and requests explicit confirmation.
 
-Before deletion, the system must:
-1. clearly identify that the underlying GENERATION RESULT is being deleted, not merely its feed card;
-2. show where and how the result is used, including EDITOR, ATELIER, MY ARCHIVE, and other known dependencies;
-3. explain the possible consequences for links, projects, and future use;
-4. offer available options for the fate of dependent objects;
-5. request a separate, explicit confirmation.
+Confirmation to delete a source does not automatically authorize deletion of dependent projects, production records, or other objects.
 
-Confirmation to delete the source does not automatically authorize deletion of dependent projects, production records, or other objects. Their fate is a separate user decision.
+### 8.1. Dependent objects
 
-For an EDITOR project, possible choices may include:
-- keep the project as-is, with the source link marked unavailable;
-- preserve an independent copy of the source material, if technically possible and chosen by the user;
-- cancel the source deletion.
+Dependent objects are not automatically deleted merely because a source is deleted. An EDITOR project may remain independent with its source link marked unavailable, if lawful. ATELIER configurations and production records are assessed according to their own ownership, rights, operational state, and legal requirements.
 
-For ATELIER, available options must account for whether the design is only in a configuration or is already connected to a production process. Exact options and safeguards remain to be designed.
+### 8.2. Mandatory legal deletion
 
+Mandatory legal erasure takes priority over ordinary history retention and provenance. The system removes or irreversibly anonymizes source data and derivative copies whose retention is not permitted, including applicable links, indexes, caches, attachments, and event records. Only legally permissible metadata may remain. The deletion outcome is recorded without preserving prohibited content. Independent objects belonging to other owners are not automatically deleted without a separate basis.
 ## 9. Cross-cutting architectural principles
 
 1. The user controls their creative work and its status.
-2. The system explains consequential actions and offers choices; it does not substitute its own decisions for the user's.
+2. The system explains consequential actions and offers choices; it does not substitute its own decisions for the user's. Mandatory legal erasure takes priority over ordinary history retention and provenance preservation.
 3. Source generation results are not overwritten by derivative work.
 4. Provenance and operation history should be retained, subject to rights and user settings.
 5. Storage, collection membership, and publication are separate.
@@ -195,24 +182,25 @@ For ATELIER, available options must account for whether the design is only in a 
 
 ## 10. Open items and verification register
 
+This register contains only matters that remain unresolved or require technical/external verification. Agreed architectural decisions are not OPEN merely because implementation is incomplete.
+
 | Topic | Status |
 |---|---|
-| Final domain model and entity relationships | OPEN |
-| REQUEST revisions and GENERATION SPECIFICATION structure | OPEN |
-| GENERATION RESULT identity, immutability, and versioning | OPEN |
-| VARIANT lifecycle and relationship to RESULT | OPEN |
-| ITERATION structure and transition rules | OPEN |
+| Detailed GENERATION SPECIFICATION schema and field validation | OPEN |
 | STYLE PROFILE schema and STYLE LIBRARY taxonomy | OPEN |
-| ENGINE CAPABILITY REGISTRY and engine selection | OPEN |
-| Partial success/failure behavior for multi-operation jobs | OPEN |
-| EDITOR integration contract | OPEN |
-| ATELIER integration contract | OPEN |
-| PRINT OBJECT relationship, rights, authorship, and lifecycle | REQUIRES ALIGNMENT |
-| Storage, retention, deletion, and dependent-object behavior | OPEN |
-| First-version/MVP boundary | OPEN |
+| ENGINE CAPABILITY REGISTRY and engine-selection rules | OPEN |
+| Diagnostic status model, reason codes, and service-message catalog | OPEN |
+| Formal name and technical protocol of Generator–ORCHESTRA interface | OPEN |
+| Resource sufficiency criteria and substitution equivalence | OPEN |
+| EDITOR integration contract | REQUIRES TECHNICAL SPECIFICATION |
+| ATELIER integration contract | REQUIRES TECHNICAL SPECIFICATION |
+| PRINT CORE interface and acknowledgement contract | REQUIRES TECHNICAL SPECIFICATION |
+| Physical data schema, indexes, and storage implementation | REQUIRES TECHNICAL DESIGN |
 | Local/cloud/hybrid execution allocation and provider constraints | REQUIRES TECHNICAL VERIFICATION |
-| Security, privacy, licensing, and user consent requirements | REQUIRES VERIFICATION |
+| Security, privacy, licensing, retention schedules, and legal deletion implementation | REQUIRES VERIFICATION |
+| Phase-specific implementation scope and acceptance scenarios | REQUIRES PLANNING AND VALIDATION |
 
+The following decisions are AGREED and must not remain OPEN: JOB/ATTEMPT/OPERATION separation; retry, idempotency, UNKNOWN reconciliation; independent RESULT status dimensions; RESULT immutability and PRINT MASTER provenance; exact version references in placement and production files; partial execution and separate user acceptance; MERGE behavior and provenance; quantitative production accounting; legal erasure priority; four output/quality profiles; independent FEED and MY ARCHIVE membership; and separation of ownership, stewardship, access, and usage authorization.
 ## 11. Document maintenance rules
 
 This concentrate is an accumulating architectural control document, not a verbatim conversation transcript and not yet a technical specification.
@@ -329,70 +317,85 @@ The detailed resource classification, equivalence criteria for substitutions, co
 
 The Generator may select reasonable technical execution settings without asking the user where those settings do not alter the user's intent, purpose, or material requirements.
 
-## 14. A3 DTF print-oriented generation and quality control
+## 14. Output profiles and quality control
 
-**Agreed target profile:** **A3 DTF PRINT QUALITY** is the Generator's standing print-oriented quality target.
+A3 DTF print quality is not a universal target for every creative output.
 
-- The target sheet format is A3, with **300 DPI** as the reference resolution.
-- Reference pixel dimensions at 300 DPI:
-  - portrait: **3508 × 4961 px**;
-  - landscape: **4961 × 3508 px**.
-- The Generator creates the image with print use in mind from the outset; it is not merely an ordinary web image that is converted to print format after generation.
-- The Generator selects portrait or landscape composition according to the creative content and composition.
-- PNG with transparency is used where the design requires a transparent background.
-- Technical suitability must be checked and reported. The system must not claim guaranteed compliance where the selected generation engine or output does not actually support it.
+### 14.1. Output profiles
 
-**Generation quality control** is a required Generator responsibility before the result is handed to EDITOR or ATELIER. The checks include format, dimensions, resolution, detail, transparency where required, contours, small elements, technical defects, and suitability for DTF use.
+Four distinct profiles are defined:
+1. CREATIVE OUTPUT — creative result against the user's idea, intent, selected style, and creative requirements.
+2. PRINT-ORIENTED OUTPUT — suitability for further print preparation, without claiming production readiness.
+3. A3 DTF PRINT OUTPUT — compliance with applicable A3 DTF requirements and technical targets.
+4. PRODUCTION QUALITY — production material and, where applicable, physically manufactured output against production requirements.
 
-Each result retains a **GENERATION QUALITY HISTORY**, including checks, detected defects, corrections, rechecks, the engine, and relevant execution parameters.
+Each JOB identifies applicable profiles in its GENERATION SPECIFICATION. A3 DTF requirements are mandatory only when selected or required by the specification or production workflow.
 
-Validation status:
-- **PASSED** — the checked requirements are met;
-- **PASSED WITH WARNINGS** — usable with disclosed limitations or warnings;
-- **FAILED** — the result does not meet the applicable requirements.
+### 14.2. A3 DTF reference
 
-A failed result is retained; it is not automatically destroyed.
+A3 at 300 DPI is the reference target: portrait 3508 × 4961 px; landscape 4961 × 3508 px. PNG transparency is used where required. Technical suitability must be checked; unsupported guarantees must not be claimed.
 
-Two independent failure dimensions are distinguished and may coexist:
-- **CREATIVE FAILURE** — the result does not meet the user's intent, style, or creative requirements;
-- **TECHNICAL FAILURE** — the result has technical defects or does not meet the applicable technical requirements.
+### 14.3. Quality control
 
+Applicable checks may include format, dimensions, resolution, detail, transparency, contours, small elements, technical defects, and suitability for the selected profile. Each RESULT retains GENERATION QUALITY HISTORY: checks, defects, corrections, rechecks, engine, execution parameters, and evidence where available.
+
+### 14.4. Assessment methods
+
+Checks may be automatic, expert/operator, user, or combined. Each records method, scope, result, responsible actor/system, time, and evidence where applicable. Mandatory and advisory criteria are distinguished.
+
+### 14.5. Quality statuses
+
+QUALITY STATUS: PENDING, PASSED, PASSED WITH WARNINGS, FAILED, NOT REQUIRED.
+
+PASSED requires all applicable mandatory criteria to be checked and passed. PASSED WITH WARNINGS means mandatory criteria pass but disclosed warnings remain. FAILED means one or more mandatory criteria fail. NOT REQUIRED means no assessment is required for the object/profile. Failed results are retained.
+
+### 14.6. Independent failure dimensions
+
+CREATIVE FAILURE means the result does not meet user intent, style, or creative requirements. TECHNICAL FAILURE means technical defects or failure to meet applicable technical requirements. These dimensions are independent and may coexist. Technical pass does not imply creative acceptance; creative selection does not imply print suitability.
 ## 15. PRINT MASTER, placement, and production handoff
 
-**Agreed responsibility boundary:**
+### 15.1. Responsibility boundaries
 
 | System | Responsibility |
 |---|---|
-| GENERATOR | Creates the graphic content and source print; selects the composition/orientation and performs initial quality control |
-| EDITOR | Manually modifies graphic content, elements, composition, or proportions; a content edit creates a new PRINT MASTER version |
-| ATELIER | Places the print on a product model; adjusts its size, position, and orientation; previews placement and prepares the production handoff within its workflow |
-| PRINT CORE | Handles the production process |
+| GENERATOR | Creates graphic content and source results; performs applicable initial quality control |
+| EDITOR | Modifies graphic content and creates derivative content/PRINT MASTER versions |
+| ATELIER | Places a PRINT MASTER version on a product; adjusts size, position, orientation; prepares handoff |
+| PRINT CORE | Handles accepted production and records execution and outcomes |
 
-Changing the size, position, or orientation in ATELIER does not modify the source print file. A product mockup/placement preview and the final production file are different representations and must not be conflated.
+ATELIER placement changes do not modify source RESULT or PRINT MASTER. A mockup/placement preview is not the final production file.
 
-The following three domain objects are agreed:
+### 15.2. PRINT MASTER
 
-1. **PRINT MASTER** — the source graphic print, including its version, characteristics, and provenance.
-2. **PLACEMENT CONFIGURATION** — the configuration for placing a particular PRINT MASTER version on a particular product/model and zone, including size, orientation, position, and scale.
-3. **PRINT PRODUCTION FILE** — the production-ready file prepared from the print, its placement configuration, and applicable production requirements.
+PRINT MASTER is a standalone production-domain object based on a specific RESULT or derivative source. It retains its identity/version, exact source RESULT and revision or derivative provenance, responsible actor, creation time/reason, and relevant technical/quality information.
 
-Related agreed rules:
+It does not replace or modify the source RESULT. Content edits create a new PRINT MASTER version or derivative object with explicit provenance. Earlier versions remain identifiable.
 
-- **ONE PRINT MASTER — MULTIPLE PLACEMENTS:** one PRINT MASTER may have multiple independent placement configurations across products and placement zones.
-- **PRINT MASTER VERSION CONTROL:** editing the graphic content creates a new PRINT MASTER version. Existing placements remain linked to the version from which they were created. Moving a placement to a newer version is a user decision, not an automatic migration.
-- **PLACEMENT PREVIEW:** a visualization of the print on a product model; it is not itself the production file.
-- **PLACEMENT VARIANTS:** multiple independent placement alternatives may be created, compared, and selected by the user. Placement variants are not new versions of the graphic content.
-- **PLACEMENT CONFIGURATION TRANSFER:** a placement configuration may be transferred as a starting point to another product model. Compatibility, dimensions, zone, and effective quality must be checked again; the source configuration remains unchanged.
-- **PLACEMENT TEMPLATES:** reusable configurations may be created from successful placements and applied to other prints, subject to compatibility checks.
-- **PERSONAL TEMPLATES** and **CLUB TEMPLATES** are distinct. A personal template does not become shared merely because it exists; sharing requires the owner's initiative/permission.
-- **PLACEMENT TEMPLATE VALIDATION** distinguishes **PREVIEWED**, **TECHNICALLY VALIDATED**, **PRODUCTION TESTED**, and **PRODUCTION VERIFIED**. These statuses must not be treated as interchangeable.
+### 15.3. PLACEMENT CONFIGURATION
 
-ATELIER may adjust print size for a particular placement. Effective resolution is assessed using the actual print area on the product (for example, chest, back, or sleeve). Reducing the print size increases effective DPI; enlarging it decreases effective DPI. 300 DPI is the target, not an unconditional hard block. If effective resolution falls below 300 DPI, ATELIER warns the user; it does not automatically prohibit the placement.
+PLACEMENT CONFIGURATION describes placement of a specific PRINT MASTER version on a product/model and zone. It includes product/model, zone, size, orientation, position, scale, constraints, and exact PRINT MASTER version reference.
 
-**ATELIER → GENERATOR TECHNICAL FEEDBACK:** technical issues discovered during placement, preparation, or production may be returned to the Generator for analysis and improvement proposals. The Generator does not automatically alter the source PRINT MASTER. The original remains preserved; a new version is created only by the user's decision.
+One PRINT MASTER may have multiple independent placements. Existing placements remain linked to their source version; migration to a newer version requires an explicit user decision.
 
-**PLACEMENT EXPERIENCE FEEDBACK LOOP:** actual production experience may be collected, assessed, and used to improve future recommendations and templates. Such feedback does not silently or automatically modify existing templates or placements.
+### 15.4. PRINT PRODUCTION FILE
 
+PRINT PRODUCTION FILE is prepared from the exact PRINT MASTER version, exact PLACEMENT CONFIGURATION revision, and applicable production requirements/parameters. It preserves those exact references. A mockup, preview, or unvalidated intermediate file is not automatically a PRINT PRODUCTION FILE.
+
+### 15.5. Placement and templates
+
+PLACEMENT PREVIEW visualizes print on a product and is not the production file. PLACEMENT VARIANTS are independent placement alternatives, not new graphic-content versions.
+
+A placement configuration may be reused on another product only after compatibility, dimensions, zone, and effective quality are checked. PLACEMENT TEMPLATES may be reused subject to compatibility. PERSONAL TEMPLATES and CLUB TEMPLATES are distinct; personal templates do not become shared without owner permission.
+
+Template validation distinguishes PREVIEWED, TECHNICALLY VALIDATED, PRODUCTION TESTED, and PRODUCTION VERIFIED.
+
+ATELIER may adjust print size. Effective resolution is assessed using actual print area. Reducing size increases effective DPI; enlarging decreases it. 300 DPI is a target, not an unconditional hard block. Below 300 DPI, ATELIER warns rather than automatically prohibiting placement.
+
+### 15.6. Feedback and production handoff
+
+ATELIER may return technical feedback. The Generator does not automatically alter source PRINT MASTER; a new version requires the user's decision. Production experience may inform future recommendations but does not silently modify existing templates or placements.
+
+HANDOFF is a separate object. Submission is not acceptance. Acceptance must be explicit and recorded. HANDOFF identifies exact PRINT MASTER version, PLACEMENT CONFIGURATION revision, PRINT PRODUCTION FILE, applicable production requirements, and quantity/order context.
 ## 16. Creative continuity and development of alternatives
 
 **Agreed architectural principles:**
@@ -407,48 +410,60 @@ These mechanisms support creative exploration without forcing a single linear se
 
 ## 17. Normative domain model and execution relationships
 
-This section establishes the consolidated domain rules. It supersedes inconsistent preliminary descriptions in earlier sections. It defines logical relationships, not a physical database schema.
+This section establishes consolidated domain rules and logical relationships, not a physical database schema. It prevails over inconsistent preliminary wording elsewhere.
 
 ### 17.1. Request and specification chain
 
-The canonical chain is ORIGINAL REQUEST → INTERPRETED REQUEST → GENERATION SPECIFICATION → JOB. One ORIGINAL REQUEST may have multiple interpretation revisions and multiple specification revisions. A JOB refers to one exact specification revision. Material clarifications create a new specification revision; the history records initiator, reason, previous/new values, effect and time.
+ORIGINAL REQUEST → INTERPRETED REQUEST → GENERATION SPECIFICATION → JOB.
+
+A JOB refers to one exact GENERATION SPECIFICATION revision. Material clarifications create a new revision with initiator, reason, previous/new values, effect, and time. A material change to the authorized task requires a new JOB. Earlier JOBs and history remain unchanged.
 
 ### 17.2. JOB, ATTEMPT and OPERATION
 
-JOB represents the authorized generation task. GENERATION ATTEMPT represents one execution attempt for that JOB. GENERATION OPERATION represents a concrete operation within an ATTEMPT.
+JOB is the authorized task; ATTEMPT is one execution attempt; OPERATION is a concrete activity within an ATTEMPT. One JOB may contain multiple ATTEMPTs; one ATTEMPT multiple OPERATIONs; one OPERATION zero, one, or multiple RESULTs.
 
-One JOB may have multiple ATTEMPTs; one ATTEMPT may contain multiple OPERATIONs; one OPERATION may produce zero, one or multiple RESULTs. Each entity has a separate lifecycle. A parent cannot be COMPLETED while mandatory child operations remain active or lack a final outcome. Exact technical status vocabularies remain for technical design but must distinguish completion, partial completion, interruption, failure and cancellation.
+Each has a separate lifecycle. A parent cannot be COMPLETED while mandatory child operations remain active or lack a final outcome. Execution outcomes include COMPLETED, PARTIALLY COMPLETED, INTERRUPTED, FAILED, CANCELLED, and UNKNOWN.
 
-A retry creates a new ATTEMPT within the authorization boundary. It must not duplicate already accepted RESULTs merely because an earlier ATTEMPT was interrupted.
+- Technical retry without changed requirements: new ATTEMPT in same JOB.
+- Material requirement change: new SPECIFICATION revision and JOB.
+- Equivalent engine/provider substitution within authorization: new ATTEMPT in same JOB.
+- Continuation from RESULT: new ATTEMPT with exact RESULT/revision reference.
+- Repeated command delivery with same idempotency key: no second effect.
+- New ATTEMPT: new ATTEMPT/OPERATION identifiers and idempotency keys.
+- UNKNOWN: reconcile before retry; automatic retry is prohibited while outcome is uncertain.
+
+Retry must not duplicate already accepted RESULTs.
 
 ### 17.3. RESULT identity, status and immutability
 
-RESULT is the canonical short name for a generated or derived result object. GENERATION RESULT may be used for clarity but does not denote a different entity.
+RESULT is a generated or derived result object and is immutable once recorded. New generation creates a new RESULT. Editing creates a derivative object linked to its source. File conversion must not overwrite the original. PRINT MASTER is a separate production object.
 
-A recorded RESULT is immutable. New generation creates a new RESULT. Editing image content creates a derivative RESULT linked to its source. Format conversion may create a new RESULT FILE representation or derived file but must not overwrite the original. A VARIANT revision records development of the branch and does not rewrite individual RESULTs.
-
-The status dimensions are independent:
-
-- GENERATION STATUS: CREATED, INTERRUPTED, FAILED.
-- QUALITY STATUS: PENDING, PASSED, FAILED, NOT_REQUIRED.
+Independent status dimensions:
+- QUALITY STATUS: PENDING, PASSED, PASSED WITH WARNINGS, FAILED, NOT REQUIRED.
 - USER SELECTION STATUS: UNREVIEWED, SELECTED, REJECTED, DEFERRED.
+- AVAILABILITY/DELETION STATUS: separate lifecycle describing available, logically deleted, under deletion, or permanently erased, as applicable.
 
-Generation status describes execution outcome; quality status describes assessment; user selection status records the user's decision. Object availability/deletion is a separate lifecycle dimension. Execution interruption or failure belongs to JOB, ATTEMPT or OPERATION and must not invalidate an already created RESULT.
+RESULT has no GENERATION STATUS. RESULT CREATED is an event, not a RESULT status. Execution state belongs to JOB, ATTEMPT, and OPERATION. Quality, user selection, and availability/deletion dimensions must not be merged.
 
 ### 17.4. VARIANT and ITERATION
 
-VARIANT represents a creative branch. ITERATION represents a development step. One VARIANT may be developed through multiple ITERATIONs, and one ITERATION may contribute to multiple VARIANTs. Returning to an existing branch does not create a duplicate VARIANT. The VARIANT–ITERATION relationship is potentially many-to-many. One VARIANT may be associated with multiple RESULTs; each RESULT's branch association must be explicit and traceable.
+VARIANT is a creative branch; ITERATION is a development step. A VARIANT may have multiple ITERATIONs and an ITERATION may contribute to multiple VARIANTs. Returning to an existing branch does not create a duplicate. The relationship may be many-to-many. Each RESULT's branch association is explicit and traceable.
 
 ### 17.5. MERGE
 
-MERGE is a distinct GENERATION OPERATION within the common JOB/ATTEMPT framework. It takes one or more specifically identified source RESULTs and produces a new independent RESULT. It records exact source identities/revisions, selected characteristics, contribution roles, changes and exclusions. Each input is represented by MERGE SOURCE CONTRIBUTION. Source RESULTs are not modified. The output may be associated with a new VARIANT or an explicitly selected existing branch.
+MERGE is a distinct GENERATION OPERATION within JOB/ATTEMPT. It uses exact source RESULT IDs/revisions and records each MERGE SOURCE CONTRIBUTION, including role, selected characteristics, exclusions, and changes.
+
+Successful MERGE creates a new independent RESULT. Failed MERGE without actual output creates no RESULT. A partial actual output may be preserved as a RESULT with incomplete state and quality assessment. Sources remain unchanged. Output may be associated with a new VARIANT or explicitly selected existing branch. Repeated MERGE is a new OPERATION or ATTEMPT according to execution context.
 
 ### 17.6. Authorization and engine substitution
 
-Authorization applies to a specific JOB and exact GENERATION SPECIFICATION revision. Technical adjustments and resource substitutions may occur within authorization only when they preserve creative intent, material requirements and agreed execution conditions. Equivalent substitutions and technical parameter changes within agreed limits may proceed where equivalence is established.
+Authorization applies to a specific JOB and exact GENERATION SPECIFICATION revision. Technical adjustments/substitutions are allowed only if they preserve creative intent, material requirements, and agreed conditions. Material changes require user confirmation and, where appropriate, a new specification revision and JOB.
 
-A material change to creative requirements, output characteristics or execution conditions requires new user confirmation and, where appropriate, a new specification revision and JOB. READY FOR GENERATION is not authorization. A retry may use the existing authorization only while its requirements and conditions remain unchanged. ORCHESTRA may organize resources but may not expand authorization.
+READY FOR GENERATION is not authorization. Retry may use existing authorization only while requirements and conditions remain unchanged. ORCHESTRA may organize resources but may not expand authorization.
 
+### 17.7. Partial execution and user acceptance
+
+PARTIALLY COMPLETED describes actual execution. USER ACCEPTANCE OF PARTIAL RESULT is a separate explicit user decision. The system must not infer acceptance from completion or availability. Unexecuted operations retain their states/reasons; an unexecuted portion is not automatically defective or successful. Acceptance does not erase history or accept the unfinished portion.
 ## 18. FEED, MY ARCHIVE and creative membership
 
 This section supersedes any earlier preliminary wording that treats individual RESULTs as the primary FEED entries.
@@ -469,37 +484,67 @@ FEED is a persistent working selection, with approximately 4–5 cards visible i
 
 ## 19. Deletion, retention and dependent production obligations
 
-Deletion is distinguished as:
-1. REMOVE FROM COLLECTION — removes FEED or archive membership; the underlying object remains.
-2. LOGICAL DELETE — makes an object unavailable for ordinary use while retaining only permitted and necessary history/references.
-3. PERMANENT ERASURE — physically removes or irreversibly anonymizes data where required or explicitly authorized and legally permissible.
+Deletion types:
+1. REMOVE FROM COLLECTION — removes FEED/archive membership; underlying object remains.
+2. LOGICAL DELETE — makes an object unavailable for ordinary use while retaining only permitted/necessary history.
+3. PERMANENT ERASURE — physically removes or irreversibly anonymizes data where required or authorized and legally permissible.
 
-Before deleting a source RESULT, the system identifies dependencies, including EDITOR projects, ATELIER configurations, accepted production obligations and production records. It explains consequences and requires separate confirmation.
+Before deleting a source RESULT, identify dependencies including EDITOR projects, ATELIER configurations, PRINT MASTER versions, accepted production obligations, and production records. Explain consequences and require confirmation.
 
-An accepted production obligation is not automatically cancelled merely because its source RESULT is deleted. However, the obligation does not grant unlimited permission to retain data that must legally be deleted or anonymized. Applicable legal deletion requirements take priority. Dependent objects are not automatically deleted; each is assessed according to its own rights, obligations and applicable requirements.
+An accepted production obligation is not automatically cancelled by source deletion, but it does not authorize retaining data that must legally be erased. Legal deletion takes priority. Dependent objects are assessed separately according to rights, obligations, and law.
 
+### 19.1. Legal erasure and history
+
+Mandatory legal deletion takes priority over ordinary history, provenance, and audit retention. Remove or irreversibly anonymize prohibited data, including applicable derivative copies, attachments, references, indexes, caches, and event-log content. Retain only legally permissible metadata and record the deletion outcome without preserving prohibited content.
+
+### 19.2. Production obligation and quantity history
+
+Production obligations and records are retained only as permitted by law and retention requirements. If a record may remain but source content must be erased, retain only legally permissible metadata. Production history is not a basis to retain prohibited data.
 ## 20. Output profiles, quality and production chain
 
 ### 20.1. Output profiles
 
-The Generator distinguishes CREATIVE OUTPUT, PRINT-ORIENTED OUTPUT and A3 DTF PRINT OUTPUT. A3 DTF requirements are not universal constraints on every creative output.
+Four profiles: CREATIVE OUTPUT, PRINT-ORIENTED OUTPUT, A3 DTF PRINT OUTPUT, PRODUCTION QUALITY. Each has its own criteria and scope. A3 DTF is not a universal constraint. Production quality is not interchangeable with generation quality.
 
 ### 20.2. A3 DTF reference
 
-For A3 DTF output, A3 at 300 DPI is the reference target: portrait 3508 × 4961 px; landscape 4961 × 3508 px. PNG transparency is used where required. Technical suitability must be checked and reported; unsupported guarantees must not be claimed.
+A3 at 300 DPI: portrait 3508 × 4961 px; landscape 4961 × 3508 px. PNG transparency where required. Technical suitability must be checked; unsupported guarantees must not be claimed.
 
 ### 20.3. Quality control
 
-Quality control is required before handoff to EDITOR or ATELIER. Applicable checks include format, dimensions, resolution, detail, transparency, contours, small elements, technical defects and suitability for the selected profile.
+Applicable checks include format, dimensions, resolution, detail, transparency, contours, small elements, technical defects, and profile suitability. Each RESULT retains GENERATION QUALITY HISTORY with checks, defects, corrections, rechecks, engine, parameters, and evidence where available.
 
-Each RESULT retains GENERATION QUALITY HISTORY: checks, defects, corrections, rechecks, engine and relevant execution parameters. Quality outcomes are PASSED, PASSED WITH WARNINGS or FAILED. A failed result is retained. CREATIVE FAILURE and TECHNICAL FAILURE are distinct and may coexist.
+Quality statuses: PENDING, PASSED, PASSED WITH WARNINGS, FAILED, NOT REQUIRED. PASSED requires all mandatory criteria checked and passed. Failed results are retained. CREATIVE FAILURE and TECHNICAL FAILURE are distinct and may coexist.
 
 ### 20.4. Production domain
 
-The production chain is HANDOFF → PRODUCTION ORDER → PRODUCTION RUN → PRODUCTION ATTEMPT → PRODUCTION RECORD. One accepted handoff may result in an order; an order may contain multiple runs, and a run may contain multiple attempts for partial execution, defects, retries or rework.
+HANDOFF → PRODUCTION ORDER → PRODUCTION RUN → PRODUCTION ATTEMPT → PRODUCTION RECORD.
 
-A submitted handoff is not an accepted production obligation. A production record is not a substitute for a generation RESULT or PRINT MASTER. Traceability runs from source RESULT and PRINT MASTER version through placement, handoff, order, run, attempt and production record where applicable. Not every RESULT enters production.
+A PRODUCTION ORDER may be created only after HANDOFF is explicitly ACCEPTED. One accepted HANDOFF may lead to 1..N PRODUCTION ORDERs; one ORDER to 1..N RUNs; one RUN to 1..N ATTEMPTs; one ATTEMPT to 1..N RECORDs.
 
+Submitted HANDOFF is not an accepted obligation. Production record is not a generation RESULT or PRINT MASTER. Traceability runs from source RESULT and PRINT MASTER version through placement, handoff, order, run, attempt, and record. Not every RESULT enters production.
+
+### 20.5. Quantitative production accounting
+
+Distinguish:
+- PLANNED — quantity planned;
+- PRODUCED — quantity actually manufactured;
+- QUALITY PASSED — quantity that passed quality control;
+- DEFECTIVE — quantity classified as defective;
+- SENT FOR REWORK — quantity sent for correction;
+- REPRODUCED — quantity manufactured again;
+- FINALLY ACCEPTED — quantity finally accepted;
+- OUTSTANDING — quantity remaining uncompleted.
+
+Each PRODUCTION RECORD belongs to a specific PRODUCTION ATTEMPT. Repeated manufacturing creates a new record and does not overwrite prior attempts or records.
+
+### 20.6. Quantity integrity
+
+These indicators are not all mutually exclusive status buckets. PLANNED, PRODUCED, QUALITY PASSED, and REPRODUCED are measures/events at defined stages. DEFECTIVE, SENT FOR REWORK, FINALLY ACCEPTED, and OUTSTANDING describe dispositions/outcomes at the applicable point in the lifecycle.
+
+The model prevents double counting of the same physical item in mutually exclusive current dispositions. An item cannot simultaneously be FINALLY ACCEPTED, DEFECTIVE, and OUTSTANDING. OUTSTANDING is uncompleted remainder, not a defect. SENT FOR REWORK does not mean rework is complete. REPRODUCED records new actual manufacturing and must not double-count an accepted item. Partial acceptance does not accept the outstanding remainder.
+
+Prefer an event/movement-based quantity history linked to PRODUCTION ATTEMPT, deriving current totals from that history. Where items are not serialized, quantity allocations and transitions must still reconcile without duplication. Independent manual counters must not contradict the production history. Detailed schema and reconciliation formulas remain for technical specification.
 ## 21. Ownership, stewardship, permissions and integration contracts
 
 The architecture distinguishes USER OWNERSHIP / AUTHORSHIP, DOMAIN STEWARDSHIP, ACCESS PERMISSIONS and USAGE AUTHORIZATION. Domain stewardship does not imply ownership or a right to use material. Access permission does not automatically grant production or publication authority. Transfer between systems does not transfer ownership.
@@ -516,36 +561,58 @@ Generator is responsible for its Knowledge Base. External information does not a
 
 ## 23. Integrity, versioning, events and recovery
 
-Material changes create new revisions or derivative objects as appropriate. JOB and OPERATION refer to exact specification and configuration revisions. Historical events are not rewritten; corrections are corrective events or new revisions.
+Material changes create new revisions or derivative objects. JOB and OPERATION refer to exact specification/configuration revisions. Historical events are not rewritten; corrections are corrective events or new revisions.
 
-EVENT ACTOR identifies the person/system that initiated or performed an event. EVENT RECORDER identifies the component that recorded it. These roles may coincide but are not interchangeable. An event record identifies object/revision, event type, actor, recorder, time, outcome and authorization context where applicable.
+### 23.1. Event identity
 
-The architecture requires no silent loss of accepted data, idempotent handling where repeated submissions/retries may occur, clear execution outcomes (FAILED, INTERRUPTED, CANCELLED, COMPLETED, PARTIALLY COMPLETED), preservation of independently created RESULTs after interruption, recovery without duplication and reconciliation where handoff/receipt/acceptance is uncertain.
+EVENT ACTOR identifies the person/system initiating or performing an event. EVENT RECORDER identifies the component recording it. They may coincide but are not interchangeable. An event identifies object/revision, event type, actor, recorder, time, outcome, and authorization context where applicable.
 
-Legal deletion and permanent erasure take priority over ordinary history retention. Integrity mechanisms must not retain data that must lawfully be erased.
+### 23.2. Idempotency and execution recovery
 
+Require no silent loss of accepted data, idempotent handling of repeated command delivery, distinct identifiers for new attempts, clear execution outcomes, preservation of independent RESULTs after interruption, recovery without duplication, and reconciliation where handoff/receipt/acceptance is uncertain.
+
+Same idempotency key must not create a second effect. New ATTEMPT has its own ATTEMPT ID, OPERATION IDs, and idempotency keys. UNKNOWN requires reconciliation before retry; unresolved risk must be recorded before proceeding.
+
+### 23.3. Partial execution
+
+Execution outcomes include FAILED, INTERRUPTED, CANCELLED, COMPLETED, PARTIALLY COMPLETED, and UNKNOWN. PARTIALLY COMPLETED describes execution, not user acceptance. USER ACCEPTANCE OF PARTIAL RESULT is separate. Unfinished operations retain states/reasons; partial acceptance does not rewrite history.
+
+### 23.4. MERGE integrity
+
+MERGE source references identify exact RESULT IDs/revisions. MERGE SOURCE CONTRIBUTION records roles, selected characteristics, exclusions, and modifications. Successful MERGE creates a new RESULT; failed MERGE without actual output creates none; partial actual output may be retained with partial state and quality. Sources remain unchanged.
+
+### 23.5. Deletion and integrity
+
+Legal deletion and permanent erasure take priority over ordinary history retention. Integrity mechanisms, event logs, recovery processes, and provenance records must not retain data that must lawfully be erased. Only legally permissible metadata may remain.
 ## 24. Phased implementation and functional readiness
 
 ### 24.1. Architecture and implementation depth
 
-Architectural requirements apply from Phase I. Implementation may be simplified if it does not contradict domain boundaries, identity, authorization, provenance, RESULT independence or lifecycle rules. Phase I must not block Phase II or require avoidable redesign of core identities and relationships.
+Architectural requirements apply from Phase I. Implementation may be simplified if it does not contradict domain boundaries, identity, authorization, provenance, RESULT independence, lifecycle rules, or separation of generation and production.
+
+Phase I must not block Phase II or require avoidable redesign of core identities/relationships. Non-essential interface and automation may be postponed, but incompatible identities and loss of required distinctions are prohibited.
 
 ### 24.2. Phase I outcome
 
-Phase I must deliver a usable creative cycle: REQUEST → GENERATION → COMPARISON OF ALTERNATIVES → USER SELECTION → DEVELOPMENT OF A SELECTED BRANCH. It must support a minimum persistent FEED, explicit generation authorization and selection, preservation of created RESULTs and applicable output-profile/quality behavior.
+Phase I delivers a usable cycle: REQUEST → GENERATION → COMPARISON OF ALTERNATIVES → USER SELECTION → DEVELOPMENT OF A SELECTED BRANCH.
+
+It supports persistent FEED displaying VARIANTs, explicit generation authorization, explicit user selection, preservation of RESULTs, independent execution and quality statuses, applicable output profiles, traceability to request/specification, and retry without duplication within the same JOB when requirements are unchanged.
 
 ### 24.3. Phase II expansion
 
-Phase II may add MY ARCHIVE, expanded file representations, EDITOR INTAKE, broader integration, advanced filtering/grouping, extended templates and additional workflow automation. These staged choices do not weaken the Phase I logical model.
+Phase II may add MY ARCHIVE, expanded file representations, EDITOR INTAKE, broader integration, advanced filtering/grouping, templates, workflow automation, and extended production traceability/accounting. These choices do not weaken the Phase I logical model.
 
 ### 24.4. Functional readiness
 
-Readiness requires code and data behavior, a working UI, successful real user scenarios, correct success/failure/interruption/recovery handling, verified permissions and authorization boundaries, traceability and documented limitations/acceptance outcomes. Code or a screen alone does not establish readiness.
+Readiness requires code/data behavior, working UI, successful real scenarios, correct success/failure/interruption/recovery handling, verified permissions and authorization boundaries, traceability of requests/specifications/attempts/operations/results, verified FEED/archive behavior, correct partial execution and user acceptance, and documented limitations/acceptance outcomes.
 
+Code or a screen alone does not establish readiness. Production readiness additionally verifies PRINT MASTER provenance, placement configuration, production file generation, HANDOFF acceptance, production records, and quantitative accounting.
 ## 25. Controlled editorial and source-fidelity note
 
-This v0.6.1 is a controlled successor assembled from the published v0.4 source, the architectural decisions and clarifications agreed on 2026-12-25, and the nine amendments explicitly agreed during the v0.6 control review.
+This v0.6.2 is a controlled successor to the published v0.6.1.
 
-The complete prior v0.6 writing-block text was not available for verbatim recovery. This document therefore preserves the available v0.4 source and integrates the later decisions as normative sections. It must not be described as a verbatim recovery of the earlier v0.6 draft.
+It preserves the available v0.4 source and integrates the architectural decisions and clarifications agreed on 2026-12-25, including JOB/ATTEMPT/OPERATION, retry/idempotency/UNKNOWN reconciliation; RESULT identity, immutability, and independent statuses; RESULT-to-PRINT MASTER provenance and version relationships; PLACEMENT CONFIGURATION and PRINT PRODUCTION FILE references; partial execution and separate user acceptance; production quantity accounting and attempt-level records; MERGE outcomes and source contribution; legal erasure and dependent-object handling; four output/quality profiles; FEED/MY ARCHIVE membership; and authorization, ownership, permissions, and integration boundaries.
 
-This is an architectural concentrate, not a technical specification or implementation authorization. Physical schema, code, deployment and operational changes require their own technical design and authorization.
+The complete prior v0.6 writing-block text was not available for verbatim recovery. This document must not be described as a verbatim recovery of the earlier v0.6 draft.
+
+This is an architectural concentrate, not a technical specification or implementation authorization. Physical schema, code, deployment, operational configuration, and production changes require their own technical design and explicit authorization.
