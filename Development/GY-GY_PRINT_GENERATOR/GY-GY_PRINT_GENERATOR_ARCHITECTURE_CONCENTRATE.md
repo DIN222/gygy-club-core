@@ -1,11 +1,12 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.4
+- **Version:** 0.6.1
 - **Date:** 2026-12-25
-- **Status:** Working architectural concentrate; not a technical specification
+- **Status:** Consolidated architectural baseline; not a technical specification
 - **Updated:** 2026-12-25
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
+- **Editorial note:** The complete prior v0.6 draft was not recoverable verbatim. This controlled successor preserves the published v0.4 source and integrates later agreed decisions and control-review resolutions in the normative sections below. Where earlier preliminary wording conflicts with these sections, the later normative rule prevails.
 
 ## 1. Purpose and architectural position
 
@@ -402,3 +403,149 @@ ATELIER may adjust print size for a particular placement. Effective resolution i
 - **MERGE OF CREATIVE RESULTS:** selected characteristics from multiple results may be combined into a new independent result. The source results remain unchanged, and the new result retains provenance links to all contributing sources.
 
 These mechanisms support creative exploration without forcing a single linear sequence or automatically selecting a winning result.
+
+
+## 17. Normative domain model and execution relationships
+
+This section establishes the consolidated domain rules. It supersedes inconsistent preliminary descriptions in earlier sections. It defines logical relationships, not a physical database schema.
+
+### 17.1. Request and specification chain
+
+The canonical chain is ORIGINAL REQUEST → INTERPRETED REQUEST → GENERATION SPECIFICATION → JOB. One ORIGINAL REQUEST may have multiple interpretation revisions and multiple specification revisions. A JOB refers to one exact specification revision. Material clarifications create a new specification revision; the history records initiator, reason, previous/new values, effect and time.
+
+### 17.2. JOB, ATTEMPT and OPERATION
+
+JOB represents the authorized generation task. GENERATION ATTEMPT represents one execution attempt for that JOB. GENERATION OPERATION represents a concrete operation within an ATTEMPT.
+
+One JOB may have multiple ATTEMPTs; one ATTEMPT may contain multiple OPERATIONs; one OPERATION may produce zero, one or multiple RESULTs. Each entity has a separate lifecycle. A parent cannot be COMPLETED while mandatory child operations remain active or lack a final outcome. Exact technical status vocabularies remain for technical design but must distinguish completion, partial completion, interruption, failure and cancellation.
+
+A retry creates a new ATTEMPT within the authorization boundary. It must not duplicate already accepted RESULTs merely because an earlier ATTEMPT was interrupted.
+
+### 17.3. RESULT identity, status and immutability
+
+RESULT is the canonical short name for a generated or derived result object. GENERATION RESULT may be used for clarity but does not denote a different entity.
+
+A recorded RESULT is immutable. New generation creates a new RESULT. Editing image content creates a derivative RESULT linked to its source. Format conversion may create a new RESULT FILE representation or derived file but must not overwrite the original. A VARIANT revision records development of the branch and does not rewrite individual RESULTs.
+
+The status dimensions are independent:
+
+- GENERATION STATUS: CREATED, INTERRUPTED, FAILED.
+- QUALITY STATUS: PENDING, PASSED, FAILED, NOT_REQUIRED.
+- USER SELECTION STATUS: UNREVIEWED, SELECTED, REJECTED, DEFERRED.
+
+Generation status describes execution outcome; quality status describes assessment; user selection status records the user's decision. Object availability/deletion is a separate lifecycle dimension. Execution interruption or failure belongs to JOB, ATTEMPT or OPERATION and must not invalidate an already created RESULT.
+
+### 17.4. VARIANT and ITERATION
+
+VARIANT represents a creative branch. ITERATION represents a development step. One VARIANT may be developed through multiple ITERATIONs, and one ITERATION may contribute to multiple VARIANTs. Returning to an existing branch does not create a duplicate VARIANT. The VARIANT–ITERATION relationship is potentially many-to-many. One VARIANT may be associated with multiple RESULTs; each RESULT's branch association must be explicit and traceable.
+
+### 17.5. MERGE
+
+MERGE is a distinct GENERATION OPERATION within the common JOB/ATTEMPT framework. It takes one or more specifically identified source RESULTs and produces a new independent RESULT. It records exact source identities/revisions, selected characteristics, contribution roles, changes and exclusions. Each input is represented by MERGE SOURCE CONTRIBUTION. Source RESULTs are not modified. The output may be associated with a new VARIANT or an explicitly selected existing branch.
+
+### 17.6. Authorization and engine substitution
+
+Authorization applies to a specific JOB and exact GENERATION SPECIFICATION revision. Technical adjustments and resource substitutions may occur within authorization only when they preserve creative intent, material requirements and agreed execution conditions. Equivalent substitutions and technical parameter changes within agreed limits may proceed where equivalence is established.
+
+A material change to creative requirements, output characteristics or execution conditions requires new user confirmation and, where appropriate, a new specification revision and JOB. READY FOR GENERATION is not authorization. A retry may use the existing authorization only while its requirements and conditions remain unchanged. ORCHESTRA may organize resources but may not expand authorization.
+
+## 18. FEED, MY ARCHIVE and creative membership
+
+This section supersedes any earlier preliminary wording that treats individual RESULTs as the primary FEED entries.
+
+### 18.1. FEED displays VARIANTs
+
+GENERATOR FEED displays VARIANTs, not individual RESULTs as independent feed entries. Opening a VARIANT provides access to its associated RESULTs. Selecting a RESULT does not automatically create a VARIANT. A new creative branch requires an explicit user action or defined operation.
+
+### 18.2. Independent memberships
+
+VARIANT is the creative branch. GENERATOR FEED ITEM represents membership of a VARIANT in FEED. MY ARCHIVE ITEM represents membership of a VARIANT or individually selected RESULT/revision in MY ARCHIVE.
+
+FEED and MY ARCHIVE are independent collections. Removing a FEED ITEM does not remove an archive item; removing an archive item does not remove the FEED ITEM. Neither operation deletes the underlying VARIANT or RESULT.
+
+### 18.3. Persistence
+
+FEED is a persistent working selection, with approximately 4–5 cards visible in a horizontal row on a wide screen, horizontal scrolling and left/right arrows. It persists between visits and sessions. The first version uses one chronological feed; grouping, filters and sorting may be added later. MY ARCHIVE is separately managed.
+
+## 19. Deletion, retention and dependent production obligations
+
+Deletion is distinguished as:
+1. REMOVE FROM COLLECTION — removes FEED or archive membership; the underlying object remains.
+2. LOGICAL DELETE — makes an object unavailable for ordinary use while retaining only permitted and necessary history/references.
+3. PERMANENT ERASURE — physically removes or irreversibly anonymizes data where required or explicitly authorized and legally permissible.
+
+Before deleting a source RESULT, the system identifies dependencies, including EDITOR projects, ATELIER configurations, accepted production obligations and production records. It explains consequences and requires separate confirmation.
+
+An accepted production obligation is not automatically cancelled merely because its source RESULT is deleted. However, the obligation does not grant unlimited permission to retain data that must legally be deleted or anonymized. Applicable legal deletion requirements take priority. Dependent objects are not automatically deleted; each is assessed according to its own rights, obligations and applicable requirements.
+
+## 20. Output profiles, quality and production chain
+
+### 20.1. Output profiles
+
+The Generator distinguishes CREATIVE OUTPUT, PRINT-ORIENTED OUTPUT and A3 DTF PRINT OUTPUT. A3 DTF requirements are not universal constraints on every creative output.
+
+### 20.2. A3 DTF reference
+
+For A3 DTF output, A3 at 300 DPI is the reference target: portrait 3508 × 4961 px; landscape 4961 × 3508 px. PNG transparency is used where required. Technical suitability must be checked and reported; unsupported guarantees must not be claimed.
+
+### 20.3. Quality control
+
+Quality control is required before handoff to EDITOR or ATELIER. Applicable checks include format, dimensions, resolution, detail, transparency, contours, small elements, technical defects and suitability for the selected profile.
+
+Each RESULT retains GENERATION QUALITY HISTORY: checks, defects, corrections, rechecks, engine and relevant execution parameters. Quality outcomes are PASSED, PASSED WITH WARNINGS or FAILED. A failed result is retained. CREATIVE FAILURE and TECHNICAL FAILURE are distinct and may coexist.
+
+### 20.4. Production domain
+
+The production chain is HANDOFF → PRODUCTION ORDER → PRODUCTION RUN → PRODUCTION ATTEMPT → PRODUCTION RECORD. One accepted handoff may result in an order; an order may contain multiple runs, and a run may contain multiple attempts for partial execution, defects, retries or rework.
+
+A submitted handoff is not an accepted production obligation. A production record is not a substitute for a generation RESULT or PRINT MASTER. Traceability runs from source RESULT and PRINT MASTER version through placement, handoff, order, run, attempt and production record where applicable. Not every RESULT enters production.
+
+## 21. Ownership, stewardship, permissions and integration contracts
+
+The architecture distinguishes USER OWNERSHIP / AUTHORSHIP, DOMAIN STEWARDSHIP, ACCESS PERMISSIONS and USAGE AUTHORIZATION. Domain stewardship does not imply ownership or a right to use material. Access permission does not automatically grant production or publication authority. Transfer between systems does not transfer ownership.
+
+GENERATION ENGINE CONTRACT governs interaction with an execution engine. SYSTEM CONNECTION INTERFACE governs system-level interaction between Generator and ORCHESTRA. These contracts are distinct. Generator defines the creative task and requirements; ORCHESTRA organizes external resources and execution environment; generation engines perform assigned operations.
+
+## 22. Feedback, Knowledge Base and validation
+
+Each functional domain is responsible for provenance and reliability of feedback originating in that domain. Technical feedback from ATELIER or PRINT CORE may inform recommendations but does not automatically change source materials or confirmed knowledge.
+
+Feedback identifies the exact object and revision, source, actor, time, context, evidence and status. Corrections do not erase original feedback; they are subsequent events or linked corrective entries.
+
+Generator is responsible for its Knowledge Base. External information does not automatically become confirmed knowledge. A knowledge item distinguishes source, evidence, validation status, limitations and permitted context. Knowledge claims retain VALIDATION EVIDENCE.
+
+## 23. Integrity, versioning, events and recovery
+
+Material changes create new revisions or derivative objects as appropriate. JOB and OPERATION refer to exact specification and configuration revisions. Historical events are not rewritten; corrections are corrective events or new revisions.
+
+EVENT ACTOR identifies the person/system that initiated or performed an event. EVENT RECORDER identifies the component that recorded it. These roles may coincide but are not interchangeable. An event record identifies object/revision, event type, actor, recorder, time, outcome and authorization context where applicable.
+
+The architecture requires no silent loss of accepted data, idempotent handling where repeated submissions/retries may occur, clear execution outcomes (FAILED, INTERRUPTED, CANCELLED, COMPLETED, PARTIALLY COMPLETED), preservation of independently created RESULTs after interruption, recovery without duplication and reconciliation where handoff/receipt/acceptance is uncertain.
+
+Legal deletion and permanent erasure take priority over ordinary history retention. Integrity mechanisms must not retain data that must lawfully be erased.
+
+## 24. Phased implementation and functional readiness
+
+### 24.1. Architecture and implementation depth
+
+Architectural requirements apply from Phase I. Implementation may be simplified if it does not contradict domain boundaries, identity, authorization, provenance, RESULT independence or lifecycle rules. Phase I must not block Phase II or require avoidable redesign of core identities and relationships.
+
+### 24.2. Phase I outcome
+
+Phase I must deliver a usable creative cycle: REQUEST → GENERATION → COMPARISON OF ALTERNATIVES → USER SELECTION → DEVELOPMENT OF A SELECTED BRANCH. It must support a minimum persistent FEED, explicit generation authorization and selection, preservation of created RESULTs and applicable output-profile/quality behavior.
+
+### 24.3. Phase II expansion
+
+Phase II may add MY ARCHIVE, expanded file representations, EDITOR INTAKE, broader integration, advanced filtering/grouping, extended templates and additional workflow automation. These staged choices do not weaken the Phase I logical model.
+
+### 24.4. Functional readiness
+
+Readiness requires code and data behavior, a working UI, successful real user scenarios, correct success/failure/interruption/recovery handling, verified permissions and authorization boundaries, traceability and documented limitations/acceptance outcomes. Code or a screen alone does not establish readiness.
+
+## 25. Controlled editorial and source-fidelity note
+
+This v0.6.1 is a controlled successor assembled from the published v0.4 source, the architectural decisions and clarifications agreed on 2026-12-25, and the nine amendments explicitly agreed during the v0.6 control review.
+
+The complete prior v0.6 writing-block text was not available for verbatim recovery. This document therefore preserves the available v0.4 source and integrates the later decisions as normative sections. It must not be described as a verbatim recovery of the earlier v0.6 draft.
+
+This is an architectural concentrate, not a technical specification or implementation authorization. Physical schema, code, deployment and operational changes require their own technical design and authorization.
