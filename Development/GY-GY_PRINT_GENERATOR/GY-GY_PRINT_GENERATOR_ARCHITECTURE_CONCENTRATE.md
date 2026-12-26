@@ -308,7 +308,7 @@ This register contains only matters that remain unresolved or require technical/
 | Technical implementation of atomic quantity reservation and ACTUAL START confirmation | REQUIRES TECHNICAL DESIGN |
 | Technical reconciliation of UNKNOWN start and execution states | REQUIRES TECHNICAL DESIGN |
 | Technical REPRODUCE feasibility, fidelity guarantees, and supported reproduction modes | REQUIRES TECHNICAL VERIFICATION |
-| Source reconciliation for authorization decisions 2.10–2.12 in AUTHORIZATION CONTROL SPECIFICATION v0.1.1 | OPEN; source wording not reconstructed |
+| Source reconciliation for authorization decisions 2.10–2.12 in AUTHORIZATION CONTROL SPECIFICATION v0.1.2 | OPEN; source wording not reconstructed |
 | Cross-document alignment of quantity-admission paths, quantity-exhaustion continuation and independent JOB closure axes with AUTHORIZATION CONTROL SPECIFICATION v0.1.2 | RESOLVED BY SYNCHRONIZED REVISION v0.1.2 / v0.7.2 |
 | Technical representation of independent JOB closure axes, closure prerequisites, and reconciliation after execution closure | REQUIRES TECHNICAL DESIGN |
 
