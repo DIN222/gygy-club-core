@@ -60,7 +60,7 @@ Authorization has three independent dimensions:
 Technical attempts are not creative variants. Permission for three variants does not permit a fourth. Technical retries that do not change requirements do not create an additional creative variant.
 
 **2.3 — AUTHORIZATION LIFECYCLE**
-The agreed lifecycle labels are PENDING, AUTHORIZED, REVOKED, EXPIRED, CONSUMED and BLOCKED. CONSUMED means the permitted quantity is exhausted, not that generation succeeded. Transition history must be retained. The final technical representation (including whether PENDING is an object status or workflow state, and the relationship among expiry, revocation and consumption) remains a technical-design item.
+The authorization lifecycle labels are PENDING, AUTHORIZED, REVOKED and EXPIRED. BLOCKED is represented on the independent AUTHORIZATION AVAILABILITY axis. CONSUMED is not a lifecycle state; it belongs to the independent AUTHORIZATION QUANTITY STATE axis and means that the authorized creative quantity has been consumed. Transition history must be retained. The final technical representation (including whether PENDING is an object status or workflow state) remains a technical-design item.
 
 **2.4 — AUTHORIZATION REVOCATION PROPAGATION**
 - Revocation prevents new operations under that authorization.
