@@ -1,12 +1,13 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.6.2
-- **Date:** 2026-12-25
-- **Status:** Consolidated architectural baseline; not a technical specification
-- **Updated:** 2026-12-25
+- **Version:** 0.7.1
+- **Date:** 2026-12-26
+- **Status:** Consolidated architectural baseline; technical specification not completed
+- **Supersedes:** v0.6.2
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
-- **Editorial note:** The complete prior v0.6 draft was not recoverable verbatim. This controlled successor preserves the published v0.4 source and integrates later agreed decisions and control-review resolutions in the normative sections below. Where earlier preliminary wording conflicts with these sections, the later normative rule prevails.
+- **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.1
+- **Document type:** Architectural concentrate; not a technical specification
 
 ## 1. Purpose and architectural position
 
@@ -32,15 +33,24 @@ The Generator is intended to provide more than one-shot image output. Its concep
 
 The user may change PROMPT, STYLE, or both independently. Changing STYLE alone does not mean that PROMPT or the underlying creative idea has changed.
 
-### 2.1 Repeated generation
+### 2.1. Repeated generation
 
-**Agreed:** repeating a request with unchanged parameters is primarily a request for a new creative variation, not an attempt to reproduce the previous output.
+**Agreed:** repeating a request with unchanged PROMPT, STYLE and other material requirements in order to obtain a new creative realization is a new independent GENERATION OPERATION.
 
-The original request remains the same, while a new generation execution and a new result are created. Earlier results are retained and are not overwritten.
+It is not a technical RETRY or REPRODUCE of the previous GENERATION OPERATION.
 
-Exact reproduction (REPRODUCE), where technically supported, is a separate capability and must not be confused with the default NEW VARIATION behavior.
+The new operation:
+- belongs to an authorized JOB and exact GENERATION SPECIFICATION revision;
+- receives its own GENERATION OPERATION identity;
+- requires an available authorized quantity unit;
+- creates its own ATTEMPT lifecycle;
+- preserves all earlier RESULTs and their provenance.
 
-### 2.2 First-version style selection
+A technical RETRY or RESUMPTION continues the same GENERATION OPERATION without creating a new creative quantity unit.
+
+REPRODUCE is a separate technical action intended to reproduce an already recorded RESULT, not to create a new creative realization. If the requested action requires a new creative generation, it must be treated as RE-GENERATION.
+
+### 2.2. First-version style selection
 
 **Agreed:** STYLE 1:1 for the first version — one selected style per generation execution.
 
@@ -65,56 +75,97 @@ The STYLE ENGINE is not a separate hand-built program for every style. Some styl
 
 ## 4. Domain model
 
+The primary creative execution hierarchy is:
+
+**JOB → GENERATION OPERATION → ATTEMPT → EXECUTION OPERATION → RESULT**
+
 Core entities and responsibilities:
 
 | Entity | Responsibility |
 |---|---|
 | ORIGINAL REQUEST | User's originating idea, description, references, constraints, and context |
 | INTERPRETED REQUEST | Recorded interpretation of the original request |
-| GENERATION SPECIFICATION | Exact creative, output, and execution requirements authorized for a JOB |
-| JOB | One authorized generation task based on an exact specification revision |
-| ATTEMPT | One execution attempt within a JOB |
-| OPERATION | A concrete executable operation within an ATTEMPT |
-| RESULT | A recorded output of an operation or job |
+| GENERATION SPECIFICATION | Exact creative, output, and execution requirements |
+| JOB | Authorized work package associated with an exact GENERATION SPECIFICATION revision |
+| GENERATION OPERATION | One independently authorized logical creative action and the unit of creative quantity accounting |
+| ATTEMPT | One technical execution attempt of a GENERATION OPERATION |
+| EXECUTION OPERATION | A concrete executable technical action within an ATTEMPT |
+| RESULT | An independently recorded generated or derived output |
 | VARIANT | A creative branch or alternative |
-| ITERATION | A recorded development step |
+| ITERATION | A development step within creative continuity |
 | GENERATOR FEED ITEM | Membership of a VARIANT in FEED |
 | MY ARCHIVE ITEM | Membership of a VARIANT or selected RESULT/revision in MY ARCHIVE |
 
-VARIANT is a creative branch, not an execution. ITERATION is a development step, not an ATTEMPT. ATTEMPT is an execution attempt, not a new creative idea. OPERATION is an executable activity within an ATTEMPT. RESULT is an actual output, not an execution status.
+One ORIGINAL REQUEST may lead to multiple specification revisions and JOBs.
 
-One ORIGINAL REQUEST may lead to multiple specification revisions and JOBs. One JOB may contain multiple ATTEMPTs; one ATTEMPT may contain multiple OPERATIONs; one OPERATION may produce zero, one, or multiple RESULTs. A VARIANT may have multiple associated RESULTs. These are logical relationships, not a physical database schema.
-## 5. Interrupted jobs, retries, and engine/provider changes
+One JOB may contain multiple GENERATION OPERATIONs within the authorization and specification scope applicable to that JOB.
 
-An interrupted JOB is retained and is not overwritten. Already created RESULTs are preserved. Unfinished operations receive an appropriate state and reason.
+A JOB is not itself a creative quantity unit. Its authorization may establish a QUANTITY SCOPE allowing a defined maximum number of independent GENERATION OPERATIONs.
 
-1. A technical failure, interruption, or retry without changing requirements creates a new ATTEMPT within the same JOB.
-2. A material change to PROMPT, STYLE, output requirements, or other essential creative requirements requires a new GENERATION SPECIFICATION revision and a new JOB.
-3. Replacing an engine/provider within the existing authorization boundary creates a new ATTEMPT in the same JOB, provided the substitution preserves authorized requirements and execution conditions.
-4. Continuing from an existing RESULT creates a new ATTEMPT with an explicit reference to the exact source RESULT and revision.
-5. Provider, engine version, relevant execution parameters, and substitution decisions are recorded for each ATTEMPT.
-6. Earlier JOBs, ATTEMPTs, OPERATIONs, and RESULTs are not rewritten.
+One GENERATION OPERATION may contain multiple ATTEMPTs.
+
+One ATTEMPT may contain multiple EXECUTION OPERATIONs.
+
+An EXECUTION OPERATION may produce zero, one, or multiple RESULTs, subject to the applicable operation contract.
+
+A GENERATION OPERATION is the creative quantity accounting unit. ATTEMPT and EXECUTION OPERATION are execution entities and do not independently consume creative quantity.
+
+VARIANT and ITERATION describe creative organization and development. They are not execution attempts and are not independent quantity counters.
+
+REPRODUCE is a technical reproduction action and is not automatically a GENERATION OPERATION. RE-GENERATION is a new creative action and is represented by a new GENERATION OPERATION.
+
+These are logical relationships, not a physical database schema.
+
+## 5. Interrupted work, retries, resumptions, reproduction, and engine/provider changes
+
+An interrupted JOB, GENERATION OPERATION or ATTEMPT is retained and is not overwritten. Already recorded RESULTs remain preserved, subject to applicable deletion and legal-erasure rules. Unfinished execution entities receive an appropriate state and reason.
+
+1. A technical failure, interruption, or retry without changing material requirements creates a new ATTEMPT within the same GENERATION OPERATION.
+2. RESUMPTION continues the same unfinished GENERATION OPERATION after interruption or blocking, subject to renewed authorization and execution checks.
+3. A material change to PROMPT, STYLE, output requirements, or other essential creative requirements requires a new GENERATION SPECIFICATION revision and a separately authorized GENERATION OPERATION. A new JOB is required where the authorized task itself materially changes.
+4. Equivalent engine/provider substitution within the authorization boundary creates a new ATTEMPT within the same GENERATION OPERATION.
+5. Continuing from an existing RESULT as a new creative action creates a new GENERATION OPERATION and references the exact source RESULT and revision.
+6. Provider, engine version, relevant execution parameters, and substitution decisions are recorded for each ATTEMPT.
+7. Earlier JOBs, GENERATION OPERATIONs, ATTEMPTs, EXECUTION OPERATIONs, and RESULTs are not rewritten.
+8. RETRY and RESUMPTION within a JOB are permitted only while its execution lifecycle remains open and the relevant authorization remains valid. An ATTEMPT must not be created after execution closure. Financial or legal closure on separate axes does not by itself reopen or close the execution lifecycle.
+9. REPRODUCE may technically reproduce an already recorded RESULT without creating a new creative GENERATION OPERATION, provided it does not silently substitute a new creative generation.
+10. If exact technical reproduction is unavailable and a new creative generation is required, the system must identify the action as RE-GENERATION and obtain the applicable authorization and creative quantity unit before starting it.
+
+A technical RETRY is not a new creative variation. A new creative variation is not a technical RETRY.
 
 ### 5.1. Retry and repeated command delivery
 
-Repeated delivery of the same command with the same idempotency key must not create a second effect. A new authorized execution attempt receives a new ATTEMPT ID, its own OPERATION IDs, and new idempotency keys. Repeated delivery and a new execution attempt are different events.
+Repeated delivery of the same command with the same idempotency key must not create a second effect.
+
+A new technical execution attempt receives a new ATTEMPT ID, its own EXECUTION OPERATION IDs, and new idempotency keys.
+
+Creative quantity consumption is idempotent at GENERATION OPERATION level, not merely at ATTEMPT level.
+
+REPRODUCE has its own technical idempotency control so repeated delivery of the same reproduction command does not create duplicate reproduction effects. This does not turn REPRODUCE into a creative quantity unit.
 
 ### 5.2. UNKNOWN execution state
 
-If the previous execution has an UNKNOWN state, the system must first reconcile its actual state. Automatic retry is prohibited until reconciliation establishes whether the previous operation produced an effect or result. If the actual state cannot be established, uncertainty and duplication risk must be recorded before a new execution is authorized.
+If the previous ATTEMPT has an UNKNOWN execution or start state, the system must first reconcile its actual state.
+
+Automatic retry or resumption is prohibited while the previous outcome remains uncertain and duplicate execution risk is unresolved.
+
+UNKNOWN does not establish either confirmed launch or confirmed non-launch. Applicable reservations remain held until reconciliation.
+
+Execution closure must not be recorded while an operation or ATTEMPT retains an unresolved UNKNOWN state. If execution closure has been validly recorded, it must not be silently reopened; later reconciliation or correction is recorded as a post-closure event. Any further generation execution requires a new JOB and valid authorization.
+
 ## 6. GENERATOR FEED
 
 **Agreed:** GENERATOR FEED is a persistent working selection of creative VARIANTs explicitly chosen by the user. It is distinct from MY ARCHIVE and is not a public gallery or a repository of every automatically generated output.
 
-### 6.1 First-version presentation
+### 6.1. First-version presentation
 
 The first version uses approximately 4–5 visible cards on a wide screen, arranged in a horizontal row with left/right arrow controls and horizontal scrolling by mouse or touch. The layout adapts to narrower screens.
 
 FEED contents persist between visits and sessions. The first version uses one chronological FEED. Session grouping, filters, sorting, and other display modes are future options, not first-version requirements.
 
-The data model retains links to the originating PROMPT, JOB, creative session, VARIANT, and associated RESULTs so future grouping and filtering can be added without redesigning the underlying records.
+The data model retains links to the originating PROMPT, JOB, GENERATION OPERATION, creative session, VARIANT, and associated RESULTs so future grouping and filtering can be added without redesigning the underlying records.
 
-### 6.2 Adding a VARIANT
+### 6.2. Adding a VARIANT
 
 The user explicitly chooses to place a VARIANT in FEED. The FEED receives a GENERATOR FEED ITEM referring to the existing VARIANT. Adding an item does not create another copy of the underlying material and does not transfer ownership.
 
@@ -123,9 +174,10 @@ Distinction:
 - VARIANT — creative branch containing or referencing associated RESULTs;
 - GENERATOR FEED ITEM — membership of a VARIANT in the working FEED.
 
-### 6.3 Removing a FEED item
+### 6.3. Removing a FEED item
 
 Removing a GENERATOR FEED ITEM removes only the FEED membership. It does not delete the VARIANT, its RESULTs, or an independent MY ARCHIVE membership.
+
 ## 7. Result lifecycle and interactions with other systems
 
 ### 7.1. General actions
@@ -139,8 +191,10 @@ Removing a GENERATOR FEED ITEM removes only the FEED membership. It does not del
 | Remove from MY ARCHIVE | Remove only archive membership |
 | Delete RESULT | Separate consequential operation subject to deletion rules and explicit authorization |
 | Create PRINT MASTER | Create a separate production object based on an exact RESULT/revision |
+| REPRODUCE | Technically reproduce an existing RESULT without creating a new creative generation, where supported |
+| RE-GENERATE | Create a new creative result through a new GENERATION OPERATION |
 
-Storage, collection membership, publication, production preparation, and deletion are distinct.
+Storage, collection membership, publication, production preparation, reproduction, and deletion are distinct.
 
 ### 7.2. EDITOR
 
@@ -148,13 +202,20 @@ The Generator passes a selected RESULT and its exact revision to EDITOR. EDITOR 
 
 A content edit accepted as a production source creates a new PRINT MASTER version or derivative object with explicit provenance. The user determines whether the result is an independent work, a derivative version linked to its source, or remains an EDITOR working project.
 
+EDITOR processing and editing do not consume Generator creative quantity merely by being performed.
+
 ### 7.3. ATELIER
 
 ATELIER receives a reference to a specific PRINT MASTER version. Transfer does not transfer ownership, publish the design, grant automatic permission to manufacture, modify the source RESULT or PRINT MASTER, or create an accepted production obligation.
 
+ATELIER placement and product configuration do not consume Generator creative quantity.
+
 ### 7.4. PRINT MASTER relationship
 
-PRINT MASTER is a separate production-domain object. It references the exact source RESULT and revision, or the exact derivative source and its provenance. The source RESULT remains unchanged. A new content revision creates a new PRINT MASTER version. Existing placement configurations remain linked to the exact version from which they were created unless the user explicitly changes that reference.
+PRINT MASTER is a separate production-domain object. It references the exact source RESULT and revision, or the exact derivative source and its provenance. The source RESULT remains unchanged.
+
+A new content revision creates a new PRINT MASTER version. Existing placement configurations remain linked to the exact version from which they were created unless the user explicitly changes that reference.
+
 ## 8. Deletion and dependent objects
 
 Before deletion, the system identifies whether the operation removes collection membership, logically deletes an object, or permanently erases data; shows known dependencies, including EDITOR projects, ATELIER configurations, MY ARCHIVE, PRINT MASTER, and accepted production obligations; explains consequences; and requests explicit confirmation.
@@ -163,11 +224,16 @@ Confirmation to delete a source does not automatically authorize deletion of dep
 
 ### 8.1. Dependent objects
 
-Dependent objects are not automatically deleted merely because a source is deleted. An EDITOR project may remain independent with its source link marked unavailable, if lawful. ATELIER configurations and production records are assessed according to their own ownership, rights, operational state, and legal requirements.
+Dependent objects are not automatically deleted merely because a source is deleted.
+
+An EDITOR project may remain independent with its source link marked unavailable, if lawful. ATELIER configurations and production records are assessed according to their own ownership, rights, operational state, and legal requirements.
 
 ### 8.2. Mandatory legal deletion
 
-Mandatory legal erasure takes priority over ordinary history retention and provenance. The system removes or irreversibly anonymizes source data and derivative copies whose retention is not permitted, including applicable links, indexes, caches, attachments, and event records. Only legally permissible metadata may remain. The deletion outcome is recorded without preserving prohibited content. Independent objects belonging to other owners are not automatically deleted without a separate basis.
+Mandatory legal erasure takes priority over ordinary history retention and provenance. The system removes or irreversibly anonymizes source data and derivative copies whose retention is not permitted, including applicable links, indexes, caches, attachments, and event records.
+
+Only legally permissible metadata may remain. The deletion outcome is recorded without preserving prohibited content. Independent objects belonging to other owners are not automatically deleted without a separate basis.
+
 ## 9. Cross-cutting architectural principles
 
 1. The user controls their creative work and its status.
@@ -179,6 +245,11 @@ Mandatory legal erasure takes priority over ordinary history retention and prove
 7. Removing a reference, removing collection membership, and deleting the underlying material are different operations.
 8. Dependent objects are not automatically deleted when a source object is deleted.
 9. Technical feasibility and constraints must be disclosed where they affect the user's available choices.
+10. Creative quantity accounting is based on GENERATION OPERATION, not on the number of RESULTs, VARIANTs, ITERATIONs, ATTEMPTs, EXECUTION OPERATIONs, or files.
+11. Authorization validation, technical resource admission, and creative quantity consumption are separate control events.
+12. QUANTITY SCOPE exhaustion, authorization expiry, authorization revocation, and JOB EXECUTION CLOSURE are distinct conditions and must not be treated as interchangeable.
+13. A JOB whose EXECUTION CLOSURE has been recorded does not accept new ATTEMPTs. Further generation execution requires a new JOB and new authorization.
+14. REPRODUCE is distinct from RE-GENERATION. A technical reproduction does not consume creative quantity; a new creative generation does.
 
 ## 10. Open items and verification register
 
@@ -199,11 +270,18 @@ This register contains only matters that remain unresolved or require technical/
 | Local/cloud/hybrid execution allocation and provider constraints | REQUIRES TECHNICAL VERIFICATION |
 | Security, privacy, licensing, retention schedules, and legal deletion implementation | REQUIRES VERIFICATION |
 | Phase-specific implementation scope and acceptance scenarios | REQUIRES PLANNING AND VALIDATION |
+| Technical implementation of atomic quantity reservation and ACTUAL START confirmation | REQUIRES TECHNICAL DESIGN |
+| Technical reconciliation of UNKNOWN start and execution states | REQUIRES TECHNICAL DESIGN |
+| Technical REPRODUCE feasibility, fidelity guarantees, and supported reproduction modes | REQUIRES TECHNICAL VERIFICATION |
+| Source reconciliation for authorization decisions 2.10–2.12 in AUTHORIZATION CONTROL SPECIFICATION v0.1.1 | OPEN; source wording not reconstructed |
+| Cross-document alignment of quantity-exhaustion continuation and independent JOB closure axes with AUTHORIZATION CONTROL SPECIFICATION v0.1.1 | REQUIRES SEPARATE DOCUMENT REVISION |
+| Technical representation of independent JOB closure axes, closure prerequisites, and reconciliation after execution closure | REQUIRES TECHNICAL DESIGN |
 
-The following decisions are AGREED and must not remain OPEN: JOB/ATTEMPT/OPERATION separation; retry, idempotency, UNKNOWN reconciliation; independent RESULT status dimensions; RESULT immutability and PRINT MASTER provenance; exact version references in placement and production files; partial execution and separate user acceptance; MERGE behavior and provenance; quantitative production accounting; legal erasure priority; four output/quality profiles; independent FEED and MY ARCHIVE membership; and separation of ownership, stewardship, access, and usage authorization.
+The following decisions are AGREED and must not remain OPEN: JOB/GENERATION OPERATION/ATTEMPT/EXECUTION OPERATION separation; multiple GENERATION OPERATIONs within one authorized JOB and QUANTITY SCOPE; retry, resumption, idempotency and UNKNOWN reconciliation; first-confirmed-start creative quantity consumption; independent RESULT status dimensions; RESULT immutability and PRINT MASTER provenance; exact version references in placement and production files; partial execution and separate user acceptance; creative MERGE behavior and provenance; distinction between creative and technical MERGE; quantitative production accounting; legal erasure priority; four output/quality profiles; independent FEED and MY ARCHIVE membership; separation of ownership, stewardship, access, and usage authorization; distinction between REPRODUCE and RE-GENERATION; and distinction between quantity exhaustion and final JOB closure.
+
 ## 11. Document maintenance rules
 
-This concentrate is an accumulating architectural control document, not a verbatim conversation transcript and not yet a technical specification.
+This concentrate is an accumulating architectural control document, not a verbatim conversation transcript and not a technical specification.
 
 For each subsequent discussion batch:
 - compare new information with the current concentrate;
@@ -216,19 +294,18 @@ For each subsequent discussion batch:
 
 No implementation or technical schema should be inferred solely from a conceptual agreement.
 
-
 ## 12. ORCHESTRA integration and task-driven configuration
 
 **Agreed architectural principle:** the Generator remains connected to ORCHESTRA through a standard standing connection in a normal standby mode. The Generator does not independently organize its interaction with the external environment or directly manage the required external connections and resources.
 
-### 12.1 Standby and task-configured modes
+### 12.1. Standby and task-configured modes
 
 - **STANDBY:** the Generator maintains its standard connection to ORCHESTRA and remains ready to receive and process a user request.
 - **TASK CONFIGURATION:** when a user request arrives, the Generator's task-formation mechanism prepares a task specification describing what is required to execute the creative task. This specification is used to adjust the standard interaction/configuration through ORCHESTRA for the particular task.
 
 The task-driven configuration adapts the existing standing connection; it is not treated as an unrelated connection being built from scratch for every request.
 
-### 12.2 Separation of responsibilities
+### 12.2. Separation of responsibilities
 
 | Element | Responsibility |
 |---|---|
@@ -236,13 +313,16 @@ The task-driven configuration adapts the existing standing connection; it is not
 | Task-formation mechanism | Forms the task specification and describes the execution needs arising from the creative request |
 | ORCHESTRA | Organizes interaction with the external environment and configures the required connections, execution resources, and mechanisms on the basis of the task specification |
 | GENERATION ENGINES | Perform the actual image-generation or other assigned execution operations |
+| GENERATION OPERATION / ATTEMPT / EXECUTION OPERATION | Represent the logical creative action and its technical execution lifecycle |
 | GENERATION RESULT / VARIANT | Preserve the resulting outputs and creative alternatives under the Generator's domain model |
 
 **Core rule:** the Generator specifies what it needs to accomplish the creative task; ORCHESTRA organizes how the external environment and required resources are made available.
 
 ORCHESTRA does not determine the artistic intent or substitute its own creative decisions for the Generator's domain logic. The Generator does not take over ORCHESTRA's responsibility for external-system interaction and connection organization.
 
-### 12.3 Initial integration scope
+ORCHESTRA resource allocation or engine substitution does not itself create a new GENERATION OPERATION. Whether a new ATTEMPT is required depends on the execution lifecycle and whether an actual new technical attempt is initiated.
+
+### 12.3. Initial integration scope
 
 **Agreed for the initial stage:**
 - the task specification is sufficient as the Generator's request to ORCHESTRA;
@@ -252,13 +332,13 @@ ORCHESTRA does not determine the artistic intent or substitute its own creative 
 
 This defers unnecessary complexity without preventing later architectural extension.
 
-### 12.4 Interface terminology
+### 12.4. Interface terminology
 
 The Generator-to-ORCHESTRA interaction requires a defined system connection interface and contract. The exact formal name, structure, and technical protocol are **OPEN**. The previously discussed term SYSTEM CONNECTION INTERFACE is a candidate description, not an approved canonical component name.
 
 The internal GENERATION ENGINE CONTRACT remains a separate concept: it concerns connections to execution engines within the Generator's execution domain and must not be conflated with the system-level connection to ORCHESTRA.
 
-### 12.5 Failure diagnosis and user-facing service messages
+### 12.5. Failure diagnosis and user-facing service messages
 
 **Agreed architectural principle:** internal diagnosis must preserve the actual reason why ORCHESTRA could not provide the configuration or resources required for a task. A generic user-facing message must not replace, erase, or terminate that internal diagnosis.
 
@@ -274,7 +354,7 @@ The internal GENERATION ENGINE CONTRACT remains a separate concept: it concerns 
 
 The exact diagnostic status model, reason codes, message catalog, and criteria for disclosing particular details remain **OPEN** for later specification.
 
-### 12.6 Partial configuration and execution decision
+### 12.6. Partial configuration and execution decision
 
 **Agreed architectural principle:** a partially available configuration does not automatically require stopping the task. The Generator evaluates whether the available configuration is sufficient to execute the user's task without changing its creative intent, specified parameters, or agreed execution conditions.
 
@@ -286,7 +366,7 @@ The exact diagnostic status model, reason codes, message catalog, and criteria f
 
 The exact sufficiency criteria and the handling of different classes of optional, required, and substitutable resources remain **OPEN** for technical and operational specification.
 
-### 12.7 Base configuration and task-specific execution configuration
+### 12.7. Base configuration and task-specific execution configuration
 
 **Agreed architectural refinement:** the Generator–ORCHESTRA interaction uses a standing base configuration that can be adapted for each individual task. A task does not require the entire connection to be established from scratch.
 
@@ -315,7 +395,92 @@ The detailed resource classification, equivalence criteria for substitutions, co
 - The Generator determines whether the task is sufficiently defined and can be marked **READY FOR GENERATION**. This readiness assessment is not permission to start execution.
 - Actual generation requires a separate user authorization: **AUTHORIZED FOR GENERATION**.
 
+The execution lifecycle distinguishes the following stages:
+
+1. **READY FOR GENERATION** — the request and GENERATION SPECIFICATION are sufficiently defined for execution planning.
+2. **AUTHORIZED FOR GENERATION** — the user or another properly authorized actor has granted permission for the specified creative work.
+3. **ADMITTED** — the authorization and applicable execution/resource gates have passed.
+4. **READY TO START** — the admitted ATTEMPT has passed applicable pre-launch preparation.
+5. **ACTUAL START** — the execution engine has reliably confirmed that execution actually began.
+
+These stages are not interchangeable.
+
+READY FOR GENERATION does not grant authorization. AUTHORIZED FOR GENERATION does not prove admission or actual start. ADMITTED and READY TO START do not consume creative quantity.
+
+Creative quantity is consumed only upon the first reliable confirmation of ACTUAL START for the relevant GENERATION OPERATION.
+
+### 13.1. JOB-level authorization and quantity scope
+
+One JOB may contain multiple independent GENERATION OPERATIONs under one authorization, provided that each operation remains within the exact authorized GENERATION SPECIFICATION revision, scope, validity period, and other applicable conditions.
+
+The authorization's QUANTITY SCOPE defines the maximum number of new GENERATION OPERATIONs that may be admitted under that authorization.
+
+The quantity is not consumed or fully reserved merely because the JOB is created or authorization is issued. Each GENERATION OPERATION is admitted and accounted for individually.
+
+A new GENERATION OPERATION requires an available quantity unit and must pass the applicable authorization and execution gates.
+
+A technical RETRY or RESUMPTION of a GENERATION OPERATION that has already had a confirmed ACTUAL START does not require another creative quantity unit. It must nevertheless pass renewed authorization and execution checks.
+
+### 13.2. Separate authorization and JOB conditions
+
+The following conditions are distinct and must be represented separately:
+
+- **QUANTITY SCOPE EXHAUSTED:** no additional new GENERATION OPERATION may be admitted under the exhausted scope. This does not by itself close the JOB or prevent permitted continuation of an already-started GENERATION OPERATION.
+- **AUTHORIZATION EXPIRED:** the authorization has passed its validity deadline. No new execution may start or continue under that expired authorization unless a valid authorization explicitly provides otherwise.
+- **AUTHORIZATION REVOKED:** permission has been withdrawn. New execution and continuation are blocked according to the revocation's effective scope and timing.
+- **JOB EXECUTION CLOSED:** the JOB is closed for further generation execution. No new GENERATION OPERATION or ATTEMPT may be created in that JOB, including for retry or resumption. Further generation execution requires a new JOB and a new valid authorization.
+- **JOB EXECUTION OPEN:** the JOB remains eligible for otherwise permitted generation operations, subject to authorization validity, scope, blocks, and execution checks.
+
+The companion authorization model distinguishes three independent JOB closure axes: EXECUTION CLOSURE, FINANCIAL CLOSURE, and LEGAL COMPLIANCE CLOSURE. Execution closure prohibits further generation attempts. Financial and legal closure may remain pending and continue through separately recorded post-closure events; those events do not reopen generation execution. Overall JOB closure reflects all applicable axes. The detailed authorization dimensions, independent block reasons, authority and scope checks, resource reservations, admission, start confirmation, and closure records remain governed by AUTHORIZATION CONTROL SPECIFICATION v0.1.1. This concentrate does not replace that control model.
+
+The agreed continuation exception in §13.3 — continuation of an already-started GENERATION OPERATION after QUANTITY SCOPE exhaustion, when all other conditions remain valid — requires a corresponding alignment amendment to AUTHORIZATION CONTROL SPECIFICATION. That separate document is not modified by this publication. Its source-reconciliation gap for decisions 2.10–2.12 also remains open.
+
+These conditions must not be collapsed into one generic “unavailable” or “closed” state.
+
+### 13.3. RETRY and RESUMPTION after quantity exhaustion
+
+When QUANTITY SCOPE is exhausted, a GENERATION OPERATION that has already had its first confirmed ACTUAL START may continue through RETRY or RESUMPTION within the same open JOB, provided that:
+- the JOB execution lifecycle remains open;
+- the authorization remains valid and has not been revoked;
+- the operation remains within its original authorized scope;
+- no independent legal, security, or other applicable block prevents execution;
+- all required authorization and technical resource checks pass.
+
+No additional creative quantity unit is consumed for such continuation.
+
+A GENERATION OPERATION that has never had a confirmed ACTUAL START cannot use the continuation exception. Its reservation and actual execution state must first be reconciled. It must not be treated as an already-started operation merely because it was created, admitted, or marked READY TO START.
+
+### 13.4. Final execution closure and independent JOB closure axes
+
+EXECUTION CLOSURE is an explicit lifecycle event that closes the JOB for further generation execution. It is separate from QUANTITY SCOPE exhaustion and from the other JOB closure axes.
+
+Execution closure may be recorded only after all GENERATION OPERATIONs and ATTEMPTs have been completed or explicitly classified, no unresolved UNKNOWN execution/start state remains, and applicable quantity/resource reservations have been reconciled. If these conditions cannot be met, execution closure is BLOCKED and the unresolved items and reasons remain visible.
+
+The JOB retains three independent closure axes, consistent with the companion authorization model:
+- **EXECUTION CLOSURE** — generation operations and ATTEMPTs are completed or explicitly classified. Once closed, no new GENERATION OPERATION or ATTEMPT may be created in that JOB.
+- **FINANCIAL CLOSURE** — expenses, resource reservations, provider data, and financial obligations are reconciled. Later corrections are recorded as separate post-closure events and do not authorize new execution or rewrite the original closure record.
+- **LEGAL COMPLIANCE CLOSURE** — applicable legal blocks, processing restrictions, retention and erasure obligations are completed, or legally permissible exceptions are documented. Legal obligations may continue after execution closure.
+
+Closing one axis does not automatically close the others. Overall JOB closure reflects all applicable axes. A later financial or legal event does not reopen execution closure; any further generation execution requires a new JOB and a new valid authorization.
+
+After EXECUTION CLOSURE:
+- no new GENERATION OPERATION may be admitted in that JOB;
+- no new ATTEMPT may be created in that JOB;
+- RETRY and RESUMPTION in that JOB are no longer permitted;
+- existing history and RESULTs remain preserved subject to deletion and legal-erasure requirements;
+- further creative work requires a new JOB, a valid authorization, and applicable quantity scope.
+
+Execution closure does not itself delete GENERATION OPERATIONs, ATTEMPTs, EXECUTION OPERATIONs, or RESULTs. The technical closure state machine and reconciliation protocol remain subject to technical design.
+
 The Generator may select reasonable technical execution settings without asking the user where those settings do not alter the user's intent, purpose, or material requirements.
+
+### 13.5. REPRODUCE and RE-GENERATION authorization
+
+REPRODUCE is a technical action that attempts to reproduce an already recorded RESULT using retained material, parameters, and supported reproduction mechanisms. It does not consume a creative quantity unit merely by reproducing the existing RESULT.
+
+REPRODUCE remains subject to applicable technical authorization, resource availability, access permissions, and any restrictions attached to the source material.
+
+If the system cannot perform technical reproduction and would instead create a new creative output, it must not silently proceed. The action must be presented as RE-GENERATION, represented by a new GENERATION OPERATION, and pass the new-operation authorization and quantity gates.
 
 ## 14. Output profiles and quality control
 
@@ -324,6 +489,7 @@ A3 DTF print quality is not a universal target for every creative output.
 ### 14.1. Output profiles
 
 Four distinct profiles are defined:
+
 1. CREATIVE OUTPUT — creative result against the user's idea, intent, selected style, and creative requirements.
 2. PRINT-ORIENTED OUTPUT — suitability for further print preparation, without claiming production readiness.
 3. A3 DTF PRINT OUTPUT — compliance with applicable A3 DTF requirements and technical targets.
@@ -337,7 +503,9 @@ A3 at 300 DPI is the reference target: portrait 3508 × 4961 px; landscape 4961 
 
 ### 14.3. Quality control
 
-Applicable checks may include format, dimensions, resolution, detail, transparency, contours, small elements, technical defects, and suitability for the selected profile. Each RESULT retains GENERATION QUALITY HISTORY: checks, defects, corrections, rechecks, engine, execution parameters, and evidence where available.
+Applicable checks may include format, dimensions, resolution, detail, transparency, contours, small elements, technical defects, and suitability for the selected profile.
+
+Each RESULT retains GENERATION QUALITY HISTORY: checks, defects, corrections, rechecks, engine, execution parameters, and evidence where available.
 
 ### 14.4. Assessment methods
 
@@ -352,6 +520,7 @@ PASSED requires all applicable mandatory criteria to be checked and passed. PASS
 ### 14.6. Independent failure dimensions
 
 CREATIVE FAILURE means the result does not meet user intent, style, or creative requirements. TECHNICAL FAILURE means technical defects or failure to meet applicable technical requirements. These dimensions are independent and may coexist. Technical pass does not imply creative acceptance; creative selection does not imply print suitability.
+
 ## 15. PRINT MASTER, placement, and production handoff
 
 ### 15.1. Responsibility boundaries
@@ -396,17 +565,42 @@ ATELIER may adjust print size. Effective resolution is assessed using actual pri
 ATELIER may return technical feedback. The Generator does not automatically alter source PRINT MASTER; a new version requires the user's decision. Production experience may inform future recommendations but does not silently modify existing templates or placements.
 
 HANDOFF is a separate object. Submission is not acceptance. Acceptance must be explicit and recorded. HANDOFF identifies exact PRINT MASTER version, PLACEMENT CONFIGURATION revision, PRINT PRODUCTION FILE, applicable production requirements, and quantity/order context.
+
+PRINT CORE production operations and production accounting do not consume Generator creative quantity.
+
 ## 16. Creative continuity and development of alternatives
 
 **Agreed architectural principles:**
 
-- **ITERATIVE GENERATION & CREATIVE CONTINUITY:** a repeated generation may use a previous result as a reference and preserve selected successful characteristics. Each new generation remains a separate result; earlier results are retained and never overwritten.
+- **ITERATIVE GENERATION & CREATIVE CONTINUITY:** a new GENERATION OPERATION may use a previous RESULT as a reference and preserve selected successful characteristics. Each independent new creative realization remains a separate operation and result; earlier results are retained and never overwritten.
 - **CREATIVE CONTINUITY CONTROLS:** the user may select which characteristics should be preserved, such as composition, colors, style, elements, proportions, or the overall concept.
 - **PARALLEL CREATIVE BRANCHES:** independent creative branches may develop from a common source. They do not replace one another; the user decides which branch or result to continue.
 - **MERGE OF CREATIVE RESULTS:** selected characteristics from multiple results may be combined into a new independent result. The source results remain unchanged, and the new result retains provenance links to all contributing sources.
 
-These mechanisms support creative exploration without forcing a single linear sequence or automatically selecting a winning result.
+Returning to an existing VARIANT, selecting a RESULT, or changing FEED/ARCHIVE membership does not itself create a GENERATION OPERATION.
 
+A new creative action may develop an existing VARIANT and still constitute a new GENERATION OPERATION.
+
+Creative MERGE is a separate GENERATION OPERATION. Technical file merging without creative synthesis is not.
+
+### 16.1. Partial RESULT and continuation
+
+A partial RESULT may be used in two different ways:
+
+- **RESUMPTION:** the same unfinished GENERATION OPERATION continues its execution through a new ATTEMPT. The partial RESULT and prior execution history are preserved. No new creative quantity unit is consumed.
+- **NEW CREATIVE DEVELOPMENT:** the user chooses the partial RESULT as source material for a new creative action, such as changing its composition, developing a new variation, or materially transforming it. This creates a new GENERATION OPERATION and requires a separate quantity unit.
+
+The visual similarity of the resulting output does not determine which path applies. The determining factor is whether the system is continuing the same unfinished execution or performing a new independent creative action.
+
+### 16.2. REPRODUCE and RE-GENERATION
+
+REPRODUCE attempts technical reproduction of an existing RESULT. It does not create a new creative branch merely because another technical output or file is produced.
+
+RE-GENERATION creates a new creative realization, even when the existing RESULT is used as a reference and the user requests maximum similarity.
+
+If a reproduction request cannot be fulfilled technically, the system must disclose that limitation and obtain authorization for RE-GENERATION rather than silently converting one action into the other.
+
+These mechanisms support creative exploration without forcing a single linear sequence or automatically selecting a winning result.
 
 ## 17. Normative domain model and execution relationships
 
@@ -414,23 +608,43 @@ This section establishes consolidated domain rules and logical relationships, no
 
 ### 17.1. Request and specification chain
 
-ORIGINAL REQUEST → INTERPRETED REQUEST → GENERATION SPECIFICATION → JOB.
+**ORIGINAL REQUEST → INTERPRETED REQUEST → GENERATION SPECIFICATION → JOB.**
 
-A JOB refers to one exact GENERATION SPECIFICATION revision. Material clarifications create a new revision with initiator, reason, previous/new values, effect, and time. A material change to the authorized task requires a new JOB. Earlier JOBs and history remain unchanged.
+A JOB refers to one exact GENERATION SPECIFICATION revision.
 
-### 17.2. JOB, ATTEMPT and OPERATION
+Material clarifications create a new revision with initiator, reason, previous/new values, effect, and time. A material change to the authorized task requires a new JOB. Earlier JOBs and history remain unchanged.
 
-JOB is the authorized task; ATTEMPT is one execution attempt; OPERATION is a concrete activity within an ATTEMPT. One JOB may contain multiple ATTEMPTs; one ATTEMPT multiple OPERATIONs; one OPERATION zero, one, or multiple RESULTs.
+A JOB may contain multiple independently authorized GENERATION OPERATIONs, provided each operation remains within the applicable JOB and specification scope and the authorization's QUANTITY SCOPE.
 
-Each has a separate lifecycle. A parent cannot be COMPLETED while mandatory child operations remain active or lack a final outcome. Execution outcomes include COMPLETED, PARTIALLY COMPLETED, INTERRUPTED, FAILED, CANCELLED, and UNKNOWN.
+### 17.2. JOB, GENERATION OPERATION, ATTEMPT and EXECUTION OPERATION
 
-- Technical retry without changed requirements: new ATTEMPT in same JOB.
-- Material requirement change: new SPECIFICATION revision and JOB.
-- Equivalent engine/provider substitution within authorization: new ATTEMPT in same JOB.
-- Continuation from RESULT: new ATTEMPT with exact RESULT/revision reference.
-- Repeated command delivery with same idempotency key: no second effect.
-- New ATTEMPT: new ATTEMPT/OPERATION identifiers and idempotency keys.
-- UNKNOWN: reconcile before retry; automatic retry is prohibited while outcome is uncertain.
+JOB is the authorized work package associated with an exact GENERATION SPECIFICATION revision. It has its own execution lifecycle, including an explicit EXECUTION CLOSURE. Execution closure is distinct from the independent financial and legal compliance closure axes.
+
+One JOB may contain multiple GENERATION OPERATIONs within the applicable authorization and QUANTITY SCOPE. JOB creation does not itself consume or reserve all quantity units.
+
+GENERATION OPERATION is one independently authorized logical creative action within JOB and the unit of creative quantity accounting.
+
+ATTEMPT is one technical execution attempt of a GENERATION OPERATION.
+
+EXECUTION OPERATION is a concrete executable technical action within an ATTEMPT.
+
+One GENERATION OPERATION may contain multiple ATTEMPTs. One ATTEMPT may contain multiple EXECUTION OPERATIONs.
+
+Each entity has its own identity and lifecycle. A parent cannot be treated as successfully completed while mandatory child work remains unresolved.
+
+Execution outcomes include COMPLETED, PARTIALLY COMPLETED, INTERRUPTED, FAILED, CANCELLED, and UNKNOWN, as applicable to the relevant entity.
+
+- Technical retry without changed requirements: new ATTEMPT in the same GENERATION OPERATION.
+- Resumption: continuation of the same unfinished GENERATION OPERATION through a new ATTEMPT.
+- Material requirement change: new GENERATION SPECIFICATION revision and new authorized GENERATION OPERATION; a new JOB where the authorized task materially changes.
+- Equivalent engine/provider substitution: new ATTEMPT in the same GENERATION OPERATION.
+- New creative action based on a previous RESULT: new GENERATION OPERATION with exact source RESULT/revision reference.
+- Repeated command delivery with the same idempotency key: no second effect.
+- New ATTEMPT: new ATTEMPT and EXECUTION OPERATION identifiers and new idempotency keys.
+- UNKNOWN: reconcile before retry or resumption.
+- REPRODUCE: technical reproduction of an existing RESULT, not a new creative GENERATION OPERATION, provided no new creative generation is performed.
+- RE-GENERATION: new creative GENERATION OPERATION and separate creative quantity accounting.
+- JOB EXECUTION CLOSURE: no new ATTEMPT may be created in that JOB.
 
 Retry must not duplicate already accepted RESULTs.
 
@@ -438,39 +652,118 @@ Retry must not duplicate already accepted RESULTs.
 
 RESULT is a generated or derived result object and is immutable once recorded. New generation creates a new RESULT. Editing creates a derivative object linked to its source. File conversion must not overwrite the original. PRINT MASTER is a separate production object.
 
+Each RESULT retains traceability to the EXECUTION OPERATION and ATTEMPT that produced it, and through them to its GENERATION OPERATION, JOB, and exact GENERATION SPECIFICATION revision. A reproduced technical copy must reference the source RESULT and the reproduction action; it must not be misrepresented as a new creative GENERATION OPERATION.
+
 Independent status dimensions:
 - QUALITY STATUS: PENDING, PASSED, PASSED WITH WARNINGS, FAILED, NOT REQUIRED.
 - USER SELECTION STATUS: UNREVIEWED, SELECTED, REJECTED, DEFERRED.
 - AVAILABILITY/DELETION STATUS: separate lifecycle describing available, logically deleted, under deletion, or permanently erased, as applicable.
 
-RESULT has no GENERATION STATUS. RESULT CREATED is an event, not a RESULT status. Execution state belongs to JOB, ATTEMPT, and OPERATION. Quality, user selection, and availability/deletion dimensions must not be merged.
+RESULT has no GENERATION STATUS. RESULT CREATED is an event, not a RESULT status. Execution state belongs to JOB, GENERATION OPERATION, ATTEMPT, and EXECUTION OPERATION. Quality, user selection, and availability/deletion dimensions must not be merged.
 
 ### 17.4. VARIANT and ITERATION
 
-VARIANT is a creative branch; ITERATION is a development step. A VARIANT may have multiple ITERATIONs and an ITERATION may contribute to multiple VARIANTs. Returning to an existing branch does not create a duplicate. The relationship may be many-to-many. Each RESULT's branch association is explicit and traceable.
+VARIANT is a creative branch; ITERATION is a development step.
+
+A VARIANT may have multiple ITERATIONs and an ITERATION may contribute to multiple VARIANTs. The relationship may be many-to-many.
+
+A VARIANT is not a GENERATION OPERATION. An ITERATION is not automatically a GENERATION OPERATION.
+
+A new independent creative action may develop an existing VARIANT and still constitute a new GENERATION OPERATION.
+
+Returning to an existing branch, selecting an existing RESULT, or changing collection membership does not itself consume creative quantity.
+
+Each RESULT's branch association is explicit and traceable. The number of VARIANTs, ITERATIONs or RESULTs is not a substitute for the GENERATION OPERATION quantity ledger.
 
 ### 17.5. MERGE
 
-MERGE is a distinct GENERATION OPERATION within JOB/ATTEMPT. It uses exact source RESULT IDs/revisions and records each MERGE SOURCE CONTRIBUTION, including role, selected characteristics, exclusions, and changes.
+MERGE has two distinct functional forms.
 
-Successful MERGE creates a new independent RESULT. Failed MERGE without actual output creates no RESULT. A partial actual output may be preserved as a RESULT with incomplete state and quality assessment. Sources remain unchanged. Output may be associated with a new VARIANT or explicitly selected existing branch. Repeated MERGE is a new OPERATION or ATTEMPT according to execution context.
+**CREATIVE MERGE**
 
-### 17.6. Authorization and engine substitution
+Creative MERGE combines selected characteristics of multiple source RESULTs to create a new composition.
 
-Authorization applies to a specific JOB and exact GENERATION SPECIFICATION revision. Technical adjustments/substitutions are allowed only if they preserve creative intent, material requirements, and agreed conditions. Material changes require user confirmation and, where appropriate, a new specification revision and JOB.
+It is a distinct GENERATION OPERATION, with its own ATTEMPT and EXECUTION OPERATION history.
 
-READY FOR GENERATION is not authorization. Retry may use existing authorization only while requirements and conditions remain unchanged. ORCHESTRA may organize resources but may not expand authorization.
+It references exact source RESULT IDs/revisions and records each MERGE SOURCE CONTRIBUTION, including role, selected characteristics, exclusions, and changes.
+
+The first reliable ACTUAL START consumes one creative quantity unit for this GENERATION OPERATION.
+
+A successful MERGE creates a new independent RESULT. Source RESULTs remain unchanged.
+
+A failed MERGE without actual output creates no RESULT. A partial actual output may be preserved as a RESULT with incomplete execution and quality state.
+
+The output may be associated with a new VARIANT or an explicitly selected existing branch.
+
+**TECHNICAL FILE MERGE**
+
+Technical file merging, packaging, conversion, or assembly without creative synthesis is not a creative MERGE and does not create a GENERATION OPERATION solely by virtue of file combination.
+
+It follows applicable technical execution and resource controls.
+
+A technical retry of creative MERGE does not create a new GENERATION OPERATION or consume another creative quantity unit.
+
+### 17.6. Authorization, quantity scope, JOB lifecycle and engine substitution
+
+Authorization applies to a JOB and the exact GENERATION SPECIFICATION revision, with the authorized GENERATION OPERATIONs and applicable scopes recorded.
+
+One JOB may contain multiple GENERATION OPERATIONs within its authorized QUANTITY SCOPE. Each new GENERATION OPERATION is admitted and accounted for individually.
+
+Creative quantity is consumed once, upon the first reliable confirmation of ACTUAL START for that GENERATION OPERATION.
+
+Before first ACTUAL START:
+- creation of JOB or GENERATION OPERATION does not consume quantity;
+- reservation and admission do not consume quantity;
+- READY TO START does not consume quantity;
+- confirmed non-launch releases the reservation;
+- an unresolved UNKNOWN state retains the reservation pending reconciliation.
+
+After first confirmed ACTUAL START:
+- RETRY and RESUMPTION within the same GENERATION OPERATION do not reserve or consume another creative quantity unit;
+- renewed authorization and technical execution checks remain mandatory;
+- the operation must remain within its original authorized scope.
+
+The following conditions are distinct:
+
+1. **QUANTITY SCOPE EXHAUSTED:** prevents admission of additional new GENERATION OPERATIONs under that scope. It does not by itself close JOB or prohibit continuation of an already-started GENERATION OPERATION.
+2. **AUTHORIZATION EXPIRED:** prevents execution under the expired authorization, including continuation, unless another valid authorization applies.
+3. **AUTHORIZATION REVOKED:** blocks execution according to the effective scope and timing of revocation.
+4. **JOB EXECUTION CLOSED:** prevents creation of any further ATTEMPT or GENERATION OPERATION in that JOB. Financial and legal compliance closure remain independent axes; further generation execution requires a new JOB and new authorization.
+5. **JOB OPEN:** permits otherwise valid operations subject to authorization, quantity, scope, and technical checks.
+
+A GENERATION OPERATION that has not had a confirmed ACTUAL START cannot use the exception for continuation after quantity exhaustion. Its reservation and actual state must first be reconciled.
+
+Equivalent engine/provider substitution within authorization creates a new ATTEMPT, not a new GENERATION OPERATION, and does not consume another creative quantity unit.
+
+ORCHESTRA may organize resources but may not expand authorization, change creative intent, or independently create permission.
+
+REPRODUCE is subject to technical authorization and resource checks but does not consume creative quantity merely because it technically reproduces an existing RESULT. If a new creative generation is required, the action must be converted to RE-GENERATION only after the user is informed and the new-operation authorization and quantity gates pass.
 
 ### 17.7. Partial execution and user acceptance
 
-PARTIALLY COMPLETED describes actual execution. USER ACCEPTANCE OF PARTIAL RESULT is a separate explicit user decision. The system must not infer acceptance from completion or availability. Unexecuted operations retain their states/reasons; an unexecuted portion is not automatically defective or successful. Acceptance does not erase history or accept the unfinished portion.
+PARTIALLY COMPLETED describes actual execution at the relevant JOB, GENERATION OPERATION, or ATTEMPT level.
+
+USER ACCEPTANCE OF PARTIAL RESULT is a separate explicit user decision.
+
+The system must not infer acceptance from completion or availability.
+
+Unexecuted EXECUTION OPERATIONs retain their states and reasons. An unexecuted portion is not automatically defective or successful.
+
+Acceptance does not erase execution history or accept unfinished work.
+
+RESUMPTION continues the same unfinished GENERATION OPERATION, if the JOB execution lifecycle remains open and authorization is valid.
+
+A new creative development based on an already recorded partial RESULT creates a new GENERATION OPERATION. It must not be represented as RESUMPTION merely because the source RESULT came from an interrupted operation.
+
 ## 18. FEED, MY ARCHIVE and creative membership
 
 This section supersedes any earlier preliminary wording that treats individual RESULTs as the primary FEED entries.
 
 ### 18.1. FEED displays VARIANTs
 
-GENERATOR FEED displays VARIANTs, not individual RESULTs as independent feed entries. Opening a VARIANT provides access to its associated RESULTs. Selecting a RESULT does not automatically create a VARIANT. A new creative branch requires an explicit user action or defined operation.
+GENERATOR FEED displays VARIANTs, not individual RESULTs as independent feed entries. Opening a VARIANT provides access to its associated RESULTs.
+
+Selecting a RESULT does not automatically create a VARIANT. A new creative branch requires an explicit user action or defined operation.
 
 ### 18.2. Independent memberships
 
@@ -480,11 +773,14 @@ FEED and MY ARCHIVE are independent collections. Removing a FEED ITEM does not r
 
 ### 18.3. Persistence
 
-FEED is a persistent working selection, with approximately 4–5 cards visible in a horizontal row on a wide screen, horizontal scrolling and left/right arrows. It persists between visits and sessions. The first version uses one chronological feed; grouping, filters and sorting may be added later. MY ARCHIVE is separately managed.
+FEED is a persistent working selection, with approximately 4–5 cards visible in a horizontal row on a wide screen, horizontal scrolling and left/right arrows. It persists between visits and sessions.
+
+The first version uses one chronological feed; grouping, filters and sorting may be added later. MY ARCHIVE is separately managed.
 
 ## 19. Deletion, retention and dependent production obligations
 
 Deletion types:
+
 1. REMOVE FROM COLLECTION — removes FEED/archive membership; underlying object remains.
 2. LOGICAL DELETE — makes an object unavailable for ordinary use while retaining only permitted/necessary history.
 3. PERMANENT ERASURE — physically removes or irreversibly anonymizes data where required or authorized and legally permissible.
@@ -495,16 +791,25 @@ An accepted production obligation is not automatically cancelled by source delet
 
 ### 19.1. Legal erasure and history
 
-Mandatory legal deletion takes priority over ordinary history, provenance, and audit retention. Remove or irreversibly anonymize prohibited data, including applicable derivative copies, attachments, references, indexes, caches, and event-log content. Retain only legally permissible metadata and record the deletion outcome without preserving prohibited content.
+Mandatory legal deletion takes priority over ordinary history, provenance, and audit retention.
+
+Remove or irreversibly anonymize prohibited data, including applicable derivative copies, attachments, references, indexes, caches, and event-log content.
+
+Retain only legally permissible metadata and record the deletion outcome without preserving prohibited content.
 
 ### 19.2. Production obligation and quantity history
 
-Production obligations and records are retained only as permitted by law and retention requirements. If a record may remain but source content must be erased, retain only legally permissible metadata. Production history is not a basis to retain prohibited data.
+Production obligations and records are retained only as permitted by law and retention requirements.
+
+If a record may remain but source content must be erased, retain only legally permissible metadata. Production history is not a basis to retain prohibited data.
+
 ## 20. Output profiles, quality and production chain
 
 ### 20.1. Output profiles
 
-Four profiles: CREATIVE OUTPUT, PRINT-ORIENTED OUTPUT, A3 DTF PRINT OUTPUT, PRODUCTION QUALITY. Each has its own criteria and scope. A3 DTF is not a universal constraint. Production quality is not interchangeable with generation quality.
+Four profiles: CREATIVE OUTPUT, PRINT-ORIENTED OUTPUT, A3 DTF PRINT OUTPUT, PRODUCTION QUALITY.
+
+Each has its own criteria and scope. A3 DTF is not a universal constraint. Production quality is not interchangeable with generation quality.
 
 ### 20.2. A3 DTF reference
 
@@ -512,17 +817,25 @@ A3 at 300 DPI: portrait 3508 × 4961 px; landscape 4961 × 3508 px. PNG transpar
 
 ### 20.3. Quality control
 
-Applicable checks include format, dimensions, resolution, detail, transparency, contours, small elements, technical defects, and profile suitability. Each RESULT retains GENERATION QUALITY HISTORY with checks, defects, corrections, rechecks, engine, parameters, and evidence where available.
+Applicable checks include format, dimensions, resolution, detail, transparency, contours, small elements, technical defects, and profile suitability.
 
-Quality statuses: PENDING, PASSED, PASSED WITH WARNINGS, FAILED, NOT REQUIRED. PASSED requires all mandatory criteria checked and passed. Failed results are retained. CREATIVE FAILURE and TECHNICAL FAILURE are distinct and may coexist.
+Each RESULT retains GENERATION QUALITY HISTORY with checks, defects, corrections, rechecks, engine, parameters, and evidence where available.
+
+Quality statuses: PENDING, PASSED, PASSED WITH WARNINGS, FAILED, NOT REQUIRED.
+
+PASSED requires all mandatory criteria checked and passed. Failed results are retained. CREATIVE FAILURE and TECHNICAL FAILURE are distinct and may coexist.
 
 ### 20.4. Production domain
 
-HANDOFF → PRODUCTION ORDER → PRODUCTION RUN → PRODUCTION ATTEMPT → PRODUCTION RECORD.
+**HANDOFF → PRODUCTION ORDER → PRODUCTION RUN → PRODUCTION ATTEMPT → PRODUCTION RECORD.**
 
-A PRODUCTION ORDER may be created only after HANDOFF is explicitly ACCEPTED. One accepted HANDOFF may lead to 1..N PRODUCTION ORDERs; one ORDER to 1..N RUNs; one RUN to 1..N ATTEMPTs; one ATTEMPT to 1..N RECORDs.
+A PRODUCTION ORDER may be created only after HANDOFF is explicitly ACCEPTED.
 
-Submitted HANDOFF is not an accepted obligation. Production record is not a generation RESULT or PRINT MASTER. Traceability runs from source RESULT and PRINT MASTER version through placement, handoff, order, run, attempt, and record. Not every RESULT enters production.
+One accepted HANDOFF may lead to 1..N PRODUCTION ORDERs; one ORDER to 1..N RUNs; one RUN to 1..N ATTEMPTs; one ATTEMPT to 1..N RECORDs.
+
+Submitted HANDOFF is not an accepted obligation. Production record is not a generation RESULT or PRINT MASTER.
+
+Traceability runs from source RESULT and PRINT MASTER version through placement, handoff, order, run, attempt, and record. Not every RESULT enters production.
 
 ### 20.5. Quantitative production accounting
 
@@ -542,77 +855,167 @@ Each PRODUCTION RECORD belongs to a specific PRODUCTION ATTEMPT. Repeated manufa
 
 These indicators are not all mutually exclusive status buckets. PLANNED, PRODUCED, QUALITY PASSED, and REPRODUCED are measures/events at defined stages. DEFECTIVE, SENT FOR REWORK, FINALLY ACCEPTED, and OUTSTANDING describe dispositions/outcomes at the applicable point in the lifecycle.
 
-The model prevents double counting of the same physical item in mutually exclusive current dispositions. An item cannot simultaneously be FINALLY ACCEPTED, DEFECTIVE, and OUTSTANDING. OUTSTANDING is uncompleted remainder, not a defect. SENT FOR REWORK does not mean rework is complete. REPRODUCED records new actual manufacturing and must not double-count an accepted item. Partial acceptance does not accept the outstanding remainder.
+The model prevents double counting of the same physical item in mutually exclusive current dispositions. An item cannot simultaneously be FINALLY ACCEPTED, DEFECTIVE, and OUTSTANDING.
 
-Prefer an event/movement-based quantity history linked to PRODUCTION ATTEMPT, deriving current totals from that history. Where items are not serialized, quantity allocations and transitions must still reconcile without duplication. Independent manual counters must not contradict the production history. Detailed schema and reconciliation formulas remain for technical specification.
+OUTSTANDING is uncompleted remainder, not a defect. SENT FOR REWORK does not mean rework is complete. REPRODUCED records new actual manufacturing and must not double-count an accepted item. Partial acceptance does not accept the outstanding remainder.
+
+Prefer an event/movement-based quantity history linked to PRODUCTION ATTEMPT, deriving current totals from that history. Where items are not serialized, quantity allocations and transitions must still reconcile without duplication. Independent manual counters must not contradict the production history.
+
+Detailed schema and reconciliation formulas remain for technical specification.
+
 ## 21. Ownership, stewardship, permissions and integration contracts
 
-The architecture distinguishes USER OWNERSHIP / AUTHORSHIP, DOMAIN STEWARDSHIP, ACCESS PERMISSIONS and USAGE AUTHORIZATION. Domain stewardship does not imply ownership or a right to use material. Access permission does not automatically grant production or publication authority. Transfer between systems does not transfer ownership.
+The architecture distinguishes USER OWNERSHIP / AUTHORSHIP, DOMAIN STEWARDSHIP, ACCESS PERMISSIONS and USAGE AUTHORIZATION.
 
-GENERATION ENGINE CONTRACT governs interaction with an execution engine. SYSTEM CONNECTION INTERFACE governs system-level interaction between Generator and ORCHESTRA. These contracts are distinct. Generator defines the creative task and requirements; ORCHESTRA organizes external resources and execution environment; generation engines perform assigned operations.
+Domain stewardship does not imply ownership or a right to use material. Access permission does not automatically grant production or publication authority. Transfer between systems does not transfer ownership.
+
+GENERATION ENGINE CONTRACT governs interaction with an execution engine. SYSTEM CONNECTION INTERFACE governs system-level interaction between Generator and ORCHESTRA. These contracts are distinct.
+
+Generator defines the creative task and requirements; ORCHESTRA organizes external resources and execution environment; generation engines perform assigned operations.
 
 ## 22. Feedback, Knowledge Base and validation
 
 Each functional domain is responsible for provenance and reliability of feedback originating in that domain. Technical feedback from ATELIER or PRINT CORE may inform recommendations but does not automatically change source materials or confirmed knowledge.
 
-Feedback identifies the exact object and revision, source, actor, time, context, evidence and status. Corrections do not erase original feedback; they are subsequent events or linked corrective entries.
+Feedback identifies the exact object and revision, source, actor, time, context, evidence, and status. Corrections do not erase original feedback; they are subsequent events or linked corrective entries.
 
-Generator is responsible for its Knowledge Base. External information does not automatically become confirmed knowledge. A knowledge item distinguishes source, evidence, validation status, limitations and permitted context. Knowledge claims retain VALIDATION EVIDENCE.
+Generator is responsible for its Knowledge Base. External information does not automatically become confirmed knowledge. A knowledge item distinguishes source, evidence, validation status, limitations, and permitted context. Knowledge claims retain VALIDATION EVIDENCE.
 
 ## 23. Integrity, versioning, events and recovery
 
-Material changes create new revisions or derivative objects. JOB and OPERATION refer to exact specification/configuration revisions. Historical events are not rewritten; corrections are corrective events or new revisions.
+Material changes create new revisions or derivative objects. JOB and GENERATION OPERATION refer to exact specification/configuration revisions. Historical events are not rewritten; corrections are corrective events or new revisions.
 
 ### 23.1. Event identity
 
-EVENT ACTOR identifies the person/system initiating or performing an event. EVENT RECORDER identifies the component recording it. They may coincide but are not interchangeable. An event identifies object/revision, event type, actor, recorder, time, outcome, and authorization context where applicable.
+EVENT ACTOR identifies the person/system initiating or performing an event. EVENT RECORDER identifies the component recording it. They may coincide but are not interchangeable.
+
+An event identifies object/revision, event type, actor, recorder, time, outcome, and authorization context where applicable.
 
 ### 23.2. Idempotency and execution recovery
 
-Require no silent loss of accepted data, idempotent handling of repeated command delivery, distinct identifiers for new attempts, clear execution outcomes, preservation of independent RESULTs after interruption, recovery without duplication, and reconciliation where handoff/receipt/acceptance is uncertain.
+Idempotency and recovery apply across the full execution hierarchy.
 
-Same idempotency key must not create a second effect. New ATTEMPT has its own ATTEMPT ID, OPERATION IDs, and idempotency keys. UNKNOWN requires reconciliation before retry; unresolved risk must be recorded before proceeding.
+Repeated command delivery with the same idempotency key must not create a second effect.
+
+A new ATTEMPT has its own ATTEMPT ID, EXECUTION OPERATION IDs, and idempotency keys, while remaining linked to the same GENERATION OPERATION when it is a retry or resumption.
+
+Creative quantity consumption is idempotent at GENERATION OPERATION level.
+
+REPRODUCE has separate technical idempotency protection and does not create a creative quantity consumption event. RE-GENERATION follows the GENERATION OPERATION quantity rules.
+
+UNKNOWN requires reconciliation before another launch. Unresolved risk must be recorded before any permitted continuation.
+
+Recovery must prevent silent loss of accepted data, duplication of accepted RESULTs, and loss of provenance.
+
+A JOB whose EXECUTION CLOSURE has been recorded cannot receive a new ATTEMPT. Recovery and reconciliation must not silently reopen generation execution. Financial or legal post-closure events do not reopen it. Any further execution requires a new JOB and valid authorization.
 
 ### 23.3. Partial execution
 
-Execution outcomes include FAILED, INTERRUPTED, CANCELLED, COMPLETED, PARTIALLY COMPLETED, and UNKNOWN. PARTIALLY COMPLETED describes execution, not user acceptance. USER ACCEPTANCE OF PARTIAL RESULT is separate. Unfinished operations retain states/reasons; partial acceptance does not rewrite history.
+Execution outcomes include FAILED, INTERRUPTED, CANCELLED, COMPLETED, PARTIALLY COMPLETED, and UNKNOWN.
+
+PARTIALLY COMPLETED describes execution, not user acceptance. USER ACCEPTANCE OF PARTIAL RESULT is separate.
+
+Unfinished operations retain states/reasons; partial acceptance does not rewrite history.
+
+RESUMPTION continues the same unfinished GENERATION OPERATION through a new ATTEMPT, subject to an open JOB and valid authorization.
+
+Using a partial RESULT as the source for a new creative action creates a new GENERATION OPERATION.
 
 ### 23.4. MERGE integrity
 
-MERGE source references identify exact RESULT IDs/revisions. MERGE SOURCE CONTRIBUTION records roles, selected characteristics, exclusions, and modifications. Successful MERGE creates a new RESULT; failed MERGE without actual output creates none; partial actual output may be retained with partial state and quality. Sources remain unchanged.
+Creative MERGE is a GENERATION OPERATION and must retain exact source RESULT IDs/revisions and MERGE SOURCE CONTRIBUTION records.
+
+Technical file merging without creative synthesis is not a creative GENERATION OPERATION.
+
+Successful creative MERGE creates a new independent RESULT; failed MERGE without actual output creates none; partial actual output may be retained with partial state and quality.
+
+Sources remain unchanged.
 
 ### 23.5. Deletion and integrity
 
-Legal deletion and permanent erasure take priority over ordinary history retention. Integrity mechanisms, event logs, recovery processes, and provenance records must not retain data that must lawfully be erased. Only legally permissible metadata may remain.
+Legal deletion and permanent erasure take priority over ordinary history retention.
+
+Integrity mechanisms, event logs, recovery processes, and provenance records must not retain data that must lawfully be erased. Only legally permissible metadata may remain.
+
 ## 24. Phased implementation and functional readiness
 
 ### 24.1. Architecture and implementation depth
 
-Architectural requirements apply from Phase I. Implementation may be simplified if it does not contradict domain boundaries, identity, authorization, provenance, RESULT independence, lifecycle rules, or separation of generation and production.
+Architectural requirements apply from Phase I.
+
+Implementation may be simplified if it does not contradict domain boundaries, identity, authorization, provenance, RESULT independence, lifecycle rules, or separation of generation and production.
 
 Phase I must not block Phase II or require avoidable redesign of core identities/relationships. Non-essential interface and automation may be postponed, but incompatible identities and loss of required distinctions are prohibited.
 
 ### 24.2. Phase I outcome
 
-Phase I delivers a usable cycle: REQUEST → GENERATION → COMPARISON OF ALTERNATIVES → USER SELECTION → DEVELOPMENT OF A SELECTED BRANCH.
+Phase I delivers a usable creative cycle:
 
-It supports persistent FEED displaying VARIANTs, explicit generation authorization, explicit user selection, preservation of RESULTs, independent execution and quality statuses, applicable output profiles, traceability to request/specification, and retry without duplication within the same JOB when requirements are unchanged.
+**REQUEST → GENERATION SPECIFICATION → AUTHORIZATION → GENERATION OPERATION → ATTEMPT / EXECUTION → RESULTs → COMPARISON OF ALTERNATIVES → USER SELECTION → DEVELOPMENT OF A SELECTED BRANCH.**
+
+It supports:
+- distinct JOB, GENERATION OPERATION, ATTEMPT, and EXECUTION OPERATION identities;
+- multiple GENERATION OPERATIONs within one authorized JOB and QUANTITY SCOPE;
+- explicit authorization and creative quantity control;
+- first-start consumption and idempotent accounting;
+- technical retry and resumption without duplicate creative consumption;
+- UNKNOWN reconciliation;
+- preservation of independent RESULTs;
+- independent execution and quality statuses;
+- applicable output profiles;
+- persistent FEED displaying VARIANTs;
+- explicit user selection;
+- traceability to exact request and specification revisions.
 
 ### 24.3. Phase II expansion
 
-Phase II may add MY ARCHIVE, expanded file representations, EDITOR INTAKE, broader integration, advanced filtering/grouping, templates, workflow automation, and extended production traceability/accounting. These choices do not weaken the Phase I logical model.
+Phase II may add MY ARCHIVE, expanded file representations, EDITOR INTAKE, broader integration, advanced filtering/grouping, templates, workflow automation, and extended production traceability/accounting.
+
+These choices do not weaken the Phase I logical model.
 
 ### 24.4. Functional readiness
 
-Readiness requires code/data behavior, working UI, successful real scenarios, correct success/failure/interruption/recovery handling, verified permissions and authorization boundaries, traceability of requests/specifications/attempts/operations/results, verified FEED/archive behavior, correct partial execution and user acceptance, and documented limitations/acceptance outcomes.
+Readiness requires code/data behavior, working UI, and successful real scenarios covering the complete GENERATION OPERATION lifecycle.
 
-Code or a screen alone does not establish readiness. Production readiness additionally verifies PRINT MASTER provenance, placement configuration, production file generation, HANDOFF acceptance, production records, and quantitative accounting.
+Verification includes:
+- correct creation and identity of JOB, GENERATION OPERATION, ATTEMPT, and EXECUTION OPERATION;
+- correct authorization and quantity reservation;
+- consumption only at first confirmed ACTUAL START;
+- release after confirmed non-launch;
+- no duplicate consumption after retry or resumption;
+- continuation of an already-started operation after quantity exhaustion, where the JOB execution lifecycle remains open and all other conditions permit;
+- prohibition of new ATTEMPTs after JOB EXECUTION CLOSURE;
+- distinction between quantity exhaustion, expiry, revocation, and JOB EXECUTION CLOSURE;
+- UNKNOWN reconciliation and prevention of duplicate launches;
+- correct REPRODUCE behavior without creative quantity consumption;
+- prohibition on silently converting REPRODUCE into RE-GENERATION;
+- correct RE-GENERATION authorization and quantity consumption;
+- correct creative and technical MERGE behavior;
+- verified RESULT provenance;
+- verified FEED/archive behavior;
+- correct partial execution and user acceptance;
+- documented limitations and acceptance outcomes.
+
+Code or a screen alone does not establish readiness.
+
+Production readiness additionally verifies PRINT MASTER provenance, placement configuration, production file generation, HANDOFF acceptance, production records, and quantitative accounting.
+
 ## 25. Controlled editorial and source-fidelity note
 
-This v0.6.2 is a controlled successor to the published v0.6.1.
+This v0.7.1 is a controlled reconstruction and successor assembled from the published v0.6.2, AUTHORIZATION CONTROL SPECIFICATION v0.1.1, and decisions confirmed in the working discussions. It is not a verbatim recovery of an earlier v0.6 or v0.7.1 writing-block artifact.
 
-It preserves the available v0.4 source and integrates the architectural decisions and clarifications agreed on 2026-12-25, including JOB/ATTEMPT/OPERATION, retry/idempotency/UNKNOWN reconciliation; RESULT identity, immutability, and independent statuses; RESULT-to-PRINT MASTER provenance and version relationships; PLACEMENT CONFIGURATION and PRINT PRODUCTION FILE references; partial execution and separate user acceptance; production quantity accounting and attempt-level records; MERGE outcomes and source contribution; legal erasure and dependent-object handling; four output/quality profiles; FEED/MY ARCHIVE membership; and authorization, ownership, permissions, and integration boundaries.
+It introduces the execution hierarchy:
 
-The complete prior v0.6 writing-block text was not available for verbatim recovery. This document must not be described as a verbatim recovery of the earlier v0.6 draft.
+**JOB → GENERATION OPERATION → ATTEMPT → EXECUTION OPERATION → RESULT**
+
+and establishes GENERATION OPERATION as the unit of creative quantity accounting.
+
+It distinguishes independent creative variation from technical retry and resumption; defines first-confirmed-start consumption; separates creative MERGE from technical file merging; distinguishes REPRODUCE from RE-GENERATION; and separates quantity exhaustion, authorization expiry, authorization revocation, and JOB EXECUTION CLOSURE.
+
+It also establishes that one JOB may contain multiple GENERATION OPERATIONs within the authorized QUANTITY SCOPE, while JOB EXECUTION CLOSURE prohibits further ATTEMPT creation in that JOB.
+
+The earlier v0.6.2 wording remains part of the historical publication record and is superseded where it conflicts with the normative rules of v0.7.1.
+
+The complete prior v0.6 writing-block text was not available for verbatim recovery. The exact approved wording of authorization decisions 2.10–2.12 also remains unrecovered in AUTHORIZATION CONTROL SPECIFICATION v0.1.1; this concentrate does not reconstruct those missing decisions. This document must not be described as a verbatim recovery of the earlier v0.6 draft or as a source-complete authorization specification.
 
 This is an architectural concentrate, not a technical specification or implementation authorization. Physical schema, code, deployment, operational configuration, and production changes require their own technical design and explicit authorization.
