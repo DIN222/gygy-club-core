@@ -1,12 +1,12 @@
 # GY-GY PRINT GENERATOR — AUTHORIZATION CONTROL SPECIFICATION
 
 - **Document:** AUTHORIZATION_CONTROL_SPECIFICATION
-- **Version:** 0.1.1
-- **Date:** 2026-12-25
-- **Status:** Functional model consolidated; technical design not completed
+- **Version:** 0.1.2
+- **Date:** 2026-12-26
+- **Status:** Functional model consolidated and synchronized with architecture concentrate; technical design not completed
 - **Repository:** `DIN222/gygy-club-core`
 - **Branch:** `main`
-- **Related baseline:** [GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE.md](./GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE.md), v0.6.2
+- **Related baseline:** [GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE.md](./GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE.md), v0.7.2
 
 > This document records the agreed functional authorization model. It is not an implementation specification, executable policy, API contract, database schema, or permission to begin coding. The exact wording of decisions 2.9–2.12 was not recoverable from the source material available during this consolidation. Those four entries are explicitly marked as source-reconciliation gaps rather than reconstructed by assumption. The document must not be treated as a complete verbatim transcript of the discussion.
 
@@ -73,8 +73,10 @@ The agreed lifecycle labels are PENDING, AUTHORIZED, REVOKED, EXPIRED, CONSUMED 
 **2.5 — AUTHORIZATION VALIDITY**
 Two validity modes are agreed:
 - LIMITED AUTHORIZATION — valid until a specified expiry.
-- UNTIL REVOKED — valid until revoked, exhausted, or the relevant task is completed.
-Both are bound to a specific JOB and specification revision. Validity is rechecked before every new operation.
+- UNTIL REVOKED — remains valid until revoked; it does not expire merely because QUANTITY SCOPE is exhausted.
+Both are bound to a specific JOB and exact GENERATION SPECIFICATION revision. Validity is rechecked before every ATTEMPT.
+
+Quantity exhaustion does not terminate authorization validity for a GENERATION OPERATION whose first ACTUAL START has been reliably confirmed. Such validity does not extend an expiry date, override revocation or active blocks, expand scope, or permit execution after JOB EXECUTION CLOSURE. It does not authorize a new GENERATION OPERATION.
 
 **2.6 — AUTHORITY SEPARATION**
 - JOB OWNER issues and revokes permission for their JOB.
@@ -86,15 +88,31 @@ Both are bound to a specific JOB and specification revision. Validity is recheck
 Maintain a distinct AUTHORIZATION EVENT LOG for issuance, status changes, revocation, expiry, blocking/unblocking, actor, time and reason. Ordinary operations are append-only and do not rewrite or delete prior events. Mandatory legal erasure takes precedence; the log must not retain content that the law requires to be erased.
 
 **2.8 — AUTHORIZATION GATE**
-Before every new GENERATION OPERATION, an AUTHORIZATION GATE must verify:
-- existence and authenticity of permission;
-- initiator's authority;
-- JOB and exact specification revision;
-- lifecycle and validity;
-- blocks and revocation;
-- remaining quantity;
-- CONTENT SCOPE and EXECUTION SCOPE.
-If a mandatory check fails, execution is prohibited: FAIL = NO EXECUTION.
+The AUTHORIZATION GATE is evaluated before every ATTEMPT. It must identify which admission path applies.
+
+**A. NEW GENERATION OPERATION**
+- Verify permission, authority, JOB and exact specification revision.
+- Verify lifecycle and validity, blocks, CONTENT SCOPE, EXECUTION SCOPE and QUANTITY SCOPE.
+- Require an available creative quantity unit and atomically reserve it before admission.
+
+**B. PRE-START RETRY**
+- Applies only when the same GENERATION OPERATION has no reliably confirmed first ACTUAL START and the preceding ATTEMPT is reliably confirmed as NON-START.
+- Release the prior creative quantity reservation and require a new atomic reservation for the next ATTEMPT.
+- Recheck authorization, authority, JOB, exact specification revision, unchanged material requirements, scope and blocks.
+- If no creative quantity remains, reject the launch.
+
+**C. POST-START RETRY / RESUMPTION**
+- Applies only after the first ACTUAL START of the same GENERATION OPERATION has been reliably confirmed.
+- Preserve the same GENERATION OPERATION ID, JOB, exact specification revision and materially unchanged creative requirements.
+- Recheck authorization validity, authority, scope, blocks and that JOB EXECUTION CLOSURE has not occurred.
+- Do not reserve or consume another creative quantity unit.
+- Recheck and reserve applicable compute, budget, provider and other technical resources for the new ATTEMPT as required.
+
+**UNKNOWN**
+- Retain the applicable reservation and reconcile before another launch.
+- UNKNOWN is neither NON-START nor confirmed ACTUAL START and cannot qualify for post-start continuation.
+
+A material change in creative intent or requirements requires a new GENERATION OPERATION. If any mandatory check fails, execution is prohibited: FAIL = NO EXECUTION.
 
 **2.9 — ATOMIC AUTHORIZATION CONSUMPTION**
 The agreed functional substance has been recovered from the saved working summary; the exact original wording is not available, so this is a controlled reconstruction rather than a verbatim quotation:
@@ -204,21 +222,24 @@ The exact titles and approved substance of decisions 2.10, 2.11 and 2.12 have no
 
 **2.25 — POST-BLOCK AUTHORIZATION REVALIDATION**
 After the last active block is cleared, recheck:
-- parent authorization;
-- validity and remaining quantity;
+- parent authorization, lifecycle and validity;
 - JOB and exact specification revision;
 - initiator/delegate authority;
 - absence of other blocks;
-- reservation validity;
-- whether requirements changed during the block.
-If any check fails, execution remains blocked.
+- whether requirements changed during the block;
+- actual execution history and whether the GENERATION OPERATION has a reliably confirmed first ACTUAL START;
+- the applicable quantity path and current reservation state;
+- required technical resource reservations and limits.
+
+Apply the NEW GENERATION OPERATION, PRE-START RETRY or POST-START RETRY / RESUMPTION path defined in 2.8. An unresolved UNKNOWN state requires reconciliation. Revalidation itself does not reserve quantity, admit an ATTEMPT or restart execution. If any mandatory check fails, execution remains blocked.
 
 **2.26 — NO IMPLICIT RESUMPTION**
 - Clearing a block and passing revalidation do not automatically restart an operation.
 - Use READY FOR RESUMPTION as the intermediate state.
 - Continuing requires a separate confirmation within the existing authorization.
-- If authorization expired, was revoked or exhausted, obtain new permission.
-- Prior confirmation is not perpetual.
+- Expiry, revocation or an active block prevents execution, including continuation.
+- QUANTITY SCOPE exhaustion prevents admission of a new GENERATION OPERATION and a pre-start retry requiring a new reservation; it does not by itself prevent a qualifying post-start retry/resumption of the same GENERATION OPERATION.
+- Prior confirmation is not perpetual; all authorization and technical checks are repeated before the new ATTEMPT.
 
 **2.27 — RESUMPTION AUTHORIZATION BOUNDARY**
 - Resumption confirmation permits only continuation of the same operation.
@@ -231,12 +252,14 @@ If any check fails, execution remains blocked.
 ### 3.4 Retry and engine fallback
 
 **2.28 — RESUMPTION VS TECHNICAL RETRY**
-- RESUMPTION continues an operation interrupted by a block/stop.
-- TECHNICAL RETRY is a new technical attempt with unchanged requirements.
-- Both remain within the original JOB and specification.
-- Each receives its own ATTEMPT and ID.
-- Neither creates a creative variant by itself.
-- Both pass the AUTHORIZATION GATE again.
+- RESUMPTION continues the same unfinished GENERATION OPERATION after interruption or blocking; TECHNICAL RETRY is a new ATTEMPT for that same operation after a technical failure or confirmed NON-START.
+- Both remain within the original JOB, exact GENERATION SPECIFICATION revision and materially unchanged creative requirements.
+- Each receives its own ATTEMPT ID and execution history while retaining the same GENERATION OPERATION ID.
+- Neither creates a creative variant or a new GENERATION OPERATION by itself.
+- Both pass the AUTHORIZATION GATE again and follow the applicable quantity path in 2.8.
+- Before first reliably confirmed ACTUAL START, confirmed NON-START releases the prior creative quantity reservation and the next ATTEMPT requires a new reservation.
+- After first reliably confirmed ACTUAL START, RETRY / RESUMPTION does not require another creative quantity reservation or consumption, but authorization, scope, JOB execution status, blocks and technical resource checks remain mandatory.
+- A material change in creative intent or requirements is not a RETRY / RESUMPTION; it requires a new GENERATION OPERATION.
 - Reconcile a prior UNKNOWN attempt before retrying.
 
 **2.29 — TECHNICAL RETRY LIMIT**
@@ -497,20 +520,26 @@ Three independent axes:
 1. AUTHORIZATION LIFECYCLE — PENDING, AUTHORIZED, REVOKED, EXPIRED.
 2. AUTHORIZATION AVAILABILITY — AVAILABLE, BLOCKED.
 3. AUTHORIZATION QUANTITY STATE — UNUSED, PARTIALLY CONSUMED, CONSUMED.
+
+CONSUMED is a quantity state, not an authorization lifecycle state.
+
 Additionally:
 - quantity exhaustion is not revocation or expiry;
 - blocking does not change lifecycle;
 - clearing a block does not restore consumed quantity;
 - independent block reasons remain separate;
-- AUTHORIZATION GATE evaluates all axes with all other admission conditions.
+- an exhausted quantity scope may coexist with a still-valid authorization for a qualifying already-started GENERATION OPERATION;
+- AUTHORIZATION GATE evaluates all axes with the applicable admission path and all other admission conditions.
 
 **2.60 — ATOMIC EXECUTION ADMISSION**
-- Before launch, check authorization, all three scopes, initiator authority and active blocks.
-- Reserve quantity, budget and compute resources through one coordinated procedure.
+- Before each ATTEMPT launch, check authorization, initiator authority, JOB and specification identity, active blocks, applicable scopes and JOB EXECUTION CLOSURE.
+- Determine the quantity-admission path: NEW GENERATION OPERATION, PRE-START RETRY or POST-START RETRY / RESUMPTION.
+- Atomically reserve creative quantity only where required: for a new operation and a pre-start retry after confirmed NON-START. Do not reserve creative quantity again for a qualifying post-start retry/resumption.
+- Independently check and reserve budget, compute capacity and other technical resources as required for every ATTEMPT.
 - Admission has an unambiguous outcome: ADMITTED or REJECTED.
-- Launch is allowed only after ADMITTED.
-- If any mandatory reservation fails, reject admission and safely release partial reservations.
-- UNKNOWN retains reservations pending reconciliation.
+- Launch is allowed only after ADMITTED and final start validation.
+- If any mandatory applicable reservation or check fails, reject admission and safely release partial reservations.
+- UNKNOWN retains applicable reservations pending reconciliation.
 - Atomicity/synchronization implementation is for technical design.
 
 **2.61 — FINANCIAL CLOSURE & LATE ADJUSTMENT**
@@ -523,23 +552,31 @@ Additionally:
 - Unresolved discrepancies remain explicitly visible.
 
 **2.62 — ADMITTED-TO-EXECUTION BOUNDARY**
-- ADMITTED records successful admission and resource reservation.
+- ADMITTED records successful admission and reservations required by the applicable admission path.
 - READY TO START is a separate intermediate state.
-- FINAL START VALIDATION occurs immediately before actual launch.
+- FINAL START VALIDATION occurs immediately before each actual launch.
+- Validate authorization lifecycle and validity, authority, JOB and exact specification identity, unchanged requirements, active blocks, scope, JOB EXECUTION CLOSURE and the applicable creative quantity path.
+- For NEW GENERATION OPERATION and PRE-START RETRY, verify the required creative quantity reservation remains valid.
+- For POST-START RETRY / RESUMPTION, verify reliable evidence of the first ACTUAL START for the same GENERATION OPERATION; do not require a second creative quantity reservation.
+- Verify required technical resource reservations independently for each ATTEMPT.
 - Revocation, expiry or block before start prevents launch.
 - Concurrent events receive an unambiguous recorded order.
 - Unknown launch state is UNKNOWN START STATE.
-- UNKNOWN retains reservations pending reconciliation.
+- UNKNOWN retains applicable reservations pending reconciliation.
 - Do not repeat launch command until prior command state is known.
 
 **2.63 — AUTHORIZATION RESERVATION CONSUMPTION POINT**
 - Reservation is not consumption of an authorized unit.
-- Consumption is recorded only after reliable confirmation that the engine actually began execution.
-- Confirmation links to the specific GENERATION OPERATION and ATTEMPT.
-- Confirmed non-launch releases reservation.
-- UNKNOWN retains reservation pending reconciliation.
-- Duplicate confirmation for one ATTEMPT cannot cause double consumption.
+- Creative quantity is consumed only after reliable confirmation of the first ACTUAL START for a GENERATION OPERATION.
+- Consumption is idempotent at GENERATION OPERATION level, not ATTEMPT level; multiple ATTEMPTs for one operation can never consume more than one creative quantity unit.
+- Confirmation links to the GENERATION OPERATION, JOB, exact specification revision and the ATTEMPT that established the first ACTUAL START.
+- A confirmed NON-START before the first ACTUAL START releases the applicable creative quantity reservation.
+- A subsequent pre-start ATTEMPT requires a new creative quantity reservation.
+- After first ACTUAL START, subsequent RETRY / RESUMPTION ATTEMPTs for the same operation require no additional creative quantity reservation or consumption.
+- UNKNOWN retains the applicable reservation pending reconciliation and cannot be treated as either NON-START or ACTUAL START.
+- Duplicate or delayed confirmation cannot cause duplicate consumption.
 - Record all transitions as separate events.
+- Technical resource expenditure and reservations remain separately accounted for on each ATTEMPT.
 
 **2.64 — AUTHORIZATION STATE TRANSITION VALIDATION**
 - Permit transitions only from valid source states.
@@ -581,7 +618,9 @@ Additionally:
 - Original closure outcome remains immutable.
 - Current view may reflect later events separately.
 - Late adjustment does not authorize new operations or costs.
-- Resumed work uses a separate JOB and new authorization.
+- Once JOB EXECUTION CLOSURE is recorded, no further GENERATION OPERATION or ATTEMPT may be created in that JOB, including RETRY or RESUMPTION.
+- Any further generation execution requires a new JOB and new authorization.
+- Financial and legal closure remain independent and do not reopen execution.
 - New legal obligations are handled independently without rewriting prior closure history.
 
 **2.68 — AUTHORIZATION MODEL FINAL INVARIANTS**
