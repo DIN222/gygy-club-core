@@ -1,12 +1,12 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.7.1
+- **Version:** 0.7.2
 - **Date:** 2026-12-26
-- **Status:** Consolidated architectural baseline; technical specification not completed
+- **Status:** Consolidated architectural baseline; authorization rules synchronized; technical specification not completed
 - **Supersedes:** v0.6.2
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
-- **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.1
+- **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
 - **Document type:** Architectural concentrate; not a technical specification
 
 ## 1. Purpose and architectural position
@@ -153,6 +153,37 @@ UNKNOWN does not establish either confirmed launch or confirmed non-launch. Appl
 
 Execution closure must not be recorded while an operation or ATTEMPT retains an unresolved UNKNOWN state. If execution closure has been validly recorded, it must not be silently reopened; later reconciliation or correction is recorded as a post-closure event. Any further generation execution requires a new JOB and valid authorization.
 
+### 5.3. Creative quantity admission paths
+
+Creative quantity admission is determined by the execution history of the GENERATION OPERATION, not by ATTEMPT count.
+
+**A. NEW GENERATION OPERATION**
+- Requires valid authorization, authority, unchanged authorized scope, no active blocks, an open JOB execution lifecycle, and an available QUANTITY SCOPE unit.
+- The creative quantity unit is atomically reserved before admission.
+- Reservation, admission and READY TO START do not consume the unit.
+- Consumption occurs only on the first reliably confirmed ACTUAL START for that GENERATION OPERATION.
+
+**B. PRE-START RETRY**
+- Applies before any reliably confirmed ACTUAL START for the same GENERATION OPERATION.
+- A reliably confirmed NON-START releases the prior creative quantity reservation.
+- The next ATTEMPT requires a new atomic creative quantity reservation.
+- If QUANTITY SCOPE has been exhausted, the pre-start retry cannot launch.
+- The same JOB, GENERATION OPERATION, exact specification revision and materially unchanged creative requirements must be retained.
+
+**C. POST-START RETRY / RESUMPTION**
+- Applies only after the first ACTUAL START for the same GENERATION OPERATION has been reliably confirmed.
+- RETRY / RESUMPTION retains the same GENERATION OPERATION ID, JOB, exact specification revision and materially unchanged creative requirements.
+- No additional creative quantity reservation or consumption is required for subsequent ATTEMPTs of that operation, even if QUANTITY SCOPE is now exhausted.
+- Authorization validity, authority, scope, blocks and open JOB execution lifecycle must be rechecked before each ATTEMPT.
+- Applicable compute, budget, provider and other technical resources are independently checked/reserved for each ATTEMPT.
+
+**UNKNOWN**
+- UNKNOWN start/execution state retains the applicable reservation and requires reconciliation before another launch.
+- An operation without a reliably confirmed first ACTUAL START cannot use the post-start continuation path.
+- UNKNOWN is not evidence of either NON-START or ACTUAL START.
+
+A material change in creative intent or requirements creates a new GENERATION OPERATION and follows the NEW GENERATION OPERATION path. Technical resource reservations are not waived by the creative quantity continuation rule.
+
 ## 6. GENERATOR FEED
 
 **Agreed:** GENERATOR FEED is a persistent working selection of creative VARIANTs explicitly chosen by the user. It is distinct from MY ARCHIVE and is not a public gallery or a repository of every automatically generated output.
@@ -250,6 +281,10 @@ Only legally permissible metadata may remain. The deletion outcome is recorded w
 12. QUANTITY SCOPE exhaustion, authorization expiry, authorization revocation, and JOB EXECUTION CLOSURE are distinct conditions and must not be treated as interchangeable.
 13. A JOB whose EXECUTION CLOSURE has been recorded does not accept new ATTEMPTs. Further generation execution requires a new JOB and new authorization.
 14. REPRODUCE is distinct from RE-GENERATION. A technical reproduction does not consume creative quantity; a new creative generation does.
+15. Before the first reliably confirmed ACTUAL START, a confirmed NON-START releases the creative quantity reservation and the next ATTEMPT requires a new reservation.
+16. After the first reliably confirmed ACTUAL START, RETRY / RESUMPTION of the same GENERATION OPERATION requires no additional creative quantity reservation or consumption.
+17. UNKNOWN start/execution state retains applicable reservations and must be reconciled before another launch; it cannot qualify as confirmed NON-START or confirmed ACTUAL START.
+18. Creative quantity idempotency is enforced at GENERATION OPERATION level, while technical resource admission is evaluated for every ATTEMPT.
 
 ## 10. Open items and verification register
 
@@ -274,7 +309,7 @@ This register contains only matters that remain unresolved or require technical/
 | Technical reconciliation of UNKNOWN start and execution states | REQUIRES TECHNICAL DESIGN |
 | Technical REPRODUCE feasibility, fidelity guarantees, and supported reproduction modes | REQUIRES TECHNICAL VERIFICATION |
 | Source reconciliation for authorization decisions 2.10–2.12 in AUTHORIZATION CONTROL SPECIFICATION v0.1.1 | OPEN; source wording not reconstructed |
-| Cross-document alignment of quantity-exhaustion continuation and independent JOB closure axes with AUTHORIZATION CONTROL SPECIFICATION v0.1.1 | REQUIRES SEPARATE DOCUMENT REVISION |
+| Cross-document alignment of quantity-admission paths, quantity-exhaustion continuation and independent JOB closure axes with AUTHORIZATION CONTROL SPECIFICATION v0.1.2 | RESOLVED BY SYNCHRONIZED REVISION v0.1.2 / v0.7.2 |
 | Technical representation of independent JOB closure axes, closure prerequisites, and reconciliation after execution closure | REQUIRES TECHNICAL DESIGN |
 
 The following decisions are AGREED and must not remain OPEN: JOB/GENERATION OPERATION/ATTEMPT/EXECUTION OPERATION separation; multiple GENERATION OPERATIONs within one authorized JOB and QUANTITY SCOPE; retry, resumption, idempotency and UNKNOWN reconciliation; first-confirmed-start creative quantity consumption; independent RESULT status dimensions; RESULT immutability and PRINT MASTER provenance; exact version references in placement and production files; partial execution and separate user acceptance; creative MERGE behavior and provenance; distinction between creative and technical MERGE; quantitative production accounting; legal erasure priority; four output/quality profiles; independent FEED and MY ARCHIVE membership; separation of ownership, stewardship, access, and usage authorization; distinction between REPRODUCE and RE-GENERATION; and distinction between quantity exhaustion and JOB EXECUTION CLOSURE.
@@ -709,19 +744,24 @@ Authorization applies to a JOB and the exact GENERATION SPECIFICATION revision, 
 
 One JOB may contain multiple GENERATION OPERATIONs within its authorized QUANTITY SCOPE. Each new GENERATION OPERATION is admitted and accounted for individually.
 
-Creative quantity is consumed once, upon the first reliable confirmation of ACTUAL START for that GENERATION OPERATION.
+Creative quantity is consumed once, upon the first reliable confirmation of ACTUAL START for that GENERATION OPERATION. Consumption is idempotent at GENERATION OPERATION level, not ATTEMPT level.
 
 Before first ACTUAL START:
 - creation of JOB or GENERATION OPERATION does not consume quantity;
 - reservation and admission do not consume quantity;
 - READY TO START does not consume quantity;
-- confirmed non-launch releases the reservation;
+- confirmed NON-START releases the creative quantity reservation;
+- a subsequent pre-start ATTEMPT requires a new creative quantity reservation;
+- if QUANTITY SCOPE is exhausted, a pre-start retry cannot launch;
 - an unresolved UNKNOWN state retains the reservation pending reconciliation.
 
 After first confirmed ACTUAL START:
 - RETRY and RESUMPTION within the same GENERATION OPERATION do not reserve or consume another creative quantity unit;
-- renewed authorization and technical execution checks remain mandatory;
-- the operation must remain within its original authorized scope.
+- authorization validity, authority, scope, blocks and open JOB execution lifecycle are rechecked;
+- applicable technical resources are checked/reserved for each ATTEMPT;
+- the operation must remain within its original JOB, exact specification revision and materially unchanged creative requirements.
+
+The admission paths are distinct: NEW GENERATION OPERATION, PRE-START RETRY after confirmed NON-START, and POST-START RETRY / RESUMPTION after confirmed first ACTUAL START. UNKNOWN qualifies for neither confirmed path and must be reconciled before launch.
 
 The following conditions are distinct:
 
