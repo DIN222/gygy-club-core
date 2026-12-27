@@ -1,7 +1,7 @@
 # DRAGA1
 ## Промежуточное рабочее пространство GY-GY Club и ORCHESTRA
 
-**Версия:** 0.2.6  
+**Версия:** 0.2.7  
 **Дата:** 2026-12-27  
 **Статус:** WORKING DOCUMENT — MIGRATION ARCHITECTURAL RESULT TRANSFERRED; EXISTING WORKING UNITS RETAINED
 
