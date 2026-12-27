@@ -4,7 +4,7 @@
 **Repository:** DIN222/gygy-club-core  
 **Path:** `Development/DRAGA.md`  
 **Status:** PERMANENT ARCHIVE — VERIFIED WORK CHRONOLOGY, TRANSFER RECORDS AND OPEN LEGACY WORK UNITS  
-**Functional model updated:** 2026-12-21
+**Functional model updated:** 2026-12-27
 
 ## 1. Purpose and operating rule
 
@@ -1950,3 +1950,42 @@ The presence of these units does not prevent approval of the DRAGA/DRAGA1 functi
 Earlier sections of this file may contain working-register language, historical status statements or checkpoints that no longer describe the current operating model. They remain part of the record unless individually reconciled. A current status correction must be explicit, source-aware and must not silently rewrite the historical fact that an earlier checkpoint was recorded.
 
 The archive model does not authorize bulk deletion, wholesale rewriting or automatic transfer of the legacy contents of DRAGA or DRAGA1.
+
+
+## 28. DEC-13 / TD-009 — Generator authorization and execution crosswalk — 2026-12-27
+
+**Source working record:** [DRAGA1 §106](./DRAGA1.md)  
+**Direction:** GY-GY PRINT GENERATOR  
+**Result:** [GENERATOR_TD-009_AUTHORIZATION_CROSSWALK.md](./GY-GY_PRINT_GENERATOR/GENERATOR_TD-009_AUTHORIZATION_CROSSWALK.md), v0.1.0  
+**Status:** GitHub publication and content re-read verified; technical design and implementation remain unverified.
+
+### 28.1 Work chronology and outcome
+
+The DEC-13 / TD-009 discussion accumulated architectural requirements for identity, authority, enforcement, execution lifecycle, data/resource protection, recovery and audit evidence. The work was explicitly redirected from abstract security expansion to its practical purpose: protecting the actual GY-GY PRINT GENERATOR lifecycle.
+
+The requirements were mapped to Generator-owned boundaries: JOB, GENERATION OPERATION, GENERATOR ATTEMPT, EXECUTION OPERATION and RESULT. The crosswalk records six logical enforcement layers (UI support, mandatory API/backend, database/RLS, storage, execution runtime and routing/integration), authorization decision/context rules, 29 supporting contracts, failure/bypass scenarios and shared architecture ownership boundaries.
+
+### 28.2 Preserved decisions and limits
+
+- SFW-013 remains the functional access-control authority; TD-009 provides technical detailing.
+- SFW-010 remains the integration/system-authentication foundation.
+- Common Data Architecture §§3.11 and 15 remain the shared EVENT/AUDIT and privacy foundations.
+- ORCHESTRA coordinates technical execution but cannot grant Generator creative permission or override the Generator Authorization Gate.
+- Generator and ORCHESTRA entity hierarchies remain separate and are connected through explicit identifiers/contracts.
+- The existing AUTHORIZATION_CONTROL_SPECIFICATION remains the Generator-specific functional baseline; the crosswalk supplements its technical traceability and does not replace it.
+- DEC-13 remains OPEN and TD-009 requires technical detailing. No token, cryptographic, provider, database/RLS, storage, runtime, routing, policy-engine or concurrency implementation technology was selected.
+- Architectural agreement is not technical verification, implementation, deployment or authorization to begin coding.
+
+### 28.3 Repository publication evidence
+
+- Crosswalk path: `Development/GY-GY_PRINT_GENERATOR/GENERATOR_TD-009_AUTHORIZATION_CROSSWALK.md`
+- Crosswalk creation commit: `39efc30885fd43e48bc57fdef0c48cf0a30e4d51`
+- DRAGA1 update path: `Development/DRAGA1.md`, §106, version 0.2.5
+- DRAGA1 update commit: `b596171553f4e5fc591872cc6791f614a7dd9460`
+- Both published files were fetched again from `main`; the crosswalk sections and DRAGA1 §106/version were confirmed present.
+
+### 28.4 Next point of continuation
+
+Compare the existing Generator Authorization Control Specification with the crosswalk's Generator lifecycle mapping. Identify only concrete missing controls, then define the smallest vertical implementation slice: one JOB → one GENERATION OPERATION → Authorization Gate/admission → one ATTEMPT → RESULT with provenance, with direct-bypass and retry validation.
+
+The detailed source work remains preserved in DRAGA1 §106. This archive entry does not authorize cleanup of DRAGA1.
