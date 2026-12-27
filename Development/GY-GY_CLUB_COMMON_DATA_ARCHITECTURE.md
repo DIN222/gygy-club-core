@@ -4368,7 +4368,7 @@ An UNKNOWN outcome, possible actual start, partial result or external side effec
 
 ### 18.6. Independent Migration Validation
 
-Migration validation consists of four independent dimensions. Each dimension must produce one of the following outcomes: **PASSED**, **FAILED**** or **INCONCLUSIVE**. Required dimensions must all be PASSED before unconditional migration acceptance. FAILED or INCONCLUSIVE results must be recorded and handled explicitly; they cannot be compensated for by another dimension.
+Migration validation consists of four independent dimensions. Each dimension must produce one of the following outcomes: **PASSED**, **FAILED** or **INCONCLUSIVE**. Required dimensions must all be PASSED before unconditional migration acceptance. FAILED or INCONCLUSIVE results must be recorded and handled explicitly; they cannot be compensated for by another dimension.
 
 **A. Component Version Compatibility**
 
@@ -5052,5 +5052,5 @@ Its purpose is to ensure that:
 3. Sections 5–13 are reconstructed working editions based on the prior agreed architecture and are not represented as verbatim copies of the user's original pasted text.
 4. Sections 14 and 15 have now been inserted from the original user-supplied texts in the current conversation, without editorial rewriting. Sections 16–19 were inserted from the user-supplied texts in the preceding conversation, without editorial rewriting.
 5. The supplied heading for Section 18 began with “## 8.” although all subsection numbers and the document structure identify it as Section 18; the assembled heading uses “# 18.” to preserve the approved 19-section numbering.
-6. Section 18.7 and Section 18.11 contain references to an earlier numbering/title sequence. Under the currently approved outline, Section 14 is DATA GOVERNANCE, QUALITY & LIFECYCLE MANAGEMENT, Section 15 is DATA SECURITY, PRIVACY & COMPLIANCE ARCHITECTURE, and Section 16 is DATA ARCHITECTURE IMPLEMENTATION & MIGRATION STRATEGY. The supplied references have been preserved unchanged and must be reconciled separately, not silently corrected.
+6. RESOLVED — The former Section 18.7 reference to “Section 14 — OFFICE & PRODUCTION INTEGRATION” has been removed; the operational and production requirements remain in the new §18.7 without an unsupported section reference. The former §18.11 relationship map has been replaced by the new execution-ownership-transfer procedure, and the document relationship map is now maintained in §§16.15 and 18.16.
 7. No GitHub upload, commit, push, database change, SQL migration, Storage migration, application-code change, trigger/function change, or production modification is authorized by this working document.
