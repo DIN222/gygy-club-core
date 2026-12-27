@@ -1,9 +1,9 @@
 # DRAGA1
 ## Промежуточное рабочее пространство GY-GY Club и ORCHESTRA
 
-**Версия:** 0.2.3  
-**Дата:** 2026-12-25  
-**Статус:** WORKING DOCUMENT — FUNCTIONAL MODEL UPDATED; EXISTING WORKING UNITS RETAINED
+**Версия:** 0.2.4  
+**Дата:** 2026-12-27  
+**Статус:** WORKING DOCUMENT — MIGRATION ARCHITECTURAL RESULT TRANSFERRED; EXISTING WORKING UNITS RETAINED
 
 ### 1. Назначение и область применения
 
@@ -8165,3 +8165,93 @@ GY-GY PRINT GENERATOR рассматривается как самостояте
 **Отложенная точка продолжения:** ORCHESTRA — детализация координационной видимости планов, минимальных сигналов конфликтов и процедуры согласованного изменения нескольких планов.
 
 **Статус передачи:** точка выхода зафиксирована в DRAGA1. Это не является публикацией новых самостоятельных архитектурных спецификаций, завершением проектирования ORCHESTRA или подтверждением реализации описанных механизмов.
+
+## §105. Консолидация миграционных требований 5.14.48–5.14.67 и передача в Common Data Architecture
+
+**Дата фиксации:** 2026-12-27  
+**Статус содержания:** СОГЛАСОВАННЫЙ АРХИТЕКТУРНЫЙ РЕЗУЛЬТАТ.  
+**Статус передачи:** ВНЕСЕНО В GITHUB; ПОВТОРНАЯ ПРОВЕРКА ПОСЛЕ ЗАПИСИ ВЫПОЛНЯЕТСЯ.  
+**Целевой документ:** `Development/GY-GY_CLUB_COMMON_DATA_ARCHITECTURE.md`, §§16–18.  
+**Коммиты Common Data Architecture:** `4a971deff4ac39467ed290084d9e48fa755ca33c` (основное обновление); `625afec4a6333981591bb0874657ea3626b9de5e` (контрольные исправления и редакционная запись).
+
+### 1. Основание и охват
+
+В ходе последовательной проверки требований 5.14.48–5.14.67 сформирована единая архитектурная модель миграции данных, конфигураций, сервисов и исполнения между исходной и целевой средами. Рассмотрены все 20 требований, объединённые в семь тематических групп и девять логических направлений. Результат перенесён в Common Data Architecture; настоящая запись сохраняет происхождение решений, их границы и оставшиеся технические зависимости.
+
+### 2. Согласованная группировка требований
+
+1. **5.14.48–5.14.49 — Environment Migration / Execution Recovery:** идентификация исходной и целевой среды, конфигураций и зависимостей; переносимость состояния; непрерывность исполнения; восстановление после технического сбоя.
+2. **5.14.50–5.14.51 — STATE Recovery / Branch Conflict:** восстановление STATE, фиксация исходной версии, проверка ветвей и разрешение конфликтов без автоматического слияния или перезаписи.
+3. **5.14.52–5.14.53 — GENERATOR / ORCHESTRA Service Recovery:** отдельное восстановление сервисов GENERATOR и ORCHESTRA с проверкой их собственных сущностей, истории, конфигурации и полномочий.
+4. **5.14.54–5.14.57 — Migration Integrity Validation:** четыре независимых измерения проверки — совместимость версий компонентов; совместимость схем данных; проверка ссылок между сущностями; целостность перенесённых данных.
+5. **5.14.58–5.14.59 — Migration Acceptance / Closure:** независимые решения о техническом завершении, приёмке, закрытии миграции и последующем выводе/удалении источника.
+6. **5.14.60 — Cross-Cutting Audit:** сквозная реконструируемая история миграции через общие EVENT/AUDIT механизмы.
+7. **5.14.61–5.14.62 — Security / Execution Ownership Transfer:** безопасная передача доступа и секретов; контролируемая передача единоличного владельца исполнения.
+8. **5.14.63–5.14.65 — Post-Migration Integration, Production Readiness, Resumption:** проверка интеграций, производственной готовности и отдельное разрешение на возобновление конкретных операций.
+9. **5.14.66–5.14.67 — Post-Migration Monitoring / Closure:** усиленное наблюдение после возобновления, оценка отклонений и подтверждение закрытия миграции.
+
+### 3. Общие инварианты
+
+Согласованы и включены в §18.2 следующие инварианты:
+
+- Исторические события, ATTEMPT, RESULT, STATE, решения авторизации и другие факты не переписываются; исправления добавляются как новые прослеживаемые записи.
+- UNKNOWN outcome не считается автоматически failure. До retry требуется сверка истории и возможных внешних эффектов.
+- В каждой области миграции существует один авторитетный источник и один ответственный владелец; некоординированное dual writing или dual execution запрещено.
+- Восстановление данных, конфигурации или сервиса само по себе не восстанавливает полномочия и не разрешает resumption.
+- Неподтверждённая целостность не позволяет заявлять подтверждённую continuity.
+- Проверки версий, схем, ссылок и целостности независимы; успешная проверка одного измерения не компенсирует провал другого.
+- ORCHESTRA координирует техническую работу и управляет собственными TASK, но не получает доменных полномочий GENERATOR или других систем.
+- Technical migration completion, migration acceptance, migration closure и source retirement/deletion — разные решения и события.
+
+### 4. Принятые архитектурные положения по направлениям
+
+**Environment migration и execution recovery (§§18.3–18.5).** Common Data Architecture §2.14 и TD-002 §14 остаются общей основой. В план миграции включаются source/target identifiers, конфигурационные ревизии, версии компонентов, зависимости, schema migration path, переносимость состояния, активные операции и UNKNOWN outcomes. Запрещается неконтролируемое параллельное исполнение исходной и целевой сред.
+
+Для GENERATOR сохранено различие между повтором ATTEMPT при неизменных требованиях в рамках той же GENERATION OPERATION, новым SPECIFICATION/JOB при существенном изменении PROMPT/STYLE/output requirements, заменой движка в рамках разрешённого JOB и продолжением от существующего RESULT с явной ссылкой на него. Предыдущие JOB, ATTEMPT и RESULT не переписываются.
+
+**STATE recovery и конфликты ветвей.** Используются уже существующие RECOVERY и INTEGRITY_CHECK; новые дублирующие сущности не создаются. GENERATOR-specific recovery связывает JOB/GO/ATTEMPT, последнюю подтверждённую ревизию STATE, зависимости и checkpoint, создаёт новую восстановленную версию STATE с указанием источника. Для ветвей фиксируется STATE_RECOVERY_BRANCH_ID; сравниваются ревизии, timestamps, последовательность событий, provenance и checksums. Автоматические merge/overwrite запрещены; timestamp сам по себе не является доказательством истинности. Слитая ветвь получает новый STATE ID и provenance; отклонённые ветви сохраняются. Продолжение запрещено без надёжного STATE.
+
+**Service recovery (§§18.4, 18.9, 18.12–18.13).** Восстановление GENERATOR проверяет конфигурацию, зависимости, историю JOB/GO/ATTEMPT/EXECUTION OPERATION/RESULT и внешние UNKNOWN outcomes. Восстановление ORCHESTRA проверяет control state, конфигурацию, интерфейсы, права, EVENT/AUDIT и authoritative registries, предотвращая split-brain и несколько активных управляющих экземпляров. Ни один вид recovery не запускает исполнение автоматически.
+
+**Независимая проверка (§18.6).** Четыре измерения — COMPONENT VERSION COMPATIBILITY, DATA SCHEMA COMPATIBILITY, ENTITY REFERENCE VALIDATION и MIGRATED DATA INTEGRITY — имеют отдельные исходы PASSED / FAILED / INCONCLUSIVE. Для схем фиксируются SCHEMA_ID, SCHEMA_VERSION и проверенный SCHEMA_MIGRATION_PATH. Для ссылок проверяются JOB, GENERATION OPERATION, ATTEMPT, RESULT, STATE, EVENT, PRINT MASTER и production references. Для целостности учитываются количества, объём, batch metrics, checksums при неизменяемом содержимом, исключения, пропуски, лишние, повреждённые и дублированные записи. Checksum не доказывает семантическую корректность.
+
+**Acceptance и closure (§§18.10, 18.14–18.15).** Приёмка требует подтверждённой целостности, идентичности/владения/provenance, полноты переноса и исключений, зависимостей, безопасности и подтверждений владельцев доменов. Conditional acceptance требует явных ограничений, владельцев, сроков и условий повторной оценки. Вывод или удаление исходных данных — отдельное решение владельца с учётом retention, privacy, security, backup и возможности reconciliation/rollback.
+
+**Audit (§18.9).** Используется общий EVENT/AUDIT Common Data Architecture §3.11. TASK_EVENT остаётся авторитетной историей только для ORCHESTRA-managed entities в определённой области и не становится универсальным журналом всех событий GY-GY Club. Коррекции добавляются, а не переписывают историю; секреты не помещаются в audit records.
+
+**Security и access transfer (§18.8).** Применяются §15.8, §15.10, §15.11 и §15.17. Требуются least privilege, защищённая передача ключей/токенов/секретов, проверка доступа в целевой среде, временные привилегии, отзыв ненужного доступа и безопасная ссылка на секрет вместо самого секрета в audit. Security failure блокирует затронутую миграцию.
+
+**Execution ownership transfer (§18.11).** EXECUTION_OWNERSHIP_TRANSFER определён как контролируемая процедура, не как новая универсальная сущность или state machine. Для операции устанавливается один EXECUTION_OWNER и активная среда; старый владелец останавливается/изолируется; состояние и UNKNOWN external actions сверяются; новый владелец активируется только после доказанного исключения stale commands. Fencing / lease / generation token — будущие технические требования к проверенному механизму, а не заявленная реализованная возможность. Если защита от параллельного исполнения не доказана, передача блокируется или ограничивается. Передача execution ownership не передаёт creative authorization.
+
+**Интеграции, production readiness и resumption (§§18.7, 18.12).** После миграции проверяются connectivity, authentication, authorization, API compatibility, безопасный функциональный обмен, response integrity, error handling и availability. Для production проверяются PRINT MASTER/version, RESULT и требования, параметры печати, материалы/оборудование, маршрут ATELIER–PRINT CORE–OFFICE и подтверждения соответствующих владельцев. Тест не создаёт реальный заказ, финансовое обязательство или расход материалов без отдельного разрешения. GENERATOR AUTHORIZATION GATE обязателен; expired/revoked/blocked authorization не восстанавливается; закрытый JOB не открывается повторно; GENERATOR решает вопрос продолжения конкретной операции. ORCHESTRA не разрешает GENERATOR execution.
+
+**Post-migration monitoring (§§18.13–18.14).** Используется существующий Service Monitoring and Observability Management и Common Data Architecture §14.11/§14.18, без отдельной системы/реестра миграционного мониторинга. Определяются scope, baseline, thresholds, success criteria, coverage, deviation owners и escalation. Критические отклонения блокируют успешное закрытие; условное закрытие требует сроков и ответственных. При новых опровергающих данных assessment переоткрывается событием POST_MIGRATION_MONITORING_REOPENED; обычный мониторинг продолжается.
+
+### 5. Документальная структура и результаты переноса
+
+В Common Data Architecture сохранены §§16.1–16.4 и §§16.6–16.14; §16.5 заменён единой классификацией из десяти значений: RETAIN, EXTEND, INTEGRATE, SPLIT, MERGE, REPLACE, ARCHIVE, DEPRECATE, REMOVE, INVESTIGATE. §16.13 остаётся единственным Architecture & Migration Register. §16.15 обновлён как карта зависимостей; §16.16 уточнён.
+
+§17 сохранён как compatibility assessment. §17.12 уточнён: детальные compatibility records подчиняются §16.13 и используют классификацию §16.5; отдельный competing Migration Register не создаётся.
+
+§18 получил новую структуру CONTROLLED DATA MIGRATION & VALIDATION из 16 подразделов: Purpose and Scope; Migration Principles and Invariants; Migration Planning and Authorization; Source and Target Environment Assessment; Migration Execution and Continuity; Independent Migration Validation; Domain and Operational Migration; Security and Access Transfer; Migration Evidence and Auditability; Migration Acceptance; Execution Ownership Transfer; Post-Migration Resumption Decision; Post-Migration Monitoring; Migration Closure; Source Retirement, Archival and Deletion; Relationship with Other Architectural Documents.
+
+В редакционном регистре Common Data Architecture пункт 6 закрыт: прежняя ошибочная ссылка §18.7 на несуществующий для §14 раздел OFFICE/PRODUCTION удалена; старый §18.11 заменён процедурой передачи execution ownership, а карта связей находится в §§16.15 и 18.16.
+
+### 6. Открытые зависимости и ограничения
+
+- TD-009 остаётся REQUIRES DETAILING; DEC-13 (authorization model and enforcement points) остаётся OPEN.
+- TD-010 остаётся REQUIRES DETAILING; DEC-15 (operational monitoring/recovery) остаётся OPEN.
+- Детализация передачи execution ownership зависит от TD-007, TD-008, TD-009 и TD-010.
+- Fencing/lease/generation-token механизм не считается реализованным; до доказанной защиты от stale commands transfer ограничивается или блокируется.
+- Специализированные архитектуры GENERATOR, ORCHESTRA, OFFICE, PRINT CORE и ATELIER сохраняют полномочия в своих доменах.
+- Архитектурная запись не является SQL/schema implementation, migration execution, production deployment или разрешением на удаление данных.
+- Не создаются отдельные Migration Architecture, дублирующий Migration Register, четыре новых validation systems или отдельная migration monitoring system.
+
+### 7. Итоговый статус и точка продолжения
+
+**Архитектурный пакет 5.14.48–5.14.67 перенесён в Common Data Architecture §§16–18.** Результат требует последующей контрольной сверки опубликованного текста и commit; до неё статус передачи в этой записи не считать окончательно проверенным.
+
+После контрольной сверки можно считать данную единицу переданной. Сам факт передачи не разрешает очистку настоящей записи или иных материалов DRAGA1: правила сохранения рабочей истории и отдельного подтверждения очистки продолжают действовать.
+
+**Следующая точка работы:** при необходимости продолжить детализацию открытых технических зависимостей TD-009 / DEC-13 и TD-010 / DEC-15, не пересматривая согласованные общие архитектурные инварианты без новых противоречий или доказательств.
+
