@@ -1,7 +1,7 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.7.2
+- **Version:** 0.7.3
 - **Date:** 2026-12-26
 - **Status:** Consolidated architectural baseline; authorization rules synchronized; technical specification not completed
 - **Supersedes:** v0.6.2
@@ -523,14 +523,16 @@ A3 DTF print quality is not a universal target for every creative output.
 
 ### 14.1. Output profiles
 
-Four distinct profiles are defined:
+Three user-facing GENERATION SPECIFICATION profiles are defined: CREATIVE, PRINT, and CUSTOM. They describe the user's intended output route and simplify initial task setup. TRANSPARENT BACKGROUND is a separate output setting, not a fourth purpose/profile; it is available when supported by the selected engine and output route.
+
+The following four assessment/production targets remain distinct from the user-facing profile selector:
 
 1. CREATIVE OUTPUT — creative result against the user's idea, intent, selected style, and creative requirements.
 2. PRINT-ORIENTED OUTPUT — suitability for further print preparation, without claiming production readiness.
 3. A3 DTF PRINT OUTPUT — compliance with applicable A3 DTF requirements and technical targets.
 4. PRODUCTION QUALITY — production material and, where applicable, physically manufactured output against production requirements.
 
-Each JOB identifies applicable profiles in its GENERATION SPECIFICATION. A3 DTF requirements are mandatory only when selected or required by the specification or production workflow.
+The GENERATION SPECIFICATION records the selected user-facing profile and the applicable downstream assessment/production target(s). A3 DTF requirements are mandatory only when selected or required by the specification or production workflow. The user-facing profile does not by itself certify print or production readiness.
 
 ### 14.2. A3 DTF reference
 
@@ -1059,3 +1061,146 @@ The earlier v0.6.2 wording remains part of the historical publication record and
 The complete prior v0.6 writing-block text was not available for verbatim recovery. The exact approved wording of authorization decisions 2.10–2.12 also remains unrecovered in AUTHORIZATION CONTROL SPECIFICATION v0.1.1; this concentrate does not reconstruct those missing decisions. This document must not be described as a verbatim recovery of the earlier v0.6 draft or as a source-complete authorization specification.
 
 This is an architectural concentrate, not a technical specification or implementation authorization. Physical schema, code, deployment, operational configuration, and production changes require their own technical design and explicit authorization.
+
+## 26. Functional block 1 — GENERATION SPECIFICATION and STYLE PROFILE
+
+**Status:** functional baseline agreed in the working discussion; detailed field validation, implementation and scenario testing remain open. This section records functional decisions and does not claim implementation.
+
+### 26.1. User-facing specification inputs
+
+The first-version user-facing mandatory inputs are:
+
+- **PROMPT** — what the user wants depicted: subject, content, idea and intent.
+- **STYLE** — the selected visual realization style.
+- **OUTPUT PROFILE** — one of CREATIVE, PRINT or CUSTOM.
+
+Other parameters are optional or conditional. The interface should request additional information only when a missing or ambiguous value can materially change the intended result or prevent a valid output.
+
+The three profiles have these functional meanings:
+
+- **CREATIVE** — free creative generation focused on the user's idea and chosen style.
+- **PRINT** — output intended for further print preparation; selecting it does not by itself certify production readiness.
+- **CUSTOM** — user-defined output requirements where the user needs to specify a non-default combination or particular constraints.
+
+**TRANSPARENT BACKGROUND** is a separate output setting, not an independent purpose/profile. It may be selected where supported by the chosen engine and output route. Unsupported transparency must be disclosed; it must not be silently simulated or claimed.
+
+### 26.2. Specification content and provenance
+
+The GENERATION SPECIFICATION captures all parameters that can materially influence the expected result, without forcing the user to define values the Generator can safely determine.
+
+User-provided or user-confirmed inputs may include:
+- PROMPT;
+- STYLE;
+- optional reference image/example;
+- OUTPUT PROFILE;
+- format;
+- dimensions/resolution where applicable;
+- background requirement, including transparent/opaque where supported;
+- additional requirements and exclusions.
+
+Generator-derived/structured interpretation may include:
+- INTERPRETED REQUEST;
+- COMPOSITION;
+- COLOR REQUIREMENTS;
+- DETAIL LEVEL;
+- EXCLUSIONS;
+- ASSUMPTIONS.
+
+The specification and its history preserve:
+- specification identity and revision;
+- ORIGINAL REQUEST unchanged;
+- selected STYLE and OUTPUT PROFILE;
+- all material clarifications and changes;
+- who initiated each refinement (user or Generator/AI);
+- reason, previous value, new value, effect on the specification and timestamp;
+- agreed output parameters and readiness state.
+
+ORIGINAL REQUEST is never overwritten by interpretation or refinement. INTERPRETED REQUEST records the Generator's interpretation; GENERATION SPECIFICATION records the operative requirements derived from it.
+
+### 26.3. Clarification and readiness
+
+Missing information is classified as:
+- **CRITICAL** — clarification is required before readiness;
+- **DESIRABLE** — clarification may improve the result but is not always blocking;
+- **OPTIONAL** — may be omitted or safely determined.
+
+A material ambiguity that can change the user's intended result requires clarification. A non-material gap may be resolved using a reasonable, explicit assumption recorded in the specification.
+
+The Generator determines whether the task is sufficiently defined and may mark it **READY FOR GENERATION**. Readiness is not authorization. Actual execution remains subject to the separate Generator Authorization Gate and the applicable authorization/quantity rules.
+
+A material change to PROMPT, STYLE, output requirements or another essential creative requirement creates a new specification revision and requires separately authorized execution. Where the authorized task materially changes, a new JOB is required. Previous JOBs, specification revisions and history remain immutable.
+
+### 26.4. STYLE LIBRARY and STYLE PROFILE
+
+The user-facing library is titled **«Стили изображения»**. It is an expandable, scrollable catalog and may include academic art movements, techniques, genres, subcultures, contemporary aesthetics and other visual styles. Its purpose is direct experimentation and comparison, not delivery of a course or handbook.
+
+Two library scopes are distinguished:
+- **STANDARD STYLE LIBRARY** — curated styles made available by the Generator.
+- **USER STYLE LIBRARY** — user-created or user-customized styles saved for that user's own use.
+
+A user-created style does not become public or shared automatically. Sharing requires a separate explicit owner decision and applicable permissions.
+
+A **STYLE PROFILE** is the structured description of a style: its defining visual characteristics, instructions, constraints and relevant exclusions. A **STYLE ENGINE** interprets the selected profile and translates it into engine-usable instructions. It is not a bespoke hand-coded program for every style; some styles can be expressed through AI-engine instructions, while others may require specialized algorithms or engines.
+
+First version: **STYLE 1:1** — one selected style per generation execution. Style mixing is deferred, without preventing a future extension.
+
+### 26.5. STYLE PROFILE validation and engine compatibility
+
+STYLE PROFILE validation status is separate from engine compatibility:
+
+- **DRAFT** — profile exists but has not been validated.
+- **VALIDATED** — profile structure and content have been checked and it is suitable for use.
+- **LIMITED** — profile is usable with known limitations.
+
+For each STYLE PROFILE + GENERATION ENGINE pairing, compatibility is recorded independently:
+
+- **SUPPORTED** — the engine can support the selected style for the relevant use.
+- **PARTIALLY SUPPORTED** — support exists with disclosed limitations.
+- **UNSUPPORTED** — the engine cannot meet the required style conditions.
+- **UNVERIFIED** — compatibility has not yet been checked.
+
+The evidence status of an engine capability is also distinct:
+- **VERIFIED** — practically checked;
+- **DECLARED** — stated by the provider/developer but not practically verified;
+- **UNKNOWN** — insufficient or unavailable information.
+
+A VALIDATED profile does not guarantee that every engine can render it, and compatibility does not guarantee that a particular RESULT will faithfully realize it.
+
+### 26.6. RESULT assessment
+
+After generation, the RESULT may be assessed against five independent criteria:
+
+1. **PROMPT MATCH** — correspondence to the user's intended subject, content and idea.
+2. **STYLE MATCH** — correspondence to the selected STYLE PROFILE.
+3. **COMPOSITION MATCH** — correspondence to composition requirements.
+4. **OUTPUT COMPLIANCE** — compliance with the selected profile and applicable format, dimensions, resolution and background requirements.
+5. **QUALITY** — technical image quality, including artifacts, defects and integrity of details.
+
+Each criterion has one of four assessment states: **PASS**, **PARTIAL**, **FAIL**, or **NOT CHECKED**.
+
+Assessment does not replace the user's final choice. Creative acceptance, technical/print suitability and user selection remain distinct dimensions. A technically compliant result is not automatically creatively accepted; a user-selected result is not thereby certified as print-ready.
+
+### 26.7. Distinct actions after a result or interruption
+
+The user-facing actions are distinguished as follows:
+
+- **RETRY** — technical retry after failure/interruption with unchanged requirements; creates a new ATTEMPT within the same GENERATION OPERATION.
+- **REGENERATE** — a new creative realization with unchanged material requirements; creates a new independent GENERATION OPERATION and is not a technical retry. The domain action corresponds to RE-GENERATION.
+- **REFINE** — material change to PROMPT, STYLE or another essential requirement; creates a new GENERATION SPECIFICATION revision and separately authorized execution, with a new JOB when the authorized task materially changes.
+- **REPRODUCE** — technical reproduction of an existing RESULT, where technically supported; it is not silently converted into a new creative generation.
+
+A retry, resumption or equivalent technical engine substitution does not create new creative authority or rewrite prior JOB, ATTEMPT or RESULT history. If the previous execution state is UNKNOWN, it must be reconciled before retry/resumption; UNKNOWN is neither proof of failure nor proof of non-start. Reproduction limitations must be disclosed, and conversion to REGENERATE requires a separate user decision and authorization.
+
+### 26.8. Functional completion boundary
+
+The functional baseline in this block is agreed. The following remain open and must not be represented as completed:
+- exact physical/logical schema and field-level validation rules;
+- complete STYLE LIBRARY taxonomy and STYLE PROFILE schema;
+- detailed clarification and assumption rules;
+- concrete assessment methods, evidence and thresholds;
+- implementation of style interpretation and engine compatibility checks;
+- UI, integration and persistence implementation;
+- acceptance scenarios and practical verification.
+
+This block is ready for architectural consolidation, but is not a technical specification, implementation, or proof of working generator behavior.
+
