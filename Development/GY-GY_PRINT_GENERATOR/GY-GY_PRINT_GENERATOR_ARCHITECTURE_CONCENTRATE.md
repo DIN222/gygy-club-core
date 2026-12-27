@@ -1204,3 +1204,262 @@ The functional baseline in this block is agreed. The following remain open and m
 
 This block is ready for architectural consolidation, but is not a technical specification, implementation, or proof of working generator behavior.
 
+## 27. Functional block 2 — ENGINE CAPABILITIES, ENGINE SELECTION & RESOURCE SUFFICIENCY
+
+**Status:** functional baseline agreed in the working discussion; detailed technical models, implementation and scenario testing remain open. This section records functional decisions and does not claim that any engine, provider, resource monitor, registry, benchmark or failover mechanism has been implemented or verified.
+
+### 27.1. ENGINE CAPABILITY REGISTRY
+
+The Generator maintains a capability registry for available GENERATION ENGINEs. For each engine and relevant version, the registry records, as applicable:
+
+- supported generation types and use cases;
+- supported styles, techniques and STYLE PROFILE compatibility;
+- PROMPT handling and reference-image handling;
+- supported output formats and resolutions;
+- transparent-background support;
+- maximum dimensions and output quantity limits;
+- known quality limits;
+- compute, memory, storage and other resource requirements;
+- known limitations, dependencies and unknown capabilities;
+- engine/provider version and the evidence/update time for the recorded information.
+
+Capability evidence is classified independently:
+- **VERIFIED** — practically tested;
+- **DECLARED** — stated by the provider/developer but not practically verified;
+- **UNKNOWN** — absent, insufficient or inconclusive evidence.
+
+A provider declaration must not be presented as practical verification. An unknown mandatory capability cannot be treated as supported.
+
+### 27.2. ENGINE SELECTION
+
+Engine selection follows a controlled sequence:
+
+1. Exclude engines that fail any mandatory GENERATION SPECIFICATION requirement.
+2. Check compatibility with the selected STYLE PROFILE.
+3. Check RESOURCE SUFFICIENCY for the proposed execution mode and workload.
+4. Compare the remaining eligible engines using the agreed priority order.
+5. Record the selected engine, alternatives and reasons in ENGINE SELECTION RECORD.
+
+If no engine satisfies all mandatory requirements and resource conditions, the Generator must not launch generation. It explains the blocker and may offer alternatives, but it must not silently relax the user's requirements.
+
+Cost or speed must never override a mandatory user requirement.
+
+### 27.3. Selection priorities and ties
+
+Among engines that have passed all mandatory checks, the agreed comparison priority is:
+
+1. result quality;
+2. correspondence to the selected STYLE PROFILE;
+3. reliability and stability;
+4. execution speed;
+5. cost.
+
+When candidates are tied at one criterion, comparison proceeds to the next criterion. If the criteria remain equal, preference is given to the engine whose relevant capability evidence is more reliable, in this order: VERIFIED, DECLARED, UNKNOWN. If equality remains, an applicable user preference is considered. If no preference resolves the tie, the Generator asks the user to choose rather than inventing a distinction.
+
+The user may set a preferred ENGINE. This preference is advisory: all mandatory capability, compatibility and resource checks still apply, and preference does not guarantee selection.
+
+### 27.4. Exclusion and re-admission of engines
+
+The Generator may exclude an engine from the eligible candidate set when a relevant check identifies:
+- failure to meet a mandatory requirement;
+- insufficient resources;
+- service unavailability;
+- a confirmed critical technical error.
+
+The exclusion reason and affected scope are recorded and disclosed; an engine must not be silently hidden without an explainable reason.
+
+After the cause is resolved, the engine may be re-admitted only after renewed checks of capabilities, compatibility and resources succeed. The original exclusion and the re-admission evidence remain in history.
+
+A confirmed serious error may trigger an automatic status downgrade and temporary exclusion. The scope must match the demonstrated problem:
+- an engine-wide defect may exclude the engine generally;
+- a STYLE PROFILE-specific defect limits use for that profile;
+- a format/resolution-specific defect limits the corresponding output combination.
+
+After a successful re-test, eligibility may be restored only for the scope actually re-tested. Other exclusions remain in force.
+
+### 27.5. Engine substitution and equivalence
+
+An automatic engine substitution is allowed only when the alternative is confirmed equivalent for every mandatory requirement in the active GENERATION SPECIFICATION. Equivalence requires preservation of all mandatory user-visible output conditions, including as applicable:
+- generation type and intended output purpose;
+- format, dimensions and resolution;
+- background requirements, including transparency;
+- mandatory STYLE PROFILE characteristics;
+- quantity and quality constraints;
+- all other explicitly mandatory user requirements.
+
+If any mandatory condition is unsupported, unverified or materially disadvantaged, the alternative is not an equivalent substitute. The Generator must disclose the difference and obtain the user's consent before proceeding. If consent is not given, execution stops. An equivalent technical substitution does not create a new JOB or change creative requirements; it is recorded as a new ATTEMPT within the same GENERATION OPERATION, subject to all applicable authorization and execution checks.
+
+Technical equivalence does not imply visually identical creative output. Before a new ATTEMPT using a different engine, the Generator warns of known or reasonably evidenced visual differences that may affect composition, detail, color, texture, visual character or style realization. Material differences require user consent.
+
+### 27.6. RESOURCE SUFFICIENCY
+
+Before execution, the Generator checks resource sufficiency across these dimensions:
+
+- **COMPUTE**;
+- **MEMORY**;
+- **STORAGE**;
+- **TIME**;
+- **SERVICE AVAILABILITY**;
+- **QUOTA & COST**.
+
+Each dimension receives one of these states:
+- **SUFFICIENT**;
+- **INSUFFICIENT**;
+- **UNKNOWN**.
+
+An execution must not silently launch when a mandatory resource is insufficient or its status is unknown. The Generator may propose another eligible engine, execution mode or parameter adjustment. Any adjustment that changes a creative or other mandatory user requirement requires the user's approval.
+
+Resource sufficiency is checked independently of creative authorization and creative quantity accounting. Each ATTEMPT must pass its applicable technical resource checks even when it continues an already-started GENERATION OPERATION.
+
+### 27.7. Execution modes and mode-selection order
+
+The supported conceptual execution modes are:
+- **LOCAL** — execution on the user's/local controlled environment;
+- **CLOUD** — execution through an external service/provider;
+- **HYBRID** — a defined combination of local and cloud processing.
+
+Mode selection follows this order:
+1. Check LOCAL first.
+2. If LOCAL meets every mandatory requirement and resource condition, it may be selected.
+3. Otherwise check CLOUD.
+4. If neither LOCAL nor CLOUD can individually support the complete process, check whether HYBRID can satisfy the full set of requirements.
+5. If no mode is suitable, stop and explain the blocker.
+
+LOCAL must not be selected merely for privacy if it cannot meet mandatory quality, format or output requirements. Use of external services and transfer of user data require applicable privacy, disclosure and consent controls. A mode preference does not bypass capability or resource checks.
+
+### 27.8. Runtime monitoring, interruption and recovery
+
+The runtime control capabilities are conceptually:
+- **MONITOR** — observe execution and relevant resource/service state;
+- **PAUSE** — pause where the selected engine/provider supports it;
+- **RECOVERY** — determine whether execution can safely continue or recover;
+- **SAFE STOP** — stop safely where supported and record the outcome.
+
+If a CLOUD ENGINE becomes unavailable during generation, the Generator must:
+1. record the current ATTEMPT state;
+2. preserve intermediate output where technically supported;
+3. determine whether execution completed, stopped, or remains uncertain;
+4. reconcile an UNKNOWN state before retry or resumption;
+5. check whether continuation/recovery is supported;
+6. assess an alternative engine under the equivalence and authorization rules;
+7. never blindly relaunch while duplicate-execution risk remains unresolved.
+
+The user must be notified. The notice states the known cause, confirmed ATTEMPT state, whether intermediate output was preserved, actions taken and available next steps. Unconfirmed details must be explicitly identified as uncertain.
+
+### 27.9. Control levels and manual selection
+
+Engine-control levels are:
+- **AUTOMATIC**;
+- **RECOMMENDED**;
+- **USER-SELECTED**.
+
+Mandatory capability, compatibility, authorization and resource checks apply in every level.
+
+The user may manually choose another available engine. The Generator rechecks the mandatory requirements, STYLE PROFILE compatibility and resources. A manual selection cannot force an unsuitable engine to launch; the reason for refusal is disclosed.
+
+### 27.10. ENGINE SELECTION RECORD and selection history
+
+A mandatory ENGINE SELECTION RECORD is retained for each GENERATION ATTEMPT. It includes:
+- selected ENGINE and exact version;
+- execution mode (LOCAL, CLOUD or HYBRID);
+- fit against mandatory requirements;
+- STYLE PROFILE compatibility;
+- resource-check results;
+- alternatives considered;
+- selection rationale;
+- limitations and warnings;
+- selection control level (AUTOMATIC, RECOMMENDED or USER-SELECTED);
+- timestamp.
+
+The selection history is retained per ATTEMPT. It must support later review of the engine, version, alternatives, checks, rationale, warnings and whether selection was automatic or user-directed.
+
+### 27.11. Accumulated ENGINE evaluation
+
+The Generator may use confirmed historical performance when comparing eligible engines. Evidence may include:
+- confirmed result quality;
+- reliability and stability;
+- frequency and type of errors;
+- speed;
+- performance for particular STYLE PROFILEs.
+
+Evaluation has two distinct layers:
+- **general ENGINE evaluation** — reliability, stability, speed and general error behavior;
+- **ENGINE + STYLE PROFILE evaluation** — quality and fidelity for a specific style profile.
+
+Historical evaluation never replaces current capability, compatibility, availability or resource checks.
+
+Where evidence is insufficient, the Generator must not fabricate a score. It displays **INSUFFICIENT DATA**, indicates the number of relevant tests and may still allow the engine if mandatory capabilities, compatibility and resources are independently confirmed.
+
+The user can see a concise comparison containing general reliability, quality for the selected style, speed, limitations, confidence/evidence status and number of tests. Supporting details explain which tests and criteria support the assessment and what deficiencies were observed.
+
+Evaluation is refreshed after each newly confirmed qualifying test. Previous assessment snapshots remain in history. More recent tests carry greater weight; older evidence gradually loses relevance. A materially changed engine version is assessed separately while the history of prior versions is retained.
+
+A material engine update is one that may affect generation quality, supported formats/resolutions, transparency, PROMPT adherence, STYLE PROFILE fidelity, performance or stability. Such a version requires separate validation. Non-material interface/infrastructure updates that do not affect these characteristics do not require a complete re-test.
+
+If information about a selected engine's capabilities or evaluation is stale, the Generator warns the user, shows the last-check date, affected characteristics and uncertainty. If stale information concerns a mandatory requirement, execution is blocked until that requirement is rechecked.
+
+### 27.12. ENGINE TEST REGISTRY and ENGINE TEST PROFILE
+
+A unified ENGINE TEST REGISTRY records each qualifying engine test and links it to:
+- ENGINE and exact version;
+- GENERATION SPECIFICATION;
+- STYLE PROFILE;
+- GENERATION ATTEMPT;
+- resulting RESULT;
+- assessment and evidence;
+- observed limitations and errors;
+- test date and applicable test-method version.
+
+A standard **ENGINE TEST PROFILE** defines the controlled test method. It includes representative control PROMPTs, STYLE PROFILEs, output formats and resolutions, transparency checks where applicable, and checks for quality and requirement compliance. Each method version and its effective date are recorded so results from different method versions are not treated as directly comparable without checking comparability.
+
+The standard test method is controlled by the Generator administrator. Users may conduct additional personal tests, but these do not modify the standard method. Changes to the standard method create a new version; previous versions are retained.
+
+User-run tests do not automatically affect the general ENGINE rating. They remain in the user's personal statistics unless separately reviewed and confirmed for inclusion in the shared assessment.
+
+Each displayed ENGINE assessment must be explainable by its supporting tests, criteria, detected deficiencies, evidence confidence and test count. The previous assessment history is retained after recalculation.
+
+### 27.13. BENCHMARK and comparative engine tests
+
+The user may compare two or more engines on the same task using the same GENERATION SPECIFICATION. Each engine receives a separate ATTEMPT and independently passes authorization, capability, compatibility and resource checks. Each RESULT and its cost/usage evidence is retained separately. The Generator provides a visual comparison; equal specifications do not guarantee identical outputs or equal costs.
+
+The Generator may suggest a comparative test when an ENGINE or STYLE PROFILE is used for the first time, but must not launch that test without the user's consent.
+
+**BENCHMARK** is the persistent history of comparative engine tests. It retains the specification, style profile, engine/version, individual ATTEMPTs and RESULTs, and relevant quality, speed and cost comparisons. Previous comparisons remain available for review and may be compared with later engine versions.
+
+Personal BENCHMARK records are private by default. Their contribution to a shared engine assessment requires the owner's consent. Publication or sharing must not disclose PROMPTs, images or personal data without separate explicit permission.
+
+### 27.14. Failover, backup engines and user preferences
+
+Where technically possible, each mandatory generation type should have a primary and a backup ENGINE. A backup must pass the same capability, compatibility and resource checks and must be equivalent for all mandatory requirements. If no confirmed equivalent backup exists, the Generator discloses that fact and does not promise uninterrupted operation.
+
+Backup engines are checked periodically for availability, version, capabilities and resources. Full control tests are performed according to a schedule and after material engine updates. Results are recorded in ENGINE TEST REGISTRY. A backup that has not passed current checks is not represented as guaranteed.
+
+Automatic failover to a backup is permitted only when equivalence is confirmed, checks are current, and no user requirement changes. Otherwise the Generator notifies the user and requests consent.
+
+The user may choose a backup/failover mode:
+- **AUTOMATIC** — switch automatically to a confirmed equivalent backup;
+- **ASK USER** — notify and request consent before switching;
+- **DISABLED** — do not switch automatically; stop and inform the user.
+
+All mandatory checks remain in force in every mode.
+
+Persistent ENGINE preferences are stored in the user's Generator settings, separately from individual JOB settings. A JOB captures a snapshot of the preferences effective when it is created. The user may override the preferred ENGINE and failover mode for a specific JOB; the local override applies only to that JOB, takes precedence over persistent preferences and is recorded in the JOB settings snapshot. Later changes to persistent preferences do not rewrite existing JOB history.
+
+An ENGINE may be changed after JOB creation but not by silently redirecting an executing ATTEMPT. A change is allowed before an ATTEMPT starts, or for a new ATTEMPT after the previous ATTEMPT has stopped and its state has been reconciled. The current ATTEMPT's state is recorded before the next engine is selected.
+
+### 27.15. Functional completion boundary
+
+The functional baseline of this block is agreed. The following remain open and must not be represented as implemented or technically resolved:
+- exact registry schemas, identifiers, relations and field validation;
+- measurable capability definitions and evidence collection;
+- resource-estimation and monitoring algorithms;
+- freshness thresholds and schedules for periodic checks;
+- concrete scoring formulae, weighting and statistical confidence methods;
+- test corpus, thresholds and benchmark methodology details;
+- provider/API integrations and local/cloud/hybrid routing;
+- privacy/consent implementation for external processing and shared benchmarks;
+- runtime pause, recovery, safe-stop and failover mechanisms;
+- UI and user preference persistence;
+- acceptance tests and practical verification.
+
+This block is ready for architectural consolidation. It is not a technical specification, implementation, provider selection, or proof that any engine or backup currently works.
