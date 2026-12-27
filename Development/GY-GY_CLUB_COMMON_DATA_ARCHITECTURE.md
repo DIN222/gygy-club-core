@@ -3627,39 +3627,26 @@ Deliverable:
 
 An implementation acceptance record for each migrated domain.
 
-### 16.5. Migration Classification
+### 16.5. Unified Migration Classification
 
-Every existing structure must be assigned a migration strategy.
+Every existing structure, data set, interface or operational capability considered for architectural transition must be assigned one primary migration classification. The classification describes the intended architectural treatment; it is not an implementation status and does not authorize a live change.
 
-**RETAIN**
+The unified classification is:
 
-The existing structure already performs an appropriate responsibility and can remain part of the target architecture.
+1. **RETAIN** — preserve the existing structure or capability without changing its essential responsibility.
+2. **EXTEND** — preserve it while adding fields, relationships, constraints or controlled capabilities.
+3. **INTEGRATE** — retain it as an independently owned component while establishing explicit relationships or interfaces with common services or other domains.
+4. **SPLIT** — separate combined responsibilities into distinct logical or physical components where their ownership, lifecycle or constraints differ.
+5. **MERGE** — consolidate structures or responsibilities that represent the same logical responsibility, after dependencies and historical references have been verified.
+6. **REPLACE** — transfer responsibility to a new implementation through a documented, validated and authorized transition.
+7. **ARCHIVE** — preserve a structure or data set for historical, legal, evidentiary or reference purposes without treating it as an active operational source.
+8. **DEPRECATE** — formally mark a structure or capability as scheduled for retirement, while it may remain temporarily available during a controlled transition.
+9. **REMOVE** — remove a structure or data only after dependency, integrity, security, retention and authorization checks, with explicit approval.
+10. **INVESTIGATE** — defer classification because available evidence is insufficient or contradictory.
 
-**EXTEND**
+A classification record must identify its scope, rationale, evidence, responsible owner, dependencies, risks, proposed target treatment and current decision status. Where different parts of a structure require different treatment, the scope must be divided into separately traceable records rather than forcing one classification onto unlike responsibilities.
 
-The structure is useful but requires additional fields, relationships or controlled functionality.
-
-**SPLIT**
-
-The structure combines multiple responsibilities that should become separate logical or physical entities.
-
-**MERGE**
-
-Two or more structures represent the same logical responsibility and can be consolidated after dependencies are verified.
-
-**REPLACE**
-
-The structure must be replaced by a new implementation with an explicit migration and compatibility plan.
-
-**ARCHIVE**
-
-The structure is no longer operationally required but must be retained for historical, legal or reference purposes.
-
-**REMOVE**
-
-The structure or data may be removed only after dependency, retention and authorization checks and explicit approval.
-
-These classifications must be recorded in the migration inventory, together with their justification and implementation status.
+Classification is a planning decision only. It does not authorize implementation, modification, replacement, migration, retirement or deletion. The classification and its evidence are tracked through the single Architecture & Migration Register defined in §16.13. Detailed legacy compatibility records under §17 support that register and must not establish a competing register.
 
 ### 16.6. Legacy Data Mapping & Identifier Preservation
 
@@ -3920,37 +3907,42 @@ Critical implementation and production decisions remain under human control.
 
 ### 16.15. Relationship with Other Architectural Documents
 
-This section defines the general implementation and migration approach.
+This section defines the common implementation strategy and the unified migration classification. Detailed domain responsibilities and specialized controls remain with their authoritative documents.
 
-Detailed responsibilities remain with the relevant documents:
+The relationship is as follows:
 
-- **GY-GY CLUB — COMMON ARCHITECTURE** — shared Club-wide services and architectural principles.
-- **GY-GY CLUB — COMMON DATA ARCHITECTURE** — logical data model and common data requirements.
-- **Functional Domain Specifications** — detailed requirements for PRINT CORE, CHAT CORE, ATELIER and other functional systems.
-- **OFFICE Architecture** — operational coordination, administration and support for multiple Launch Complexes.
-- **GY-GY CLUB — BACKUP & DISASTER RECOVERY ARCHITECTURE** — backup, restoration and disaster recovery strategy.
-- **Security and RLS Audit Documentation** — detailed verification of current and target security controls.
+- **GY-GY CLUB — COMMON ARCHITECTURE** — club-wide architectural principles and shared services.
+- **Common Data Architecture §14** — data governance, quality and lifecycle requirements that continue to apply during migration.
+- **Common Data Architecture §15** — security, privacy, compliance, secrets and disaster-recovery integration requirements.
+- **Common Data Architecture §17** — evidence-based inventory and compatibility assessment of existing database structures and dependencies.
+- **Common Data Architecture §18** — controlled migration execution, independent validation, acceptance, ownership transfer, resumption, monitoring and closure.
+- **Functional Domain Architectures** — authoritative domain entities, business rules, execution permissions and operational acceptance criteria.
+- **ORCHESTRA architecture and Transition Contract** — technical coordination and lifecycle control for ORCHESTRA-managed TASKs; they do not grant ORCHESTRA authority over another domain's execution.
+- **GENERATOR architecture and Authorization Control Specification** — ownership of creative JOB/GENERATION OPERATION/ATTEMPT execution, creative authorization, RESULT and the decision to continue a generation operation.
+- **TD-009 and TD-010** — security/access/secrets and routing/coordination/recovery/monitoring details respectively; unresolved items remain open until their dedicated specifications and decisions are completed.
+- **GY-GY CLUB — BACKUP & DISASTER RECOVERY ARCHITECTURE** — backup and recovery knowledge; it does not by itself establish runtime service recovery or execution authority.
+- **Service Validation and Acceptance Management**, **Service Monitoring and Observability Management**, and **SFW-010 API Integration** — reusable service-level validation, acceptance, integration and monitoring mechanisms.
 
-This document must not duplicate the implementation details maintained in those specialized specifications.
+These documents must be applied together without duplicating their authoritative responsibilities. Where a specialized document is incomplete, the relevant migration activity remains limited or blocked to the extent required by the unresolved dependency.
 
 ### 16.16. Architectural Outcome
 
-The implementation strategy must allow GY-GY Club to evolve from its existing technical foundation into a coherent, extensible and maintainable data architecture.
+The implementation and migration strategy must allow GY-GY Club to evolve from its existing technical foundation into a coherent, extensible and maintainable data architecture.
 
 The result must provide:
 
-- a clear migration path from existing structures;
-- preservation of valuable legacy data and operational knowledge;
-- a stable common foundation for all functional domains;
-- controlled integration between participant-facing systems and OFFICE;
-- reliable identity, content, asset and history references;
-- explicit ownership of authoritative data;
-- verified security and privacy controls;
+- a clear, evidence-based path from existing structures to approved target responsibilities;
+- preservation of valuable legacy data, operational knowledge, identifiers and history;
+- one traceable Architecture & Migration Register with detailed compatibility evidence supporting it;
+- explicit ownership of authoritative data and execution responsibilities;
+- independent validation of component versions, schemas, references and migrated-data integrity;
+- controlled security, access and secrets transfer;
+- explicit acceptance, resumption, monitoring, closure and source-retirement decisions;
 - gradual implementation without unnecessary disruption;
-- measurable progress and acceptance criteria;
+- measurable progress, documented exceptions and verifiable acceptance evidence;
 - the ability to add future Launch Complexes without redesigning the entire data foundation.
 
-The Data Architecture must be implemented as an evolving system with controlled stages, not as a one-time database replacement project.
+The Data Architecture is an evolving system governed through controlled stages. A migration classification, technical completion or successful data transfer does not by itself establish acceptance, authorize operational resumption or authorize deletion of the source.
 
 # 17. EXISTING DATABASE COMPATIBILITY
 
@@ -4231,35 +4223,26 @@ The required security audit and remediation process are defined in §15.
 
 ### 17.12. Legacy Compatibility Register
 
-A detailed compatibility register must be maintained for every relevant legacy structure.
+Detailed compatibility records must be maintained for relevant legacy structures. These records support the central Architecture & Migration Register defined in §16.13 and must not establish an independent or competing Migration Register.
 
-Recommended fields:
+Recommended compatibility-record fields include:
 
-- legacy structure name;
-- current technical location;
-- current responsibility;
-- known fields and relationships;
-- dependent application modules;
-- dependent triggers and functions;
-- relevant Storage objects;
-- target logical entities;
-- migration classification;
-- unresolved dependencies;
-- risk level;
-- verification status;
-- approved migration decision.
+- legacy structure name and technical location;
+- current responsibility and authoritative owner;
+- known fields, identifiers and relationships;
+- dependent application modules, triggers and functions;
+- relevant Storage objects and external interfaces;
+- target logical entities and target owner;
+- migration classification according to §16.5;
+- unresolved dependencies and risks;
+- evidence and verification status;
+- proposed or approved migration decision.
 
-Each structure must be classified according to §18 or the applicable migration strategy:
+Each legacy structure must be classified according to the unified migration classification defined in §16.5.
 
-- RETAIN;
-- EXTEND;
-- SPLIT;
-- MERGE;
-- REPLACE;
-- ARCHIVE;
-- REMOVE.
+Detailed compatibility records support the central Architecture & Migration Register defined in §16.13. They must not establish an independent or competing Migration Register.
 
-The classification is a planning decision and does not authorize an immediate technical change.
+Classification is a planning decision and does not authorize implementation, modification, replacement or deletion.
 
 ### 17.13. Limits of the Current Inspection
 
@@ -4295,418 +4278,314 @@ The compatibility strategy must ensure that:
 
 The existing implementation is the starting point for architectural evolution, not disposable material to be replaced wholesale.
 
-# 18. IMPLEMENTATION & MIGRATION STRATEGY
+# 18. CONTROLLED DATA MIGRATION & VALIDATION
 
-### 18.1. Purpose
+### 18.1. Purpose and Scope
 
-This section defines the strategy for implementing the GY-GY Club Common Data Architecture and progressively transitioning from existing data structures and application workflows to the target architecture.
+This section defines the controls governing migration of data, configuration, services and operational responsibilities between source and target environments within GY-GY Club.
 
-The implementation must be incremental, verifiable and reversible wherever technically possible.
+It applies to migration planning, execution, continuity, validation, security and access transfer, service and domain integration, acceptance, execution-ownership transfer, post-migration resumption, monitoring, closure and source retirement.
 
-The objective is not to replace the existing system in a single operation. It is to establish the target architecture progressively while preserving operational continuity, existing content, user data, production workflows and established business processes.
+It establishes common requirements. It does not replace the specialized architecture, authorization model or operational rules of GENERATOR, ORCHESTRA, OFFICE, PRINT CORE, ATELIER or any other functional domain. A logical migration requirement does not by itself establish a physical database design, API, state machine or implemented capability.
 
-This section defines implementation principles, phases, readiness criteria, migration controls and validation requirements.
+### 18.2. Migration Principles and Invariants
 
-The existing structures and dependencies identified during the compatibility assessment are documented in Section 17 — EXISTING DATABASE COMPATIBILITY.
+All migration activity must preserve the following invariants:
 
-### 18.2. Implementation Principles
+1. **Historical immutability.** Existing events, attempts, results, financial records, authorization decisions and other historical facts must not be rewritten to make the target environment appear consistent. Corrections are recorded as new, traceable events or records.
+2. **Preserved identity and provenance.** Existing identifiers and relationships are retained where possible. Any controlled remapping records both the old and new references and the evidence supporting the change.
+3. **One authoritative source and owner.** Each migrated data or execution scope must have one clearly identified authoritative owner. Uncoordinated dual writing or dual execution is prohibited.
+4. **Unknown is not failure.** An UNKNOWN outcome is not automatically a failed operation. The system must reconcile available evidence and external effects before deciding whether retry or continuation is safe.
+5. **Recovery is not authorization.** Restoring data, configuration, a service or an environment does not automatically restore expired, revoked or blocked permissions, nor does it authorize operational resumption.
+6. **Integrity before continuity.** Continuity must not be claimed unless the relevant data, references, provenance and execution state have been sufficiently validated.
+7. **Independent validation.** Passing one validation dimension cannot compensate for failure or inconclusive evidence in another required dimension.
+8. **Domain authority remains with the domain.** ORCHESTRA may coordinate technical checks and its own TASK lifecycle; it does not acquire authority to approve another system's business or execution decisions.
+9. **Separate lifecycle decisions.** Technical migration completion, migration acceptance, migration closure and source retirement/deletion are distinct decisions and events.
+10. **Human-controlled critical changes.** Changes affecting live data, permissions, financial records, production or user rights require the relevant authorized approval.
 
-Implementation must follow these principles:
+### 18.3. Migration Planning and Authorization
 
-1. **Architecture before physical implementation.** Logical entities, relationships, ownership, responsibilities and data flows must be sufficiently defined before creating or modifying physical database structures.
-2. **Incremental transition.** Introduce the target architecture in manageable stages rather than through a single large migration.
-3. **Preservation of existing functionality.** Existing operational workflows must continue to function until their replacements have been implemented and verified.
-4. **No uncontrolled data replacement.** Existing records must not be deleted, overwritten or reinterpreted without an explicit migration plan and validation.
-5. **Clear ownership of data.** Each authoritative data domain must have a defined owner. Shared services must not become competing sources of the same information.
-6. **Explicit relationships.** Connections between users, projects, content, assets, versions, rights, orders and production records must use stable references rather than informal assumptions or duplicated descriptive fields.
-7. **Security by design.** Access rules, privacy requirements and authorization checks must be incorporated into the implementation rather than postponed until after deployment.
-8. **Human-controlled implementation.** Decisions affecting live data, permissions, financial records, production processes or user rights require authorized human approval.
-9. **Documentation as part of implementation.** Architectural decisions, changes, dependencies, migration results and unresolved issues must be documented and kept current.
+Each migration must have a defined scope and an approved plan before execution.
 
-### 18.3. Implementation Phases
+The plan must identify:
 
-Implementation should proceed through the following phases. The phases define the recommended sequence, not a requirement to complete every technical task before any other work can begin.
+- migration purpose, scope and excluded items;
+- source and target environments, systems and responsible owners;
+- source and target identifiers, configuration revisions and relevant component versions;
+- data sets, entities, dependencies, interfaces and execution operations in scope;
+- migration classification under §16.5;
+- mapping, transformation and schema-conversion rules;
+- required validation dimensions and acceptance criteria;
+- security, privacy, secrets and access requirements;
+- continuity, recovery, rollback and reconciliation approach;
+- execution ownership and any required ownership-transfer procedure;
+- responsible decision-makers, approvals, evidence and exception handling;
+- source retention and any separately proposed retirement or deletion.
 
-#### Phase 1 — Architecture Baseline
+The plan must distinguish verified facts from assumptions, unknowns and unresolved dependencies. Critical unresolved dependencies block the affected migration scope or require an explicitly bounded, authorized limitation; they must not be silently treated as satisfied.
 
-Establish the approved logical architecture before introducing major structural changes.
+Authorization to plan or test a migration is not authorization to modify production data, switch authoritative systems, resume execution or delete source data. Each of those actions requires the approval applicable to its domain and scope.
 
-Activities:
+### 18.4. Source and Target Environment Assessment
 
-- Review and consolidate the Common Data Architecture.
-- Confirm the responsibilities and boundaries of each data domain.
-- Identify authoritative data sources and relationships.
-- Confirm dependencies on GY-GY Common Architecture and relevant functional architecture documents.
-- Identify unresolved architectural decisions that could affect implementation.
-- Establish a record of existing structures and operational dependencies using Section 17.
+Before migration, assess both environments and their compatibility.
 
-Readiness criteria:
+The assessment must cover:
 
-- The logical model is sufficiently complete for the next implementation stage.
-- No critical ownership or relationship ambiguity remains unresolved.
-- Known dependencies and risks are documented.
-- Changes requiring further architectural approval are identified.
+- environment identity and configuration revision;
+- application, service, database and interface versions;
+- required dependencies and supported version combinations;
+- schema versions and available schema-migration paths;
+- identity, ownership, access and secret dependencies;
+- data location, volume, state portability and retention requirements;
+- active operations, external actions and outstanding or UNKNOWN outcomes;
+- backup and recovery evidence;
+- target capacity and operational constraints.
 
-#### Phase 2 — Technical and Security Assessment
+The source and target must be unambiguously identified. Configuration and dependency differences must be recorded and evaluated for their effect on the migration scope.
 
-Translate the approved logical architecture into a technical implementation plan.
+Environment preparation must prevent simultaneous uncontrolled execution by source and target. The source must not be released or retired until the target's authority and the transition conditions have been verified.
 
-Activities:
+### 18.5. Migration Execution and Continuity
 
-- Assess the current database, authentication, storage and application integration.
-- Review existing access policies, database functions, triggers and authorization paths.
-- Identify data quality problems and potential inconsistencies.
-- Define the required security boundaries and access-control model.
-- Determine which existing structures can be retained, adapted, extended or eventually replaced.
-- Identify technical limitations and migration dependencies.
+Migration execution must follow the approved plan and preserve traceability from source records to target records.
 
-Readiness criteria:
+The execution process must:
 
-- The technical implementation approach is documented.
-- Security requirements and unresolved risks are recorded.
-- Critical existing dependencies are understood.
-- Proposed changes have an identified validation and rollback approach.
+- record the migration operation, scope, source and target;
+- apply only approved mapping and transformation rules;
+- preserve original identifiers or record explicit old-to-new mappings;
+- preserve history, provenance, ownership and relevant timestamps;
+- capture counts, exclusions, exceptions and transformation outcomes;
+- handle partial completion without misrepresenting it as full completion;
+- prevent duplicate processing and uncontrolled concurrent writes;
+- support reconciliation of delayed, duplicated, missing or contradictory events;
+- retain the ability to stop or recover safely where technically possible.
 
-A dedicated security review is mandatory before production use involving personal, financial or otherwise restricted data. The preliminary compatibility assessment in Section 17 is not a substitute for a complete security audit.
+For GENERATOR execution, a retry after a technical failure or interruption with unchanged requirements is a new GENERATOR ATTEMPT within the same GENERATION OPERATION. A materially changed PROMPT, STYLE or output requirement requires a new SPECIFICATION and JOB. An equivalent engine replacement within the existing authorization is a new ATTEMPT in the same JOB. Continuing from an existing RESULT requires a new ATTEMPT with an explicit RESULT reference. Previous JOBs, ATTEMPTs and RESULTs remain unchanged.
 
-#### Phase 3 — Foundational Data Services
+An UNKNOWN outcome, possible actual start, partial result or external side effect must be reconciled before retry. Migration or recovery must not manufacture a failure outcome or silently repeat an external action. A partial result remains distinct from a complete result.
 
-Implement the foundational capabilities required by multiple functional systems.
+### 18.6. Independent Migration Validation
 
-Depending on implementation priorities, these may include:
+Migration validation consists of four independent dimensions. Each dimension must produce one of the following outcomes: **PASSED**, **FAILED**** or **INCONCLUSIVE**. Required dimensions must all be PASSED before unconditional migration acceptance. FAILED or INCONCLUSIVE results must be recorded and handled explicitly; they cannot be compensated for by another dimension.
 
-- Stable club user references and identity mapping.
-- Project and content object identification.
-- Digital asset references and storage relationships.
-- Version and revision references.
-- Provenance and content lineage.
-- Rights and permission references.
-- Shared collection and publication mechanisms.
-- Personal data ownership and access boundaries.
+**A. Component Version Compatibility**
 
-Foundational services must be introduced with clearly defined interfaces and responsibilities.
+Verify component and interface versions, supported version ranges, dependencies and compatibility for the specific operations in scope. A mismatch must identify the affected components and operations. It may block only the affected scope where safe isolation is demonstrated; otherwise it blocks the migration.
 
-Functional systems should consume these services rather than independently recreating common identity, asset, version, rights or publication mechanisms.
+**B. Data Schema Compatibility**
 
-Readiness criteria:
+Verify schema identity and version, structure, data types, required fields, constraints and semantic meaning for every migrated entity. Record SCHEMA_ID, SCHEMA_VERSION and the verified SCHEMA_MIGRATION_PATH where applicable. Silent field loss, type coercion that changes meaning, or unapproved semantic changes are prohibited. Unsupported structures must be preserved and disclosed rather than silently discarded. Reverse-conversion limitations must be recorded.
 
-- Each implemented service has a defined responsibility and interface.
-- Stable references can be used across relevant systems.
-- Access and ownership rules have been tested.
-- The service does not introduce competing authoritative records.
+**C. Entity Reference Validation**
 
-#### Phase 4 — Functional Domain Integration
+Validate references among all entities in scope, including JOB, GENERATION OPERATION, ATTEMPT, RESULT, STATE, EVENT, PRINT MASTER and relevant production records. Confirm that each target exists and has the expected entity type, state and version. Do not silently replace identifiers. A controlled reassignment must record the old and new values, reason, authority and evidence. Historical links must remain traceable.
 
-Integrate functional systems with the foundational data architecture.
+**D. Migrated Data Integrity**
 
-Potential integration areas include:
+Verify migrated object and record counts, data volume, batch metrics, checksums where content is expected to remain unchanged, and the treatment of excluded records. Identify missing, extra, corrupted or duplicated records and report all transformations and non-transferred items. A matching checksum proves byte-level equality only where applicable; it does not prove semantic correctness, valid ownership or correct references.
 
-- PRINT CORE and its content, asset, version and rights relationships.
-- THE PRINT PARLOUR and publication workflows.
-- GY-GY CHAT CORE and message-related data.
-- Personal Space, MY PRINTS, personal archives and bookmarks.
-- Collection and gallery systems.
-- OFFICE and production-related domains.
-- Other Launch Complexes as they are introduced.
+Existing validation and integrity mechanisms should be reused where appropriate. This section does not require four new systems or registers.
 
-Each integration must preserve the functional responsibility of the system involved.
+### 18.7. Domain and Operational Migration
 
-A functional system remains responsible for its own domain-specific operations and records. The Common Data Architecture supplies shared references, services and rules; it does not absorb all functional data into one central structure.
+Each functional domain must confirm that its own data and operational responsibilities have been preserved and that its acceptance criteria are met.
 
-Readiness criteria:
+For production-related migration, the assessment must include, where applicable:
 
-- Required relationships and data exchanges are implemented.
-- Existing functionality remains operational or has an approved replacement.
-- Data ownership and access rules are consistent.
-- Integration tests demonstrate the expected behaviour.
+- PRINT MASTER identity and version;
+- linkage between production tasks, RESULT and approved requirements;
+- sizes, placement, profile, resolution and process parameters;
+- materials, equipment and workstation requirements;
+- the ATELIER–PRINT CORE–OFFICE route and handoff;
+- relevant production, administrative and financial conditions;
+- confirmation by the responsible domain owners.
 
-#### Phase 5 — Controlled Data Migration
+Responsibility remains separated:
 
-Migrate existing data only after the target structures and their relationships have been implemented and validated.
+- GENERATOR owns its creative JOB, GENERATION OPERATION, ATTEMPT and RESULT relationships and its execution authorization.
+- PRINT CORE confirms print/production data and technical production conditions within its scope.
+- ATELIER confirms product, placement and handoff conditions.
+- OFFICE confirms applicable administrative and financial conditions.
+- ORCHESTRA coordinates technical migration checks and its own TASKs; it does not approve domain decisions.
 
-Each migration must have its own documented plan containing:
+Validation or test activity must not create an actual customer order, financial obligation, material consumption or production commitment unless separately and explicitly authorized.
 
-- Source structures and records.
-- Target structures and relationships.
-- Mapping rules.
-- Required transformations.
-- Treatment of missing, duplicated or inconsistent data.
-- Preservation of original identifiers where necessary.
-- Preservation of provenance, authorship, rights information and version history where available.
-- Treatment of records that cannot be migrated automatically.
-- Validation procedures.
-- Rollback or recovery procedures.
-- Human approval requirements.
+A critical mismatch blocks the affected production operation. It need not block unrelated safe, non-production functionality where isolation is demonstrated.
 
-Migration must distinguish between transferring records and changing their meaning.
+### 18.8. Security and Access Transfer
 
-A record must not automatically receive new authorship, ownership, publication status or usage permissions merely because it has been moved into a new structure.
+Security and access migration must comply with §15, particularly §15.8 Secrets & Environment Management, §15.10 Security Events & Auditability, §15.11 Security Monitoring & Incident Response and §15.17 Backup & Disaster Recovery Integration.
 
-Where the original information is incomplete, the uncertainty must remain explicit rather than being silently replaced with an assumed value.
+The migration must:
 
-Readiness criteria:
+- apply least privilege and identify the responsible owner for each access path;
+- transfer credentials, keys and tokens only through protected and approved mechanisms;
+- avoid blindly copying secrets from source to target;
+- verify target identity, access and authorization after configuration;
+- use time-bounded migration privileges where possible;
+- revoke privileges that are no longer required;
+- remove obsolete source credentials after safe transition;
+- record suspected or confirmed secret exposure and the response taken;
+- keep secrets out of ordinary audit records, retaining only safe identifiers or secure-store references.
 
-- Source and target mappings are documented.
-- Test migrations have been completed.
-- Record counts and relevant relationships have been checked.
-- Critical data has been verified.
-- Exceptions and unresolved records are documented.
-- The migration has received the required human approval.
+A security failure blocks the affected migration scope. Security acceptance must not be inferred from successful data transfer.
 
-#### Phase 6 — Application Transition and Deployment
+TD-009 remains REQUIRES DETAILING and DEC-13 (authorization model and enforcement points) remains OPEN. This section establishes migration requirements but does not claim that the missing security specification or enforcement mechanisms have been completed.
 
-Connect the updated application components to the target architecture in controlled stages.
+### 18.9. Migration Evidence and Auditability
 
-Activities:
+Migration activity must be reconstructable from authoritative event and audit evidence.
 
-- Introduce the new interfaces and data access paths.
-- Update application components that depend on the migrated structures.
-- Maintain compatibility with existing workflows where required.
-- Verify authentication, authorization and access restrictions.
-- Test user-facing and OFFICE-facing operations.
-- Monitor errors and unexpected changes in data behaviour.
-- Retain the ability to return to the previous operational path where a safe rollback is technically possible.
+Use the common EVENT/AUDIT mechanisms defined in §3.11 and the applicable audit requirements. Record, as appropriate:
 
-Existing database functions, triggers and automated workflows must not be removed or replaced until their responsibilities, side effects and dependencies have been understood and their replacements have been tested.
+- initiator and responsible owner;
+- purpose, basis and authority;
+- source and target environment identifiers;
+- scope, entities and operation references;
+- relevant versions and configuration revisions;
+- execution and validation evidence;
+- result, exceptions, limitations and unresolved items;
+- approvals, decisions and corrective actions.
 
-Readiness criteria:
+Corrections must be appended as new events or records; historical evidence must not be silently overwritten.
 
-- Application integration tests pass.
-- Critical user and OFFICE workflows operate correctly.
-- Security and permission tests pass.
-- No unresolved critical data-integrity issue remains.
-- Deployment and rollback procedures have been reviewed.
+ORCHESTRA TASK_EVENT is authoritative only for ORCHESTRA-managed entities within its defined scope. It is not the universal event or audit history for all GY-GY Club systems. ORCHESTRA control-contour activity must use its applicable control/audit mechanism. Migration audit across domains remains governed by the Common Data Architecture's common EVENT/AUDIT model.
 
-#### Phase 7 — Stabilization and Continuous Improvement
+Audit records must not contain secrets or expose restricted personal content. They may contain safe identifiers and references to protected evidence stores.
 
-After deployment, monitor the new architecture and progressively address remaining compatibility issues.
+### 18.10. Migration Acceptance
 
-Activities:
+Migration acceptance is a decision distinct from technical migration completion.
 
-- Monitor data integrity and application errors.
-- Review access and permission behaviour.
-- Check the quality and completeness of migrated records.
-- Review integration performance and operational reliability.
-- Update architectural documentation.
-- Record newly discovered dependencies and open questions.
-- Retire obsolete structures only after confirming that they are no longer required.
+Acceptance requires, for the defined scope:
 
-The architecture must remain adaptable as new Launch Complexes and functional systems are introduced.
+- required validation dimensions PASSED;
+- verified integrity and reference consistency;
+- confirmed identity, ownership and provenance;
+- documented transfer completeness, exclusions and exceptions;
+- verified dependencies and interfaces;
+- security and access confirmation;
+- required functional-domain owner confirmations;
+- sufficient evidence for the authorized acceptance decision.
 
-### 18.4. Migration Classification
+Possible outcomes include ACCEPTED, CONDITIONAL ACCEPTANCE, REJECTED or DEFERRED, consistent with the Service Validation and Acceptance Management framework.
 
-Existing structures should be classified individually before migration.
+Conditional acceptance must specify the accepted scope, limitations, residual risks, responsible owners, deadlines and conditions for reassessment. It must not be used to conceal a critical integrity or security failure.
 
-Recommended categories:
+Acceptance does not itself authorize operational resumption or source deletion.
 
-- **RETAIN** — the existing structure remains appropriate and continues to serve its current responsibility.
-- **ADAPT** — the structure is retained but requires changes to support the target architecture.
-- **INTEGRATE** — the structure remains in place but receives explicit relationships or interfaces to shared services.
-- **REPLACE** — a new structure will take over its responsibility after validation.
-- **MERGE** — selected data or responsibilities are consolidated where the target model explicitly justifies this.
-- **ARCHIVE** — the structure is no longer operationally required but must be preserved for historical, legal or reference purposes.
-- **DEPRECATE** — the structure is scheduled for retirement after dependencies have been removed.
-- **INVESTIGATE** — available information is insufficient to make a safe decision.
+### 18.11. Execution Ownership Transfer
 
-Classification is a planning decision, not permission to modify or delete a live structure.
+EXECUTION_OWNERSHIP_TRANSFER is a controlled procedure for transferring authority to execute a defined operation or scope from one environment or execution owner to another. It is not, at this stage, a new universal entity or state machine.
 
-The classification of existing GY-GY database structures and known dependencies is maintained in Section 17 and its supporting compatibility records.
+The procedure must establish:
 
-### 18.5. Data Migration and Validation Controls
+1. the operation and exact transfer scope;
+2. the current authoritative EXECUTION_OWNER and active environment;
+3. the transfer request, reason, initiator, target and approving authority;
+4. that the old owner has stopped or been isolated from issuing effective commands;
+5. reconciliation of current state, outstanding events and UNKNOWN external actions;
+6. evidence that stale commands from the previous owner will be rejected;
+7. activation of the new owner only after the preceding conditions are verified;
+8. the resulting owner, environment, evidence, limitations and time of transfer in the audit history.
 
-Every significant migration must be validated at several levels.
+A future technical implementation is expected to use fencing, lease or generation-token mechanisms, or an equivalently proven control, to reject stale commands from a former owner. These are requirements for a verified mechanism, not claims that such a mechanism is already implemented.
 
-**Structural validation**
+If the target cannot validate fencing or an equivalent protection, transfer must be blocked or limited until an alternative protection is demonstrated. Uncoordinated dual control or simultaneous execution is not permitted.
 
-- Required records exist in the target structures.
-- Identifiers and relationships are valid.
-- Required fields and constraints are respected.
-- No unintended duplication has been introduced.
+ORCHESTRA may coordinate and verify technical controls within its authority. GENERATOR retains the decision to authorize continuation of its own execution. Each domain owner retains its domain authority. Execution ownership transfer does not transfer creative authorization, business rights or administrative authority.
 
-**Semantic validation**
+Detailed implementation dependencies remain subject to TD-007, TD-008, TD-009 and TD-010.
 
-- Records retain their original meaning.
-- Authorship, ownership and provenance are not confused.
-- Rights and permissions are not expanded by migration.
-- Publication and visibility states are preserved correctly.
+### 18.12. Post-Migration Resumption Decision
 
-**Operational validation**
+Recovery, technical readiness, acceptance and resumption are separate stages. No migration or recovery process may resume operations automatically.
 
-- Existing application workflows continue to function.
-- OFFICE operations and production dependencies remain consistent.
-- Orders, inventory movements and production records remain traceable.
-- Automated functions and triggers produce the expected results.
+A POST_MIGRATION_RESUMPTION_DECISION must be made for the specific operation or bounded scope and record its evidence, authority, conditions, restrictions, validity period and reassessment triggers.
 
-**Security validation**
+For GENERATOR operations:
 
-- Access is limited to authorized users and services.
-- Private and restricted records are not exposed through public interfaces.
-- Authorization is checked at the appropriate application and database boundaries.
-- Storage access follows the intended visibility and permission model.
+- the GENERATOR AUTHORIZATION GATE remains mandatory;
+- expired, revoked or blocked authorization is not restored or renewed by migration or recovery;
+- UNKNOWN outcomes and possible external effects must be reconciled before retry;
+- a closed JOB must not be silently reopened or resumed;
+- GENERATOR decides whether the specific JOB/GENERATION OPERATION may continue and whether a new ATTEMPT is permitted.
 
-Validation results must be recorded. Critical discrepancies must block the relevant migration or deployment stage until resolved or explicitly accepted by an authorized human decision-maker.
+ORCHESTRA may establish technical readiness and limitations for its own TASK. It cannot authorize GENERATOR execution or override GENERATOR authorization. Relevant component, integration, production, OFFICE or other domain owners must confirm their own conditions where applicable.
 
-### 18.6. Coexistence and Compatibility Strategy
+There is no universal RESUME permission, blanket approval or automatic inheritance of prior permissions.
 
-During the transition, old and new structures may need to coexist.
+### 18.13. Post-Migration Monitoring
 
-Coexistence must be controlled and temporary where replacement is intended.
+After authorized resumption, apply an enhanced monitoring period to the migrated components, operations and dependencies within the approved scope.
 
-The implementation must define:
+Monitoring must use the existing GY-GY Service Monitoring and Observability Management framework and the common monitoring requirements in §14, including §14.11 and §14.18. No parallel migration-monitoring system or register is required.
 
-- Which structure is authoritative for each type of data.
-- Whether old and new application components can operate simultaneously.
-- How updates are propagated, if dual operation is necessary.
-- How conflicts are detected and resolved.
-- Which system is permitted to write to each record.
-- The conditions for ending compatibility support.
+The monitoring plan must define:
 
-Uncontrolled dual writing must be avoided because it can create inconsistent records and competing sources of truth.
+- scope, duration or exit criteria;
+- signals, baselines, thresholds and success criteria;
+- coverage of errors, latency, STATE integrity, integrations, event processing and resource consumption;
+- responsible owners and escalation paths;
+- deviation classification and evidence requirements;
+- conditions for pausing affected operations and initiating reconciliation or authorized rollback.
 
-Where parallel operation is required, synchronization rules, conflict handling and reconciliation procedures must be explicitly documented.
+Absence of an alert does not prove health where observation coverage is incomplete. Critical deviations may require a pause and reconciliation under authorized rules. ORCHESTRA coordinates technical observation within its scope; domain owners assess domain impact; GENERATOR assesses effects on its JOB, ATTEMPT and RESULT.
 
-### 18.7. OFFICE and Operational Migration
+TD-010 and DEC-15 (operational monitoring and recovery) remain OPEN / REQUIRES DETAILING until their dedicated requirements and decisions are completed.
 
-Migration affecting OFFICE must be coordinated with the operational architecture described in Section 14 — OFFICE & PRODUCTION INTEGRATION.
+### 18.14. Migration Closure
 
-Particular care is required for:
+Migration closure is a formal decision that the migration scope has met its closure criteria. It is separate from technical completion and acceptance.
 
-- Customer and internal order references.
-- Financial records and accounting history.
-- Inventory balances and material movements.
-- Supplier orders and deliveries.
-- Production batches and production logs.
-- Links between designs, approved versions and customer orders.
-- Automated functions and triggers that initiate operational changes.
+Closure requires:
 
-Existing operational processes must remain traceable throughout migration.
+- completion or explicit disposition of required migration activities;
+- validation and acceptance evidence for the defined scope;
+- documented exceptions, limitations and residual risks;
+- required domain-owner confirmations;
+- monitoring coverage and results meeting the agreed exit criteria;
+- assigned owners and deadlines for any permitted outstanding non-critical items;
+- preserved audit and migration evidence.
 
-A new architecture must not silently change the meaning of historical financial or production records.
+Unresolved critical deviations block successful closure. Conditional closure must specify its boundaries, conditions, owners, deadlines and reassessment triggers.
 
-Changes to operational workflows require documented testing and human approval before being activated in the live environment.
+If new evidence invalidates the closure basis, the migration monitoring/closure assessment must be reopened through a traceable POST_MIGRATION_MONITORING_REOPENED event or equivalent authoritative audit record. Normal operational monitoring continues after enhanced post-migration monitoring ends.
 
-### 18.8. Implementation Governance and Human Approval
+### 18.15. Source Retirement, Archival and Deletion
 
-Implementation must remain under explicit human control.
+Source retirement, archival and deletion are separate from technical migration completion, migration acceptance and migration closure.
 
-AI tools may assist with:
+Before a source structure, environment, credential or data set is retired or deleted, verify:
 
-- Reviewing architecture and code.
-- Identifying dependencies and inconsistencies.
-- Proposing data mappings.
-- Preparing migration scripts for review.
-- Generating test cases.
-- Analysing migration results.
-- Detecting anomalies and recommending corrective actions.
+- all required dependencies and consumers have been transferred or explicitly retained;
+- the target is authoritative and accepted for the relevant scope;
+- required history, provenance and audit evidence are preserved;
+- retention, legal, privacy and security obligations are satisfied;
+- backup and recovery requirements are met;
+- the source is no longer required for reconciliation, rollback or evidence;
+- the responsible owner has made and recorded a separate explicit decision.
 
-AI must not independently authorize or execute critical changes to live data, permissions, financial records, production workflows or content rights.
+Deletion must not be inferred from replacement, successful transfer or closure. It requires its own authorization and must follow applicable retention and privacy requirements, including §15.
 
-The following actions require authorized human approval:
+### 18.16. Relationship with Other Architectural Documents
 
-- Changes to authoritative data structures.
-- Migration of personal or sensitive information.
-- Changes to access policies and permissions.
-- Replacement or retirement of operational database functions.
-- Changes affecting financial or production records.
-- Publication or transfer of content where rights or permissions are involved.
-- Irreversible deletion or modification of existing data.
-- Production deployment of changes with material operational impact.
+This section establishes common migration controls and must be applied with:
 
-Approval and implementation records should identify the change, its scope, responsible person, validation status and deployment outcome.
+- §14 — DATA GOVERNANCE, QUALITY & LIFECYCLE MANAGEMENT, including the applicable data quality and lifecycle mechanisms;
+- §15 — DATA SECURITY, PRIVACY & COMPLIANCE ARCHITECTURE;
+- §16 — implementation strategy, unified migration classification and the central Architecture & Migration Register;
+- §17 — existing database compatibility and evidence-based legacy assessment;
+- §3.11 — common EVENT/AUDIT architecture;
+- ORCHESTRA architecture, TD-002, TASK EVENT and Control Integrity Architecture, and Transition Contract for ORCHESTRA-managed entities and technical coordination;
+- GENERATOR Architecture Concentrate and Authorization Control Specification for creative JOB, execution, authorization, ATTEMPT and RESULT decisions;
+- TD-007 through TD-010 for their respective technical details and unresolved dependencies;
+- SFW-010 API Integration, Service Validation and Acceptance Management, and Service Monitoring and Observability Management;
+- the applicable OFFICE, PRINT CORE, ATELIER, production, backup and disaster-recovery architectures.
 
-### 18.9. Documentation and Change Tracking
-
-Implementation must maintain a traceable record of architectural and technical changes.
-
-The documentation should include:
-
-- Approved architecture versions.
-- Implementation status of each architectural domain.
-- Decisions and their rationale.
-- Dependencies between components.
-- Migration plans and results.
-- Test and validation results.
-- Known limitations and unresolved issues.
-- Deprecated structures and their retirement status.
-- Security and access-control review status.
-
-The implementation status should distinguish between:
-
-- NOT STARTED
-- UNDER DESIGN
-- READY FOR IMPLEMENTATION
-- IN DEVELOPMENT
-- IN TESTING
-- READY FOR APPROVAL
-- DEPLOYED
-- STABILIZING
-- DEPRECATED
-- BLOCKED
-
-A component must not be marked as deployed merely because its database structure exists. Its required relationships, permissions, application integration and validation must also be considered.
-
-### 18.10. Implementation Readiness Gates
-
-Progression between major phases requires explicit readiness checks.
-
-At minimum, the following gates apply:
-
-**Architecture Gate**
-
-The logical model and domain responsibilities are sufficiently defined.
-
-**Technical Gate**
-
-The implementation approach, dependencies and technical risks are understood.
-
-**Security Gate**
-
-Required security controls have been reviewed and tested for the intended use.
-
-**Migration Gate**
-
-Mappings, validation procedures and recovery arrangements are approved.
-
-**Operational Gate**
-
-Affected user-facing and OFFICE workflows have passed relevant tests.
-
-**Deployment Gate**
-
-An authorized person approves the production change.
-
-**Stabilization Gate**
-
-The new implementation has demonstrated reliable operation and outstanding issues have been assessed.
-
-A failed gate must not be bypassed merely to maintain implementation speed.
-
-### 18.11. Relationship to Other Architectural Sections
-
-This section defines how the architecture is implemented and how existing data is transitioned.
-
-Its responsibilities are distinct from:
-
-- Section 14 — OFFICE & PRODUCTION INTEGRATION, which defines operational domain boundaries and integration responsibilities.
-- Section 15 — DATA SECURITY, PRIVACY & COMPLIANCE, which defines security and privacy requirements.
-- Section 16 — DATA GOVERNANCE, QUALITY & LIFECYCLE MANAGEMENT, which defines ongoing data governance and lifecycle controls.
-- Section 17 — EXISTING DATABASE COMPATIBILITY, which documents the existing structures, dependencies and compatibility considerations.
-
-These sections must be applied together. Implementation must not redefine their responsibilities or weaken their requirements.
-
-### 18.12. Expected Outcome
-
-The implementation strategy should lead to a Common Data Architecture that:
-
-- Can be introduced without a disruptive replacement of the existing GY-GY Club system.
-- Preserves existing user content and operational records.
-- Establishes reliable identity, content, asset, version and rights relationships.
-- Supports multiple functional systems and Launch Complexes.
-- Provides consistent integration with OFFICE and production workflows.
-- Maintains security, traceability and human control.
-- Allows future expansion without repeatedly rebuilding common data mechanisms.
-
-The target is a controlled architectural transition in which every significant change is understood, documented, tested and approved before it affects live operations.
+Specialized documents retain authority over their own domains. This section does not silently complete an open technical specification, change an ownership boundary or claim implementation of a control that remains a requirement.
 
 # 19. OPEN QUESTIONS & FUTURE EXTENSIONS
 
