@@ -1,7 +1,7 @@
 # DRAGA1
 ## Промежуточное рабочее пространство GY-GY Club и ORCHESTRA
 
-**Версия:** 0.2.4  
+**Версия:** 0.2.5  
 **Дата:** 2026-12-27  
 **Статус:** WORKING DOCUMENT — MIGRATION ARCHITECTURAL RESULT TRANSFERRED; EXISTING WORKING UNITS RETAINED
 
@@ -8255,3 +8255,152 @@ GY-GY PRINT GENERATOR рассматривается как самостояте
 
 **Следующая точка работы:** при необходимости продолжить детализацию открытых технических зависимостей TD-009 / DEC-13 и TD-010 / DEC-15, не пересматривая согласованные общие архитектурные инварианты без новых противоречий или доказательств.
 
+
+
+## §106. DEC-13 / TD-009 — сохранение требований и обратная привязка к GY-GY PRINT GENERATOR
+
+**Дата фиксации:** 2026-12-27  
+**Направление:** GY-GY PRINT GENERATOR / техническая авторизация и execution lifecycle  
+**Основание:** продолжение согласования DEC-13 / TD-009; прямое требование пользователя сохранить накопленную работу.  
+**Статус содержания:** согласованные архитектурные требования; техническая детализация и реализация НЕ VERIFIED.  
+**Статус передачи:** архитектурная связка опубликована в GitHub; настоящая подробная рабочая запись сохранена в DRAGA1. Очистка не выполнялась и не подразумевается.
+
+### 106.1. Причина и практическая цель
+
+В ходе обсуждения DEC-13 / TD-009 был накоплен большой набор требований к идентичности, полномочиям, техническому enforcement, передаче контекста, исполнению, восстановлению, данным и доказательствам. Возник риск отрыва этой работы от основной цели — построения работающего GY-GY PRINT GENERATOR.
+
+Зафиксировано, что ценность DEC-13 для текущей работы состоит не в создании отдельной общей программы безопасности, а в обеспечении реальных операций GENERATOR. Все требования должны быть соотнесены с принадлежащими GENERATOR сущностями, пользовательскими сценариями и конкретными точками исполнения. Общие положения используются как технические ограничения и связи с утверждёнными общими архитектурами, но не переносят владение доменными полномочиями от GENERATOR к ORCHESTRA.
+
+### 106.2. Базовые границы ответственности
+
+1. **SFW-013** остаётся функциональной архитектурой контроля доступа. TD-009 детализирует техническое применение, не создавая параллельную политику.
+2. **SFW-010** обеспечивает техническую интеграцию и системную/сервисную аутентификацию; не заменяет центральное управление полномочиями.
+3. **Common Data Architecture §3.11** — общая основа EVENT/AUDIT; отдельный глобальный журнал не создаётся.
+4. **Common Data Architecture §15** — общая основа privacy/data protection; параллельная архитектура приватности не создаётся.
+5. **TD-006** отвечает за event/message exchange; TD-009 требует сохранения и проверки actor/authority context, аутентичности и защиты от replay.
+6. **TD-008** отвечает за execution/runtime; TD-009 задаёт обязательную проверку полномочий перед запуском.
+7. **TD-010** отвечает за routing/monitoring/recovery/failover; восстановление маршрута или инфраструктуры не восстанавливает полномочия автоматически.
+8. **ORCHESTRA** координирует техническую работу, но не выдаёт творческие полномочия GENERATOR, не расширяет доменную политику и не отменяет DENY.
+9. **GENERATOR Authorization Gate** остаётся самостоятельным, принадлежащим GENERATOR и обязательным. TASK assignment, resource assignment, service authentication и ORCHESTRA admission не заменяют его.
+
+### 106.3. Привязка к сущностям GENERATOR
+
+| Сущность / граница | Практическое применение требований TD-009 |
+|---|---|
+| JOB | Проверка инициатора, владельца, authority basis, точной версии specification, scope, статуса и closure до защищённых действий. |
+| GENERATION OPERATION (GO) | Привязка creative authorization и quantity admission к конкретной логической операции; отличие новой операции от retry/resumption. |
+| GENERATOR ATTEMPT | Повторная проверка полномочий и условий перед каждым запуском; фиксация исполнителя, engine provenance и исхода. |
+| EXECUTION OPERATION | Техническая identity, resource, environment, routing и runtime-проверка непосредственно перед исполнением; техническое назначение не является творческим разрешением. |
+| RESULT | Отдельная защита создания, чтения, преобразования, передачи, публикации, архивирования и удаления; сохранение provenance и version binding. |
+
+Иерархии GENERATOR и ORCHESTRA остаются раздельными. Их взаимодействие осуществляется через явные идентификаторы и контракты. Техническая TASK, TASK_ATTEMPT или успешный технический запуск не создают разрешение на творческую операцию.
+
+### 106.4. Согласованные enforcement layers
+
+Шесть логических уровней; это обязанности контроля, а не требование создать шесть отдельных сервисов:
+
+1. **UI** — вспомогательный слой; скрытие кнопки/элемента не является границей безопасности.
+2. **API/Backend** — обязательная серверная аутентификация, проверка контекста и авторизация каждого защищённого запроса.
+3. **Database/RLS** — обязательное ограничение доступа и изменений на уровне хранения данных.
+4. **Storage** — обязательная проверка доступа к файлам/объектам, версиям, чтению, перезаписи, передаче и удалению.
+5. **Execution Runtime** — обязательная проверка identity, актуальной авторизации/admission, operation binding, environment и ресурсов непосредственно перед запуском.
+6. **Routing/Integration** — обязательная защита альтернативных маршрутов, callbacks, webhooks, provider и межсервисных вызовов от обхода.
+
+Event Exchange сохраняет и проверяет actor/authority context совместно с TD-006; сообщение или событие само по себе не является разрешением.
+
+### 106.5. Logical Authorization Decision и контекст
+
+Решение должно быть связано как минимум с subject/trusted identity, action, object/resource и точной версией при необходимости, scope, purpose, context/conditions, authority basis/delegation chain и policy version. Результат: ALLOW / DENY / CONDITIONAL. CONDITIONAL не разрешает запуск до явной проверки условий и повторного решения.
+
+Разделяются три самостоятельных факта:
+
+- permission/authority — право субъекта запросить действие;
+- authorization decision/admission — разрешено ли действие сейчас с учётом условий и резервирований;
+- execution/business outcome — что фактически произошло, включая UNKNOWN.
+
+Контекст состоит из IDENTITY CONTEXT, AUTHORITY CONTEXT и OPERATION CONTEXT. Передача контекста не передаёт и не расширяет полномочия. При сервисном вызове сохраняются фактическая сервисная identity и исходный инициатор. При смене executor, participant, route, environment, resource owner, policy, authorization, version или recovery state выполняется повторная проверка. Если identity, authority, freshness или binding не подтверждены — protected action не выполняется. Конкретные token/crypto технологии не выбраны.
+
+### 106.6. Дополнительные согласованные контракты (29)
+
+Все положения ниже имеют статус согласованных архитектурных требований, а не готовых технических схем или реализованных механизмов.
+
+1. **Authorization Context Contract:** IDENTITY, AUTHORITY и OPERATION context; одновременно сохраняются identity сервиса и исходного инициатора.
+2. **Context Validity & Replay Protection:** ограниченный срок действия, привязка к операции и ресурсу, freshness и защита от replay; single-use где требуется.
+3. **Executor Change & Reauthorization:** новый исполнитель проходит собственные проверки; прежние права не наследуются автоматически.
+4. **Authorization Denial & Escalation Responsibility:** ORCHESTRA не отменяет DENY; retry не меняет DENY на ALLOW; эскалация направляется уполномоченному владельцу.
+5. **Authorization Decision Response:** DECISION, DECISION_ID, POLICY_VERSION, AUTHORITY_REFERENCE, CONDITIONS, VALIDITY, REASON_CODE, AUDIT_REFERENCE; чувствительные причины отказа могут быть скрыты от инициатора и сохранены в защищённом аудите.
+6. **Authorization / Execution / Business Outcome Separation:** решение, факт исполнения и бизнес-исход независимы и связываются явными ID; UNKNOWN остаётся UNKNOWN.
+7. **Conditional Authorization & Satisfaction Verification:** условия явные, проверяемые и ограниченные; после их выполнения требуется новое authorization check.
+8. **Concurrent Operations & Authorization Consistency:** независимая авторизация каждой операции; изменение policy/authority/resource вызывает revalidation; конфликт/UNKNOWN блокирует защищённое действие.
+9. **Batch Authorization & Per-Item Enforcement:** пакетное разрешение не разрешает автоматически каждый элемент; каждый item проверяется отдельно.
+10. **Nested Operations & Authority Constraint Propagation:** родительское разрешение не даёт автоматически child rights; ограничения могут распространяться, цепочка полномочий прослеживается.
+11. **Deferred Execution & Just-in-Time Authorization:** ALLOW при планировании не является разрешением на будущий запуск; проверка непосредственно перед исполнением.
+12. **Retry Authorization & Attempt Revalidation:** каждый новый ATTEMPT проходит revalidation; технический retry не создаёт новое творческое право; изменённые требования требуют новой specification/JOB; UNKNOWN сначала reconciles.
+13. **Manual Intervention & Operator Authorization:** оператор и ручное вмешательство имеют отдельные полномочия; скрытый обход стадий запрещён.
+14. **Data / Artifact Version Binding & Authorized Transfer:** решение связано с точной версией/состоянием; изменение может сделать его неприменимым; получатель и передача проверяются отдельно.
+15. **External Data Transfer & Export Authorization:** export/publish/external transfer — отдельное защищённое действие с проверкой recipient, purpose, content, channel и amount.
+16. **Data Lifecycle Action Authorization:** read/archive/delete/anonymize/retention/restore — разные действия; восстановление не возвращает данные, удаление которых обязательно.
+17. **Configuration & Policy Change Authorization:** изменение конфигурации защищено отдельно; операционное право не означает право менять policy; версия и владелец policy фиксируются.
+18. **AI Agent Identity & Authorization Boundaries:** AI — отдельный субъект со своими полномочиями; права пользователя автоматически не наследуются; рекомендации не являются разрешениями.
+19. **Resource Ownership & Shared Access Authorization:** ownership, permission и delegation различны; совместное использование не открывает доступ всем участникам.
+20. **Inter-System Identity & Authorization:** system authentication не равна внутренним permissions; входящие запросы независимо проверяются в границах SFW-010/SFW-013/TD-009.
+21. **Event / Message Authenticity & Authorization:** проверяются источник, integrity, context и replay/deduplication; event/message не является authorization grant.
+22. **Data Read & Disclosure Authorization:** read/search/view/download/disclosure — отдельные защищённые действия; допускается field/partial access.
+23. **Privileged & Administrative Action Authorization:** административные действия ограничены actor/action/resource/scope/time; unlimited admin не предполагается.
+24. **Environment Isolation & Cross-Environment Authorization:** test/prod identities, config и permissions разделены; перенос данных между средами отдельно авторизуется.
+25. **Recovery & Authorization Revalidation:** восстановление инфраструктуры не восстанавливает полномочия; UNKNOWN reconciles; перед resume проверяются identity/policy/permission.
+26. **Operation Participant Change & Authorization:** каждый новый участник проверяется отдельно; удаление блокирует будущий доступ, история сохраняется.
+27. **Data Transformation & Derived Result Authorization:** преобразование отдельно авторизуется; derived result сохраняет происхождение и ограничения; публикация проверяется отдельно.
+28. **Mid-Execution Revocation & Controlled Interruption:** revoke блокирует новые protected actions; running operation контролируемо прерывается с учётом обратимости/безопасности; completed history immutable.
+29. **Security Failure Handling:** классификация auth/security errors, fail closed, отсутствие silent fallback, изоляция, controlled retry, evidence preservation и отдельная авторизация recovery.
+
+Также согласованы общие требования к policy governance/versioning, emergency access, incident response, audit/evidence integrity, privacy/data protection, secrets/keys lifecycle и trust boundaries. Они используют существующие общие архитектуры и не создают параллельные системы Клуба.
+
+### 106.7. Привязка к пользовательскому циклу GENERATOR
+
+- **Создание JOB:** установить инициатора/владельца, exact specification revision и явное creative authorization; сам запрос или готовность спецификации разрешением не являются.
+- **Создание GO:** связать с JOB и authorization; определить, является ли это новой операцией, retry или resumption.
+- **Admission ATTEMPT:** проверить актуальность authority, validity, blocks, scope, quantity path и технические ресурсы.
+- **Execution launch:** выполнить final just-in-time validation, проверить executor/service identity, environment, route и ресурсы; engine command до успешного admission и финальной проверки запрещён.
+- **Retry/resumption:** сначала reconcile предыдущий исход; проверить неизменность требований и, когда применимо, доказательство первого actual start; UNKNOWN нельзя трактовать как NON-START или ACTUAL START.
+- **RESULT:** связать результат с JOB, GO, ATTEMPT, exact specification и provenance; generation success, RESULT quality и user acceptance не смешивать.
+- **Чтение/преобразование/export RESULT:** проверять action, recipient, purpose, object/version, ограничения данных и канал отдельно.
+- **Feed/archive/deletion:** удаление карточки из рабочего FEED не означает удаление исходного RESULT; archive, retention и legal erasure различаются.
+- **JOB closure/recovery:** reconciles ATTEMPT, UNKNOWN, reservations, costs и независимые closure axes; нельзя молча возобновлять исполнение или закрывать неразрешённую неопределённость.
+
+### 106.8. Проверки и сценарии обхода
+
+Минимальные security validation сценарии:
+
+1. прямой API/backend доступ в обход UI;
+2. устаревшая, истёкшая или отозванная авторизация/context;
+3. spoofing user/service/executor/agent identity;
+4. privilege escalation через delegation, nested tasks или operator intervention;
+5. обход через другой компонент, маршрут, callback или provider;
+6. обход при recovery/resumption/failover или UNKNOWN;
+7. изменение/пропуск/разрыв корреляции audit evidence;
+8. частичный отказ одного из обязательных enforcement layers.
+
+Дополнительно: изменение RESULT version до передачи; неавторизованные read/export/publish/archive/delete; гонка параллельных запусков за одну creative quantity; смена executor/participant/environment между admission и launch.
+
+Формат каждого теста: entry conditions → bypass/change attempt → enforcement point → expected result → audit evidence → PASS/FAIL. Один UI-тест не доказывает защиту backend, DB/RLS, storage, runtime и routing.
+
+### 106.9. Что остаётся открытым
+
+- DEC-13 остаётся OPEN; TD-009 требует технической детализации.
+- Пять рассмотренных направлений — Identity & Authority, Authorization Enforcement, Execution Lifecycle, Data & Resource Protection, Evidence & Governance — согласованы на архитектурном уровне, но требуют технической детализации.
+- Не выбраны token/session/context representation, cryptographic algorithms, service identity provider, secrets/KMS/Vault provider, DB/RLS schema, storage provider, runtime enforcement implementation, callback/message-signature mechanism, policy engine, event integrity mechanism, concurrency/fencing/lease/idempotency implementation и test harness.
+- Никакой из этих механизмов не объявляется реализованным или VERIFIED.
+- Не следует расширять crosswalk в самостоятельную общую security-программу. Следующая работа — сверить существующую Generator Authorization Control Specification с практическими точками жизненного цикла, выделить конкретные отсутствующие технические controls и выбрать минимальный вертикальный срез реализации.
+
+### 106.10. Постоянный результат и точка продолжения
+
+Создан отдельный документ-связка:
+
+`Development/GY-GY_PRINT_GENERATOR/GENERATOR_TD-009_AUTHORIZATION_CROSSWALK.md` — v0.1.0.
+
+Он связывает TD-009 с JOB, GENERATION OPERATION, GENERATOR ATTEMPT, EXECUTION OPERATION и RESULT; описывает шесть enforcement layers, authorization context, 29 контрактов, сценарии проверки и границы ответственности. Он не заменяет `AUTHORIZATION_CONTROL_SPECIFICATION.md` и не утверждает техническую реализацию.
+
+**Следующий практический шаг:** провести точечную сверку существующей `AUTHORIZATION_CONTROL_SPECIFICATION.md` с §7 crosswalk, отметить только реальные пробелы, затем определить минимальный вертикальный срез: один JOB → одна GO → Authorization Gate/admission → один ATTEMPT → RESULT с provenance → тест прямого обхода и retry.
+
+**Состояние передачи:** новый crosswalk опубликован в GitHub, commit `39efc30885fd43e48bc57fdef0c48cf0a30e4d51`. Повторная проверка публикации и запись архивной хронологии должны быть выполнены отдельно. Рабочая запись §106 сохраняется в DRAGA1; очистка не производилась.
