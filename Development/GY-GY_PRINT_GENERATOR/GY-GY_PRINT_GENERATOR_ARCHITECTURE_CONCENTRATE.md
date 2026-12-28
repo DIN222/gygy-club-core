@@ -1,10 +1,10 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.7.6
-- **Date:** 2026-12-28
-- **Status:** Consolidated architectural baseline through agreed decisions Q120–Q156 plus T-01.D-01–T-01.D-21; technical specifications and implementation not completed
-- **Supersedes:** v0.7.4
+- **Version:** 0.7.7
+- **Date:** 2026-12-29
+- **Status:** Consolidated architectural baseline through agreed decisions Q120–Q156, T-01.D-01–T-01.D-21, and A-04 HANDOFF MANAGER functional architecture; technical specifications and implementation not completed
+- **Supersedes:** v0.7.6
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
 - **Execution coordination model:** [GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md](GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md) v0.1.0 — dependencies, admission, concurrency and resource coordination; T-01.D-01–T-01.D-21 agreed at functional architectural level.
@@ -1704,3 +1704,241 @@ The functional model for dependencies between GENERATION OPERATIONs, dependency 
 **Decision status:** T-01.D-01–T-01.D-21 — AGREED at functional architectural level.
 
 This model extends the shared DEPENDENCY architecture to GENERATION OPERATIONs and defines Generator-specific coordination requirements. It does not replace the existing authorization model or imply a duplicate ORCHESTRA task/event/audit subsystem. Physical data structures, APIs, algorithms, integration contracts and acceptance tests remain technical-design work. No implementation or operational readiness is claimed.
+
+
+## 38. Functional block A-04 — HANDOFF MANAGER
+
+**Status:** AGREED at functional architectural level.  
+**Source baseline:** DRAGA1 §§111.4, 116–122, including HANDOFF PROVENANCE, destination-specific contracts, execution and delivery control, receipt and reconciliation, closure, and exception/dispute management.  
+**Consolidation:** This section consolidates the A-04 functional responsibility and GCC-12 material. It does not claim that the technical model, interfaces, state machines, implementation, or tests are complete.
+
+### 38.1. Purpose and responsibility boundary
+
+**HANDOFF MANAGER (A-04)** is an internal functional responsibility of GENERATOR CORE that governs the authorized transfer of registered RESULTs and associated materials to internal and external systems or recipients.
+
+A-04 governs the subject-matter lifecycle of a HANDOFF:
+- identifying the sender, recipient, purpose, direction, and applicable authority;
+- defining and freezing the transfer package;
+- selecting and applying the recipient-specific HANDOFF CONTRACT;
+- validating permissions, conditions, compatibility, and approvals;
+- authorizing and controlling transfer execution;
+- recording delivery, receipt, and integrity evidence;
+- managing recipient acceptance, rejection, clarification, and correction;
+- reconciling partial, delayed, duplicated, or conflicting outcomes;
+- closing the HANDOFF under its applicable conditions;
+- handling exceptions, disputes, appeals, escalation, audit, and learning.
+
+A-04 is a functional responsibility, not a requirement for a separately deployed service or microservice. Its implementation may be an internal module or a coordinated set of components.
+
+A-04 does not replace:
+- T-01.A universal identity, ownership, relationship, foreign-key, and correlation mechanisms;
+- T-01.B JOB, ATTEMPT, RESULT, ASSET, and storage responsibilities;
+- T-01.C generic event, state, history, and recovery mechanisms;
+- T-01.D shared dependency, execution-admission, and resource coordination;
+- T-01.E ENGINE interaction;
+- the separate production responsibilities of PRINT CORE or the receiving system.
+
+Transfer does not itself change ownership, grant usage rights, authorize publication or manufacture, or establish recipient acceptance. The source RESULT and its exact revision remain unchanged.
+
+### 38.2. Functional areas within A-04
+
+A-04 is organized into the following functional areas. These are responsibility boundaries, not mandatory deployment units.
+
+| Area | Name | Responsibility |
+|---|---|---|
+| A-04.1 | HANDOFF CORE | HANDOFF identity and purpose, sender/recipient, authority, MANIFEST, permissions, lifecycle |
+| A-04.2 | HANDOFF CONTRACT MANAGEMENT | Destination-specific contracts, versions, applicability, compatibility, inheritance, approval, testing |
+| A-04.3 | EXECUTION & DELIVERY CONTROL | Final preflight, execution authorization, attempts, channels, retries, queues, resources, delivery control |
+| A-04.4 | RECEIPT & RECONCILIATION | Receipt confirmation, evidence validation, completeness, integrity, duplicate detection, discrepancy reconciliation |
+| A-04.5 | ACCEPTANCE & CLOSURE | Component and package acceptance, rejection, correction, redelivery, closure conditions |
+| A-04.6 | EXCEPTION & DISPUTE MANAGEMENT | Exception and dispute cases, containment, investigation, decisions, appeal, escalation, independent verification |
+| A-04.7 | GOVERNANCE & KNOWLEDGE | Audit, reporting, metrics, trends, lessons learned, prevention, governance review |
+
+### 38.3. Core HANDOFF records and package identity
+
+The functional model distinguishes at least:
+- **HANDOFF** — one governed transfer to a defined recipient for a defined purpose;
+- **HANDOFF MANIFEST** — the immutable declaration of the exact package contents and revisions for that HANDOFF;
+- **HANDOFF CONTRACT** — the versioned recipient-specific requirements applicable to the transfer;
+- **CONTRACT SELECTION TRACE** — the recorded basis for selecting the applicable contract version;
+- **HANDOFF EXECUTION** — a record of one execution of the transfer;
+- **HANDOFF ATTEMPT** — a distinct attempt within the execution/delivery process;
+- **RECEIPT CONFIRMATION** and **RECEIPT EVIDENCE** — recipient confirmation and the evidence supporting it;
+- **COMPONENT ACCEPTANCE** — an acceptance outcome for an individual package component;
+- **RECONCILIATION RECORD** — a record of comparing sender and recipient facts and resolving discrepancies;
+- **HANDOFF EXCEPTION** and **HANDOFF DISPUTE** — separately identifiable controlled problem processes;
+- **HANDOFF CLOSURE RECORD** — evidence that applicable closure conditions were met.
+
+The HANDOFF MANIFEST identifies the exact assets/materials and versions included in the transfer. It is not interchangeable with an expected-output manifest or other manifest owned by T-01.B. Once the transfer package is committed for execution, changes to its contents require a separately controlled revision or new HANDOFF as defined by the technical model; historical evidence must not be silently rewritten.
+
+The exact cardinality between RESULT and HANDOFF remains unresolved. The provisional working assumption is that one RESULT may be referenced by zero or more HANDOFFs, but this is not yet an approved physical or logical cardinality decision.
+
+### 38.4. Destination-specific HANDOFF CONTRACTS
+
+Each receiving destination uses a versioned HANDOFF CONTRACT defining, as applicable:
+- accepted object types, formats, metadata, and required components;
+- mandatory, recommended, conditional, and non-applicable requirements;
+- compatibility with the recipient's version and configuration;
+- transfer protocol, acknowledgement, integrity, and error handling;
+- permitted usage, access, retention, and confidentiality conditions;
+- recipient acceptance criteria and correction requirements;
+- deadlines, notifications, escalation, and approval requirements.
+
+A HANDOFF binds to the exact contract version used for its validation and execution. Later contract changes do not silently rewrite an existing HANDOFF, MANIFEST, or historical evidence.
+
+Contract lifecycle states recorded in the source model are DRAFT, UNDER_REVIEW, APPROVED, ACTIVE, SUSPENDED, and RETIRED. Only an ACTIVE contract may be selected for a new HANDOFF. Contract inheritance and overrides must be explicit, auditable, and must not weaken security, access, or usage-right restrictions.
+
+Automatic contract selection is allowed only when the applicable choice is unambiguous. The selection trace records the selected contract and version and the basis for selection. A CONTRACT PRECHECK is advisory/preparatory: it does not create a HANDOFF, authorize a transfer, or replace the mandatory recheck immediately before actual execution.
+
+Changes to a contract require impact assessment for pending and in-flight HANDOFFs, controlled notifications, and a defined treatment of recipient responses. Silence is not consent. Role and authority checks, separation of duties, independent approvals where required, approval rejection, and approval withdrawal remain explicit.
+
+**Open:** APPROVAL EXPIRATION remains unresolved in the source material. The source uses identifier 1.151 for this issue in §118 and also uses 1.151 for an execution-authorization item in §119. The duplicate identifier must be normalized during source-register maintenance; the two subjects must not be conflated.
+
+### 38.5. Execution and delivery control
+
+Before each actual launch, A-04 verifies the current HANDOFF state and applicable contract version, actor authority, required approvals, package readiness, permissions, compatibility, and the absence of blocking conditions.
+
+Each actual transfer launch is represented by its own HANDOFF EXECUTION record. A retry or resumed transfer must remain distinguishable from the earlier execution and retain its causal links. A command being sent is not proof that delivery or recipient receipt occurred.
+
+The source functional execution states are:
+- PENDING;
+- AUTHORIZED;
+- RUNNING;
+- SUCCEEDED;
+- FAILED;
+- CANCELLED;
+- INTERRUPTED.
+
+A timeout or missing response is not automatically proof of failure. An uncertain outcome requires reconciliation before a potentially duplicative launch. A resumed or retried execution is separately recorded; confirmed operations must not be executed again as if they had never occurred.
+
+Execution control also covers:
+- package/version correspondence and integrity;
+- duplicate detection using HANDOFF, package, recipient, and context;
+- safe retry and idempotency;
+- parallel execution only where operations are independent;
+- resource availability, allocation, and release through shared T-01.D mechanisms;
+- priorities, queues, retry policy, error/root-cause recording, logs, monitoring, and notifications;
+- correction and redelivery without overwriting the original transfer or result.
+
+A corrected component or package version retains explicit provenance to the original and receives its own controlled delivery record. The original delivery outcome and reason remain available.
+
+### 38.6. Receipt, integrity, and reconciliation
+
+Technical delivery, recipient receipt, integrity verification, and acceptance are separate facts.
+
+Receipt and reconciliation cover:
+- confirmation that the recipient actually received the package or component;
+- validation of the authenticity and reliability of receipt evidence;
+- completeness and per-component integrity checks;
+- duplicate and ordering/dependency checks;
+- sender/recipient status reconciliation;
+- registration of partial receipt;
+- quarantine and controlled disposition of suspicious or invalid material;
+- deadlines, evidence retention, reports, anomaly detection, channel reliability, and failover;
+- reopening reconciliation when new evidence justifies it.
+
+**Partial receipt is not partial acceptance.** Partial receipt means only that some components have physically or technically arrived. It does not establish that those components satisfy the receiving contract or have been accepted for use.
+
+### 38.7. Acceptance, partial acceptance, correction, and closure
+
+Acceptance is assessed against the exact HANDOFF CONTRACT and exact MANIFEST/package version. The model distinguishes package-level status from component-level outcomes.
+
+The proposed component outcomes are:
+- PENDING_ACCEPTANCE;
+- ACCEPTED;
+- REJECTED;
+- CORRECTION_REQUIRED.
+
+The overall HANDOFF may reflect PARTIALLY_ACCEPTED when some components are accepted and other components remain rejected, correction-required, or pending. The overall status is not a substitute for the component records.
+
+**Decision 1.173 — PARTIAL DELIVERY ACCEPTANCE: AGREED.**
+
+Partial acceptance is permitted only when all of the following hold:
+1. the applicable HANDOFF CONTRACT explicitly permits independent component acceptance;
+2. the components are independently acceptable under the contract, or their required dependencies have been satisfied;
+3. the recipient and accepting actor have the required authority;
+4. every outcome is linked to the exact HANDOFF and MANIFEST version;
+5. accepted and unresolved components remain separately identifiable.
+
+When partial acceptance is permitted:
+- accepted components retain their accepted status and are not resent solely because another component was rejected;
+- rejected components are linked to reasons and supporting evidence;
+- only affected components are corrected and redelivered where the contract permits;
+- a corrected component is a new version/record linked to the earlier component; the original is preserved;
+- the system separately evaluates overall HANDOFF completion.
+
+When the contract requires an indivisible package, partial acceptance is not permitted. Partial receipt or component-level integrity results may still be recorded, but they do not establish acceptance of the package.
+
+**PARTIALLY_ACCEPTED does not mean HANDOFF_CLOSED.** Closure requires all mandatory components and obligations to be resolved, or an explicitly authorized partial-closure path where the contract permits it. Closure also considers access and usage conditions, outstanding corrections, unresolved exceptions/disputes, notifications, retention, and required evidence.
+
+### 38.8. Exception and dispute management
+
+A HANDOFF exception is registered, classified, assigned severity and urgency, and linked to affected HANDOFF objects and evidence. The process covers accountable roles, root-cause analysis, containment, resolution planning, controlled execution, independent verification, reopening, recurrence, and closure.
+
+A HANDOFF dispute is a distinct process covering registration, evidence, review, decision, appeal, closure, cross-impact, escalation, deadlines, communications, and an auditable decision trail.
+
+Escalation does not itself make the substantive decision. The authority to investigate, execute corrective action, independently verify, and decide a dispute must be distinguishable where separation of duties is required.
+
+Closure of an exception or dispute requires evidence that the required outcome and verification conditions have been met. Lessons learned, trends, prevention recommendations, effectiveness checks, and governance reporting feed back into contract and process improvement without rewriting historical records.
+
+### 38.9. Lifecycle summary and status distinctions
+
+The functional lifecycle is:
+
+**PREPARATION → MANIFEST & CONTRACT VALIDATION → AUTHORIZATION → EXECUTION & DELIVERY → RECEIPT & INTEGRITY → ACCEPTANCE → RECONCILIATION / EXCEPTION / DISPUTE (when required) → CLOSURE**
+
+Not every HANDOFF requires an exception or dispute branch. The applicable path is determined by the contract, package, outcome, and governing rules.
+
+The following statuses/facts must remain distinct:
+- SENT — the sender initiated the transfer;
+- DELIVERED — the transfer channel or intermediary reports delivery;
+- RECEIVED — the recipient confirms receipt;
+- INTEGRITY_VERIFIED — applicable integrity checks passed;
+- ACCEPTED — the recipient accepted the relevant component/package under the contract;
+- HANDOFF_COMPLETED — the HANDOFF's completion conditions have been satisfied.
+
+These are semantic distinctions; the exact canonical state machine and event taxonomy remain technical-design work.
+
+### 38.10. Relationship to existing Generator and shared models
+
+A-04 uses the shared models without duplicating them:
+
+| Shared model | Shared responsibility retained | A-04-specific responsibility |
+|---|---|---|
+| T-01.A | Universal identity, ownership, relationships, foreign keys, correlation | HANDOFF-specific relationships and recipient context |
+| T-01.B | JOB, ATTEMPT, RESULT, ASSET, storage, versions | HANDOFF, HANDOFF MANIFEST, transfer-package references |
+| T-01.C | Generic EVENT, STATE, HISTORY, RECOVERY | HANDOFF-specific events, state semantics, reconciliation outcomes |
+| T-01.D | Dependency evaluation, admission, concurrency, resource coordination | Delivery-specific execution requirements and business lifecycle |
+| T-01.E | ENGINE request/response interaction | HANDOFF delivery to recipient systems; this is not ENGINE REQUEST DELIVERY |
+
+PROVENANCE is preserved across the transfer: the package references exact source objects and revisions, the applicable contract, execution records, receipt evidence, acceptance outcomes, corrections, and closure.
+
+The relationship to EDITOR, ATELIER, PRINT CORE, and other recipients is governed by destination-specific contracts. The existing PRINT MASTER / placement / production handoff material in §15 remains a specific production-domain path; it does not replace or narrow the general A-04 HANDOFF MANAGER responsibility.
+
+### 38.11. Source traceability and unresolved work
+
+| DRAGA1 source | Consolidated destination in this section |
+|---|---|
+| §111.4 | A-04 purpose and responsibility boundary |
+| §116 | HANDOFF CORE, manifest, permissions, lifecycle, notifications, audit, access and return-transfer concepts |
+| §117 | PROVENANCE across transfer |
+| §118 | Destination-specific contracts and contract governance |
+| §119 | Execution, delivery control, retries, correction and delivery outcomes |
+| §120 | Receipt, evidence, integrity, reconciliation and partial receipt |
+| §121 | Closure, lifecycle finalization, reporting and feedback |
+| §122 | Exception, dispute, appeal, prevention and governance |
+
+The following remain OPEN or require technical design:
+- APPROVAL EXPIRATION (source issue 1.151);
+- normalization of the duplicate source identifier 1.151 without conflating the two underlying questions;
+- RESULT-to-HANDOFF cardinality (provisional 0:N assumption only);
+- exact schemas, keys, constraints, indexes, and storage;
+- canonical HANDOFF and HANDOFF EXECUTION state machines and event taxonomy;
+- transaction boundaries, idempotency keys, safe retry, and recovery/reconciliation algorithms;
+- evidence formats and validation methods for delivery, receipt, integrity, and acceptance;
+- contract/API/adapters for each destination and supported transfer channels;
+- partial-operation recovery, resource coordination details, metrics, and notifications;
+- end-to-end scenarios, acceptance criteria, integration tests, and operational monitoring.
+
+**Functional decision status:** A-04 and GCC-12 responsibilities are consolidated at functional architectural level; PARTIAL DELIVERY ACCEPTANCE (1.173) is AGREED.  
+**Not claimed:** completed technical design, implementation, testing, deployment, or operational readiness.
