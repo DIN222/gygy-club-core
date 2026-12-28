@@ -1,9 +1,9 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.7.8
+- **Version:** 0.7.9
 - **Date:** 2026-12-29
-- **Status:** Consolidated architectural baseline through agreed decisions Q120–Q156, T-01.D-01–T-01.D-21, and A-04 HANDOFF MANAGER functional architecture with expanded source reconciliation; technical specifications and implementation not completed
+- **Status:** Consolidated architectural baseline through agreed decisions Q120–Q156, T-01.D-01–T-01.D-21, and A-04 HANDOFF MANAGER functional architecture, source reconciliation, and defined end-to-end control scenarios; technical specifications, test execution, and implementation not completed
 - **Supersedes:** v0.7.6
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
@@ -2047,7 +2047,236 @@ The following remain OPEN or require technical design:
 - evidence formats and validation methods for delivery, receipt, integrity, and acceptance;
 - contract/API/adapters for each destination and supported transfer channels;
 - partial-operation recovery, resource coordination details, metrics, and notifications;
-- end-to-end scenarios, acceptance criteria, integration tests, and operational monitoring.
+- execution of the defined end-to-end scenarios, integration tests, and operational monitoring.
 
 **Functional decision status:** A-04 and GCC-12 responsibilities are consolidated at functional architectural level; PARTIAL DELIVERY ACCEPTANCE (1.173) is AGREED.  
 **Not claimed:** completed technical design, implementation, testing, deployment, or operational readiness.
+
+
+### 38.17. A-04 end-to-end control scenarios
+
+**Purpose and status.** This section defines a functional control-scenario suite for checking A-04 across the five principal transfer paths: GENERATOR → EDITOR, GENERATOR → ATELIER, GENERATOR/ATELIER → PRINT CORE, GENERATOR → external recipient, and return transfer from a recipient. These are scenario specifications and acceptance criteria, not evidence that integration tests have been executed. Technical test data, interfaces, state transitions, and execution evidence remain to be designed and produced.
+
+#### 38.17.1. Invariants applicable to every scenario
+
+1. One HANDOFF has one concrete final recipient. Multiple final recipients require separate HANDOFF records.
+2. The HANDOFF MANIFEST identifies the exact objects and versions included in that transfer.
+3. Authorization is bound to the exact HANDOFF, recipient, purpose, contents, conditions, and applicable contract/version.
+4. Authorization and relevant conditions are revalidated immediately before dispatch and before each subsequent send/retry.
+5. SENT, DELIVERED, RECEIVED, INTEGRITY_VERIFIED, ACCEPTED, and CLOSED are distinct facts/outcomes; none is inferred automatically from another.
+6. Source objects, prior versions, HANDOFF records, MANIFESTs, and event history are not silently overwritten.
+7. A change to recipient, object/version, MANIFEST, purpose, channel, route, or other authorization-relevant condition does not expand the original permission automatically.
+8. Exceptions, objections, failed attempts, and unresolved evidence preserve their reason, actor, time, affected object/version, and available evidence.
+9. AI may advise and identify issues but does not grant authorization, override DENY, or independently cancel/revoke a transfer.
+10. HANDOFF closure occurs only when the applicable contract's required delivery, receipt, integrity, acceptance, and exception conditions have been satisfied or explicitly resolved by an authorized actor.
+
+#### 38.17.2. A04-E2E-01 — GENERATOR → EDITOR
+
+**Preconditions and inputs**
+- A registered RESULT and exact version exist, with the relevant ASSET versions and PROVENANCE information.
+- EDITOR is identified as the internal recipient; the applicable contract/version, sender authority, permitted editing purpose, rights, and any required consent are available.
+- The intended objects and versions are enumerated in the HANDOFF MANIFEST.
+
+**Control flow**
+1. Create a distinct HANDOFF and its MANIFEST.
+2. Check PROVENANCE, rights, restrictions, contract applicability, and sender/recipient authority.
+3. Record the authorization and any required consent against the exact HANDOFF and MANIFEST.
+4. Revalidate authorization immediately before dispatch.
+5. Execute delivery and record attempt/channel evidence.
+6. Record recipient receipt separately from integrity/completeness verification.
+7. Record acceptance, rejection, or clarification under the applicable contract.
+8. If EDITOR creates derivative content, register it as a distinct object/version with its own identity and PROVENANCE link to the source.
+
+**Expected outcome**
+- The source RESULT and its versions remain unchanged.
+- Only authorized objects are delivered.
+- A derivative created by EDITOR has its own identity and traceable source relationship.
+- Editing permission does not imply publication, commercial use, onward transfer, or production permission.
+
+**Negative and recovery cases**
+- Unregistered RESULT; missing/uncertain rights; inactive or ambiguous contract; recipient or MANIFEST changed after authorization; partial receipt; integrity failure; recipient rejection; or uncertain outcome of a prior attempt.
+- A retry must reconcile the previous attempt first and revalidate authorization; it must not create an untracked duplicate or silently alter the original MANIFEST.
+
+**Acceptance criteria**
+- Exact object/version and recipient are traceable.
+- No unauthorized object is transferred.
+- Source is not overwritten.
+- Derivative provenance is retained.
+- Receipt is not treated as acceptance.
+- All attempts and exceptions can be reconstructed.
+
+#### 38.17.3. A04-E2E-02 — GENERATOR → ATELIER
+
+**Preconditions and inputs**
+- The HANDOFF contains a PRINT MASTER or another object explicitly permitted by the applicable contract, with exact version and PROVENANCE.
+- The applicable ATELIER recipient/contract, rights, permitted purpose, and any required product/order context are identified.
+- Any supplied source RESULT and ASSET references are explicit and version-bound.
+
+**Control flow**
+1. Create HANDOFF and exact MANIFEST.
+2. Verify PROVENANCE, rights, contract, sender authority, recipient identity, and purpose.
+3. Record authorization/consent and revalidate immediately before dispatch.
+4. Deliver and record attempt, receipt, integrity, and acceptance as separate outcomes.
+5. ATELIER performs its own product compatibility and placement work within its responsibility.
+6. A PLACEMENT CONFIGURATION is created as a separate object/revision referencing the exact PRINT MASTER version and relevant product/zone parameters.
+7. If production is later required, initiate a separate HANDOFF to PRINT CORE under its own contract and authorization.
+
+**Expected outcome**
+- Source RESULT and PRINT MASTER remain unchanged by placement work.
+- PLACEMENT CONFIGURATION is independently identifiable and references the exact PRINT MASTER version.
+- A mockup or placement preview is not treated as a PRINT PRODUCTION FILE (PPF).
+- Delivery to ATELIER does not itself authorize manufacturing or transfer to PRINT CORE.
+
+**Negative and recovery cases**
+- Preview/mockup supplied where a different authorized object is required; missing rights; changed source/master version; incomplete or incompatible product/zone information; request for additional material outside the authorized scope; attempted manufacturing without the required permission; or attempted PRINT CORE transfer without a separate HANDOFF.
+- A-04 controls the transfer and its authorization; it does not replace ATELIER's responsibility for product compatibility and placement decisions.
+
+**Acceptance criteria**
+- Exact transferred object/version is traceable.
+- PLACEMENT CONFIGURATION links to the correct PRINT MASTER version.
+- Preview/PPF distinction is preserved.
+- No production authority is inferred from receipt or acceptance by ATELIER.
+- Any next transfer is separately authorized.
+
+#### 38.17.4. A04-E2E-03 — GENERATOR / ATELIER → PRINT CORE
+
+**Preconditions and inputs**
+- An exact PRINT MASTER version exists.
+- A PLACEMENT CONFIGURATION revision references that exact PRINT MASTER version.
+- A registered PPF is derived from the exact PRINT MASTER version, PLACEMENT CONFIGURATION revision, and applicable production requirements/parameters.
+- The production context (including order/quantity where applicable), PRINT CORE recipient/contract, rights, and authorization are available.
+
+**Control flow**
+1. Verify PPF identity/version and its links to the exact PRINT MASTER and PLACEMENT CONFIGURATION revision.
+2. Verify required production parameters and validation evidence are present.
+3. Create HANDOFF and MANIFEST identifying the PRINT MASTER, PLACEMENT CONFIGURATION, PPF, production requirements, and applicable order/quantity context.
+4. Verify PROVENANCE, purpose, rights, contract, and actor/recipient authority.
+5. Revalidate immediately before dispatch and record delivery attempt/channel.
+6. Record PRINT CORE receipt and integrity verification separately.
+7. PRINT CORE performs its own acceptance and production-suitability checks under its responsibility.
+8. Record production execution and outcomes in PRINT CORE's domain, not as GENERATOR creative-generation activity.
+
+**Expected outcome**
+- PPF is traceable to the exact master and placement revisions from which it was prepared.
+- An ordinary RESULT does not become a PRINT MASTER or PPF merely because it is transferred.
+- Sending or receipt does not equal production acceptance or production start.
+- PRINT CORE retains responsibility for production execution and its accounting; production quantity is not conflated with GENERATOR creative quantity.
+
+**Negative and recovery cases**
+- RESULT supplied instead of required PPF; missing PRINT MASTER; placement linked to a different master version; unvalidated PPF; missing production parameters; PRINT CORE rejection; file changed after authorization; or attempted production before required acceptance/authorization.
+- Any changed production file or manifest requires the applicable new version/authorization checks.
+
+**Acceptance criteria**
+- Complete lineage and exact versions are recorded.
+- Invalid or incomplete production packages are blocked or routed for the required review.
+- A-04 does not make PRINT CORE production decisions.
+- Dispatch, receipt, acceptance, and production execution remain distinct.
+
+#### 38.17.5. A04-E2E-04 — GENERATOR → external recipient
+
+**Preconditions and inputs**
+- The external recipient is identified sufficiently for the applicable risk and contract.
+- Purpose, objects/versions, rights, restrictions, channel/route, contract/version, sender authority, and required consent are defined.
+- The MANIFEST lists exact RESULT, ASSET, or PACKAGE components and versions.
+
+**Control flow**
+1. Create a separate HANDOFF for each final recipient and its exact MANIFEST.
+2. Select the applicable contract and preserve the contract-selection trace.
+3. Verify recipient identity, rights/PROVENANCE, purpose, authority, restrictions, and consent.
+4. Check channel/route suitability and any required safeguards.
+5. Revalidate immediately before each send; record each attempt and each hop in a multi-hop route.
+6. Record intermediate and final delivery/receipt evidence separately.
+7. Verify completeness and integrity against the MANIFEST.
+8. Apply acceptance rules from the exact contract. Partial acceptance is allowed only under the conditions in decision 1.173 and the applicable contract.
+9. Route rejected or correction-required components separately; preserve accepted components and do not resend them merely because another component failed.
+10. Handle revocation, expired links, disputes, and unresolved delivery outcomes as explicit lifecycle events; reconcile before retry or closure.
+
+**Expected outcome**
+- Each final recipient has a distinct HANDOFF.
+- An intermediary's confirmation does not prove delivery to the final recipient.
+- Link availability does not prove receipt or acceptance.
+- Partial delivery does not equal partial acceptance.
+- PARTIALLY_ACCEPTED does not by itself mean HANDOFF_CLOSED.
+- Decision 1.173 is respected: component-level acceptance is possible only when the contract permits independent acceptance and required dependencies/authority are satisfied.
+- Revocation preserves history and does not imply guaranteed deletion of received copies.
+- ENFORCEABLE and DECLARED restrictions are represented accurately.
+
+**Negative and recovery cases**
+- Recipient cannot be identified; contract selection is ambiguous; consent/authority is missing; only an intermediary confirms delivery; package is incomplete; integrity fails; contract prohibits partial acceptance; component is rejected; authorization expires or conditions change; recipient requests additional material; link expires; revocation is requested after dispatch; or a dispute remains open.
+- Expired or uncertain authorization places the transfer into revalidation-required handling (PENDING_REVALIDATION); automatic sending remains suspended until resolved.
+
+**Acceptance criteria**
+- Recipient, contract, authorization, MANIFEST, and every transfer hop are traceable.
+- Receipt, integrity, acceptance, use confirmation, and closure are not conflated.
+- Partial acceptance follows decision 1.173 and contract terms.
+- Accepted components are not unnecessarily resent.
+- Revocation and restrictions are not overstated.
+- Retry, dispute, and closure decisions are auditable.
+
+#### 38.17.6. A04-E2E-05 — return transfer from recipient
+
+**Preconditions and inputs**
+- An originating HANDOFF exists and is identifiable.
+- The recipient has authority to send the returning material, and the return purpose, scope, rights, PROVENANCE, and receiving internal destination are defined.
+- The receiving path is known; where incoming material is to become a new RESULT, A-03 RESULT INTAKE requirements apply.
+
+**Control flow**
+1. Register the return intent against the originating HANDOFF.
+2. Verify the actual sender's identity and authority and identify the new final recipient.
+3. Create a separate return HANDOFF and a new MANIFEST; link it to the originating HANDOFF without reusing or rewriting the original record.
+4. Verify incoming objects, versions, PROVENANCE, rights, contract, and purpose.
+5. Revalidate authorization immediately before dispatch.
+6. Record delivery, receipt, integrity verification, and acceptance as distinct outcomes.
+7. Assign incoming material its own identity and PROVENANCE record.
+8. If it is to be registered as a new RESULT, route it through A-03 RESULT INTAKE; A-04 does not itself register or overwrite a RESULT.
+9. Preserve both the original and return HANDOFF histories.
+
+**Expected outcome**
+- Return is a distinct HANDOFF with its own MANIFEST and lifecycle.
+- The source object and original transfer history remain unchanged.
+- Incoming material has its own identity and provenance; its relationship to the original transfer is explicit.
+- Return does not automatically mean cancellation, revocation, access termination, or verified deletion of copies.
+
+**Negative and recovery cases**
+- Sender cannot be identified; sender authority is absent; returned object is not in the MANIFEST; PROVENANCE is unknown or contradictory; rights conflict; file is corrupted; A-03 intake rejects the material; returned version changes; or deletion/retention is claimed without verifiable evidence.
+- Unknown provenance remains unknown and is routed for review; it is not inferred from the original HANDOFF alone.
+
+**Acceptance criteria**
+- Return is separately identifiable and linked to the original HANDOFF.
+- Original source and history remain unchanged.
+- Incoming identity and PROVENANCE are retained.
+- A-03 RESULT INTAKE boundary is respected.
+- Return, revocation, cancellation, access termination, and deletion are distinguished.
+- The full transfer chain can be reconstructed.
+
+#### 38.17.7. Cross-scenario acceptance checklist
+
+| ID | Control criterion |
+|---|---|
+| AC-01 | HANDOFF has an identity and lifecycle distinct from transferred objects. |
+| AC-02 | One HANDOFF has one concrete final recipient. |
+| AC-03 | MANIFEST fixes exact object identities and versions. |
+| AC-04 | Authorization and consent are bound to exact HANDOFF scope and terms. |
+| AC-05 | Just-in-time revalidation occurs before dispatch and retry. |
+| AC-06 | PROVENANCE and rights are checked for the intended purpose. |
+| AC-07 | Sending, delivery, receipt, integrity, acceptance, use confirmation, and closure remain distinct. |
+| AC-08 | Partial acceptance follows decision 1.173 and the applicable contract. |
+| AC-09 | Source objects, prior transfers, and history are not silently overwritten. |
+| AC-10 | Exceptions and recovery preserve reasons, actors, evidence, and prior attempts. |
+| AC-11 | A-04, A-03, EDITOR, ATELIER, PRINT CORE, and external recipient responsibilities remain separated. |
+| AC-12 | Closure is permitted only after applicable contract conditions are satisfied or formally resolved. |
+
+#### 38.17.8. Remaining work after scenario definition
+
+The following work remains OPEN; defining scenarios does not complete it:
+- formal HANDOFF and HANDOFF EXECUTION state transitions and event taxonomy;
+- test fixtures, sample MANIFESTs, representative objects, and controlled test data;
+- role/permission and failure matrices;
+- evidence formats and validation methods for send, receipt, integrity, acceptance, and return;
+- retry, idempotency, recovery, and reconciliation test cases;
+- destination-specific contracts and interfaces for EDITOR, ATELIER, PRINT CORE, and external recipients;
+- A-04 ↔ A-03 interface specification;
+- execution of integration tests, capture of results, defect handling, regression, and operational monitoring.
+
+**Scenario-suite status:** five principal end-to-end control scenarios and cross-scenario acceptance criteria are DEFINED at functional level.  
+**Not claimed:** technical test cases fully implemented, integration tests executed, or technical/operational readiness established.
