@@ -1,10 +1,10 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.7.4
-- **Date:** 2026-12-26
-- **Status:** Consolidated architectural baseline; authorization rules synchronized; technical specification not completed
-- **Supersedes:** v0.6.2
+- **Version:** 0.7.5
+- **Date:** 2026-12-28
+- **Status:** Consolidated architectural baseline through agreed decisions Q120–Q156; technical specifications and implementation not completed
+- **Supersedes:** v0.7.4
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
 - **Document type:** Architectural concentrate; not a technical specification
@@ -311,8 +311,17 @@ This register contains only matters that remain unresolved or require technical/
 | Source reconciliation for authorization decisions 2.10–2.12 in AUTHORIZATION CONTROL SPECIFICATION v0.1.2 | OPEN; source wording not reconstructed |
 | Cross-document alignment of quantity-admission paths, quantity-exhaustion continuation and independent JOB closure axes with AUTHORIZATION CONTROL SPECIFICATION v0.1.2 | RESOLVED BY SYNCHRONIZED REVISION v0.1.2 / v0.7.2 |
 | Technical representation of independent JOB closure axes, closure prerequisites, and reconciliation after execution closure | REQUIRES TECHNICAL DESIGN |
+| SECURITY_EXCEPTION schema, lifecycle, evidence linkage, accountability and expiry enforcement | REQUIRES TECHNICAL DESIGN |
+| Architecture decision registry, status transitions, supersession links and implementation traceability | REQUIRES TECHNICAL DESIGN |
+| Unified version registry, compatibility declarations, support lifecycle and historical validation | REQUIRES TECHNICAL DESIGN |
+| GENERATION CONFIGURATION SNAPSHOT schema, completeness rules and ATTEMPT-level change records | REQUIRES TECHNICAL DESIGN |
+| Reproducibility assessment methods, thresholds, independent verification and evidence model | REQUIRES TECHNICAL DESIGN AND VALIDATION |
+| AUTHOR_ACCEPTANCE lifecycle and dependency-impact handling | REQUIRES TECHNICAL DESIGN |
+| USAGE_AUTHORIZATION delegation, revocation, pre-use checks and evidence model; alignment with AUTHORIZATION_CONTROL_SPECIFICATION | REQUIRES CROSS-DOCUMENT RECONCILIATION AND TECHNICAL DESIGN |
+| UNAUTHORIZED_USAGE_CASE, corrective action, effectiveness review and ROOT_CAUSE_ANALYSIS models | REQUIRES TECHNICAL DESIGN |
+| SYSTEMIC_IMPACT_ASSESSMENT scope, revision, independent review and object-discovery mechanisms | REQUIRES TECHNICAL DESIGN AND VALIDATION |
 
-The following decisions are AGREED and must not remain OPEN: JOB/GENERATION OPERATION/ATTEMPT/EXECUTION OPERATION separation; multiple GENERATION OPERATIONs within one authorized JOB and QUANTITY SCOPE; retry, resumption, idempotency and UNKNOWN reconciliation; first-confirmed-start creative quantity consumption; independent RESULT status dimensions; RESULT immutability and PRINT MASTER provenance; exact version references in placement and production files; partial execution and separate user acceptance; creative MERGE behavior and provenance; distinction between creative and technical MERGE; quantitative production accounting; legal erasure priority; four output/quality profiles; independent FEED and MY ARCHIVE membership; separation of ownership, stewardship, access, and usage authorization; distinction between REPRODUCE and RE-GENERATION; and distinction between quantity exhaustion and JOB EXECUTION CLOSURE.
+The following decisions are AGREED and must not remain OPEN: JOB/GENERATION OPERATION/ATTEMPT/EXECUTION OPERATION separation; multiple GENERATION OPERATIONs within one authorized JOB and QUANTITY SCOPE; retry, resumption, idempotency and UNKNOWN reconciliation; first-confirmed-start creative quantity consumption; independent RESULT status dimensions; RESULT immutability and PRINT MASTER provenance; exact version references in placement and production files; partial execution and separate user acceptance; creative MERGE behavior and provenance; distinction between creative and technical MERGE; quantitative production accounting; legal erasure priority; four output/quality profiles; independent FEED and MY ARCHIVE membership; separation of ownership, stewardship, access, and usage authorization; distinction between REPRODUCE and RE-GENERATION; and distinction between quantity exhaustion and JOB EXECUTION CLOSURE; SECURITY_EXCEPTION governance and non-perpetual exceptions; architecture decision management and implementation traceability; change-impact analysis and backward compatibility; version lifecycle and unified version registry; immutable GENERATION CONFIGURATION SNAPSHOT; reproducibility levels and independent assessment; separation of technical quality from AUTHOR_ACCEPTANCE; independent USAGE_AUTHORIZATION and its evidence; unauthorized-use investigation and corrective-action lifecycle; root-cause analysis and systemic impact assessment.
 
 ## 11. Document maintenance rules
 
@@ -1463,3 +1472,206 @@ The functional baseline of this block is agreed. The following remain open and m
 - acceptance tests and practical verification.
 
 This block is ready for architectural consolidation. It is not a technical specification, implementation, provider selection, or proof that any engine or backup currently works.
+
+
+## 28. Security governance and controlled exceptions
+
+This block records the agreed security-governance decisions Q120–Q123. It extends the existing integrity, authorization and incident principles; it does not replace ORCHESTRA security infrastructure or the separate GENERATOR domain responsibilities.
+
+### 28.1. SECURITY_EXCEPTION
+
+A SECURITY_EXCEPTION is a formally controlled, temporary exception to an otherwise applicable security rule. Each exception has its own immutable identity and records:
+- justification and basis;
+- affected entities and exact versions;
+- initiating subject and independent approving subject;
+- scope, permitted deviations and mandatory restrictions;
+- applicable security-policy version;
+- start, expiry and termination conditions;
+- responsible subject for monitoring;
+- operations that actually used the exception;
+- impact assessment and linked incidents or consequences.
+
+A SECURITY_EXCEPTION must not rewrite evidence, erase incident history, automatically authorize reuse of a blocked package, or override mandatory ORCHESTRA security standards.
+
+### 28.2. Expiry, renewal and use audit
+
+Perpetual exceptions are prohibited. Every exception has a mandatory expiry. Renewal requires a new justification and independent approval; it is not an automatic extension. Expiry is enforced automatically. Dependent unfinished operations pause when the exception expires or its conditions cease to hold. An exception cannot become a permanent alternative security standard.
+
+Every use of an exception must be reconstructable, including initiator, approver, policy version, restrictions temporarily changed, exact operations that relied on it, end time and consequences/incidents. If an exception use cannot be unambiguously linked to a specific operation, that operation cannot be considered audited.
+
+### 28.3. Accountability
+
+The subject accountable for the exception monitors its scope, restrictions and expiry and initiates a stop of affected operations when adverse consequences are detected. A post-use impact assessment is required. Responsibility for approving the exception and responsibility for technically executing an operation under it are recorded separately. AI may identify risks and recommend a stop but does not replace the authorized decision-maker.
+
+## 29. Architecture decision management and change governance
+
+### 29.1. Architecture decision record
+
+Every material architectural decision receives a unique decision identifier and a controlled record containing:
+- status: PROPOSED, ACCEPTED, REJECTED or SUPERSEDED;
+- rationale and scope;
+- related entities, documents and contracts;
+- dependencies on other decisions;
+- conditions for review;
+- change and supersession history.
+
+An accepted decision is not rewritten retroactively. A replacement is a new decision explicitly linked to the superseded decision.
+
+### 29.2. Traceability to implementation
+
+A material decision must be traceable through:
+
+**DECISION → REQUIREMENT → MODEL → CONTRACT → IMPLEMENTATION → TEST → VERIFIED**
+
+Agreement is not design completion; design completion is not implementation; implementation is not verified completion. IMPLEMENTED/VERIFIED claims require the corresponding implementation evidence and test results. A decision without confirming tests must not be represented as verified.
+
+### 29.3. Change impact and backward compatibility
+
+A change to an accepted requirement, model, contract or decision requires:
+- identification of affected components, dependent decisions and historical objects;
+- impact assessment for JOB, RESULT and GENERATION PACKAGE;
+- migration or adapter determination;
+- regression/re-test plan;
+- preservation of prior versions and decision history.
+
+A contract/model change must not silently break earlier packages or results. Each contract version has an identifier and a documented compatibility relationship. Incompatible changes require an explicit migration or adapter. Historical JOB and RESULT retain their original contract references; historical GENERATION PACKAGE remains assessable under its original applicable rules. Migration does not rewrite original evidence or provenance.
+
+### 29.4. Version lifecycle and unified version registry
+
+Versions of decisions, requirements, models, contracts, cryptographic policies, software components and test specifications are represented in a unified version registry. Each entry records its identifier, status, effective date, dependencies, compatibility and repository location.
+
+The registry must make it possible to reconstruct the exact configuration applicable to a JOB and RESULT. Support for new operations is distinct from historical verifiability: a version may be retired for new work, but the system must preserve the means to assess historical records created under it. Deprecation is announced with a migration or preservation path. Archival status does not by itself invalidate historical results.
+
+## 30. JOB configuration snapshots and reproducibility
+
+### 30.1. GENERATION CONFIGURATION SNAPSHOT
+
+Each JOB receives an immutable GENERATION CONFIGURATION SNAPSHOT at creation. As applicable, it identifies:
+- exact GENERATION SPECIFICATION revision and output requirements;
+- versions of models and contracts;
+- software components and selected engine/provider versions;
+- cryptographic-policy version;
+- execution parameters that can materially affect the result;
+- referenced resources and dependencies;
+- the corresponding unified version-registry entries.
+
+The snapshot is not rewritten by later changes. Any permitted ATTEMPT-specific execution variation is recorded separately and linked to that ATTEMPT. A snapshot supports reconstruction but does not itself prove reproducibility.
+
+### 30.2. Reproducibility levels
+
+Reproducibility is assessed for an exact RESULT version and its applicable configuration. The result is classified as one of:
+- **EXACT_REPRODUCTION** — an identical result is reproduced under the preserved conditions;
+- **FUNCTIONAL_REPRODUCTION** — the reproduced result may differ technically but satisfies the same functional requirements;
+- **NON_REPRODUCIBLE** — conditions or dependencies do not permit reproducibility to be established.
+
+The classification requires recorded checks and reasons. A material change in engine, model, contract, dependency or execution environment does not inherit an earlier confirmation automatically. Historical confirmations remain immutable; reassessment creates a new record. If the original conditions are unavailable, that limitation is recorded.
+
+### 30.3. Reproducibility verification operation
+
+A reproducibility check is a distinct operation linked to the original RESULT and its CONFIGURATION SNAPSHOT. It has its own ATTEMPT and verification result and does not modify the source RESULT. The check compares:
+1. technical identity — format, structure, integrity, metadata and hashes;
+2. functional conformity — satisfaction of the original SPECIFICATION;
+3. visual/content conformity — composition, style, colors, details and other material characteristics.
+
+Applicable criteria, tolerances and method version are recorded for each dimension. Missing criteria are not treated as a pass. Differences are retained explicitly and must not be hidden through averaging or replacement of the original result.
+
+### 30.4. Independent verification and automatic-assessment boundary
+
+The executor of a repeated generation cannot solely attest to the reproducibility of its own output. Verification is performed by an independent mechanism or reviewer using the original RESULT, snapshot and criteria. The method version, reviewer, evidence and any conflict of interest are recorded. An unavailable independent verifier produces an indeterminate/unconfirmed assessment, not success.
+
+Automatic checks may confirm only formalized, objectively measurable criteria. Subjective artistic quality, aesthetic coherence and fidelity to authorial intent require an approved assessment method and/or author review. Unassessed criteria are marked NOT_ASSESSED. Partial success is not represented as full confirmation; the overall status must reflect the most material unconfirmed dimension. An old confirmation is specific to the exact RESULT and configuration and is not a perpetual guarantee.
+
+## 31. RESULT quality and author control
+
+### 31.1. AUTHOR_ACCEPTANCE
+
+AUTHOR_ACCEPTANCE is a domain decision separate from technical validation. The author may accept a specific RESULT version, reject it or request further work. Each decision is recorded against the exact RESULT/version and retained independently of automated quality checks.
+
+Author acceptance does not waive technical defects, security restrictions, mandatory requirements or administrative controls. AI assessment does not replace the author's decision.
+
+### 31.2. Withdrawal and renewed acceptance
+
+The author may withdraw an earlier acceptance. Withdrawal creates a new record with reason, actor and time; it does not delete the original acceptance or alter the RESULT. A material concern may pause new dependent use pending assessment. Existing completed operations retain their history. Dependent packages and operations are identified for review, but withdrawal alone does not establish technical invalidity.
+
+The author may later accept the same or a revised RESULT again. Renewed acceptance is a new record that identifies what changed: the RESULT, assessment conditions or the author's decision. If the RESULT did not change, this is stated explicitly. Earlier rejection or withdrawal remains in history. Renewed acceptance does not remove independent technical, cryptographic, legal or administrative restrictions.
+
+## 32. Authorship, usage rights and authorization control
+
+### 32.1. Separate authorship, acceptance and usage authorization
+
+Authorship/ownership, AUTHOR_ACCEPTANCE and permission to use are separate concepts. AUTHOR_ACCEPTANCE does not grant publication, transfer, manufacturing or commercial-use rights.
+
+USAGE_AUTHORIZATION is a separate authorization record identifying the authorized subject, purpose, scope, restrictions, validity period and basis. The right to use is not inferred from access, transfer, possession of a RESULT or author acceptance. AI cannot independently grant usage rights.
+
+### 32.2. Delegation and revocation
+
+Usage authorization is not transferable or delegable by default. Delegation requires an explicit basis and records the granting and receiving parties, delegated scope and term. A recipient cannot receive more authority than the granting party holds. The original authorization and delegation history remain preserved.
+
+An authorized subject may revoke an authorization through a distinct event recording actor, reason and time. Revocation stops new uses within the revoked scope. Completed operations remain in history. Dependent delegated permissions are assessed according to their basis and conditions; resumption requires a new valid authorization where required.
+
+### 32.3. Pre-use validation and evidence
+
+Authorization is checked immediately before actual use, not only when an operation is created. The check covers current validity, expiry, subject, purpose, scope, restrictions, original authorization and any delegated chain. A change in permissions between scheduling and execution requires a fresh check. Revoked, expired or ambiguous authority blocks use.
+
+USAGE_AUTHORIZATION_EVIDENCE is an immutable record linked to the exact authorization/version, RESULT/version, user or acting subject, actual operation and purpose, pre-use validation result and time. Subsequent revocation does not erase the evidence of the earlier check.
+
+The actual use is compared with the authorized purpose and scope. Use outside the permitted boundaries is blocked; a changed purpose requires a new or updated authorization. An indeterminate purpose is routed for review. The comparison result is linked to the evidence record.
+
+## 33. Unauthorized use investigation and response
+
+### 33.1. Detection and case lifecycle
+
+An operation without valid authorization or outside its scope produces an UNAUTHORIZED_USAGE_DETECTED event. The event records the RESULT, subject, operation, suspected deviation and available evidence. New dependent operations may be paused pending assessment; completed operations retain their history and are assessed for consequences.
+
+A detection is a suspicion, not an automatic finding of a confirmed violation. Final determination belongs to an authorized subject; AI may detect, correlate and analyze evidence but does not make the final administrative determination.
+
+Each UNAUTHORIZED_USAGE_CASE has a unique ID and follows:
+
+**OPEN → INVESTIGATING → CONFIRMED / NOT_CONFIRMED → RESOLVED → CLOSED**
+
+The case links to the detection event, evidence, investigator and decision-maker. New evidence may reopen a closed case through a new record; prior findings and decisions are not overwritten. Closing the case does not automatically restore affected permissions or eliminate the need to assess dependencies.
+
+### 33.2. Consequences and corrective actions
+
+A confirmed violation does not rewrite the original RESULT. Related usage authorizations are reviewed for restriction or revocation; dependent operations and recipients are identified; new use may be blocked while consequences are assessed. The need to notify affected subjects is evaluated and recorded.
+
+Each corrective action receives its own ID, basis, responsible subject, due date and completion criterion. Completion requires evidence, not merely an executor's declaration. Overdue actions are surfaced to the responsible subject. Mandatory safety blocks remain until required actions are completed and verified. Verification of a corrective action is separate from case closure.
+
+### 33.3. Effectiveness and root-cause analysis
+
+Completion of an action does not prove that the underlying problem has been resolved. A separate effectiveness check determines whether the root cause was addressed rather than only its visible symptoms. Recurrence creates a linked new action or a documented revision of the earlier approach; prior cases and action history remain intact.
+
+ROOT_CAUSE_ANALYSIS is required for material confirmed violations and recurring problems. It distinguishes immediate cause, systemic cause and contributing factors; links conclusions to evidence; labels unconfirmed hypotheses; and uses ROOT_CAUSE_UNDETERMINED when the cause cannot be established. Findings may initiate review of requirements, models, contracts, policies or architectural decisions. Analysis does not modify source records or evidence.
+
+## 34. Systemic impact assessment and independent review
+
+### 34.1. Scope of systemic impact
+
+When a root-cause analysis identifies a systemic issue, the Generator identifies potentially affected components and versions, discovers related JOB, RESULT and GENERATION PACKAGE records, assesses risks to existing outputs, determines whether new operations need a temporary scoped block, and assigns an accountable owner. The affected-object list and assessment evidence are retained.
+
+Restrictions must be proportionate to demonstrated impact. Potential impact does not automatically mean that an object is damaged, invalid or unusable. Unaffected objects must not be restricted without a documented basis.
+
+### 34.2. SYSTEMIC_IMPACT_ASSESSMENT
+
+A SYSTEMIC_IMPACT_ASSESSMENT records:
+- source problem and linked root-cause analysis;
+- affected components, models and versions;
+- potentially and actually affected JOB, RESULT and GENERATION PACKAGE objects;
+- confidence/confirmation level of the impact;
+- severity and likelihood of consequences;
+- restrictions and the basis for their scope;
+- uncertainties and missing evidence;
+- accountable assessor and assessment date.
+
+### 34.3. Revision and independent review
+
+New evidence creates a new assessment revision; prior revisions and their evidence remain immutable. A change in impact scope triggers renewed discovery of affected objects. Lifting a restriction requires evidence that the relevant risk has been addressed; expanding a restriction requires a documented basis. New information must not be retroactively represented as if it were known in an earlier assessment.
+
+A material systemic impact assessment is independently reviewed. The assessor cannot be the sole confirmer of their own assessment. Review covers completeness of the affected-object set, evidence for risk, and proportionality of restrictions. Disagreements are recorded separately. Material unresolved disagreement sets the assessment to REQUIRES_REVIEW; critical restrictions are not lifted until the disagreement is resolved by an authorized process. The review has its own record, responsible reviewer and evidence.
+
+## 35. Consolidation status and implementation boundary for Q120–Q156
+
+The decisions in this block are **AGREED at architectural level**. They do not establish that the corresponding entities, registries, workflows, cryptographic controls, authorization checks, user interfaces, integrations, tests or automated enforcement have been implemented.
+
+The next technical-design work must reconcile these additions with the existing domain model and the companion AUTHORIZATION_CONTROL_SPECIFICATION, identify which functions can be supplied by existing ORCHESTRA infrastructure, define the required GENERATOR domain records and contracts, and produce acceptance scenarios. No duplicate execution/audit subsystem is implied: existing ORCHESTRA task, event, evidence and access-control mechanisms should be reused through explicit contracts wherever they can satisfy the requirements.
+
