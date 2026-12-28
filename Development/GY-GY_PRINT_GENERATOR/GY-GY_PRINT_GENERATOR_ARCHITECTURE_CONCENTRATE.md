@@ -7,6 +7,7 @@
 - **Supersedes:** v0.7.4
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
+- **Original architectural baseline:** [GY-GY_PRINT_GENERATOR_ORIGINAL_ARCHITECTURAL_BASELINE.md](GY-GY_PRINT_GENERATOR_ORIGINAL_ARCHITECTURAL_BASELINE.md) v0.1.0 — preliminary 12-module / 3-layer / 5-mechanism composition preserved; mapping required.
 - **Document type:** Architectural concentrate; not a technical specification
 
 ## 1. Purpose and architectural position
@@ -1675,3 +1676,21 @@ The decisions in this block are **AGREED at architectural level**. They do not e
 
 The next technical-design work must reconcile these additions with the existing domain model and the companion AUTHORIZATION_CONTROL_SPECIFICATION, identify which functions can be supplied by existing ORCHESTRA infrastructure, define the required GENERATOR domain records and contracts, and produce acceptance scenarios. No duplicate execution/audit subsystem is implied: existing ORCHESTRA task, event, evidence and access-control mechanisms should be reused through explicit contracts wherever they can satisfy the requirements.
 
+## 36. Original architectural baseline — preservation and mapping requirement
+
+The preliminary GENERATOR CORE composition recorded in DRAGA1 §103 (2026-12-25) has been preserved in the companion document [GY-GY_PRINT_GENERATOR_ORIGINAL_ARCHITECTURAL_BASELINE.md](GY-GY_PRINT_GENERATOR_ORIGINAL_ARCHITECTURAL_BASELINE.md) v0.1.0.
+
+The preserved baseline consists of:
+- twelve preliminary modules, GCC-01–GCC-12;
+- three functional layers: CONTROL LAYER, EXECUTION & RESULT LAYER, CREATIVE CONTINUITY LAYER;
+- five cross-cutting mechanisms: Identity & Correlation, State Management, Event & History, Error & Recovery, Access & Consent.
+
+**Status:** PRELIMINARY ARCHITECTURAL BASELINE — PRESERVED; MAPPING REQUIRED.
+
+This preservation does not assert that the original decomposition is final, that the current concentrate is incorrect, or that each original module must remain a separate component. The current concentrate distributes detailed responsibilities across domain entities, functional blocks, lifecycle rules, integration contracts, and governance provisions. Their relationship to the original grouping must be made explicit before decisions are taken to retain, merge, split, rename, relocate, or replace any element.
+
+The mapping must cover all twelve modules, all three layers, and all five cross-cutting mechanisms. It must distinguish direct correspondence, distributed responsibility, transformed responsibility, missing representation, and unresolved evidence. Differences in document organization or level of detail alone do not constitute an architectural contradiction.
+
+The engine landscape and Generation Engine Contract recorded in DRAGA1 §103 are also preserved as adjacent context in the companion baseline document; they are not part of the twelve-module count.
+
+This section and the companion baseline preserve the source architecture and define a traceability task. They do not complete the mapping, approve a final redesign, or declare technical implementation complete.
