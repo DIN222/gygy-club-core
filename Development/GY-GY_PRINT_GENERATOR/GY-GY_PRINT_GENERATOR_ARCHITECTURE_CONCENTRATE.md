@@ -1,12 +1,13 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.7.5
+- **Version:** 0.7.6
 - **Date:** 2026-12-28
-- **Status:** Consolidated architectural baseline through agreed decisions Q120–Q156; technical specifications and implementation not completed
+- **Status:** Consolidated architectural baseline through agreed decisions Q120–Q156 plus T-01.D-01–T-01.D-21; technical specifications and implementation not completed
 - **Supersedes:** v0.7.4
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
+- **Execution coordination model:** [GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md](GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md) v0.1.0 — dependencies, admission, concurrency and resource coordination; T-01.D-01–T-01.D-21 agreed at functional architectural level.
 - **Original architectural baseline:** [GY-GY_PRINT_GENERATOR_ORIGINAL_ARCHITECTURAL_BASELINE.md](GY-GY_PRINT_GENERATOR_ORIGINAL_ARCHITECTURAL_BASELINE.md) v0.1.0 — preliminary 12-module / 3-layer / 5-mechanism composition preserved; mapping required.
 - **Document type:** Architectural concentrate; not a technical specification
 
@@ -1694,3 +1695,12 @@ The mapping must cover all twelve modules, all three layers, and all five cross-
 The engine landscape and Generation Engine Contract recorded in DRAGA1 §103 are also preserved as adjacent context in the companion baseline document; they are not part of the twelve-module count.
 
 This section and the companion baseline preserve the source architecture and define a traceability task. They do not complete the mapping, approve a final redesign, or declare technical implementation complete.
+
+
+## 37. Execution coordination and resource management — T-01.D
+
+The functional model for dependencies between GENERATION OPERATIONs, dependency evaluation and grouping, execution admission, admission validity, concurrent execution, resource locks, deadlock detection/resolution, resource fairness, capacity, usage accounting and limits, release, leases, recovery and reconciliation is recorded in the companion [GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md](GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md) v0.1.0.
+
+**Decision status:** T-01.D-01–T-01.D-21 — AGREED at functional architectural level.
+
+This model extends the shared DEPENDENCY architecture to GENERATION OPERATIONs and defines Generator-specific coordination requirements. It does not replace the existing authorization model or imply a duplicate ORCHESTRA task/event/audit subsystem. Physical data structures, APIs, algorithms, integration contracts and acceptance tests remain technical-design work. No implementation or operational readiness is claimed.
