@@ -1,9 +1,9 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.7.9
+- **Version:** 0.8.0
 - **Date:** 2026-12-29
-- **Status:** Consolidated architectural baseline through agreed decisions Q120–Q156, T-01.D-01–T-01.D-21, and A-04 HANDOFF MANAGER functional architecture, source reconciliation, and defined end-to-end control scenarios; technical specifications, test execution, and implementation not completed
+- **Status:** Consolidated architectural baseline through agreed decisions Q120–Q156, T-01.D-01–T-01.D-21, and A-04 HANDOFF MANAGER functional architecture; ten end-to-end control scenarios and cross-scenario acceptance criteria defined; technical specifications, test execution, and implementation not completed
 - **Supersedes:** v0.7.6
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
@@ -2015,6 +2015,7 @@ Contract-related recipient notifications preserve the exact affected HANDOFF and
 - **ACKNOWLEDGED**;
 - **REQUIRES_CLARIFICATION**;
 - **OBJECTED**;
+- **WITHDRAWN** — a previously provided recipient acknowledgement or consent is withdrawn; the withdrawal is recorded as a new response and does not erase the earlier response;
 - **NO_RESPONSE**.
 
 Deadlines, reminders, overdue status, escalation, and temporary delegation may be configured. Escalation routes the issue to the next authorized level but does not make the substantive decision. Delegation has an explicit scope, authority, approver, and expiry; a substitute receives no broader authority than explicitly delegated. Silence is not consent.
@@ -2032,7 +2033,7 @@ Authority and role are checked immediately before each significant action. Separ
 | §116 | HANDOFF object types, recipient/direction, permissions, lifecycle, manifest, delivery modes/channels, cancellation/revocation, access, return transfer, and A-03 intake boundary |
 | §117 | PROVENANCE chain, evidence, pre-use validation, dependency checks, and correction of provenance gaps |
 | §118 | Destination-specific contracts and contract governance |
-| §119 | Execution, delivery control, retries, correction and delivery outcomes |
+| §119 | Execution, delivery control, retries, correction and delivery outcomes, including the agreed PARTIAL DELIVERY ACCEPTANCE decision (1.173) |
 | §120 | Receipt, evidence, integrity, reconciliation and partial receipt |
 | §121 | Closure, lifecycle finalization, reporting and feedback |
 | §122 | Exception, dispute, appeal, prevention and governance |
@@ -2049,13 +2050,15 @@ The following remain OPEN or require technical design:
 - partial-operation recovery, resource coordination details, metrics, and notifications;
 - execution of the defined end-to-end scenarios, integration tests, and operational monitoring.
 
-**Functional decision status:** A-04 and GCC-12 responsibilities are consolidated at functional architectural level; PARTIAL DELIVERY ACCEPTANCE (1.173) is AGREED.  
+**Functional decision status:** A-04 and GCC-12 responsibilities are consolidated at functional architectural level; PARTIAL DELIVERY ACCEPTANCE (1.173), including component-level outcomes and controlled partial acceptance, is AGREED.  
 **Not claimed:** completed technical design, implementation, testing, deployment, or operational readiness.
 
 
 ### 38.17. A-04 end-to-end control scenarios
 
-**Purpose and status.** This section defines a functional control-scenario suite for checking A-04 across the five principal transfer paths: GENERATOR → EDITOR, GENERATOR → ATELIER, GENERATOR/ATELIER → PRINT CORE, GENERATOR → external recipient, and return transfer from a recipient. These are scenario specifications and acceptance criteria, not evidence that integration tests have been executed. Technical test data, interfaces, state transitions, and execution evidence remain to be designed and produced.
+**Purpose and status.** This section defines ten functional end-to-end control scenarios for A-04: GENERATOR → EDITOR, GENERATOR → ATELIER, GENERATOR/ATELIER → PRINT CORE, GENERATOR → external recipient, return transfer, contract change and compatibility, delivery failure and reconciliation, acceptance/closure/reopening, exception and dispute lifecycle, and governance/provenance impact/prevention. These are scenario specifications and acceptance criteria, not evidence that integration tests have been executed. Technical test data, interfaces, state transitions, and execution evidence remain to be designed and produced.
+
+**Scope boundary.** The scenarios validate A-04 HANDOFF responsibilities and their interfaces. They do not transfer domain ownership from EDITOR, ATELIER, PRINT CORE, A-03 RESULT INTAKE, or shared T-01 models. The scenarios remain functional control definitions; technical design, implementation, and test execution are separate work.
 
 #### 38.17.1. Invariants applicable to every scenario
 
@@ -2249,7 +2252,204 @@ The following remain OPEN or require technical design:
 - Return, revocation, cancellation, access termination, and deletion are distinguished.
 - The full transfer chain can be reconstructed.
 
-#### 38.17.7. Cross-scenario acceptance checklist
+#### 38.17.7. A04-E2E-06 — Contract change and compatibility
+
+**Preconditions and inputs**
+- One or more HANDOFF CONTRACT versions exist with explicit recipient, process, scenario, and validity scopes.
+- Existing HANDOFF records identify the exact contract version selected at creation and the authorization/consent context applicable to their MANIFEST.
+- A proposed contract change has an identified owner, rationale, change set, intended effective scope, and impact-assessment criteria.
+
+**Control flow**
+1. Register the proposed contract version/change without overwriting the currently active version or prior contract history.
+2. Resolve inherited and local requirements. Every inherited requirement retains its source and source version; a local refinement cannot silently remove or weaken an applicable inherited requirement.
+3. Determine whether parallel contract versions are required. Parallel active versions are permitted only with explicit, non-ambiguous applicability scopes and validity periods.
+4. Test the candidate version against representative valid, incomplete, malformed, unauthorized, conflicting, and recipient-incompatible control packages. Run applicable regression tests before activation.
+5. Record test results, reviewer/approver authority, activation decision, effective scope, and rollback reference.
+6. Assess the impact of the change separately for each affected HANDOFF, including already-dispatched and already-accepted HANDOFFs.
+7. Distinguish changes affecting new HANDOFFs from changes affecting existing HANDOFFs. Where rights, security, mandatory requirements, authorization, or consent are affected, suspend the impacted HANDOFF for review and revalidation. Where the pinned prior version remains valid and the change does not affect that HANDOFF, continuation may be permitted under the pinned version with a recorded rationale.
+8. Preserve recipient responses as distinct states: **ACKNOWLEDGED**, **REQUIRES_CLARIFICATION**, **OBJECTED**, **WITHDRAWN**, and **NO_RESPONSE**. ACKNOWLEDGED means awareness only; it is not consent or authorization. WITHDRAWN records withdrawal of a prior response/consent and does not erase it.
+9. If rollback is required, restore the prior verified version through a new lifecycle event and renewed compatibility check. Do not rewrite the failed or superseded version history.
+
+**Expected outcome**
+- Every HANDOFF remains traceable to the exact contract version applied to it.
+- Requirement inheritance and overrides preserve source provenance.
+- Parallel versions cannot be selected ambiguously.
+- Candidate activation is supported by passing required tests and an authorized decision.
+- Each existing HANDOFF receives an individual impact result; unaffected HANDOFFs are not needlessly blocked, while affected HANDOFFs do not continue under stale permissions.
+- Rollback preserves the complete version and decision history.
+
+**Negative and recovery cases**
+- Ambiguous version applicability; missing source for an inherited requirement; attempted weakening of a mandatory inherited requirement; failed or inconclusive mandatory regression test; unauthorized activation; recipient objection or withdrawal; change to rights/security/authorization; and rollback to a version that is no longer compatible.
+- Ambiguous contract selection blocks preparation. A failed candidate is not activated. An affected HANDOFF remains suspended until its impact and authorization are resolved. An already-dispatched HANDOFF is assessed and notified where required but is never rewritten.
+
+**Acceptance criteria**
+- Contract versions, scopes, validity periods, and selection trace are explicit.
+- Inherited requirements retain source/version provenance.
+- Required pre-activation and regression tests are recorded.
+- Rollback is a new auditable event.
+- Recipient response states are not conflated with consent or authorization.
+- Impact is assessed per HANDOFF and exact contract version.
+- Existing HANDOFF history remains immutable.
+
+#### 38.17.8. A04-E2E-07 — Delivery failure and reconciliation
+
+**Preconditions and inputs**
+- A HANDOFF, exact MANIFEST, recipient, selected contract, authorization context, and delivery channel are registered.
+- Delivery attempt history and reconciliation evidence can be associated with the HANDOFF and each relevant MANIFEST component.
+- Safe-retry policy and channel/failover constraints are defined or an authorized human decision path is available.
+
+**Control flow**
+1. Execute a delivery attempt and record its attempt identity, channel, route/hop, executor, time, and available evidence.
+2. On timeout, disconnect, interruption, or conflicting status, preserve the attempt as unresolved rather than assuming success or failure.
+3. Reconcile late/offline confirmations after connectivity returns. Authenticate the confirmation source, verify its authority, and bind the evidence to the exact HANDOFF, MANIFEST version, component, and attempt.
+4. Compare sender-side and recipient-side statuses. Register a formal reconciliation record with responsible owner, evidence references, findings, resolution, and history.
+5. Quarantine corrupted, suspicious, unauthorized, or mismatched components. Quarantine does not silently alter the original MANIFEST or other unaffected components.
+6. Validate component dependencies and required order before resuming downstream delivery or acceptance.
+7. Where appropriate, fail over to a backup channel and later switch back. Every channel change requires applicable authorization revalidation; failover is not a permission bypass.
+8. Account for queues, priorities, resource limits, and deferred work without losing attempt history or allowing duplicate execution.
+9. Treat UNKNOWN as unresolved, not as FAILED. Reconcile the previous attempt before retry. Retry only under an explicit safe-retry/idempotency policy or an authorized human decision.
+10. Keep execution/attempt/channel control in A-04.3 and actual receipt verification/reconciliation in A-04.4; preserve the interface between them.
+
+**Expected outcome**
+- Late confirmations can be reconciled without fabricating a new delivery event.
+- Every status is tied to its source and evidence.
+- Uncertain outcomes remain explicitly unresolved until supported by evidence.
+- Corrupted or unauthorized components are isolated while unrelated valid components remain unaffected.
+- Failover and switchback preserve authorization, route, and attempt traceability.
+- Reconciliation has an accountable owner and a recorded result.
+
+**Negative and recovery cases**
+- Duplicate or unauthenticated confirmation; confirmation for another HANDOFF/version; conflicting sender/recipient status; UNKNOWN outcome; unsafe retry; corrupted component; dependency/order violation; backup channel outside the authorized scope; resource exhaustion; and late confirmation arriving after a subsequent attempt.
+- No retry is initiated merely because an acknowledgement is late or absent. If the previous attempt may have succeeded, reconcile first. If evidence remains insufficient, retain unresolved status and escalate to an authorized decision-maker.
+
+**Acceptance criteria**
+- Attempt, route, channel, and evidence history is reconstructable.
+- Confirmation source and authority are validated.
+- UNKNOWN is never silently converted to FAILED or DELIVERED.
+- Quarantine and dependency controls are applied at component level where possible.
+- Failover/switchback does not bypass authorization.
+- Retry is demonstrably safe or explicitly authorized.
+- Reconciliation record includes owner, evidence, outcome, and rationale.
+
+#### 38.17.9. A04-E2E-08 — Acceptance, closure, and reopening
+
+**Preconditions and inputs**
+- Delivery, receipt, integrity, and component-level acceptance evidence is available for the exact HANDOFF/MANIFEST version.
+- The applicable contract defines whether acceptance is indivisible or may occur independently per component.
+- Retention, archive, access-termination, deletion, notification, and outstanding-obligation rules are known or explicitly marked for review.
+
+**Control flow**
+1. Evaluate receipt and integrity independently from acceptance.
+2. Where independent component acceptance is contractually permitted, record each component as PENDING_ACCEPTANCE, ACCEPTED, REJECTED, or CORRECTION_REQUIRED.
+3. Apply decision 1.173: accepted components retain their accepted outcome and are not resent because another component was rejected; rejected/correction-required components link to reasons/evidence and follow a separate correction path. Corrected components receive a new version/record; original versions remain preserved.
+4. Where the contract defines an indivisible package, do not infer partial acceptance.
+5. Determine HANDOFF closure only against the exact contract's completion conditions, including any unresolved exception, dispute, correction, and required notification.
+6. Track three distinct completion outcomes: HANDOFF_CLOSED, OBLIGATIONS_RESOLVED, and RETENTION_DISPOSITION_COMPLETED. They may occur at different times and must not be inferred from one another.
+7. Apply post-closure access regime, retention/archive, and controlled deletion rules. Deletion requires an applicable basis and authority; preserve the available record of the deletion fact/result. Access expiry is not evidence of deletion.
+8. Send final notifications to applicable stakeholders and record delivery/receipt/acknowledgement as distinct facts.
+9. Reopen the original HANDOFF only when its closure was erroneous or obligations applicable at the time of closure were not fulfilled. If the original closure was correct and a new need arises later, create a separate corrective HANDOFF.
+10. Keep EXCEPTION and DISPUTE closure independent from HANDOFF closure; one does not automatically close the others.
+
+**Expected outcome**
+- Component-level acceptance follows decision 1.173 and the contract.
+- Partial acceptance does not automatically close the HANDOFF.
+- Closure, obligation resolution, and retention disposition remain separate.
+- Reopening preserves the original closure decision and its context.
+- A new need after a correct closure is handled through a new HANDOFF.
+- Retention/deletion and stakeholder notifications are auditable.
+
+**Negative and recovery cases**
+- Attempted partial acceptance under an indivisible contract; missing recipient authority; unresolved dependency; accepted component resent without cause; closure while a mandatory obligation remains unresolved; deletion without authority; access expiry treated as deletion proof; new need incorrectly reopening a correctly closed HANDOFF; and HANDOFF closure used to close an open EXCEPTION/DISPUTE.
+- A closure error is corrected through a recorded reopening event. A later independent need is routed to a new HANDOFF. Any uncertainty about deletion or recipient action remains explicitly unresolved.
+
+**Acceptance criteria**
+- Acceptance status is component-specific where permitted and contract-bound.
+- Accepted components are preserved; corrections create new versions/records.
+- PARTIALLY_ACCEPTED is not equivalent to HANDOFF_CLOSED.
+- Three completion outcomes are separately recorded.
+- Reopening follows the stated criteria and preserves history.
+- Retention, deletion, access termination, and notifications are independently evidenced.
+- EXCEPTION/DISPUTE lifecycle is not silently closed by HANDOFF closure.
+
+#### 38.17.10. A04-E2E-09 — Exception and dispute lifecycle
+
+**Preconditions and inputs**
+- A HANDOFF or delivery/acceptance action has an identified deviation, contested fact, objection, or disputed obligation.
+- Relevant participants, evidence, contract terms, deadlines, and authority/delegation rules are identifiable.
+- Conflict-of-interest and independent-review requirements are available for the applicable decision.
+
+**Control flow**
+1. Register an EXCEPTION for a deviation from the expected process/outcome and/or a DISPUTE for a formal challenge to facts, rights, obligations, results, or a decision. Registration records the claim; it does not prove it.
+2. Keep EXCEPTION, DISPUTE, and APPEAL as distinct processes. Link related records where they share facts, but do not merge their identities or lifecycles.
+3. Record SEVERITY, URGENCY, and PRIORITY independently. Assign a responsible party, investigation plan, deadlines, and completion criteria.
+4. Apply proportionate containment to the affected object, component, route, or HANDOFF. Do not block unrelated HANDOFFs without a documented basis.
+5. Classify evidence as VERIFIED, UNVERIFIED, or CONTESTED; preserve source, custody/context, version, and review history.
+6. Track investigation, remediation, and dispute-resolution timing separately.
+7. Route escalation to an authorized level; escalation itself is not a substantive decision. Verify authority and manage conflicts of interest.
+8. Provide an independent APPEAL review stage for a challenge to a decision. The appeal review is distinct from the original decision-maker and preserves the original decision and its context.
+9. Close EXCEPTION and DISPUTE through their respective procedures and criteria. New facts may reopen an EXCEPTION; a challenge to a decision invokes APPEAL. Neither action automatically changes the other process's status.
+
+**Expected outcome**
+- Deviation, challenge, and appeal are separately identifiable and linked where appropriate.
+- Evidence reliability and contestation are visible.
+- Containment is proportionate and scoped.
+- Independent review and authority controls are applied.
+- Each lifecycle has its own conclusion and rationale.
+
+**Negative and recovery cases**
+- Registration treated as proof; unverified evidence treated as verified; conflict of interest; escalation treated as approval; unrelated HANDOFFs blocked without basis; appeal decided by the same conflicted decision-maker; exception closure used to resolve a dispute; dispute closure used to erase an exception; or new facts ignored after closure.
+- New facts trigger a controlled EXCEPTION reopening. A challenge to a decision creates/continues an APPEAL path. Previous decisions and evidence are retained.
+
+**Acceptance criteria**
+- EXCEPTION, DISPUTE, and APPEAL remain distinct and traceable.
+- Severity, urgency, and priority are separate fields/concepts.
+- Owner, plan, deadlines, criteria, evidence statuses, and rationale are recorded.
+- Containment is proportionate and scoped.
+- Appeal has independent review.
+- Closure and reopening rules do not alter another lifecycle automatically.
+- Escalation is not treated as a decision or authorization.
+
+#### 38.17.11. A04-E2E-10 — Governance, provenance impact, and prevention
+
+**Preconditions and inputs**
+- One or more objects, versions, HANDOFFs, or decisions have PROVENANCE records and prior checks.
+- New evidence, external-source information, transformation information, or a provenance-chain gap has been identified.
+- Governance owners, affected recipients, applicable policies, and reporting cadence are defined.
+
+**Control flow**
+1. Assess PROVENANCE COMPLETENESS and RELIABILITY separately; do not treat a complete chain as automatically reliable or a reliable source as proof of a complete chain.
+2. Record external sources and material transformations, including source identity, acquisition context, transformation, actor/system, and affected object/version.
+3. Register provenance-chain gaps explicitly and link them to the affected objects/versions; do not invent missing links.
+4. Preserve the context and evidence underlying historical decisions, even when new facts later change the assessment.
+5. Bind every impact result to the specific object/version assessed. Use AFFECTED, POTENTIALLY_AFFECTED, NOT_AFFECTED, or UNRESOLVED.
+6. Before reusing prior knowledge, verify its version, applicability, currency, and governing context. Historical approval is not automatically current approval.
+7. Produce governance reports with identified recipients, reporting cadence, review history, comments, and follow-up ownership.
+8. Version preventive and corrective changes, test them before activation where required, and measure their effectiveness after implementation.
+9. Distinguish correction of an individual exception from removal of a systemic root cause. A local fix does not establish systemic prevention.
+10. Authorized subjects determine whether blocking, revocation, recipient notification, or other protective action is required. AI may identify impact and recommend action but cannot independently impose or lift restrictions.
+
+**Expected outcome**
+- Provenance completeness and reliability are independently assessed.
+- External sources, transformations, and gaps are traceable.
+- Historical decision context remains reconstructable.
+- Impact is scoped to exact objects/versions.
+- Reused knowledge is checked for current applicability.
+- Governance reporting and preventive actions have accountable owners and effectiveness evidence.
+
+**Negative and recovery cases**
+- Completeness assumed from reliability; external source omitted; transformation unrecorded; gap silently filled by inference; new evidence overwrites historical decision context; impact applied to an entire family without version-level assessment; stale knowledge reused; report without owner/recipient/cadence; local correction declared systemic prevention; or AI treated as an authority.
+- Uncertain impact remains UNRESOLVED and is routed for authorized review. New evidence creates a new assessment linked to, not overwriting, the historical assessment.
+
+**Acceptance criteria**
+- Completeness and reliability are separate assessments.
+- Sources, transformations, gaps, and exact versions are recorded.
+- Historical decision context is preserved.
+- Impact status is bound to the assessed object/version.
+- Knowledge reuse checks version, applicability, and currency.
+- Governance reports and preventive actions have owners, cadence, review, and effectiveness evidence.
+- AI remains advisory; restrictions and revocation require authorized decisions.
+
+#### 38.17.12. Cross-scenario acceptance checklist
 
 | ID | Control criterion |
 |---|---|
@@ -2257,26 +2457,54 @@ The following remain OPEN or require technical design:
 | AC-02 | One HANDOFF has one concrete final recipient. |
 | AC-03 | MANIFEST fixes exact object identities and versions. |
 | AC-04 | Authorization and consent are bound to exact HANDOFF scope and terms. |
-| AC-05 | Just-in-time revalidation occurs before dispatch and retry. |
+| AC-05 | Just-in-time revalidation occurs before dispatch and each applicable retry/send. |
 | AC-06 | PROVENANCE and rights are checked for the intended purpose. |
 | AC-07 | Sending, delivery, receipt, integrity, acceptance, use confirmation, and closure remain distinct. |
-| AC-08 | Partial acceptance follows decision 1.173 and the applicable contract. |
-| AC-09 | Source objects, prior transfers, and history are not silently overwritten. |
-| AC-10 | Exceptions and recovery preserve reasons, actors, evidence, and prior attempts. |
-| AC-11 | A-04, A-03, EDITOR, ATELIER, PRINT CORE, and external recipient responsibilities remain separated. |
-| AC-12 | Closure is permitted only after applicable contract conditions are satisfied or formally resolved. |
+| AC-08 | Partial delivery is not conflated with partial acceptance. |
+| AC-09 | Partial acceptance follows decision 1.173 and the applicable contract. |
+| AC-10 | Accepted components are not resent merely because another component failed. |
+| AC-11 | Corrected components receive new versions/records; original records remain. |
+| AC-12 | Source objects, prior transfers, contract versions, and history are not silently overwritten. |
+| AC-13 | Exceptions and recovery preserve reasons, actors, evidence, and prior attempts. |
+| AC-14 | A-04, A-03, EDITOR, ATELIER, PRINT CORE, and external-recipient responsibilities remain separated. |
+| AC-15 | Contract inheritance, applicability, activation, rollback, and selection are traceable. |
+| AC-16 | Recipient acknowledgement, consent, authorization, objection, and withdrawal are distinct. |
+| AC-17 | UNKNOWN delivery outcome is reconciled before retry and is not treated as FAILED. |
+| AC-18 | Confirmation source and authority are validated. |
+| AC-19 | Quarantine, dependencies, failover, and switchback preserve scope and authorization. |
+| AC-20 | HANDOFF_CLOSED, OBLIGATIONS_RESOLVED, and RETENTION_DISPOSITION_COMPLETED are distinct outcomes. |
+| AC-21 | Reopening a HANDOFF, reopening an EXCEPTION, APPEAL, and reopening reconciliation do not change one another automatically. |
+| AC-22 | EXCEPTION, DISPUTE, and APPEAL have distinct identities, authority, and closure criteria. |
+| AC-23 | Severity, urgency, and priority are assessed separately. |
+| AC-24 | PROVENANCE completeness and reliability are assessed separately and impact is version-bound. |
+| AC-25 | Historical evidence and decision context are preserved when new information arrives. |
+| AC-26 | Governance reports and preventive/corrective actions have owners, review, and effectiveness evidence. |
+| AC-27 | AI remains advisory and does not grant authorization, make governance decisions, or override DENY. |
 
-#### 38.17.8. Remaining work after scenario definition
+#### 38.17.13. Cross-scenario reopening and lifecycle distinctions
+
+The following are separate controlled processes and must not alter one another's status automatically:
+
+1. **HANDOFF REOPENING** — permitted when the original closure was erroneous or obligations applicable at the time of closure were not fulfilled. A new need after a correct closure creates a separate corrective HANDOFF.
+2. **EXCEPTION REOPENING** — initiated by new facts or an unresolved deviation requiring renewed investigation.
+3. **DISPUTE APPEAL** — a separate review of a challenged decision, preserving the original decision and its context.
+4. **RECONCILIATION REOPENING** — initiated by new, late, or contradictory evidence affecting a previously reconciled delivery/receipt outcome.
+
+Each process records its own trigger, authority, owner, evidence, rationale, status history, and resulting actions. A HANDOFF may be closed while an EXCEPTION or DISPUTE remains open if the contract and authorized decision permit it; conversely, closing an EXCEPTION or DISPUTE does not automatically close a HANDOFF.
+
+#### 38.17.14. Remaining work after scenario definition
 
 The following work remains OPEN; defining scenarios does not complete it:
 - formal HANDOFF and HANDOFF EXECUTION state transitions and event taxonomy;
+- canonical component-level delivery, receipt, integrity, acceptance, and correction state models;
+- schemas, keys, constraints, indexes, storage, and transaction boundaries;
 - test fixtures, sample MANIFESTs, representative objects, and controlled test data;
-- role/permission and failure matrices;
-- evidence formats and validation methods for send, receipt, integrity, acceptance, and return;
-- retry, idempotency, recovery, and reconciliation test cases;
-- destination-specific contracts and interfaces for EDITOR, ATELIER, PRINT CORE, and external recipients;
-- A-04 ↔ A-03 interface specification;
-- execution of integration tests, capture of results, defect handling, regression, and operational monitoring.
+- role/permission, contract-applicability, and failure matrices;
+- evidence formats and validation methods for send, receipt, integrity, acceptance, provenance, and return;
+- retry, idempotency, safe-retry, recovery, failover, and reconciliation algorithms/test cases;
+- destination-specific contracts, APIs, and adapters for EDITOR, ATELIER, PRINT CORE, and external recipients;
+- A-04 ↔ A-03 RESULT INTAKE interface specification;
+- implementation and execution of the ten E2E scenarios, capture of test evidence, defect handling, regression, and operational monitoring.
 
-**Scenario-suite status:** five principal end-to-end control scenarios and cross-scenario acceptance criteria are DEFINED at functional level.  
+**Scenario-suite status:** ten end-to-end control scenarios and the 27-item cross-scenario acceptance checklist are DEFINED at functional level.  
 **Not claimed:** technical test cases fully implemented, integration tests executed, or technical/operational readiness established.
