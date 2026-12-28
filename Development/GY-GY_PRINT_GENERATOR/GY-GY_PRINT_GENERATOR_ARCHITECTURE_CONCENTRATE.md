@@ -1,9 +1,9 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.7.7
+- **Version:** 0.7.8
 - **Date:** 2026-12-29
-- **Status:** Consolidated architectural baseline through agreed decisions Q120–Q156, T-01.D-01–T-01.D-21, and A-04 HANDOFF MANAGER functional architecture; technical specifications and implementation not completed
+- **Status:** Consolidated architectural baseline through agreed decisions Q120–Q156, T-01.D-01–T-01.D-21, and A-04 HANDOFF MANAGER functional architecture with expanded source reconciliation; technical specifications and implementation not completed
 - **Supersedes:** v0.7.6
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
@@ -1915,13 +1915,122 @@ PROVENANCE is preserved across the transfer: the package references exact source
 
 The relationship to EDITOR, ATELIER, PRINT CORE, and other recipients is governed by destination-specific contracts. The existing PRINT MASTER / placement / production handoff material in §15 remains a specific production-domain path; it does not replace or narrow the general A-04 HANDOFF MANAGER responsibility.
 
+### 38.12. Transfer object types, recipients, and directions
+
+A-04 supports three distinct transfer object types:
+- **RESULT HANDOFF** — transfer of a registered RESULT;
+- **ASSET HANDOFF** — transfer of a specific file or set of files associated with a RESULT;
+- **PACKAGE HANDOFF** — transfer of a defined package that may include multiple RESULTs, source materials, metadata, and accompanying information.
+
+A transfer of one file does not automatically transfer all related files, the complete RESULT, or its history. The exact transferred objects and revisions are declared in the HANDOFF MANIFEST.
+
+Recipient categories include:
+- **INTERNAL** — a component or process within GY-GY Club;
+- **EXTERNAL** — an external service, ENGINE, or organization;
+- **USER / RECIPIENT** — a user or specifically identified person.
+
+Each HANDOFF identifies one concrete recipient. **One HANDOFF — one recipient.** A transfer to multiple recipients is represented by separate HANDOFF records, each with its own authorization, MANIFEST, status, and history. Related HANDOFF records may be linked to one exchange or business operation.
+
+The principal destination paths include:
+- **EDITOR** — a registered RESULT for further creative editing;
+- **ATELIER** — materials and prepared data for the relevant creative/product workflow;
+- **PRINT CORE** — a PRINT PRODUCTION FILE and associated production information;
+- other authorized internal or external recipients under an explicit integration contract.
+
+Transfer to PRINT CORE does not automatically convert an ordinary RESULT into a PRINT MASTER or PRINT PRODUCTION FILE. Those are distinct objects and preparation stages. The production chain remains the responsibility of the relevant production-domain systems.
+
+A return transfer from a recipient is a separate HANDOFF with its own MANIFEST, permissions, statuses, and history, linked to the originating HANDOFF where appropriate. Incoming materials receive their own identities and PROVENANCE; they do not overwrite the source RESULT. If an incoming material is to become a new GENERATOR RESULT, it passes through the separate A-03 RESULT INTAKE registration process.
+
+### 38.13. Authorization, consent, and protected transfer actions
+
+Every HANDOFF requires a separate authorization check. The decision is bound, as applicable, to:
+- the initiating subject and trusted/service identity, while preserving the original initiator;
+- the specific action and exact object/resource versions;
+- the identified recipient;
+- the exact MANIFEST contents and material classification;
+- the transfer purpose, channel, scope, and applicable conditions;
+- the authority/delegation basis and applicable policy version;
+- the validity period and relevant operation context.
+
+Permission to perform one HANDOFF does not automatically authorize another HANDOFF, another recipient, a changed package, or a later transfer. A batch or PACKAGE HANDOFF does not silently authorize every item: each item and its applicable restrictions must be evaluated under the governing authorization policy.
+
+The authorization outcome is distinct from execution and business outcome. The common authorization model may return **ALLOW**, **DENY**, or **CONDITIONAL**. CONDITIONAL is not permission to dispatch until the stated conditions have been verified and a current decision has been obtained. A DENY cannot be bypassed by retry, escalation, or an ORCHESTRA instruction.
+
+A-04 performs a just-in-time revalidation immediately before actual dispatch and before each subsequent delivery attempt where applicable. A change to recipient, content, MANIFEST/version, purpose, channel, executor, participant, route, environment, resource owner, authority, policy, or relevant recovery state triggers the required revalidation. Expired, revoked, missing, conflicting, or UNKNOWN authorization context blocks the protected transfer action until reconciled.
+
+Passing identity or authorization context between systems does not transfer or expand permissions. A service identity and the originating human/system initiator remain distinguishable. A new executor or participant does not automatically inherit the prior actor's rights.
+
+Where recipient consent or approval is required, access or use is not enabled until the required confirmation is received. The confirmation is linked to the exact HANDOFF and applicable terms/MANIFEST version. Changed terms require a new confirmation. No response is not consent. If consent is not required, that basis is explicitly recorded.
+
+AI may interpret requirements, identify risks, and recommend actions, but it does not grant authorization, override DENY, approve a recipient, or independently cancel/revoke a HANDOFF. Authorization governance remains with the designated policy and authority owners; A-04 applies the decision.
+
+### 38.14. Cancellation, revocation, use restrictions, and access termination
+
+Before the HANDOFF reaches DISPATCHED, its initiator may cancel it subject to applicable authority and lifecycle rules. After dispatch, the historical HANDOFF and its evidence are not erased or rewritten. A separate revocation, withdrawal, or access-termination action may be initiated.
+
+Authorized initiators of cancellation or revocation may include the transfer initiator, the author/material owner within their authority, or an authorized administrator acting on a documented security or policy basis. After recipient acceptance, revocation requires a separate rights/authority basis and impact assessment. Revocation does not guarantee deletion of copies already received by the recipient.
+
+HANDOFF records applicable usage restrictions, which may include receipt and storage conditions, view-only access where technically supported, purpose limitation, prohibition on onward transfer, access duration, and other author or policy restrictions.
+
+Restrictions are distinguished as:
+- **ENFORCEABLE RESTRICTIONS** — technically enforced by the system;
+- **DECLARED RESTRICTIONS** — recorded and communicated to the recipient but not technically guaranteed.
+
+The system must not claim that a restriction is technically enforced when the actual mechanism does not provide that assurance.
+
+A **USAGE CONFIRMATION** is an optional report that the recipient began or completed use. It is not a permission and does not replace **USAGE_AUTHORIZATION**. Usage completion, access termination, confirmed return/deletion of materials, and an unconfirmed outcome are separately recorded where applicable. Expiry of an access link or access period does not prove that the recipient deleted or ceased to retain previously received materials.
+
+### 38.15. Delivery modes, channels, updates, and provenance checks
+
+A HANDOFF may use:
+- **IMMEDIATE** delivery;
+- **SCHEDULED** delivery at a defined time;
+- **CONDITION-BASED** delivery after a specified condition is met.
+
+Partial delivery is tracked at MANIFEST-item level. Each component is marked as delivered, pending, or not delivered. Receipt of part of a PACKAGE does not establish receipt or acceptance of the complete package. Completion is determined by the applicable contract and package-completeness rules.
+
+A HANDOFF may use one or more channels, including internal transfer, API, cloud storage or link, user-interface file delivery, and other compatible mechanisms. The channel is recorded for each attempt. In multi-hop delivery, every intermediary stage has its own participant, channel, status, and confirmation; success at an intermediate stage does not prove delivery to the final recipient. The original initiator and final recipient remain identifiable.
+
+Before each actual send, A-04 rechecks current permissions, conditions, recipient, and package composition. If authorization expires or conditions change, the HANDOFF is paused in a revalidation-required state (source concept: **PENDING_REVALIDATION**); automatic dispatch is suspended until the required checks and any new consent are completed. The original schedule and its changes remain in history.
+
+Internal object references and external identifiers/links are tied to the HANDOFF and MANIFEST. Link availability and expiry are monitored where technically possible. A link alone is not proof of receipt or acceptance.
+
+An update to previously transferred material does not replace the original HANDOFF or MANIFEST. It is represented by a separate HANDOFF or controlled new transfer version, and the recipient is notified and asked to confirm the update where required. A recipient request for resend, missing components, additional material, or a newer version is independently checked and does not automatically expand the original authorization or HANDOFF scope.
+
+PROVENANCE is checked before publication, printing, transfer, commercial or other use. The check considers completeness of the origin chain, current permissions and restrictions, open disputes, evidence currency, and consistency with the intended purpose. Critical violations block the protected action; uncertainty is routed for human review. Each check records the exact material/version, purpose, time, conditions checked, issues, outcome (**PASSED**, **FAILED**, or **REQUIRES_REVIEW**), and applicable rules version. Unknown or unrecorded provenance must remain explicitly unknown; it must not be invented.
+
+### 38.16. Additional destination-contract governance requirements
+
+Each HANDOFF CONTRACT classifies requirements as:
+- **MANDATORY** — failure blocks the transfer;
+- **RECOMMENDED** — deviation is recorded and may require confirmation by an authorized participant.
+
+Conditional requirements record one of **APPLICABLE**, **NOT_APPLICABLE**, or **REQUIRES_REVIEW**. Ambiguity is not silently treated as non-applicability.
+
+Before a contract version becomes ACTIVE, it is tested against representative control packages and scenarios, including valid and incomplete packages, invalid formats, missing permissions, conflicting requirements, and recipient incompatibility. Required tests must pass; failed or inconclusive mandatory tests do not count as successful activation. New versions rerun applicable regression tests and preserve version-specific results.
+
+A previously verified contract version may be restored through a new lifecycle event with a documented reason, responsible actor, and renewed compatibility check. Multiple contract versions may operate in parallel for one recipient only where scope, applicable processes/scenarios, and validity periods are explicit. Ambiguous contract selection blocks preparation. Automatic selection is permitted only where the choice is unambiguous and a selection trace is recorded.
+
+Contract-related recipient notifications preserve the exact affected HANDOFF and contract version. Recipient responses distinguish:
+- **ACKNOWLEDGED**;
+- **REQUIRES_CLARIFICATION**;
+- **OBJECTED**;
+- **NO_RESPONSE**.
+
+Deadlines, reminders, overdue status, escalation, and temporary delegation may be configured. Escalation routes the issue to the next authorized level but does not make the substantive decision. Delegation has an explicit scope, authority, approver, and expiry; a substitute receives no broader authority than explicitly delegated. Silence is not consent.
+
+Authority and role are checked immediately before each significant action. Separation of duties may prevent one participant from authoring, approving, and activating the same critical contract or exception. Where required by policy, the FOUR-EYES PRINCIPLE requires two distinct authorized participants with independently verified authority. Approval rejection blocks the action and preserves the rejected attempt; approval withdrawal before execution blocks the action until a new valid approval is obtained. Withdrawal after execution does not undo the completed action retroactively and instead triggers a separate impact assessment.
+
 ### 38.11. Source traceability and unresolved work
 
 | DRAGA1 source | Consolidated destination in this section |
 |---|---|
-| §111.4 | A-04 purpose and responsibility boundary |
-| §116 | HANDOFF CORE, manifest, permissions, lifecycle, notifications, audit, access and return-transfer concepts |
-| §117 | PROVENANCE across transfer |
+| §103 | Original GENERATOR CORE concept, PROVENANCE & HANDOFF MANAGER placement, and cross-system boundaries |
+| §106 | Authorization context, protected transfer actions, version binding, just-in-time revalidation, and fail-closed rules |
+| §111.4 | A-04 purpose, responsibility boundary, destinations, and separation from PRINT CORE production responsibilities |
+| §§112–115 | Shared identity/relationships, RESULT/ASSET model, event/state/recovery, and ENGINE interaction boundaries |
+| §116 | HANDOFF object types, recipient/direction, permissions, lifecycle, manifest, delivery modes/channels, cancellation/revocation, access, return transfer, and A-03 intake boundary |
+| §117 | PROVENANCE chain, evidence, pre-use validation, dependency checks, and correction of provenance gaps |
 | §118 | Destination-specific contracts and contract governance |
 | §119 | Execution, delivery control, retries, correction and delivery outcomes |
 | §120 | Receipt, evidence, integrity, reconciliation and partial receipt |
