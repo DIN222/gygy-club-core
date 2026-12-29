@@ -1,7 +1,7 @@
 # GENERATOR INTERPACKAGE INTERFACE REGISTRY (IF-REGISTRY)
 
-**Version:** 0.3  
-**Status:** Working functional registry; IF-AB-01, IF-BE-05 and IF-CE-06 functionally agreed; IF-BE-05 and IF-CE-06 logically checked  
+**Version:** 0.4  
+**Status:** Working functional registry; IF-AB-01, IF-AC-02, IF-BE-05 and IF-CE-06 functionally agreed; IF-AB-01, IF-AC-02, IF-BE-05 and IF-CE-06 logically cross-checked  
 **Scope:** T-01.A–T-01.E and cross-package interfaces, including A-04 HANDOFF boundaries  
 **Repository:** `DIN222/gygy-club-core`  
 **Location:** `Development/GY-GY_PRINT_GENERATOR/`
@@ -12,13 +12,14 @@
 
 This registry defines the logical contracts between the GENERATOR functional models T-01.A–T-01.E. It identifies providers, consumers, responsibilities, exchanged information, control rules, invariants, and unresolved decisions.
 
-Version 0.3 incorporates the agreed detailed contracts for:
+Version 0.4 incorporates the agreed detailed contracts for:
 
 - **IF-BE-05 — Domain Entities & ENGINE Interaction**;
 - **IF-CE-06 — Event/State & ENGINE Interaction**;
-- **IF-AB-01 — Identity & Domain Entities**, including all seven boundaries AB-01–AB-07 and the A-04 HANDOFF crosswalk.
+- **IF-AB-01 — Identity & Domain Entities**, including all seven boundaries AB-01–AB-07 and the A-04 HANDOFF crosswalk;
+- **IF-AC-02 — Identity & Event Correlation**, including EVENT CORRELATION, ENTITY CORRELATION, causal links, external identity, audit/history, and A-04 HANDOFF mapping.
 
-The remaining six interfaces (IF-AC-02, IF-AE-03, IF-BC-04, IF-BD-07, IF-CD-08 and IF-DE-09) remain partially defined.
+The remaining five interfaces (IF-AE-03, IF-BC-04, IF-BD-07, IF-CD-08 and IF-DE-09) remain partially defined.
 
 This is a functional contract. It does **not** establish physical database schemas, API endpoints, transport protocols, implementation, or passed software tests.
 
@@ -47,7 +48,7 @@ This is a functional contract. It does **not** establish physical database schem
 | ID | Interface | Provider → consumer | Purpose | Current status |
 |---|---|---|---|---|
 | IF-AB-01 | Identity & Domain Entities | T-01.A → T-01.B | IDs, ownership, relationships and cardinalities for domain records | Functionally agreed; logical cross-check completed; technical details open |
-| IF-AC-02 | Identity & Event Correlation | T-01.A → T-01.C | Event identity, entity references, correlation and causation links | Partially defined |
+| IF-AC-02 | Identity & Event Correlation | T-01.A ↔ T-01.C | Event identity, entity references, event/process correlation, entity/external correlation and causation links | Functionally agreed; logical cross-check against DRAGA1 §112/§114 and Extract §38.10 completed; physical design open |
 | IF-AE-03 | Identity & ENGINE References | T-01.A → T-01.E | ENGINE, VERSION, CONNECTION and external reference identity | Partially defined |
 | IF-BC-04 | Domain Entities & Event/State | T-01.B ↔ T-01.C | Mapping domain records to events, states, history and recovery | Partially defined |
 | IF-BE-05 | Domain Entities & ENGINE Interaction | T-01.B ↔ T-01.E | DISPATCH, ENGINE REQUEST, delivery, execution, response and RESULT intake | Functionally agreed; logically checked |
@@ -856,3 +857,286 @@ The following remain open and must not be inferred as decided:
 - implementation, API, transport, executable tests and production readiness.
 
 **IF-AB-01 conclusion:** all seven logical boundaries AB-01–AB-07 are functionally agreed and cross-checked at the logical level. This does not mean all physical cardinalities, schemas or implementation details are complete.
+
+
+## 12. IF-AC-02 — IDENTITY & EVENT CORRELATION
+
+### 12.1. Purpose and scope
+
+IF-AC-02 defines the logical boundary between T-01.A identity/relationship/correlation services and T-01.C EVENT, STATE, HISTORY and RECOVERY mechanisms. It establishes how an individual EVENT is identified, how events are grouped into process contexts, how internal entities are matched to external objects, and how an EVENT may explicitly reference an external-identity correspondence record.
+
+The contract distinguishes three separate concerns:
+
+1. **EVENT identity** — which specific fact/event is recorded;
+2. **EVENT CORRELATION** — which logical process or interaction context an event belongs to;
+3. **ENTITY CORRELATION** — which external object corresponds to an internal GENERATOR entity.
+
+These concerns may be connected by explicit relationships, but none substitutes for another. IF-AC-02 is a logical functional contract. Physical tables, foreign keys, indexes, API shapes, transport, transaction boundaries and executable tests remain technical-design/implementation work.
+
+### 12.2. Responsibility allocation
+
+| Participant | Responsibility |
+|---|---|
+| T-01.A | Internal identity, relationship integrity, CORRELATION RECORD, external-system/object identity, correlation lifecycle, uniqueness/cardinality rules and provenance of entity correspondence |
+| T-01.C | EVENT identity and registration, causation, EVENT CORRELATION membership, STATE/HISTORY semantics, reconciliation and recovery |
+| T-01.B | Ownership and lifecycle of GENERATOR domain entities referenced by events or correlation records |
+| T-01.E | ENGINE-specific external identifiers, messages and execution evidence supplied to shared identity/event mechanisms |
+| A-04 | HANDOFF-specific lifecycle and semantics; uses shared identity, correlation and EVENT mechanisms without duplicating or owning them |
+| ORCHESTRA | May coordinate cross-component processes and provide external context; does not rewrite GENERATOR identity or event history |
+
+**Ownership rule:** the package that owns a domain entity or lifecycle retains that ownership. T-01.A supplies shared identity/correlation mechanisms; T-01.C supplies generic event mechanisms; A-04 owns HANDOFF-specific business semantics.
+
+### 12.3. EVENT identity and causation
+
+An EVENT is an independently identified, immutable record of a registered fact.
+
+The logical EVENT identity/context includes:
+
+- `event_id` — unique identity of one specific event;
+- `event_type` — semantic type of the event;
+- `subject_entity_type` and `subject_entity_id` — the entity to which the event relates, where applicable;
+- `occurred_at` — when the fact occurred, if known;
+- `recorded_at` — when GENERATOR registered it;
+- actor/source and origin/provenance;
+- `payload` — event-specific information;
+- `causation_event_id` — reference to the direct causal event, if established.
+
+Agreed rules:
+
+1. `event_id` identifies one event and is never replaced by `correlation_id`.
+2. Each distinct event receives its own `event_id`, even where payloads are identical.
+3. Re-delivery of the same EVENT preserves its original `event_id`; a delivery attempt has its own identity.
+4. An EVENT is not rewritten in place. Correction or reassessment is recorded as a new event or separately identified historical fact linked to the original.
+5. `occurred_at` and `recorded_at` are distinct; unknown timestamps are not invented.
+6. One EVENT has at most one primary `causation_event_id` where a direct causal relationship is established. Absence of a causal link remains absence of proof, not an inferred link.
+7. Temporal proximity, matching payloads or shared correlation context do not by themselves establish causation.
+8. EVENT identity, source/origin, ownership, delivery and processing are separate facts.
+
+The EVENT origin categories recorded in T-01.C remain distinct: `OBSERVED`, `REPORTED`, `INFERRED` and `RECONCILED`. Reconciliation does not erase the original source or provenance.
+
+### 12.4. EVENT CORRELATION and EVENT_CORRELATION_LINK
+
+`correlation_id` identifies one logical process or interaction context. It does not identify an EVENT, JOB, GENERATION OPERATION, ATTEMPT or HANDOFF.
+
+Agreed rules:
+
+1. One `correlation_id` may group multiple events from GENERATOR, ENGINE, ORCHESTRA or other participating systems.
+2. One EVENT may participate in multiple independent correlation contexts.
+3. Multiple contexts are represented by separate logical links, not by overwriting a single `correlation_id` value on EVENT.
+4. The logical relationship is named `EVENT_CORRELATION_LINK` and links `event_id` to a `correlation_id`.
+5. `causation_event_id` remains a separate causal reference and is not replaced by EVENT CORRELATION.
+6. A correlation context may continue across multiple events and systems; its completion does not delete its history.
+7. Absence of an external correlation identifier does not prevent GENERATOR from registering its own EVENT and, where useful, its own correlation context.
+8. Correlation is not proof of common ownership, identical lifecycle or causation.
+9. Changing or closing an EVENT CORRELATION relationship does not delete or rewrite the EVENT.
+10. The legacy preliminary single `correlation_id` field in DRAGA1 §114 must not constrain the agreed logical model to one context per EVENT. DRAGA1 remains unchanged by this registry revision.
+
+The logical relationship does not prescribe whether implementation uses a join table, an event-link collection or another physical structure.
+
+### 12.5. ENTITY CORRELATION and CORRELATION RECORD
+
+ENTITY CORRELATION links an internal GENERATOR entity to an external object or operation. It is separate from EVENT CORRELATION.
+
+A CORRELATION RECORD has its own identity, `correlation_record_id`, and logically identifies one internal entity ↔ one external object correspondence in a defined external-system context.
+
+The preliminary logical field set is:
+
+- `correlation_record_id`;
+- `correlation_type`;
+- `internal_entity_type`, `internal_entity_id`;
+- `external_system_id`;
+- `external_object_id`;
+- `external_object_type`, where applicable;
+- `external_namespace` and/or `external_account_id`, where required by the external system's identity scope;
+- `external_object_version`, where the external system exposes version identity;
+- `external_operation_id`, where applicable;
+- purpose and correspondence context;
+- lifecycle status and verification status;
+- `valid_from`, `valid_to`, `recorded_at`;
+- `supersedes_correlation_record_id`, where a new record supersedes a prior record;
+- creator/source, evidence and decision provenance.
+
+Four extensible correlation types are adopted as the baseline classification:
+
+| Type | Meaning |
+|---|---|
+| `SYSTEM CORRELATION` | Correspondence with an object or operation in an external system |
+| `EXECUTION CORRELATION` | Correspondence with an external ENGINE execution |
+| `HANDOFF CORRELATION` | Correspondence with a transfer/receipt object at a recipient system |
+| `RESOURCE CORRELATION` | Correspondence with an external resource or supplier-side record |
+
+The list may be extended when functional need is established. Type expresses the purpose of the relationship, not merely the format of an external ID.
+
+### 12.6. External identity scope and uniqueness
+
+Agreed rules:
+
+1. `external_object_id` is not assumed to be globally unique by itself.
+2. Its interpretation requires at least `external_system_id`.
+3. If the external system scopes identifiers by object type, namespace, account or another partition, the relevant scope must also be represented.
+4. Where the external system guarantees uniqueness across its entire system, additional scope fields may remain empty.
+5. Equal external ID strings in different systems or namespaces are not automatically the same object.
+6. An external object version is distinct from the external object's identity. A version change alone does not automatically create a new CORRELATION RECORD.
+7. If an external ID is reused for a different object, the identity change is recorded as a new correspondence; the old record is preserved.
+8. Preliminary uniqueness candidates from DRAGA1 §112.6 are not treated as final database constraints. Exact uniqueness scopes and exclusions are defined per `correlation_type` and external-system contract during technical design.
+
+### 12.7. CORRELATION RECORD lifecycle and verification
+
+The lifecycle of a record and the confidence in its asserted correspondence are independent dimensions.
+
+**Lifecycle/history rules:**
+
+1. A CORRELATION RECORD is not silently rewritten retrospectively.
+2. A changed external correspondence creates a new record.
+3. A replacement may reference the previous record through `supersedes_correlation_record_id`.
+4. Termination is recorded through the applicable end of validity and a separately recorded reason/basis.
+5. An erroneous correspondence is retained and marked as rejected/erroneous; it is not silently deleted.
+6. Re-establishing a previously used correspondence creates a new historical record rather than reactivating the old one.
+7. Archiving does not itself terminate a correspondence.
+8. Ordinary operations do not physically delete CORRELATION RECORD history. Mandatory legal deletion requirements, where applicable, take precedence over ordinary retention rules.
+
+**Verification dimension:**
+
+| Status | Meaning |
+|---|---|
+| `UNVERIFIED` | Record exists, but correspondence has not been adequately confirmed |
+| `CONFIRMED` | Correspondence is supported by an adequate, recorded basis |
+| `DISPUTED` | Conflicting evidence or an explicit challenge requires resolution |
+| `REJECTED` | Correspondence was determined to be incorrect or inapplicable |
+
+Agreed verification rules:
+
+1. Creating a CORRELATION RECORD does not prove that the asserted correspondence is correct.
+2. Each record must retain the basis/source: external confirmation, API response, document, authorized user decision or RECONCILIATION result, as applicable.
+3. `UNVERIFIED` is not treated as a confirmed relationship for critical operations.
+4. `DISPUTED` requires reconciliation; the system must not silently choose one candidate.
+5. Confirmation preserves evidence, source and verification time.
+6. A changed verification decision is recorded historically; the previous decision is not erased.
+
+### 12.8. Multiple correspondences, cardinality and conflicts
+
+Agreed rules:
+
+1. One internal entity may have multiple external correspondences.
+2. Each correspondence has its own type, purpose and external-system context.
+3. Multiple correspondences do not automatically constitute a conflict.
+4. A conflict exists where two or more records claim the same exclusive role within the same applicable context.
+5. Exclusivity and cardinality are defined for each `correlation_type` and external-system contract.
+6. A single external object may correspond to multiple internal entities where the semantics of that type explicitly permit it.
+7. No universal one-to-one assumption is imposed. Permitted `1:1`, `1:N`, `N:1` or `N:N` relationships depend on type and context.
+8. Cardinality violations are recorded as conflicts; competing records are not deleted to force apparent consistency.
+9. Conflict resolution is a separate recorded decision with basis, actor/time and references to affected records.
+10. Creation/change operations validate uniqueness and cardinality, including concurrent operations.
+
+### 12.9. Discovery, matching and resolution
+
+1. A search may use `external_system_id`, `external_object_id`, object type, namespace, account and other supported attributes.
+2. A match produces a candidate; it is not automatically a confirmed correspondence.
+3. Multiple candidates remain explicitly ambiguous. The system does not select one arbitrarily.
+4. Automatic confirmation is permitted only where the basis is unambiguous and verifiable under the external-system contract.
+5. Manual resolution records the responsible actor, decision basis and time.
+6. Repeated searches do not create duplicate CORRELATION RECORDs without a distinct correspondence or justified new historical fact.
+7. Search results, the resolution decision and the resulting CORRELATION RECORD are separate facts and concepts.
+
+### 12.10. External-system unavailability and recovery
+
+1. Temporary external-system unavailability does not terminate an existing correspondence.
+2. Inability to verify a correspondence does not automatically change `CONFIRMED` to `REJECTED`.
+3. The system distinguishes no response, access failure, object not found and externally confirmed object deletion.
+4. Confirmed external deletion is recorded as a separate event and corresponding lifecycle update.
+5. If the external system cannot establish the object's fate, the state remains unknown.
+6. Recovery of the external system may trigger reconciliation without rewriting earlier history.
+7. External-system unavailability does not block internal GENERATOR identity or erase its event/correlation history.
+8. Repeated processing of the same EVENT preserves `event_id` and must not create duplicate correspondence records or rewrite the causal chain.
+9. If the external system creates a new object during recovery, a new CORRELATION RECORD is created.
+10. If the same external object and correspondence remain valid, the existing record may be reconfirmed with new evidence; a new record is not required merely because verification was repeated.
+
+### 12.11. EVENT ↔ CORRELATION RECORD relationship
+
+An EVENT may need to refer to one or more particular ENTITY CORRELATION records that were relevant to the fact being recorded. This is distinct from grouping the EVENT into a process context.
+
+The logical relationship is named `EVENT_CORRELATION_RECORD_LINK` and links `event_id` to `correlation_record_id`.
+
+Agreed rules:
+
+1. One EVENT may link to one or more CORRELATION RECORDs where relevant.
+2. The link is explicit; it is not inferred merely from a shared `correlation_id`.
+3. An EVENT may have a `correlation_id` context without any CORRELATION RECORD link.
+4. A CORRELATION RECORD may exist without every event concerning its internal entity being linked to it.
+5. The relationship does not change EVENT identity or CORRELATION RECORD identity.
+6. Termination or supersession of a CORRELATION RECORD does not erase historical EVENT links.
+7. The physical structure, cardinality constraints and transaction rules for this relationship remain technical-design work.
+
+Thus the contract keeps separate:
+- `EVENT` — the registered fact;
+- `EVENT_CORRELATION_LINK` — membership in one or more process contexts;
+- `CORRELATION RECORD` — internal entity ↔ external object correspondence;
+- `EVENT_CORRELATION_RECORD_LINK` — explicit reference from an event to a correspondence record;
+- `causation_event_id` — direct causal reference, where established.
+
+### 12.12. HANDOFF-specific mapping and A-04 boundary
+
+A-04 uses the shared T-01.A and T-01.C mechanisms without duplicating or taking ownership of them.
+
+Agreed rules:
+
+1. HANDOFF uses the universal identity and correlation model supplied by T-01.A.
+2. `handoff_id` is the identity of the HANDOFF domain entity; it is not a `correlation_id`.
+3. A recipient-side transfer/receipt object is linked to the internal HANDOFF through a separate CORRELATION RECORD of type `HANDOFF CORRELATION`, where such an external object exists.
+4. HANDOFF events use the generic EVENT model supplied by T-01.C.
+5. HANDOFF-related events may participate in one or more process contexts through `EVENT_CORRELATION_LINK`.
+6. Delivery, receipt, acceptance and closure remain distinct A-04 facts and are not collapsed into a generic correlation or event status.
+7. A-04 retains ownership of HANDOFF purpose, recipient, MANIFEST, contract, authorization, execution, attempts, delivery, receipt, acceptance, exceptions/disputes and closure.
+8. T-01.A does not take ownership of HANDOFF lifecycle; T-01.C does not define HANDOFF-specific business semantics.
+9. HANDOFF-specific event types and state meanings are defined by A-04 while using the shared EVENT/STATE/HISTORY mechanisms.
+
+### 12.13. Authority, audit and provenance
+
+1. GENERATOR may create internal CORRELATION RECORDs for its own entities.
+2. Creating a record does not imply that the external system has confirmed it.
+3. An external system is a confirmation source only within the information and authority it actually provides.
+4. Confirmation may be automatic or supplied by an authorized user.
+5. Creation, confirmation, dispute, rejection, correction and termination permissions are checked separately.
+6. An external participant cannot rewrite GENERATOR's internal identity.
+7. Every record retains its creator/system, creation time and source of initial information.
+8. Confirmation, challenge, rejection and termination are preserved as separate historical facts.
+9. Decisions retain their basis and available evidence.
+10. Audit history must allow reconstruction of why GENERATOR considered two objects corresponding at a particular time.
+11. History must not be silently altered retrospectively. Access restrictions on sensitive external data do not justify erasing the internal fact that a correspondence decision was made.
+
+### 12.14. Concurrency and idempotency
+
+1. Parallel processes may attempt to register the same correspondence.
+2. Uniqueness and cardinality checks must remain correct under concurrent creation.
+3. Validation and registration require a consistency boundary that prevents race-created duplicates or invalid exclusive links.
+4. Repetition with the same idempotency key does not create a duplicate record.
+5. Different requests with identical parameters are not assumed to be the same request without an idempotency basis.
+6. A concurrency conflict preserves the validation outcome and is surfaced for resolution; it does not overwrite existing records.
+7. A failed attempt does not modify or destroy prior correspondence records.
+8. The exact idempotency key, locking/constraint strategy and transaction implementation remain open technical decisions.
+
+### 12.15. Cross-check against source models and unresolved technical work
+
+The IF-AC-02 contract incorporates and refines the relevant source material:
+
+- DRAGA1 §112.6 supplies the purpose, four baseline correlation types, preliminary CORRELATION RECORD fields, multiple external correspondences, uniqueness considerations and temporal fields.
+- DRAGA1 §112.7 supplies relationship integrity, concurrency and the prohibition on silent overwrite.
+- DRAGA1 §114 supplies EVENT identity, source/origin, delivery distinction, idempotency, causation, timestamps and separation of EVENT, STATE and HISTORY.
+- The later agreed logical rule allowing one EVENT to participate in multiple correlation contexts is represented by `EVENT_CORRELATION_LINK`; the earlier single-field `correlation_id` wording in DRAGA1 §114 remains unchanged as historical source material.
+- Extract §38.10 assigns universal identity/correlation to T-01.A, generic EVENT/STATE/HISTORY/RECOVERY to T-01.C and HANDOFF-specific semantics to A-04. This allocation is preserved.
+- IF-AB-01 remains the domain-entity identity contract; IF-AC-02 does not reopen or replace it.
+
+The following remain open and must not be inferred as decided:
+
+- physical schemas, table/entity names, foreign keys and exact field types;
+- physical implementation of `EVENT_CORRELATION_LINK` and `EVENT_CORRELATION_RECORD_LINK`;
+- exact uniqueness scopes and database constraints for each correlation type/external system;
+- exact cardinalities and permitted exclusivity rules for each type;
+- idempotency-key design, locking, isolation and transaction boundaries;
+- external-system-specific identity guarantees and adapter contracts;
+- canonical event taxonomy, payload schema/versioning and event sequence implementation;
+- retention, privacy, access-control and legally required deletion implementation;
+- API/transport, observability and operational reconciliation workflows;
+- executable tests, implementation and production readiness.
+
+**IF-AC-02 conclusion:** the functional/logical contract is agreed and cross-checked against the identified DRAGA1 §§112/114 and Extract §38.10 source boundaries. It does not establish a physical schema, completed implementation, passed software tests or production readiness. The broader DRAGA1 reconciliation remains incomplete and is not claimed by this registry revision.
