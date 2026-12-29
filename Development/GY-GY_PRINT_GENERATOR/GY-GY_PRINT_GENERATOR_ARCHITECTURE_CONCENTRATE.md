@@ -1,9 +1,9 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.8.2
-- **Date:** 2026-12-29
-- **Status:** Consolidated architectural baseline updated with the agreed functional architecture for GAP-05.2–GAP-05.5; DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, and implementation are not completed
+- **Version:** 0.8.3
+- **Date:** 2026-12-30
+- **Status:** Consolidated architectural baseline updated with the functional consolidation of DRAGA1 §§121–122 for A-04/GCC-12 and the agreed functional architecture for GAP-05.2–GAP-05.5; the reviewed §121–§122 source ranges are mapped below, while broader DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, and implementation are not completed
 - **Supersedes:** v0.7.6
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
@@ -1871,15 +1871,29 @@ When the contract requires an indivisible package, partial acceptance is not per
 
 **PARTIALLY_ACCEPTED does not mean HANDOFF_CLOSED.** Closure requires all mandatory components and obligations to be resolved, or an explicitly authorized partial-closure path where the contract permits it. Closure also considers access and usage conditions, outstanding corrections, unresolved exceptions/disputes, notifications, retention, and required evidence.
 
-### 38.8. Exception and dispute management
+### 38.8. Exception, dispute, closure, knowledge, and governance management
 
-A HANDOFF exception is registered, classified, assigned severity and urgency, and linked to affected HANDOFF objects and evidence. The process covers accountable roles, root-cause analysis, containment, resolution planning, controlled execution, independent verification, reopening, recurrence, and closure.
+A HANDOFF exception is registered, classified, assigned severity and urgency, and linked to affected HANDOFF objects and evidence. The process covers accountable ownership, investigation, root-cause analysis, containment, resolution planning, controlled execution, independent verification, reopening, recurrence, and closure.
 
-A HANDOFF dispute is a distinct process covering registration, evidence, review, decision, appeal, closure, cross-impact, escalation, deadlines, communications, and an auditable decision trail.
+A HANDOFF dispute is a distinct process covering registration, evidence, review, decision, appeal, closure, cross-impact, escalation, deadlines, communications, and an auditable decision trail. EXCEPTION, DISPUTE, and APPEAL retain separate identities, authorities, histories, and closure criteria.
 
-Escalation does not itself make the substantive decision. The authority to investigate, execute corrective action, independently verify, and decide a dispute must be distinguishable where separation of duties is required.
+Escalation does not itself make the substantive decision. Investigation, corrective-action execution, independent verification, and dispute decision authority must be distinguishable where separation of duties is required. AI may support analysis and recommendations but does not grant authorization, make binding governance decisions, or impose or lift restrictions.
 
-Closure of an exception or dispute requires evidence that the required outcome and verification conditions have been met. Lessons learned, trends, prevention recommendations, effectiveness checks, and governance reporting feed back into contract and process improvement without rewriting historical records.
+HANDOFF closure, EXCEPTION resolution, and DISPUTE closure are independent lifecycle outcomes. An unresolved exception or dispute blocks HANDOFF closure where mandatory contract conditions or obligations remain unsatisfied. It may remain open after HANDOFF closure only where the applicable contract permits this and an authorized decision records the disposition, residual obligations, responsible owner, and required follow-up.
+
+**Exception ownership and investigation.** Each exception has a unique identity, HANDOFF/step linkage, accountable owner, responsibility scope, assignment history, investigation record, evidence, and distinction between confirmed root cause, contributing factors, and hypotheses. An undetermined cause remains explicitly undetermined.
+
+**Resolution planning and verification.** Resolution plans identify cause linkage, temporary and permanent measures, owners, authority, sequence, dependencies, risks, success criteria, and required evidence. Execution is recorded separately from verification. Verification records the verifier, evidence, criteria, and outcome: PASS, PARTIAL, FAIL, or RESOLUTION_VERIFICATION_PENDING. Completion of actions alone does not establish resolution.
+
+**Dispute evidence and decision integrity.** Evidence is individually identified and linked to the disputed position, source, author, acquisition time/context, integrity/provenance, and relevant version. VERIFIED, UNVERIFIED, and CONTESTED evidence states are not treated as findings of truth by themselves. Review distinguishes established facts, assertions, and hypotheses. Decisions identify the authorized decision-maker, grounds, evidence, parties' positions, actions, deadlines, and appeal route. Partial resolution is recorded explicitly; AI analysis remains advisory.
+
+**Cross-impact, escalation, deadlines, and communications.** Related exceptions and disputes are linked without merging their identities or histories. Confirmed relationships are distinguished from hypotheses. Escalation records its grounds, target, owner transfer, evidence, acceptance/rejection, and history; escalation does not confer authority. Response, investigation, resolution, and dispute deadlines are tracked separately. Sending, delivery, receipt, and acknowledgement of communications are distinct recorded events.
+
+**Closure, knowledge, and improvement.** Closure records preserve final status, rationale, authority, time, condition checks, evidence links, exceptions, limitations, and outstanding authorized follow-up. Lessons learned distinguish verified findings from hypotheses and retain context, limitations, sources, and exact versions. Knowledge version status is limited to CURRENT, UNDER_REVIEW, SUPERSEDED, and RETIRED. Evidence quality and context-specific reuse assessment are separate dimensions: CURRENT does not automatically mean VERIFIED or universally applicable. Knowledge conflicts are not resolved automatically; dependencies and impact are assessed against exact versions. Temporary restrictions or review holds are recorded as separate use restrictions/events, not as additional knowledge-version statuses.
+
+Improvement recommendations use the source-defined lifecycle PROPOSED, UNDER_REVIEW, APPROVED, REJECTED, DEFERRED, IMPLEMENTED, VERIFIED. Approval and implementation authorization are distinct; implementation and effectiveness verification are distinct. If effectiveness evidence is insufficient, the item remains IMPLEMENTED and the validation result is recorded as EFFECTIVENESS_UNVERIFIED. Metrics, trends, prevention recommendations, effectiveness checks, and governance reports feed into controlled process improvement without rewriting historical records.
+
+Governance reports identify period, version, sources, recipients, access scope, review owner, and follow-up responsibility. REPORT_ISSUED, REPORT_DELIVERED, REPORT_ACKNOWLEDGED, REPORT_REVIEWED, and REPORT_RESPONSE_RECORDED are distinct events. Receipt, acknowledgement, and agreement are not interchangeable; silence is not agreement.
 
 ### 38.9. Lifecycle summary and status distinctions
 
@@ -2035,8 +2049,14 @@ Authority and role are checked immediately before each significant action. Separ
 | §118 | Destination-specific contracts and contract governance |
 | §119 | Execution, delivery control, retries, correction and delivery outcomes, including the agreed PARTIAL DELIVERY ACCEPTANCE decision (1.173) |
 | §120 | Receipt, evidence, integrity, reconciliation and partial receipt |
-| §121 | Closure, lifecycle finalization, reporting and feedback |
-| §122 | Exception, dispute, appeal, prevention and governance |
+| §121.1–§121.3 (1.199–1.206) | HANDOFF closure eligibility, final status/record, post-closure access, correction/reopening, retention/disposition, final notification, and lifecycle completion verification → E2E-08 |
+| §121.4 (1.207–1.210) | Lifecycle metrics, improvement recommendations/tracking, authorization boundary, and effectiveness validation → 38.8 / E2E-10 / AC-28–AC-35 |
+| §121.5 (1.211–1.216) | Knowledge retention/reuse, canonical version statuses, conflict resolution, quality assessment, and deprecation/retirement → 38.8 / E2E-10 / AC-28–AC-35 |
+| §121.6 (1.217–1.219) | Knowledge dependency/impact analysis and governance review → E2E-10 / AC-28–AC-35 |
+| §121.7 (1.220–1.223) | Governance reporting, role-based distribution/access, acknowledgement, review, and response → 38.8 / E2E-10 / AC-28–AC-35 |
+| §122.1–§122.2 (1.224–1.232) | Exception registration/classification, severity/priority, ownership, investigation, containment, resolution planning/execution/verification, reopening and recurrence → 38.8 / E2E-09 |
+| §122.3–§122.5 (1.233–1.244) | Dispute registration/evidence/review/decision/appeal/closure, cross-impact, escalation, deadlines, communication, audit trail, and finalization verification → 38.8 / E2E-09 |
+| §122.6–§122.7 (1.245–1.250) | Lessons learned, trends, prevention recommendations/validation, governance review and reporting → 38.8 / E2E-10 / AC-28–AC-35 |
 
 The following remain OPEN or require technical design:
 - APPROVAL EXPIRATION (source issue 1.151);
@@ -2343,12 +2363,15 @@ The following remain OPEN or require technical design:
 2. Where independent component acceptance is contractually permitted, record each component as PENDING_ACCEPTANCE, ACCEPTED, REJECTED, or CORRECTION_REQUIRED.
 3. Apply decision 1.173: accepted components retain their accepted outcome and are not resent because another component was rejected; rejected/correction-required components link to reasons/evidence and follow a separate correction path. Corrected components receive a new version/record; original versions remain preserved.
 4. Where the contract defines an indivisible package, do not infer partial acceptance.
-5. Determine HANDOFF closure only against the exact contract's completion conditions, including any unresolved exception, dispute, correction, and required notification.
-6. Track three distinct completion outcomes: HANDOFF_CLOSED, OBLIGATIONS_RESOLVED, and RETENTION_DISPOSITION_COMPLETED. They may occur at different times and must not be inferred from one another.
-7. Apply post-closure access regime, retention/archive, and controlled deletion rules. Deletion requires an applicable basis and authority; preserve the available record of the deletion fact/result. Access expiry is not evidence of deletion.
-8. Send final notifications to applicable stakeholders and record delivery/receipt/acknowledgement as distinct facts.
-9. Reopen the original HANDOFF only when its closure was erroneous or obligations applicable at the time of closure were not fulfilled. If the original closure was correct and a new need arises later, create a separate corrective HANDOFF.
-10. Keep EXCEPTION and DISPUTE closure independent from HANDOFF closure; one does not automatically close the others.
+5. Determine HANDOFF closure only against the exact contract's completion conditions. An unresolved exception or dispute blocks closure where mandatory conditions or obligations remain unsatisfied. It may remain open after HANDOFF closure only where the contract permits this and an authorized decision records the disposition, residual obligations, responsible owner, and follow-up. Do not treat an open EXCEPTION/DISPUTE as automatically blocking or automatically permitting closure.
+6. Create an immutable closure record containing HANDOFF ID, final status and rationale, time, initiator/authority, verified closure conditions, references to execution/delivery/receipt/acceptance/reconciliation evidence, and any authorized exceptions or limitations. Preserve prior lifecycle events and versions.
+7. Track three distinct completion outcomes: HANDOFF_CLOSED, OBLIGATIONS_RESOLVED, and RETENTION_DISPOSITION_COMPLETED. They may occur at different times and must not be inferred from one another.
+8. Apply post-closure access controls, distinguishing view, audit, export, and administrative actions. Log access, exports, permission changes, and revocations. Ordinary mutation of closed records is prohibited; corrections use a controlled, separately recorded process.
+9. Apply retention/archive and controlled deletion rules by data type and applicable requirements. Preserve mandatory evidence and closure records; block deletion during applicable dispute, audit, or investigation holds. Expiry alone does not trigger deletion. Record authority, basis, scope, actor, time, and result of disposition.
+10. Send final notifications to role-authorized stakeholders. Record sent, delivered, received, and acknowledged as distinct facts; notification does not imply consent or agreement.
+11. Reopen the original HANDOFF only when its closure was erroneous or obligations applicable at the time of closure were not fulfilled. Record authority, grounds, evidence, scope, and a distinct reopening event while preserving the original closure. If the original closure was correct and a new need arises later, create a separate corrective HANDOFF.
+12. Keep EXCEPTION and DISPUTE closure independent from HANDOFF closure; one does not automatically close the others. Record any authorized disposition allowing an exception or dispute to remain open after HANDOFF closure.
+13. Verify finalization across the complete event set, consistency of final status with facts, evidence/log preservation, required notifications, outstanding obligations/procedures, storage/access controls, and audit reconstructability. If any mandatory check is incomplete, record FINALIZATION_REVIEW_REQUIRED rather than asserting completion.
 
 **Expected outcome**
 - Component-level acceptance follows decision 1.173 and the contract.
@@ -2427,6 +2450,19 @@ The following remain OPEN or require technical design:
 8. Version preventive and corrective changes, test them before activation where required, and measure their effectiveness after implementation.
 9. Distinguish correction of an individual exception from removal of a systemic root cause. A local fix does not establish systemic prevention.
 10. Authorized subjects determine whether blocking, revocation, recipient notification, or other protective action is required. AI may identify impact and recommend action but cannot independently impose or lift restrictions.
+11. Retain knowledge records with unique IDs, versions, sources, evidence links, creation/change history, context, limitations, and applicability. Separate verified findings from hypotheses and preserve the exact knowledge version used by each HANDOFF/decision.
+12. Before reuse, assess context match, currentness, governing contract/version, source/evidence quality, applicability conditions, and conflicts. Record the reuse assessment and outcome; a CURRENT status alone does not authorize reuse.
+13. Use only the canonical knowledge-version statuses CURRENT, UNDER_REVIEW, SUPERSEDED, and RETIRED. Preserve superseded/retired history and dependencies. Any temporary use restriction or review hold is a separate recorded condition/event, not a fifth knowledge-version status.
+14. Register conflicting knowledge versions and compare source reliability, evidence, dates, context, and applicability. Do not select a winning version automatically. Until an authorized review resolves the conflict, mark the relevant reuse assessment as requiring verification.
+15. Assess knowledge quality using evidence completeness, source reliability/independence, currency, consistency, use outcomes, unverified assumptions, and applicability. Low quality triggers review or use limitations, not automatic deletion.
+16. When knowledge is superseded or retired, assess dependencies across recommendations, contracts, procedures, current/future HANDOFFs, prior decisions, and implemented improvements. Distinguish direct impact from assumed impact; do not alter dependent records automatically.
+17. Register each improvement recommendation with unique ID, source, owner, due dates, evidence, expected effect, risks, and history. Use the source-defined statuses PROPOSED, UNDER_REVIEW, APPROVED, REJECTED, DEFERRED, IMPLEMENTED, and VERIFIED.
+18. Record review decision and rationale separately from implementation authorization. APPROVED does not itself authorize or execute a change. Record implementation as a separate event and preserve the prior rule/contract version.
+19. Validate effectiveness after implementation against the expected effect, before/after evidence, side effects, and sustainability. If evidence is insufficient, retain status IMPLEMENTED and record EFFECTIVENESS_UNVERIFIED; do not mark VERIFIED.
+20. Produce a knowledge-impact report identifying affected knowledge IDs/versions, related HANDOFFs/contracts/decisions/recommendations, impact confidence, consequences of inaction, proposed actions, priorities, and questions for authorized review.
+21. Produce governance reports with reporting period, version, source links, recipients, access scope, owner, cadence, and follow-up responsibilities. Aggregation must not conceal critical individual cases.
+22. Record REPORT_ISSUED, REPORT_DELIVERED, REPORT_ACKNOWLEDGED, REPORT_REVIEWED, and REPORT_RESPONSE_RECORDED separately. Receipt, acknowledgement, and agreement are distinct; silence is not agreement.
+23. Bind each report comment/response to the exact report version and section, assign a responsible reviewer, record disposition and rationale, and track follow-up actions without rewriting the issued report.
 
 **Expected outcome**
 - Provenance completeness and reliability are independently assessed.
@@ -2480,6 +2516,14 @@ The following remain OPEN or require technical design:
 | AC-25 | Historical evidence and decision context are preserved when new information arrives. |
 | AC-26 | Governance reports and preventive/corrective actions have owners, review, and effectiveness evidence. |
 | AC-27 | AI remains advisory and does not grant authorization, make governance decisions, or override DENY. |
+| AC-28 | HANDOFF closure conditions, immutable closure record, post-closure access, retention, and finalization verification are evidenced separately. |
+| AC-29 | An unresolved EXCEPTION or DISPUTE blocks HANDOFF closure when mandatory conditions remain; otherwise post-closure continuation requires an explicit authorized disposition and recorded residual obligations/owner. |
+| AC-30 | Knowledge-version statuses are limited to CURRENT, UNDER_REVIEW, SUPERSEDED, and RETIRED; use restrictions and review holds are separate recorded conditions. |
+| AC-31 | Knowledge evidence quality, version status, and context-specific reuse assessment are independent dimensions; CURRENT does not imply VERIFIED or universal applicability. |
+| AC-32 | Knowledge conflicts, source quality, and applicability are reviewed without automatic winner selection or silent replacement of historical versions. |
+| AC-33 | Improvement tracking preserves PROPOSED, UNDER_REVIEW, APPROVED, REJECTED, DEFERRED, IMPLEMENTED, and VERIFIED; approval, implementation authorization, execution, and effectiveness verification remain distinct. |
+| AC-34 | Knowledge dependency/impact reports identify exact versions and affected HANDOFFs, contracts, decisions, recommendations, confidence, and follow-up ownership. |
+| AC-35 | Governance report issue, delivery, acknowledgement, review, and response are distinct, version-bound events; silence is not agreement. |
 
 #### 38.17.13. Cross-scenario reopening and lifecycle distinctions
 
