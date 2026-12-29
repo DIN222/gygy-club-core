@@ -1,9 +1,9 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.8.9
+- **Version:** 0.9.0
 - **Date:** 2026-12-30
-- **Status:** Consolidated architectural baseline updated with the functional consolidation of the reviewed DRAGA1 §§116–122 source ranges for A-04/GCC-12, including the §117 PROVENANCE model; the agreed functional architecture for GAP-05.2–GAP-05.5; and the Generator-specific IMAGE INPUT & REFERENCE MANAGEMENT functional design in §41. Broader DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, upload/processing workflows, and implementation are not completed
+- **Status:** Consolidated architectural baseline v0.9.0. A-04/GCC-12 functional architecture is consolidated for the reviewed DRAGA1 §§116–122 source ranges following the integrated functional audit and corrections F-01–F-05 plus PROVENANCE terminology clarification. This status does not claim complete sequential reconciliation of DRAGA1, technical design completion, implementation, executed tests, deployment, or operational readiness.
 - **Supersedes:** v0.8.8
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
@@ -2298,15 +2298,17 @@ A corrective action must identify the diagnosed cause or the unresolved conditio
 
 The result of corrective-action verification is recorded separately from the original error and execution outcome.
 
-The generic exception lifecycle, investigation governance, independent verification, and closure rules remain governed by this subsection and the shared governance architecture.
+The shared governance architecture owns generic exception-governance principles, authority/delegation rules, separation-of-duties requirements, and common governance reporting. A-04 owns only the HANDOFF-specific exception/dispute case context: HANDOFF and step linkage, transfer evidence, recipient/contract impact, operational containment, delivery/reconciliation consequences, and the HANDOFF-specific actions and outcomes. A-04 must use shared governance services and records where available; it must not create a second universal exception registry, generic investigation engine, dispute authority framework, or governance reporting system. Where no shared technical service has yet been specified, the functional responsibility boundary remains as stated and the integration contract is OPEN for technical design.
 
 ### 38.9. Lifecycle summary and status distinctions
 
 The functional lifecycle is:
 
-**PREPARATION → MANIFEST & CONTRACT VALIDATION → AUTHORIZATION → EXECUTION & DELIVERY → RECEIPT & INTEGRITY → ACCEPTANCE → RECONCILIATION / EXCEPTION / DISPUTE (when required) → CLOSURE**
+**PREPARATION → MANIFEST & CONTRACT VALIDATION → AUTHORIZATION → EXECUTION & DELIVERY → RECEIPT & INTEGRITY → ACCEPTANCE (when applicable) → CLOSURE**
 
-Not every HANDOFF requires an exception or dispute branch. The applicable path is determined by the contract, package, outcome, and governing rules.
+**RECONCILIATION** is a cross-lifecycle control, not an exclusively post-acceptance stage. It may be initiated whenever sender-side and recipient-side records, receipt evidence, integrity results, delivery attempts, acceptance outcomes, or later corrections are missing, delayed, conflicting, or otherwise require comparison. It may run before acceptance, during acceptance, after acceptance, or after closure where reopening is authorized. Its reports and decisions remain separately identified and historically preserved under §38.6.
+
+**EXCEPTION / DISPUTE / APPEAL** are conditional control branches that may arise at the stage where their triggering conditions occur. Not every HANDOFF requires them. The applicable path is determined by the contract, package, evidence, outcome, and governing rules.
 
 The following statuses/facts must remain distinct:
 - SENT — the sender initiated the transfer;
@@ -2329,6 +2331,7 @@ A-04 uses the shared models without duplicating them:
 | T-01.C | Generic EVENT, STATE, HISTORY, RECOVERY | HANDOFF-specific events, state semantics, reconciliation outcomes |
 | T-01.D | Dependency evaluation, admission, concurrency, resource coordination | Delivery-specific execution requirements and business lifecycle |
 | T-01.E | ENGINE request/response interaction | HANDOFF delivery to recipient systems; this is not ENGINE REQUEST DELIVERY |
+| AUTHORIZATION CONTROL | Shared authorization policy, decision model, authority/delegation rules, and decision governance | A-04 binds and applies the current decision to the exact HANDOFF scope and performs just-in-time revalidation; A-04 does not grant, expand, or override authorization |
 
 PROVENANCE is preserved across the transfer: the package references exact source objects and revisions, the applicable contract, execution records, receipt evidence, acceptance outcomes, corrections, and closure.
  
@@ -2352,12 +2355,24 @@ Contribution roles describe the nature of contribution. Artificial percentage al
 
 ### 38.10.2. Evidence, confidence, disputes, and correction history
 
-PROVENANCE distinguishes the following evidence/confidence statuses:
-- **VERIFIED** — supported by checkable evidence;
-- **DECLARED** — asserted by a participant but not independently confirmed;
-- **SYSTEM_DETECTED** — detected automatically by the system but not necessarily confirmed against a primary source.
+PROVENANCE records distinguish three related but non-interchangeable dimensions:
 
-A status must not be upgraded without supporting evidence. Evidence is linked to the exact provenance claim it supports and records its source, verification method, and relevant time. Historical statuses, evidence, assessments, and reasons for change are preserved.
+**1. Claim/source basis**
+- **DECLARED** — information or a contribution is asserted by a participant/source and has not, by that fact alone, been independently confirmed.
+- **SYSTEM_DETECTED** — information or a relationship was detected by an automated process; detection alone does not establish correctness against a primary source.
+
+**2. Verification assessment**
+- **VERIFIED** — the specific claim or relationship is supported by identified, checkable evidence and a recorded verification method.
+- Where verification has not been completed or evidence is insufficient, the record remains explicitly unverified/undetermined; it must not be promoted to VERIFIED.
+
+DECLARED and SYSTEM_DETECTED describe how a claim entered the record; VERIFIED describes its evidence-based assessment. They are therefore not mutually exclusive alternatives. A declared or system-detected claim may later be verified, while its original basis and assessment history remain preserved.
+
+**3. Dispute state**
+- **DISPUTED** — a claim is subject to a recorded conflict or challenge. This is a separate dispute flag/process state, not a verification result and not proof that the claim is false.
+
+Each evidence item records its source, acquisition context/time, integrity where applicable, verification method, assessor/actor, and the exact claim it supports. Historical bases, assessments, evidence, and reasons for change are preserved. A status must not be upgraded without supporting evidence.
+
+The evidence labels **VERIFIED / UNVERIFIED / CONTESTED** used in §38.8 describe the assessment of evidence submitted within an EXCEPTION or DISPUTE process. They do not replace the PROVENANCE claim-basis and verification dimensions above: CONTESTED means that the evidence item or its interpretation is challenged in that process, while DISPUTED identifies a provenance claim under dispute. The two vocabularies may be linked but must not be collapsed into one universal status registry.
 
 Conflicting provenance claims may be marked **DISPUTED**. Competing versions, their authors, timestamps, and evidence are retained independently; the system must not silently overwrite or automatically select a winning claim. PROVENANCE records the dispute and its process/outcome but does not act as a legal arbiter.
 
@@ -2378,6 +2393,75 @@ The distinction is:
 - A-04 retains responsibility for HANDOFF execution identity, delivery attempts, recipient context, delivery outcomes, and correction/redelivery.
 
 No second dependency engine, admission subsystem, resource ledger, generic event log, or independent execution scheduler is introduced by this consolidation.
+
+### 38.11. Source traceability and unresolved work
+
+| DRAGA1 source | Consolidated destination in this section |
+|---|---|
+| §103 | Original GENERATOR CORE concept, PROVENANCE & HANDOFF MANAGER placement, and cross-system boundaries |
+| §106 | Authorization context, protected transfer actions, version binding, just-in-time revalidation, and fail-closed rules |
+| §111.4 | A-04 purpose, responsibility boundary, destinations, and separation from PRINT CORE production responsibilities |
+| §§112–115 | Shared identity/relationships, RESULT/ASSET model, event/state/recovery, and ENGINE interaction boundaries |
+| §116 | HANDOFF object types, recipient/direction, permissions, lifecycle, manifest, delivery modes/channels, material classification and mixed-package controls, independent access-expiration/retention/revocation semantics, reusable templates and group scenarios with controlled automation, cancellation/revocation, access, return transfer, and A-03 intake boundary → 38.12–38.15 / AC-60–AC-63 |
+| §117 (1.101–1.120) | PROVENANCE RECORD for each RESULT and derivative; source identity and contribution roles; material transformation history; VERIFIED / DECLARED / SYSTEM_DETECTED evidence states; disputes and competing claims; full/summary reports; pre-use validation; dependency graph and impact assessment; evidence-based correction history → 38.10–38.10.2 / 38.15 / 38.15.2 / AC-24–AC-25, AC-64–AC-69 |
+| §118 | Destination-specific contracts and contract governance |
+| §119 (1.151–1.173) | HANDOFF execution authorization and final admission; HANDOFF EXECUTION / ATTEMPT identity and history; execution lifecycle, timeout, interruption, UNKNOWN outcome and safe resumption; package integrity, duplicate prevention and dependency checks; parallel execution and T-01.D resource coordination; priorities, queue, fairness and retry policy; error classification and root-cause analysis; execution event history, monitoring and notifications; completion, recipient rejection categories, correction and redelivery; PARTIAL DELIVERY ACCEPTANCE decision 1.173 → 38.5 / 38.7 / 38.8 / 38.10 / E2E scenarios |
+| §120 (1.174–1.198) | Recipient receipt confirmation and evidence validation; acknowledgement timeout; sender/recipient status reconciliation; offline confirmation retrieval; receipt completeness and partial receipt; component integrity, duplicate and dependency/order checks; source authentication and access control; quarantine and authorized disposition; reconciliation authority, deadlines, evidence, versioned report and reopening; anomaly detection, channel reliability and comparative analysis; failover, isolated backup-channel testing and failback → 38.6 / A04-E2E-07 / AC-36–AC-43 |
+| §121.1–§121.3 (1.199–1.206) | HANDOFF closure eligibility, final status/record, post-closure access, correction/reopening, retention/disposition, final notification, and lifecycle completion verification → E2E-08 |
+| §121.4 (1.207–1.210) | Lifecycle metrics, improvement recommendations/tracking, authorization boundary, and effectiveness validation → 38.8 / E2E-10 / AC-28–AC-35 |
+| §121.5 (1.211–1.216) | Knowledge retention/reuse, canonical version statuses, conflict resolution, quality assessment, and deprecation/retirement → 38.8 / E2E-10 / AC-28–AC-35 |
+| §121.6 (1.217–1.219) | Knowledge dependency/impact analysis and governance review → E2E-10 / AC-28–AC-35 |
+| §121.7 (1.220–1.223) | Governance reporting, role-based distribution/access, acknowledgement, review, and response → 38.8 / E2E-10 / AC-28–AC-35 |
+| §122.1–§122.2 (1.224–1.232) | Exception registration/classification, severity/priority, ownership, investigation, containment, resolution planning/execution/verification, reopening and recurrence → 38.8 / E2E-09 |
+| §122.3–§122.5 (1.233–1.244) | Dispute registration/evidence/review/decision/appeal/closure, cross-impact, escalation, deadlines, communication, audit trail, and finalization verification → 38.8 / E2E-09 |
+| §122.6–§122.7 (1.245–1.250) | Lessons learned, trends, prevention recommendations/validation, governance review and reporting → 38.8 / E2E-10 / AC-28–AC-35 |
+
+**§118 source reconciliation note.**
+
+The reviewed DRAGA1 §118 material has been reconciled against §§38.4, 38.16, and 38.17. The functional model now explicitly covers requirement-level contract-version comparison, per-HANDOFF impact classification, contract-change notification records, and the HANDOFF RESPONSIBLE → AUTHORIZED MANAGER → PROCESS OWNER escalation route.
+
+APPROVAL EXPIRATION remains OPEN. Its technical semantics require definition, including validity start, expiry trigger, enforcement before significant actions, impact on pending and in-flight HANDOFFs, and renewed approval. The duplicate source identifier 1.151 remains unresolved: §118 APPROVAL EXPIRATION and §119 HANDOFF execution authorization are separate decisions and must not be conflated. Source-register normalization must preserve both original references.
+
+The §118 review was a source-to-Extract reconciliation for this section; it does not mean that the complete DRAGA1 has undergone sequential review.
+
+**§117 source reconciliation note.**
+
+The reviewed DRAGA1 §117 (points 1.101–1.120) has been reconciled against §§38.10, 38.15, and the related A-04 controls. The functional model now explicitly covers per-RESULT and derivative PROVENANCE RECORDs; exact source and revision links; source-contribution roles; material transformation history; evidence-linked confidence statuses; preservation of competing claims and disputes; full and summary reporting; pre-use validation; dependency/impact analysis; and evidence-based correction history.
+
+PROVENANCE remains a shared cross-domain responsibility. A-04 consumes provenance checks and preserves references to the exact evidence relevant to a HANDOFF; it does not own or duplicate the PROVENANCE model. This is a source-to-Extract reconciliation for §117, not a claim that the full DRAGA1 has undergone complete sequential review.
+
+**§116 source reconciliation note.**
+
+The reviewed DRAGA1 §116 material has been reconciled against §§38.12–38.15 and the A-04 acceptance criteria. The functional model now explicitly records per-item material classification and mixed-PACKAGE controls; separates ACCESS EXPIRATION, RETENTION PERIOD, and REVOCATION; and defines reusable HANDOFF TEMPLATES, GROUP HANDOFF SCENARIOS, and the boundaries for event/rule-triggered automation. Each concrete recipient retains an independent HANDOFF and authorization lifecycle. This is a source-to-Extract reconciliation for §116, not a claim that the full DRAGA1 has undergone complete sequential review.
+
+**§119 source reconciliation note.**
+
+The functional consolidation of §119 distinguishes HANDOFF-specific responsibilities from shared T-01.C and T-01.D mechanisms. Reuse of a shared mechanism does not mean that its HANDOFF-specific application, evidence requirements, or recipient-facing behavior can be omitted.
+
+Decision 1.173 — PARTIAL DELIVERY ACCEPTANCE — is already AGREED and represented in §38.7. It is not reopened by this consolidation.
+
+The duplicate source identifier 1.151 remains a source-register normalization issue: the APPROVAL EXPIRATION question in §118 and the HANDOFF execution-authorization item in §119 are separate matters and must not be conflated.
+
+The reviewed §119 source material has been reconciled thematically for this package. This does not claim that all DRAGA1 source material has undergone complete sequential review.
+
+The following remain OPEN or require technical design:
+- APPROVAL EXPIRATION (source issue 1.151);
+- normalization of the duplicate source identifier 1.151 without conflating the two underlying questions;
+- RESULT-to-HANDOFF cardinality (provisional 0:N assumption only);
+- exact schemas, keys, constraints, indexes, and storage;
+- canonical HANDOFF and HANDOFF EXECUTION state machines and event taxonomy;
+- transaction boundaries, idempotency keys, safe retry, and recovery/reconciliation algorithms;
+- evidence formats and validation methods for delivery, receipt, integrity, and acceptance;
+- contract/API/adapters for each destination and supported transfer channels;
+- partial-operation recovery, resource coordination details, metrics, and notifications;
+- execution of the defined end-to-end scenarios, integration tests, and operational monitoring.
+
+**Functional decision status:** A-04 and GCC-12 responsibilities are consolidated at functional architectural level for the reviewed DRAGA1 §§116–122 source ranges. HANDOFF object/recipient/direction and transfer lifecycle controls from §116; PROVENANCE responsibilities and the A-04 integration boundary from §117; destination-specific contract governance from §118; execution/delivery control from §119; receipt and reconciliation from §120; HANDOFF closure from §121; and exception/dispute lifecycle from §122 are represented in the functional architecture and cross-scenario acceptance criteria.
+
+**Source review limitation:** The source-to-Extract reviews described above cover the selected DRAGA1 sections §§116–122. They were section-focused/thematic reconciliations, not a complete sequential review of all DRAGA1 content. Broader DRAGA1 sequential reconciliation remains incomplete.
+
+**Not claimed:** completed technical design, implementation, executed integration tests, deployment, or operational readiness.
+
 
 ### 38.12. Transfer object types, recipients, and directions
 
@@ -2578,75 +2662,6 @@ For each escalation step, the record preserves the reason and time, originating 
 Escalation transfers responsibility for review, not decision-making authority by default. It does not lift a HANDOFF block, extend an expired approval, or replace a required approval.
 
 Authority and role are checked immediately before each significant action. Separation of duties may prevent one participant from authoring, approving, and activating the same critical contract or exception. Where required by policy, the FOUR-EYES PRINCIPLE requires two distinct authorized participants with independently verified authority. Approval rejection blocks the action and preserves the rejected attempt; approval withdrawal before execution blocks the action until a new valid approval is obtained. Withdrawal after execution does not undo the completed action retroactively and instead triggers a separate impact assessment.
-
-### 38.11. Source traceability and unresolved work
-
-| DRAGA1 source | Consolidated destination in this section |
-|---|---|
-| §103 | Original GENERATOR CORE concept, PROVENANCE & HANDOFF MANAGER placement, and cross-system boundaries |
-| §106 | Authorization context, protected transfer actions, version binding, just-in-time revalidation, and fail-closed rules |
-| §111.4 | A-04 purpose, responsibility boundary, destinations, and separation from PRINT CORE production responsibilities |
-| §§112–115 | Shared identity/relationships, RESULT/ASSET model, event/state/recovery, and ENGINE interaction boundaries |
-| §116 | HANDOFF object types, recipient/direction, permissions, lifecycle, manifest, delivery modes/channels, material classification and mixed-package controls, independent access-expiration/retention/revocation semantics, reusable templates and group scenarios with controlled automation, cancellation/revocation, access, return transfer, and A-03 intake boundary → 38.12–38.15 / AC-60–AC-63 |
-| §117 (1.101–1.120) | PROVENANCE RECORD for each RESULT and derivative; source identity and contribution roles; material transformation history; VERIFIED / DECLARED / SYSTEM_DETECTED evidence states; disputes and competing claims; full/summary reports; pre-use validation; dependency graph and impact assessment; evidence-based correction history → 38.10–38.10.2 / 38.15 / 38.15.2 / AC-24–AC-25, AC-64–AC-69 |
-| §118 | Destination-specific contracts and contract governance |
-| §119 (1.151–1.173) | HANDOFF execution authorization and final admission; HANDOFF EXECUTION / ATTEMPT identity and history; execution lifecycle, timeout, interruption, UNKNOWN outcome and safe resumption; package integrity, duplicate prevention and dependency checks; parallel execution and T-01.D resource coordination; priorities, queue, fairness and retry policy; error classification and root-cause analysis; execution event history, monitoring and notifications; completion, recipient rejection categories, correction and redelivery; PARTIAL DELIVERY ACCEPTANCE decision 1.173 → 38.5 / 38.7 / 38.8 / 38.10 / E2E scenarios |
-| §120 (1.174–1.198) | Recipient receipt confirmation and evidence validation; acknowledgement timeout; sender/recipient status reconciliation; offline confirmation retrieval; receipt completeness and partial receipt; component integrity, duplicate and dependency/order checks; source authentication and access control; quarantine and authorized disposition; reconciliation authority, deadlines, evidence, versioned report and reopening; anomaly detection, channel reliability and comparative analysis; failover, isolated backup-channel testing and failback → 38.6 / A04-E2E-07 / AC-36–AC-43 |
-| §121.1–§121.3 (1.199–1.206) | HANDOFF closure eligibility, final status/record, post-closure access, correction/reopening, retention/disposition, final notification, and lifecycle completion verification → E2E-08 |
-| §121.4 (1.207–1.210) | Lifecycle metrics, improvement recommendations/tracking, authorization boundary, and effectiveness validation → 38.8 / E2E-10 / AC-28–AC-35 |
-| §121.5 (1.211–1.216) | Knowledge retention/reuse, canonical version statuses, conflict resolution, quality assessment, and deprecation/retirement → 38.8 / E2E-10 / AC-28–AC-35 |
-| §121.6 (1.217–1.219) | Knowledge dependency/impact analysis and governance review → E2E-10 / AC-28–AC-35 |
-| §121.7 (1.220–1.223) | Governance reporting, role-based distribution/access, acknowledgement, review, and response → 38.8 / E2E-10 / AC-28–AC-35 |
-| §122.1–§122.2 (1.224–1.232) | Exception registration/classification, severity/priority, ownership, investigation, containment, resolution planning/execution/verification, reopening and recurrence → 38.8 / E2E-09 |
-| §122.3–§122.5 (1.233–1.244) | Dispute registration/evidence/review/decision/appeal/closure, cross-impact, escalation, deadlines, communication, audit trail, and finalization verification → 38.8 / E2E-09 |
-| §122.6–§122.7 (1.245–1.250) | Lessons learned, trends, prevention recommendations/validation, governance review and reporting → 38.8 / E2E-10 / AC-28–AC-35 |
-
-**§118 source reconciliation note.**
-
-The reviewed DRAGA1 §118 material has been reconciled against §§38.4, 38.16, and 38.17. The functional model now explicitly covers requirement-level contract-version comparison, per-HANDOFF impact classification, contract-change notification records, and the HANDOFF RESPONSIBLE → AUTHORIZED MANAGER → PROCESS OWNER escalation route.
-
-APPROVAL EXPIRATION remains OPEN. Its technical semantics require definition, including validity start, expiry trigger, enforcement before significant actions, impact on pending and in-flight HANDOFFs, and renewed approval. The duplicate source identifier 1.151 remains unresolved: §118 APPROVAL EXPIRATION and §119 HANDOFF execution authorization are separate decisions and must not be conflated. Source-register normalization must preserve both original references.
-
-The §118 review was a source-to-Extract reconciliation for this section; it does not mean that the complete DRAGA1 has undergone sequential review.
-
-**§117 source reconciliation note.**
-
-The reviewed DRAGA1 §117 (points 1.101–1.120) has been reconciled against §§38.10, 38.15, and the related A-04 controls. The functional model now explicitly covers per-RESULT and derivative PROVENANCE RECORDs; exact source and revision links; source-contribution roles; material transformation history; evidence-linked confidence statuses; preservation of competing claims and disputes; full and summary reporting; pre-use validation; dependency/impact analysis; and evidence-based correction history.
-
-PROVENANCE remains a shared cross-domain responsibility. A-04 consumes provenance checks and preserves references to the exact evidence relevant to a HANDOFF; it does not own or duplicate the PROVENANCE model. This is a source-to-Extract reconciliation for §117, not a claim that the full DRAGA1 has undergone complete sequential review.
-
-**§116 source reconciliation note.**
-
-The reviewed DRAGA1 §116 material has been reconciled against §§38.12–38.15 and the A-04 acceptance criteria. The functional model now explicitly records per-item material classification and mixed-PACKAGE controls; separates ACCESS EXPIRATION, RETENTION PERIOD, and REVOCATION; and defines reusable HANDOFF TEMPLATES, GROUP HANDOFF SCENARIOS, and the boundaries for event/rule-triggered automation. Each concrete recipient retains an independent HANDOFF and authorization lifecycle. This is a source-to-Extract reconciliation for §116, not a claim that the full DRAGA1 has undergone complete sequential review.
-
-**§119 source reconciliation note.**
-
-The functional consolidation of §119 distinguishes HANDOFF-specific responsibilities from shared T-01.C and T-01.D mechanisms. Reuse of a shared mechanism does not mean that its HANDOFF-specific application, evidence requirements, or recipient-facing behavior can be omitted.
-
-Decision 1.173 — PARTIAL DELIVERY ACCEPTANCE — is already AGREED and represented in §38.7. It is not reopened by this consolidation.
-
-The duplicate source identifier 1.151 remains a source-register normalization issue: the APPROVAL EXPIRATION question in §118 and the HANDOFF execution-authorization item in §119 are separate matters and must not be conflated.
-
-The reviewed §119 source material has been reconciled thematically for this package. This does not claim that all DRAGA1 source material has undergone complete sequential review.
-
-The following remain OPEN or require technical design:
-- APPROVAL EXPIRATION (source issue 1.151);
-- normalization of the duplicate source identifier 1.151 without conflating the two underlying questions;
-- RESULT-to-HANDOFF cardinality (provisional 0:N assumption only);
-- exact schemas, keys, constraints, indexes, and storage;
-- canonical HANDOFF and HANDOFF EXECUTION state machines and event taxonomy;
-- transaction boundaries, idempotency keys, safe retry, and recovery/reconciliation algorithms;
-- evidence formats and validation methods for delivery, receipt, integrity, and acceptance;
-- contract/API/adapters for each destination and supported transfer channels;
-- partial-operation recovery, resource coordination details, metrics, and notifications;
-- execution of the defined end-to-end scenarios, integration tests, and operational monitoring.
-
-**Functional decision status:** A-04 and GCC-12 responsibilities are consolidated at functional architectural level for the reviewed DRAGA1 §§116–122 source ranges. HANDOFF object/recipient/direction and transfer lifecycle controls from §116; PROVENANCE responsibilities and A-04 integration boundary from §117; destination-specific contract governance from §118; execution/delivery control from §119; receipt and reconciliation from §120; HANDOFF closure from §121; and exception/dispute lifecycle from §122 are represented in the functional architecture and cross-scenario acceptance criteria. Broader sequential DRAGA1 reconciliation remains incomplete.  
-**Source review limitation:** This consolidation reflects the reviewed source ranges §§119–122. It does not claim that the full DRAGA1 has undergone complete sequential reconciliation.  
-**Not claimed:** completed technical design, implementation, testing, deployment, or operational readiness.  
-**Source review limitation:** This consolidation reflects the reviewed source ranges §§120–122. It does not claim that the full DRAGA1 has undergone complete sequential reconciliation.  
-**Not claimed:** completed technical design, implementation, testing, deployment, or operational readiness.
-
 
 ### 38.17. A-04 end-to-end control scenarios
 
