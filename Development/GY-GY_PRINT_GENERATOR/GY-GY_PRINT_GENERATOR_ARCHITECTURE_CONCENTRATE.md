@@ -1,10 +1,10 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.8.6
+- **Version:** 0.8.7
 - **Date:** 2026-12-30
-- **Status:** Consolidated architectural baseline updated with the functional consolidation of the reviewed DRAGA1 §§119–122 source ranges for A-04/GCC-12, the agreed functional architecture for GAP-05.2–GAP-05.5, and the Generator-specific IMAGE INPUT & REFERENCE MANAGEMENT functional design in §41; broader DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, upload/processing workflows, and implementation are not completed
-- **Supersedes:** v0.8.5
+- **Status:** Consolidated architectural baseline updated with the functional consolidation of the reviewed DRAGA1 §118 and §§119–122 source ranges for A-04/GCC-12, the agreed functional architecture for GAP-05.2–GAP-05.5, and the Generator-specific IMAGE INPUT & REFERENCE MANAGEMENT functional design in §41; broader DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, upload/processing workflows, and implementation are not completed
+- **Supersedes:** v0.8.6
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
 - **Execution coordination model:** [GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md](GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md) v0.1.0 — dependencies, admission, concurrency and resource coordination; T-01.D-01–T-01.D-21 agreed at functional architectural level.
@@ -332,6 +332,8 @@ This register contains only matters that remain unresolved or require technical/
 | HANDOFF-specific event adapters, monitoring interfaces, notification delivery and acknowledgement integration | REQUIRES TECHNICAL DESIGN |
 | HANDOFF execution failure-injection, timeout, retry, recovery, queue, and concurrency test suite | REQUIRES TECHNICAL VALIDATION |
 | Destination-specific rejection reason mapping and recipient response integration | REQUIRES TECHNICAL DESIGN AND VALIDATION |
+| HANDOFF approval-expiration semantics: validity start, expiry trigger, pre-action enforcement, impact on pending/in-flight HANDOFFs, and renewed approval | REQUIRES TECHNICAL DESIGN |
+| Normalization of duplicate DRAGA1 source identifier 1.151 while preserving the distinct §118 APPROVAL EXPIRATION and §119 HANDOFF authorization decisions | OPEN; SOURCE-REGISTER MAINTENANCE |
 
 The following decisions are AGREED and must not remain OPEN: JOB/GENERATION OPERATION/ATTEMPT/EXECUTION OPERATION separation; multiple GENERATION OPERATIONs within one authorized JOB and QUANTITY SCOPE; retry, resumption, idempotency and UNKNOWN reconciliation; first-confirmed-start creative quantity consumption; independent RESULT status dimensions; RESULT immutability and PRINT MASTER provenance; exact version references in placement and production files; partial execution and separate user acceptance; creative MERGE behavior and provenance; distinction between creative and technical MERGE; quantitative production accounting; legal erasure priority; four output/quality profiles; independent FEED and MY ARCHIVE membership; separation of ownership, stewardship, access, and usage authorization; distinction between REPRODUCE and RE-GENERATION; and distinction between quantity exhaustion and JOB EXECUTION CLOSURE; SECURITY_EXCEPTION governance and non-perpetual exceptions; architecture decision management and implementation traceability; change-impact analysis and backward compatibility; version lifecycle and unified version registry; immutable GENERATION CONFIGURATION SNAPSHOT; reproducibility levels and independent assessment; separation of technical quality from AUTHOR_ACCEPTANCE; independent USAGE_AUTHORIZATION and its evidence; unauthorized-use investigation and corrective-action lifecycle; root-cause analysis and systemic impact assessment; separation of shared DIGITAL ASSET MANAGEMENT from Generator-specific IMAGE INPUT; explicit image assignment and user confirmation; immutable ATTEMPT-level IMAGE INPUT MANIFEST; distinction between selected, confirmed and actually submitted image inputs; rights-controlled external ENGINE transfer.
 
@@ -2446,6 +2448,52 @@ Contract-related recipient notifications preserve the exact affected HANDOFF and
 
 Deadlines, reminders, overdue status, escalation, and temporary delegation may be configured. Escalation routes the issue to the next authorized level but does not make the substantive decision. Delegation has an explicit scope, authority, approver, and expiry; a substitute receives no broader authority than explicitly delegated. Silence is not consent.
 
+**CONTRACT VERSION COMPARISON**
+
+When a new HANDOFF CONTRACT version is proposed, the system must compare its requirements with the previous applicable version. The comparison identifies:
+- added and removed requirements;
+- changed conditions, values, and restrictions;
+- changes to requirement classification or mandatory status;
+- changes to recipient, process, scenario, configuration, or compatibility scope;
+- changes to rights, security, access, authorization, consent, or approval requirements;
+- changes that may affect existing HANDOFFs.
+
+Each difference is linked to the source requirement and the exact old and new contract versions. The comparison is part of change assessment; it does not itself authorize activation.
+
+**HANDOFF IMPACT CLASSIFICATION**
+
+Each HANDOFF assessed for a contract change receives one explicit impact status:
+- **UNAFFECTED** — the change does not affect this HANDOFF; continuation under its pinned contract version may be allowed with a recorded rationale.
+- **AFFECTED** — the change affects this HANDOFF and requires a defined corrective action, revalidation, or renewed confirmation.
+- **BLOCKED** — continuation is prohibited until the identified blocker is resolved or the required authorization is obtained.
+- **REQUIRES_REVIEW** — impact cannot be determined reliably and requires review by an authorized participant.
+
+The assessment records the HANDOFF identity, exact contract version, rationale, identified differences, assessment time, responsible subject, and required follow-up. UNAFFECTED is a documented assessment outcome, not an assumption.
+
+**CONTRACT CHANGE NOTIFICATION RECORD**
+
+Each contract-change notification has its own identity and preserves:
+- the HANDOFF CONTRACT identity and affected version or versions;
+- affected HANDOFF identities;
+- the reason and content of the change;
+- recipient identity and the basis for notification;
+- creation and dispatch timestamps;
+- delivery channel and dispatch outcome;
+- available delivery or receipt evidence;
+- recipient response, author, timestamp, and authority;
+- response deadline and applicable escalation rule.
+
+Dispatch failure, absence of response, and confirmed receipt are distinct outcomes. Silence is not consent, approval, or authorization. A notification does not replace any required authorization or consent.
+
+**CONTRACT GOVERNANCE ESCALATION**
+
+Where a response is overdue, absent, objected to, or otherwise unresolved, escalation follows the applicable route:
+**HANDOFF RESPONSIBLE → AUTHORIZED MANAGER → PROCESS OWNER**.
+
+For each escalation step, the record preserves the reason and time, originating and receiving responsibility levels, response deadline, transferred evidence, decision or absence of decision, and the next action with its authorized owner.
+
+Escalation transfers responsibility for review, not decision-making authority by default. It does not lift a HANDOFF block, extend an expired approval, or replace a required approval.
+
 Authority and role are checked immediately before each significant action. Separation of duties may prevent one participant from authoring, approving, and activating the same critical contract or exception. Where required by policy, the FOUR-EYES PRINCIPLE requires two distinct authorized participants with independently verified authority. Approval rejection blocks the action and preserves the rejected attempt; approval withdrawal before execution blocks the action until a new valid approval is obtained. Withdrawal after execution does not undo the completed action retroactively and instead triggers a separate impact assessment.
 
 ### 38.11. Source traceability and unresolved work
@@ -2470,6 +2518,14 @@ Authority and role are checked immediately before each significant action. Separ
 | §122.3–§122.5 (1.233–1.244) | Dispute registration/evidence/review/decision/appeal/closure, cross-impact, escalation, deadlines, communication, audit trail, and finalization verification → 38.8 / E2E-09 |
 | §122.6–§122.7 (1.245–1.250) | Lessons learned, trends, prevention recommendations/validation, governance review and reporting → 38.8 / E2E-10 / AC-28–AC-35 |
 
+**§118 source reconciliation note.**
+
+The reviewed DRAGA1 §118 material has been reconciled against §§38.4, 38.16, and 38.17. The functional model now explicitly covers requirement-level contract-version comparison, per-HANDOFF impact classification, contract-change notification records, and the HANDOFF RESPONSIBLE → AUTHORIZED MANAGER → PROCESS OWNER escalation route.
+
+APPROVAL EXPIRATION remains OPEN. Its technical semantics require definition, including validity start, expiry trigger, enforcement before significant actions, impact on pending and in-flight HANDOFFs, and renewed approval. The duplicate source identifier 1.151 remains unresolved: §118 APPROVAL EXPIRATION and §119 HANDOFF execution authorization are separate decisions and must not be conflated. Source-register normalization must preserve both original references.
+
+The §118 review was a source-to-Extract reconciliation for this section; it does not mean that the complete DRAGA1 has undergone sequential review.
+
 **§119 source reconciliation note.**
 
 The functional consolidation of §119 distinguishes HANDOFF-specific responsibilities from shared T-01.C and T-01.D mechanisms. Reuse of a shared mechanism does not mean that its HANDOFF-specific application, evidence requirements, or recipient-facing behavior can be omitted.
@@ -2492,7 +2548,7 @@ The following remain OPEN or require technical design:
 - partial-operation recovery, resource coordination details, metrics, and notifications;
 - execution of the defined end-to-end scenarios, integration tests, and operational monitoring.
 
-**Functional decision status:** A-04 and GCC-12 responsibilities are consolidated at functional architectural level for the reviewed DRAGA1 §§119–122 source ranges. Execution/delivery control from §119, receipt and reconciliation from §120, HANDOFF closure from §121, and exception/dispute lifecycle from §122 are represented in the functional architecture and cross-scenario acceptance criteria.  
+**Functional decision status:** A-04 and GCC-12 responsibilities are consolidated at functional architectural level for the reviewed DRAGA1 §118 and §§119–122 source ranges. Destination-specific contract governance from §118, execution/delivery control from §119, receipt and reconciliation from §120, HANDOFF closure from §121, and exception/dispute lifecycle from §122 are represented in the functional architecture and cross-scenario acceptance criteria. §116 remains to be reviewed; broader sequential DRAGA1 reconciliation is incomplete.  
 **Source review limitation:** This consolidation reflects the reviewed source ranges §§119–122. It does not claim that the full DRAGA1 has undergone complete sequential reconciliation.  
 **Not claimed:** completed technical design, implementation, testing, deployment, or operational readiness.  
 **Source review limitation:** This consolidation reflects the reviewed source ranges §§120–122. It does not claim that the full DRAGA1 has undergone complete sequential reconciliation.  
@@ -2998,6 +3054,10 @@ No retry is initiated merely because acknowledgement is late or absent. If the p
 | AC-53 | Recipient rejection is linked to an explicit reason category and exact package/component version. |
 | AC-54 | Corrected components and redelivery preserve the original result, rejection, and delivery history. |
 | AC-55 | Partial acceptance remains governed by §38.7 and does not automatically establish HANDOFF closure. |
+| AC-56 | HANDOFF CONTRACT version comparison identifies requirement-level additions, removals, changes, and their source/version provenance before activation. |
+| AC-57 | Each assessed HANDOFF receives UNAFFECTED, AFFECTED, BLOCKED, or REQUIRES_REVIEW with an evidence-based rationale and exact contract-version binding. |
+| AC-58 | Contract-change notifications preserve recipient, content, affected HANDOFF/version, channel, dispatch/delivery evidence, response, and applicable deadline. |
+| AC-59 | Contract-governance escalation preserves each responsibility transfer and decision trail without automatically expanding authority or lifting restrictions. |
 
 #### 38.17.13. Cross-scenario reopening and lifecycle distinctions
 
