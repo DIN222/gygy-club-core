@@ -3205,6 +3205,16 @@ The following work remains OPEN; defining scenarios does not complete it:
 **Scenario-suite status:** ten end-to-end control scenarios and the 27-item cross-scenario acceptance checklist are DEFINED at functional level.  
 **Not claimed:** technical test cases fully implemented, integration tests executed, or technical/operational readiness established.
 
+### 38.17.15. A-04 functional exit point
+
+**Functional architecture status: CLOSED FOR THIS DESIGN STAGE.** The integrated A-04 audit has been completed against §§38.5–38.17. The audit corrections F-01–F-05 and the PROVENANCE terminology clarification are incorporated in this edition. The lifecycle model distinguishes cross-lifecycle reconciliation from acceptance and closure; shared authorization and governance responsibilities are explicit; PROVENANCE claim basis, verification assessment, and dispute state are distinguished; source traceability is placed in sequence; and the source-review limitation is stated consistently.
+
+The functional A-04 scope is represented by the consolidated responsibilities, interfaces, control rules, acceptance criteria, source traceability, and ten end-to-end scenarios in §38. This closes the functional architecture stage for A-04 and permits transition to the next architectural stage without reopening the agreed functional model absent new evidence, contradiction, or a material requirement change.
+
+**Open beyond this exit point:** technical schemas and state machines; API/adapters and integration contracts; exact APPROVAL EXPIRATION semantics; duplicate DRAGA1 source identifier 1.151 normalization; retry/idempotency/recovery algorithms; technical test cases and execution evidence; implementation, deployment, and operational monitoring. These are technical-design, implementation, or source-governance tasks and do not negate the functional-stage exit recorded here.
+
+**Explicit boundary:** this functional exit point is not a claim that A-04 has been technically designed in full, implemented, integration-tested, deployed, or declared operationally ready.
+
 
 ## 39. GAP-05 — ENGINE CAPABILITIES, SELECTION, READINESS, MONITORING & RESPONSE CONTROL
 
