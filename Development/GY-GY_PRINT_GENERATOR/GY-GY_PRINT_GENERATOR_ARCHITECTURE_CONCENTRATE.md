@@ -1,10 +1,10 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.8.5
+- **Version:** 0.8.6
 - **Date:** 2026-12-30
-- **Status:** Consolidated architectural baseline updated with the functional consolidation of the reviewed DRAGA1 §§120–122 source ranges for A-04/GCC-12, the agreed functional architecture for GAP-05.2–GAP-05.5, and the Generator-specific IMAGE INPUT & REFERENCE MANAGEMENT functional design in §41; broader DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, upload/processing workflows, and implementation are not completed
-- **Supersedes:** v0.7.6
+- **Status:** Consolidated architectural baseline updated with the functional consolidation of the reviewed DRAGA1 §§119–122 source ranges for A-04/GCC-12, the agreed functional architecture for GAP-05.2–GAP-05.5, and the Generator-specific IMAGE INPUT & REFERENCE MANAGEMENT functional design in §41; broader DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, upload/processing workflows, and implementation are not completed
+- **Supersedes:** v0.8.5
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
 - **Execution coordination model:** [GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md](GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md) v0.1.0 — dependencies, admission, concurrency and resource coordination; T-01.D-01–T-01.D-21 agreed at functional architectural level.
@@ -325,6 +325,13 @@ This register contains only matters that remain unresolved or require technical/
 | IMAGE INPUT ASSIGNMENT and IMAGE INPUT MANIFEST physical representation and integration with ATTEMPT / GENERATION CONFIGURATION SNAPSHOT | REQUIRES TECHNICAL DESIGN |
 | Upload transport, durable DIGITAL ASSET registration, preview/derivative pipeline, supported formats and file-size/dimension limits | REQUIRES TECHNICAL DESIGN AND VERIFICATION |
 | Provider-specific image-role capability evidence, external image-transfer enforcement and IMAGE INPUT acceptance tests | REQUIRES TECHNICAL DESIGN AND VALIDATION |
+| HANDOFF EXECUTION / ATTEMPT physical relationship, cardinality, identifiers, and state transitions | REQUIRES TECHNICAL DESIGN |
+| HANDOFF execution queue schema, ordering policy, starvation controls, and priority configuration | REQUIRES TECHNICAL DESIGN |
+| HANDOFF retry, resumption, idempotency, partial-operation recovery, and UNKNOWN-outcome reconciliation algorithms | REQUIRES TECHNICAL DESIGN AND VALIDATION |
+| HANDOFF execution error and reason-code registry, evidence model, and diagnostic integration | REQUIRES TECHNICAL DESIGN |
+| HANDOFF-specific event adapters, monitoring interfaces, notification delivery and acknowledgement integration | REQUIRES TECHNICAL DESIGN |
+| HANDOFF execution failure-injection, timeout, retry, recovery, queue, and concurrency test suite | REQUIRES TECHNICAL VALIDATION |
+| Destination-specific rejection reason mapping and recipient response integration | REQUIRES TECHNICAL DESIGN AND VALIDATION |
 
 The following decisions are AGREED and must not remain OPEN: JOB/GENERATION OPERATION/ATTEMPT/EXECUTION OPERATION separation; multiple GENERATION OPERATIONs within one authorized JOB and QUANTITY SCOPE; retry, resumption, idempotency and UNKNOWN reconciliation; first-confirmed-start creative quantity consumption; independent RESULT status dimensions; RESULT immutability and PRINT MASTER provenance; exact version references in placement and production files; partial execution and separate user acceptance; creative MERGE behavior and provenance; distinction between creative and technical MERGE; quantitative production accounting; legal erasure priority; four output/quality profiles; independent FEED and MY ARCHIVE membership; separation of ownership, stewardship, access, and usage authorization; distinction between REPRODUCE and RE-GENERATION; and distinction between quantity exhaustion and JOB EXECUTION CLOSURE; SECURITY_EXCEPTION governance and non-perpetual exceptions; architecture decision management and implementation traceability; change-impact analysis and backward compatibility; version lifecycle and unified version registry; immutable GENERATION CONFIGURATION SNAPSHOT; reproducibility levels and independent assessment; separation of technical quality from AUTHOR_ACCEPTANCE; independent USAGE_AUTHORIZATION and its evidence; unauthorized-use investigation and corrective-action lifecycle; root-cause analysis and systemic impact assessment; separation of shared DIGITAL ASSET MANAGEMENT from Generator-specific IMAGE INPUT; explicit image assignment and user confirmation; immutable ATTEMPT-level IMAGE INPUT MANIFEST; distinction between selected, confirmed and actually submitted image inputs; rights-controlled external ENGINE transfer.
 
@@ -1799,11 +1806,51 @@ Changes to a contract require impact assessment for pending and in-flight HANDOF
 
 ### 38.5. Execution and delivery control
 
-Before each actual launch, A-04 verifies the current HANDOFF state and applicable contract version, actor authority, required approvals, package readiness, permissions, compatibility, and the absence of blocking conditions.
+A-04 governs the HANDOFF-specific execution and delivery lifecycle. It validates the conditions for each actual launch, records execution and attempt history, coordinates delivery-specific operations, and verifies execution outcomes.
 
-Each actual transfer launch is represented by its own HANDOFF EXECUTION record. A retry or resumed transfer must remain distinguishable from the earlier execution and retain its causal links. A command being sent is not proof that delivery or recipient receipt occurred.
+A-04 reuses shared execution coordination mechanisms defined in T-01.D. It does not create a second dependency engine, admission framework, resource manager, event infrastructure, or generic execution scheduler.
+
+#### 38.5.1. Final execution admission
+
+Before each actual HANDOFF execution launch, A-04 verifies:
+
+- the current HANDOFF lifecycle state;
+- the exact applicable HANDOFF CONTRACT version;
+- the identity and authority of the initiating actor;
+- all mandatory approvals and their current validity;
+- package and MANIFEST readiness;
+- permissions, usage restrictions, and recipient compatibility;
+- required dependencies and their current evaluations;
+- availability of required resources;
+- the absence of blocking conditions, unresolved integrity issues, or conflicting execution outcomes.
+
+The validation result is recorded with its timestamp, responsible actor or system component, applicable contract and package versions, decision basis, and identified blocking conditions.
+
+A previous successful precheck does not replace the mandatory revalidation immediately before actual execution.
+
+An execution is not admitted when a mandatory condition is FAILED, UNKNOWN, expired, revoked, or otherwise insufficiently evidenced.
+
+The A-04 execution admission decision is HANDOFF-specific. Shared dependency evaluation, admission infrastructure, and resource coordination remain governed by T-01.D.
+
+#### 38.5.2. HANDOFF EXECUTION and HANDOFF ATTEMPT
+
+The functional model distinguishes:
+
+- **HANDOFF EXECUTION** — an identifiable record of an actual execution launch within the HANDOFF delivery lifecycle;
+- **HANDOFF ATTEMPT** — an identifiable attempt associated with execution, retry, or resumption, retaining its own outcome and causal history.
+
+Each actual launch must be traceable to its HANDOFF, exact MANIFEST and CONTRACT versions, initiating actor, authorization basis, execution channel, and relevant attempt history.
+
+A retry or resumption is never represented by silently reopening or overwriting an earlier execution record.
+
+The relationship and cardinality between HANDOFF EXECUTION and HANDOFF ATTEMPT remain subject to technical design. The functional model requires distinct identities, causal links, and complete history, but does not prematurely impose an unapproved physical schema or cardinality.
+
+A new execution launch must have a valid execution basis. It must not be initiated merely because a previous acknowledgement or response is missing.
+
+#### 38.5.3. Execution lifecycle and unknown outcomes
 
 The source functional execution states are:
+
 - PENDING;
 - AUTHORIZED;
 - RUNNING;
@@ -1812,18 +1859,244 @@ The source functional execution states are:
 - CANCELLED;
 - INTERRUPTED.
 
-A timeout or missing response is not automatically proof of failure. An uncertain outcome requires reconciliation before a potentially duplicative launch. A resumed or retried execution is separately recorded; confirmed operations must not be executed again as if they had never occurred.
+State transitions are controlled, justified, and retained in history.
 
-Execution control also covers:
-- package/version correspondence and integrity;
-- duplicate detection using HANDOFF, package, recipient, and context;
-- safe retry and idempotency;
-- parallel execution only where operations are independent;
-- resource availability, allocation, and release through shared T-01.D mechanisms;
-- priorities, queues, retry policy, error/root-cause recording, logs, monitoring, and notifications;
-- correction and redelivery without overwriting the original transfer or result.
+The following conditions remain distinct:
 
-A corrected component or package version retains explicit provenance to the original and receives its own controlled delivery record. The original delivery outcome and reason remain available.
+- execution timeout;
+- interruption;
+- confirmed failure;
+- cancellation;
+- successful execution;
+- unknown execution outcome.
+
+TIMEOUT does not automatically mean FAILED. A missing response does not prove that the operation did not occur.
+
+When an outcome is UNKNOWN, A-04 initiates controlled verification and reconciliation before a potentially duplicative launch.
+
+The record preserves, as applicable:
+
+- the last confirmed execution stage;
+- the last confirmed operation;
+- outstanding and completed operations;
+- known side effects;
+- unresolved operation outcomes;
+- resource and channel state;
+- evidence required for safe recovery.
+
+Confirmed operations must not be repeated as if they had never occurred.
+
+Resumption is allowed only after the applicable state, authorization, dependencies, and execution safety have been re-evaluated. The resumed activity receives a distinct traceable execution/attempt record linked to the earlier history.
+
+#### 38.5.4. Package integrity, duplicate prevention, and dependencies
+
+Execution control verifies correspondence between the authorized HANDOFF package and the data actually submitted for transfer.
+
+Checks include:
+
+- exact MANIFEST and component versions;
+- component identity and completeness;
+- integrity evidence and checksums or equivalent verification;
+- absence of unauthorized modification or substitution;
+- recipient and destination correspondence;
+- applicable dependency and ordering conditions.
+
+Duplicate detection considers, as applicable, HANDOFF identity, package/MANIFEST identity and version, recipient, operation context, and execution/attempt history.
+
+A potentially duplicated request is not automatically treated as a new authorized transfer. Its relationship to earlier executions and their outcomes must first be established.
+
+A new legitimate attempt after a confirmed failure or authorized recovery remains separately identifiable.
+
+Dependency evaluation and dependency-group semantics are supplied by T-01.D. A-04 applies the resulting dependency conditions to HANDOFF execution and records the relevant evaluation references. It must not independently redefine the shared dependency taxonomy.
+
+A dependent operation may start only when its required conditions are satisfied. UNKNOWN or unresolved mandatory dependencies block admission.
+
+#### 38.5.5. Parallel execution and resource coordination
+
+Parallel execution is permitted only where the relevant operations are independent and compatible with the HANDOFF contract, package integrity, dependencies, recipient constraints, and applicable permissions.
+
+A-04 prevents conflicting delivery operations from producing inconsistent package versions, duplicate acceptance outcomes, or incompatible modifications.
+
+Shared resource coordination is provided through T-01.D, including:
+
+- resource availability and capacity;
+- reservations and actual consumption;
+- RESOURCE LOCK and RESOURCE LEASE;
+- concurrent allocation and conflict prevention;
+- DEADLOCK detection and controlled resolution;
+- resource fairness and starvation detection;
+- release, recovery, and reconciliation.
+
+A-04 supplies HANDOFF-specific resource requirements and applies the shared coordination decisions. It does not create a second resource ledger or independent lock/lease lifecycle.
+
+Unknown resource use is not treated as confirmed release or free capacity.
+
+#### 38.5.6. Priorities, execution queue, and retry policy
+
+HANDOFF and its individual delivery operations may have separately recorded priorities.
+
+Priority assignment may consider urgency, criticality, contractual deadlines, dependencies, recipient constraints, and operational risk.
+
+Priority does not:
+
+- bypass authorization or mandatory approvals;
+- override unresolved integrity or security conditions;
+- bypass mandatory dependencies;
+- authorize unsafe parallel execution;
+- automatically interrupt an active execution.
+
+Priority changes record the previous and new values, responsible actor, timestamp, and reason.
+
+The HANDOFF execution queue records, as applicable:
+
+- HANDOFF and operation identity;
+- priority and time of admission to the queue;
+- current readiness and blocking conditions;
+- dependency evaluation references;
+- resource availability;
+- queue position or ordering basis;
+- changes, suspension, removal, and re-entry;
+- the reason and actor/system responsible for each change.
+
+Before an item leaves the queue for actual execution, its mandatory conditions are re-evaluated.
+
+Queue residence does not itself constitute authorization to execute.
+
+The queue policy must provide visibility into prolonged waiting and prevent indefinite starvation. Resource fairness and resource-allocation behavior remain governed by T-01.D.
+
+The retry policy defines, as applicable:
+
+- retry eligibility by failure category;
+- maximum permitted attempts;
+- retry intervals and backoff conditions;
+- conditions requiring renewed authorization;
+- treatment of partially completed operations;
+- handling of UNKNOWN outcomes;
+- idempotency and duplicate-prevention requirements;
+- conditions requiring human review or intervention.
+
+A retry is not justified by timeout or missing acknowledgement alone.
+
+Confirmed operations are not repeated without a valid and recorded basis. Every retry or resumption retains its own identity and links to the preceding execution/attempt history.
+
+Exact retry limits, intervals, algorithms, and transaction boundaries remain technical-design work.
+
+#### 38.5.7. Execution error classification and root-cause analysis
+
+A-04 uses the following HANDOFF execution error categories:
+
+- **TRANSIENT** — a temporary condition that may permit a controlled retry after revalidation;
+- **PERMANENT** — a condition not expected to be resolved by an ordinary retry;
+- **CONFIGURATION** — an invalid or incompatible configuration;
+- **AUTHORIZATION** — missing, invalid, expired, or revoked authority or approval;
+- **INTEGRITY** — corruption, mismatch, unauthorized modification, or failed integrity verification;
+- **DEPENDENCY** — an unmet, failed, or unresolved prerequisite;
+- **RESOURCE** — unavailable, insufficient, conflicting, or unreconciled resources;
+- **UNKNOWN** — the cause has not yet been established.
+
+The category influences the permitted response but does not itself establish the root cause or authorize a retry.
+
+ROOT CAUSE ANALYSIS links the observed error to the exact HANDOFF, execution, attempt, operation, package version, and relevant evidence.
+
+It distinguishes:
+
+- confirmed root cause;
+- contributing factors;
+- observed symptoms;
+- unverified explanations or hypotheses;
+- unresolved cause.
+
+Diagnostic conclusions identify their evidence and confidence/verification status. An unconfirmed hypothesis must not be presented as an established cause.
+
+Corrective actions are recorded separately from diagnosis. Their execution does not by itself prove that the cause has been eliminated.
+
+Where required by the applicable governance rules, critical root-cause conclusions and corrective actions receive independent human verification.
+
+#### 38.5.8. Execution event log, monitoring, and notifications
+
+A-04 requires a HANDOFF-specific execution view over the shared EVENT / HISTORY mechanisms.
+
+The relevant event history must permit reconstruction of:
+
+- execution and attempt creation;
+- admission and authorization decisions;
+- execution state transitions;
+- operation starts, completions, and outcomes;
+- retries, resumptions, cancellations, and interruptions;
+- errors, blocking conditions, and their resolution;
+- priority and queue changes;
+- dependency and resource coordination outcomes;
+- delivery-channel changes;
+- correction and redelivery;
+- actions performed by participants and automated components.
+
+Each event retains its identity, timestamp, source, relevant HANDOFF and execution/attempt references, and supporting evidence where applicable.
+
+The shared event/history architecture remains authoritative for generic event identity, integrity, and retention mechanisms. A-04 supplies the domain-specific meaning and relationships of HANDOFF execution events.
+
+EXECUTION MONITORING provides authorized participants with visibility into, as applicable:
+
+- current HANDOFF and execution status;
+- active and waiting operations;
+- progress and last confirmed stage;
+- outstanding dependencies;
+- queue and priority state;
+- resource availability and relevant conflicts;
+- errors, warnings, and blocking conditions;
+- timeout and deadline deviations;
+- unresolved and unknown outcomes.
+
+Monitoring is observational. Viewing a status does not grant authority to alter execution, retry, cancel, or release resources.
+
+EXECUTION EVENT NOTIFICATIONS may be triggered by critical errors, interruption, timeout, prolonged waiting, blocking conditions, resource conflicts, successful execution, or a required human decision.
+
+Notification rules respect participant roles, authority, relevance, and urgency.
+
+The following events are distinct and must not be inferred from one another:
+
+- notification created;
+- notification sent;
+- notification delivered;
+- notification received;
+- notification acknowledged;
+- required response recorded.
+
+Sending a notification does not prove receipt or acknowledgement. Silence is not consent or approval.
+
+#### 38.5.9. Completion, correction, and redelivery
+
+Before execution is considered successfully completed, A-04 verifies:
+
+- completion of mandatory operations and dependencies;
+- correspondence of the resulting package to the applicable HANDOFF MANIFEST;
+- required integrity checks;
+- presence of mandatory results and evidence;
+- absence of unresolved critical errors or blocking conditions;
+- compliance with the applicable HANDOFF CONTRACT.
+
+Execution success, technical delivery, recipient receipt, integrity verification, recipient acceptance, and HANDOFF closure remain separate outcomes.
+
+Where a recipient rejects a result or requests correction, the original result, package version, execution history, and rejection evidence remain preserved.
+
+A corrected result or component receives a new version/identity as applicable, is linked to the original and the reason for correction, and is subject to renewed contract and integrity checks.
+
+Redelivery is represented by a separate controlled delivery record and does not overwrite the original delivery or acceptance outcome.
+
+The applicable component-level and package-level acceptance rules remain governed by §38.7.
+
+#### 38.5.10. Responsibility boundary and implementation status
+
+A-04 owns the HANDOFF-specific execution and delivery requirements, including recipient context, contract application, execution records, delivery attempts, delivery outcomes, and correction/redelivery control.
+
+T-01.D owns shared dependency evaluation, admission coordination, concurrency, and resource coordination.
+
+T-01.C owns shared EVENT, STATE, HISTORY, and recovery mechanisms.
+
+T-01.E governs ENGINE request/response interaction and does not replace HANDOFF delivery to recipient systems.
+
+The functional requirements in this subsection do not imply that execution queues, retry algorithms, event adapters, monitoring interfaces, or technical state machines have already been implemented.
+
+Their physical schemas, interfaces, transaction boundaries, operational policies, and executable tests remain subject to technical design and validation.
 
 ### 38.6. Receipt, integrity, and reconciliation
 
@@ -1960,6 +2233,26 @@ When the contract requires an indivisible package, partial acceptance is not per
 
 **PARTIALLY_ACCEPTED does not mean HANDOFF_CLOSED.** Closure requires all mandatory components and obligations to be resolved, or an explicitly authorized partial-closure path where the contract permits it. Closure also considers access and usage conditions, outstanding corrections, unresolved exceptions/disputes, notifications, retention, and required evidence.
 
+**Recipient rejection reason categories.**
+
+A recipient rejection or correction request is linked to one or more explicit reason categories:
+
+- **CONTENT_MISMATCH** — delivered content does not correspond to the agreed content or purpose;
+- **INCOMPLETE_DELIVERY** — one or more mandatory components or required elements are missing;
+- **INTEGRITY_FAILURE** — integrity verification failed or the delivered material was corrupted or altered;
+- **CONTRACT_NONCOMPLIANCE** — the delivered result does not satisfy an applicable HANDOFF CONTRACT requirement;
+- **FORMAT_MISMATCH** — the delivered format is unsupported or incompatible with the receiving destination;
+- **QUALITY_FAILURE** — the result does not satisfy the applicable quality or acceptance criteria;
+- **OTHER** — another reason requiring an explicit explanation.
+
+The rejection record identifies the exact HANDOFF, MANIFEST/package version, affected component or package, recipient decision-maker, timestamp, reason category, explanation, and supporting evidence where available.
+
+Multiple reason categories may be recorded when independently justified.
+
+A reason category is not itself a correction instruction or authorization for redelivery. The required corrective action and its authorization are recorded separately.
+
+The original rejection remains immutable. A subsequent clarification, revised assessment, or withdrawal is a new linked event.
+
 ### 38.8. Exception, dispute, closure, knowledge, and governance management
 
 A HANDOFF exception is registered, classified, assigned severity and urgency, and linked to affected HANDOFF objects and evidence. The process covers accountable ownership, investigation, root-cause analysis, containment, resolution planning, controlled execution, independent verification, reopening, recurrence, and closure.
@@ -1983,6 +2276,22 @@ HANDOFF closure, EXCEPTION resolution, and DISPUTE closure are independent lifec
 Improvement recommendations use the source-defined lifecycle PROPOSED, UNDER_REVIEW, APPROVED, REJECTED, DEFERRED, IMPLEMENTED, VERIFIED. Approval and implementation authorization are distinct; implementation and effectiveness verification are distinct. If effectiveness evidence is insufficient, the item remains IMPLEMENTED and the validation result is recorded as EFFECTIVENESS_UNVERIFIED. Metrics, trends, prevention recommendations, effectiveness checks, and governance reports feed into controlled process improvement without rewriting historical records.
 
 Governance reports identify period, version, sources, recipients, access scope, review owner, and follow-up responsibility. REPORT_ISSUED, REPORT_DELIVERED, REPORT_ACKNOWLEDGED, REPORT_REVIEWED, and REPORT_RESPONSE_RECORDED are distinct events. Receipt, acknowledgement, and agreement are not interchangeable; silence is not agreement.
+
+**Execution error diagnosis and root-cause linkage.**
+
+Execution error classification under §38.5.7 and HANDOFF EXCEPTION investigation under this subsection are related but distinct responsibilities.
+
+An execution error may be classified before its root cause is known. A HANDOFF EXCEPTION is registered where the applicable exception criteria are met; not every transient execution error automatically requires a separate exception case.
+
+Where an exception is opened, its investigation references the relevant error category, HANDOFF EXECUTION, HANDOFF ATTEMPT, operation, evidence, and diagnostic findings.
+
+The investigation preserves the distinction between confirmed root cause, contributing factors, symptoms, and hypotheses.
+
+A corrective action must identify the diagnosed cause or the unresolved condition it addresses, its owner, authorization, expected result, and verification criteria.
+
+The result of corrective-action verification is recorded separately from the original error and execution outcome.
+
+The generic exception lifecycle, investigation governance, independent verification, and closure rules remain governed by this subsection and the shared governance architecture.
 
 ### 38.9. Lifecycle summary and status distinctions
 
@@ -2017,6 +2326,20 @@ A-04 uses the shared models without duplicating them:
 PROVENANCE is preserved across the transfer: the package references exact source objects and revisions, the applicable contract, execution records, receipt evidence, acceptance outcomes, corrections, and closure.
 
 The relationship to EDITOR, ATELIER, PRINT CORE, and other recipients is governed by destination-specific contracts. The existing PRINT MASTER / placement / production handoff material in §15 remains a specific production-domain path; it does not replace or narrow the general A-04 HANDOFF MANAGER responsibility.
+
+**T-01.D application to HANDOFF execution.**
+
+T-01.D provides shared dependency, admission, concurrency, and resource-coordination mechanisms. A-04 applies these mechanisms to HANDOFF-specific operations and recipient delivery requirements.
+
+The distinction is:
+
+- T-01.D evaluates shared dependencies and execution eligibility; A-04 supplies HANDOFF-specific prerequisites and applies the resulting conditions to a transfer.
+- T-01.D coordinates shared resources, locks, leases, capacity, and recovery; A-04 declares HANDOFF-specific resource requirements and observes the coordination outcomes.
+- T-01.D governs shared concurrency and resource fairness; A-04 defines which HANDOFF operations are independent and may safely execute in parallel.
+- T-01.C provides generic EVENT / STATE / HISTORY mechanisms; A-04 defines the HANDOFF-specific event meaning and required operational evidence.
+- A-04 retains responsibility for HANDOFF execution identity, delivery attempts, recipient context, delivery outcomes, and correction/redelivery.
+
+No second dependency engine, admission subsystem, resource ledger, generic event log, or independent execution scheduler is introduced by this consolidation.
 
 ### 38.12. Transfer object types, recipients, and directions
 
@@ -2136,7 +2459,7 @@ Authority and role are checked immediately before each significant action. Separ
 | §116 | HANDOFF object types, recipient/direction, permissions, lifecycle, manifest, delivery modes/channels, cancellation/revocation, access, return transfer, and A-03 intake boundary |
 | §117 | PROVENANCE chain, evidence, pre-use validation, dependency checks, and correction of provenance gaps |
 | §118 | Destination-specific contracts and contract governance |
-| §119 | Execution, delivery control, retries, correction and delivery outcomes, including the agreed PARTIAL DELIVERY ACCEPTANCE decision (1.173) |
+| §119 (1.151–1.173) | HANDOFF execution authorization and final admission; HANDOFF EXECUTION / ATTEMPT identity and history; execution lifecycle, timeout, interruption, UNKNOWN outcome and safe resumption; package integrity, duplicate prevention and dependency checks; parallel execution and T-01.D resource coordination; priorities, queue, fairness and retry policy; error classification and root-cause analysis; execution event history, monitoring and notifications; completion, recipient rejection categories, correction and redelivery; PARTIAL DELIVERY ACCEPTANCE decision 1.173 → 38.5 / 38.7 / 38.8 / 38.10 / E2E scenarios |
 | §120 (1.174–1.198) | Recipient receipt confirmation and evidence validation; acknowledgement timeout; sender/recipient status reconciliation; offline confirmation retrieval; receipt completeness and partial receipt; component integrity, duplicate and dependency/order checks; source authentication and access control; quarantine and authorized disposition; reconciliation authority, deadlines, evidence, versioned report and reopening; anomaly detection, channel reliability and comparative analysis; failover, isolated backup-channel testing and failback → 38.6 / A04-E2E-07 / AC-36–AC-43 |
 | §121.1–§121.3 (1.199–1.206) | HANDOFF closure eligibility, final status/record, post-closure access, correction/reopening, retention/disposition, final notification, and lifecycle completion verification → E2E-08 |
 | §121.4 (1.207–1.210) | Lifecycle metrics, improvement recommendations/tracking, authorization boundary, and effectiveness validation → 38.8 / E2E-10 / AC-28–AC-35 |
@@ -2146,6 +2469,16 @@ Authority and role are checked immediately before each significant action. Separ
 | §122.1–§122.2 (1.224–1.232) | Exception registration/classification, severity/priority, ownership, investigation, containment, resolution planning/execution/verification, reopening and recurrence → 38.8 / E2E-09 |
 | §122.3–§122.5 (1.233–1.244) | Dispute registration/evidence/review/decision/appeal/closure, cross-impact, escalation, deadlines, communication, audit trail, and finalization verification → 38.8 / E2E-09 |
 | §122.6–§122.7 (1.245–1.250) | Lessons learned, trends, prevention recommendations/validation, governance review and reporting → 38.8 / E2E-10 / AC-28–AC-35 |
+
+**§119 source reconciliation note.**
+
+The functional consolidation of §119 distinguishes HANDOFF-specific responsibilities from shared T-01.C and T-01.D mechanisms. Reuse of a shared mechanism does not mean that its HANDOFF-specific application, evidence requirements, or recipient-facing behavior can be omitted.
+
+Decision 1.173 — PARTIAL DELIVERY ACCEPTANCE — is already AGREED and represented in §38.7. It is not reopened by this consolidation.
+
+The duplicate source identifier 1.151 remains a source-register normalization issue: the APPROVAL EXPIRATION question in §118 and the HANDOFF execution-authorization item in §119 are separate matters and must not be conflated.
+
+The reviewed §119 source material has been reconciled thematically for this package. This does not claim that all DRAGA1 source material has undergone complete sequential review.
 
 The following remain OPEN or require technical design:
 - APPROVAL EXPIRATION (source issue 1.151);
@@ -2159,7 +2492,9 @@ The following remain OPEN or require technical design:
 - partial-operation recovery, resource coordination details, metrics, and notifications;
 - execution of the defined end-to-end scenarios, integration tests, and operational monitoring.
 
-**Functional decision status:** A-04 and GCC-12 responsibilities are consolidated at functional architectural level for the reviewed DRAGA1 §§120–122 source ranges. Receipt, reconciliation, HANDOFF closure, exception/dispute lifecycle, and related governance controls are represented in the functional architecture and cross-scenario acceptance criteria.  
+**Functional decision status:** A-04 and GCC-12 responsibilities are consolidated at functional architectural level for the reviewed DRAGA1 §§119–122 source ranges. Execution/delivery control from §119, receipt and reconciliation from §120, HANDOFF closure from §121, and exception/dispute lifecycle from §122 are represented in the functional architecture and cross-scenario acceptance criteria.  
+**Source review limitation:** This consolidation reflects the reviewed source ranges §§119–122. It does not claim that the full DRAGA1 has undergone complete sequential reconciliation.  
+**Not claimed:** completed technical design, implementation, testing, deployment, or operational readiness.  
 **Source review limitation:** This consolidation reflects the reviewed source ranges §§120–122. It does not claim that the full DRAGA1 has undergone complete sequential reconciliation.  
 **Not claimed:** completed technical design, implementation, testing, deployment, or operational readiness.
 
@@ -2651,6 +2986,18 @@ No retry is initiated merely because acknowledgement is late or absent. If the p
 | AC-41 | Reconciliation has an accountable owner, applicable deadline, preserved evidence, and a separate identifiable/versioned report; reopening preserves the original report and creates a linked new record/version. |
 | AC-42 | Receipt and reconciliation analytics disclose observation period, data volume, source indicators, calculation method, and limitations; channel comparison uses common criteria and comparable evidence. |
 | AC-43 | Backup-channel readiness, failover, isolated backup testing, and controlled failback are evidenced; testing creates no real receipt or acceptance, and channel switching does not bypass authorization or lose active-operation history. |
+| AC-44 | Every actual HANDOFF execution launch has a distinct traceable execution record. |
+| AC-45 | HANDOFF EXECUTION and HANDOFF ATTEMPT retain distinct identities and causal links; their physical cardinality remains subject to technical design. |
+| AC-46 | An UNKNOWN outcome or timeout does not automatically authorize a retry or establish failure. |
+| AC-47 | Confirmed operations are not repeated without a valid and recorded basis. |
+| AC-48 | Mandatory dependencies and resource conditions are re-evaluated before actual execution. |
+| AC-49 | Priority and queue changes preserve their author, reason, timestamp, and history. |
+| AC-50 | Retry decisions are consistent with the applicable error category, authorization, idempotency, and partial-execution state. |
+| AC-51 | Execution monitoring and notifications do not grant operational authority. |
+| AC-52 | Error classification is distinct from confirmed root-cause findings. |
+| AC-53 | Recipient rejection is linked to an explicit reason category and exact package/component version. |
+| AC-54 | Corrected components and redelivery preserve the original result, rejection, and delivery history. |
+| AC-55 | Partial acceptance remains governed by §38.7 and does not automatically establish HANDOFF closure. |
 
 #### 38.17.13. Cross-scenario reopening and lifecycle distinctions
 
