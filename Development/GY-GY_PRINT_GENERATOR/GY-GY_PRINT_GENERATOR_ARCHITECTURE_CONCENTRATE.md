@@ -1,9 +1,9 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.8.1
+- **Version:** 0.8.2
 - **Date:** 2026-12-29
-- **Status:** Consolidated architectural baseline updated with the agreed functional architecture for GAP-05.2–GAP-05.4 and the current partial GAP-05.5 monitoring/response model; DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, and implementation are not completed
+- **Status:** Consolidated architectural baseline updated with the agreed functional architecture for GAP-05.2–GAP-05.5; DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, and implementation are not completed
 - **Supersedes:** v0.7.6
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
@@ -2524,7 +2524,7 @@ Percentages below are qualitative estimates of functional-model maturity, not me
 | GAP-05.2 — ENGINE CAPABILITIES & COMPATIBILITY | 85% | Functional model agreed; detailed evidence rules, schemas, test profiles, and implementation remain open. |
 | GAP-05.3 — ENGINE SELECTION LOGIC | 90% | Selection, ranking, primary/fallback, rejection trace, and substitution-equivalence model agreed; technical algorithms and evidence-backed validation remain open. |
 | GAP-05.4 — ENGINE EXECUTION READINESS | 100% | Functional readiness dimensions, change control, readiness record, and package boundaries agreed; technical implementation and tests remain open. |
-| GAP-05.5 — ENGINE EXECUTION MONITORING & RESPONSE CONTROL | 60% | Monitoring and response-handling foundations agreed; error classification, retry/recovery/escalation rules, and complete technical contracts remain unfinished. |
+| GAP-05.5 — ENGINE EXECUTION MONITORING & RESPONSE CONTROL | 90% | Functional model agreed across monitoring, response handling, error classification, retry, recovery/resumption, cancellation/abort, and escalation; provider-specific parameters, detailed T-01.C/T-01.E mappings, technical contracts, tests, and implementation remain open. |
 
 These percentages must be updated when substantive functional decisions are accepted or gaps are closed. Do not increase them merely because prose has been moved into this document. Do not derive a single GAP-05 aggregate percentage by averaging unlike work packages.
 
@@ -2766,17 +2766,15 @@ These outcomes do not replace ENGINE EXECUTION state or RESULT lifecycle status.
 - T-01.E defines engine request/response contracts.
 - RESULT VALIDATION/QC checks the actual result against specification and output/production criteria.
 
-#### 39.5.5. Open work — do not treat GAP-05.5 as closed
+#### 39.5.5. Remaining technical work
 
-The following have not yet been functionally completed in this work sequence:
-- ENGINE ERROR CLASSIFICATION and reason-code taxonomy;
-- distinction among provider/engine errors, transport errors, contract errors, malformed responses, policy/authorization blocks, resource failures and internal GENERATOR failures;
-- retry eligibility, retry limits/backoff, retryable vs non-retryable conditions, and authorization/resource revalidation on retry;
-- reconciliation rules for UNKNOWN start/completion and late/duplicate/conflicting responses;
-- recovery, resumption, cancellation/abort semantics and escalation paths;
-- monitoring deadlines/SLAs and provider-specific timeout behavior;
-- detailed event/state mapping into T-01.C and contract details in T-01.E;
-- technical schema, API/adapter contracts, executable tests and implementation.
+The functional areas listed below are now covered by the agreed GAP-05.5 model in Section 40. The following implementation-level and provider-specific work remains open:
+- provider-specific reason-code mapping and diagnostic normalization for EC-01–EC-08;
+- numeric retry limits, backoff, timeout and monitoring deadlines by ENGINE/CONNECTION/operation;
+- provider-specific support and guarantees for cancellation, execution-state queries, response retrieval and resumption;
+- detailed event/state mapping into T-01.C and contract fields/error scenarios in T-01.E;
+- technical schema, API/adapter contracts, executable tests and implementation;
+- reconciliation of canonical naming for related milestones and execution states.
 
 No automatic retry may be inferred from TIMEOUT or missing response. Reconcile uncertain execution state first, preserve idempotency/correlation, and do not create duplicate execution effects.
 
@@ -2812,3 +2810,247 @@ Still required:
 6. Only after separate authorization for each transfer, verify the actual destination content after the write.
 
 DRAGA1 has not been modified by this update. No code, database schema, technical implementation, or test suite has been changed or claimed complete.
+
+
+## 40. GAP-05.5 — ENGINE EXECUTION MONITORING & RESPONSE CONTROL
+
+**Status:** Functional model agreed at approximately 90% qualitative readiness. This section consolidates the agreed monitoring, response handling, error classification, retry, recovery/resumption, cancellation/abort, and escalation controls. The percentage is not implementation progress or test coverage. Sequential DRAGA1 reconciliation remains incomplete.
+
+### 40.1. Purpose and boundaries
+
+GAP-05.5 defines how GENERATOR monitors ENGINE execution, receives and validates responses, classifies errors, controls retries, restores interrupted operations, handles cancellation/abort, and escalates unresolved problems.
+
+Mandatory distinctions:
+- ENGINE execution, RESPONSE processing, and RESULT lifecycle are separate processes.
+- A connection failure does not prove that execution stopped.
+- A received response is not automatically an accepted RESULT.
+- Recovery does not automatically create a new ATTEMPT.
+- Shared events, states, history, correlation, and recovery remain under T-01.C; no parallel history system is introduced.
+
+### 40.2. ENGINE EXECUTION MONITORING v0.1
+
+Five monitoring areas:
+- **EM-01 DISPATCH:** request transmission and transport confirmation.
+- **EM-02 EXECUTION STATE:** ENGINE acknowledgement, start, progress, and completion.
+- **EM-03 CONNECTION:** connection state and ability to receive a response.
+- **EM-04 RESPONSE:** response receipt, structure, and completeness.
+- **EM-05 TIME & FAILURE:** timeouts, errors, delays, and missing responses.
+
+Agreed normal monitoring milestones:
+DISPATCH_PENDING, DISPATCHED, ENGINE_ACKNOWLEDGED, EXECUTING, ENGINE_COMPLETED, RESPONSE_RECEIVED, RESPONSE_VALIDATED.
+
+Exceptional observations:
+DISPATCH_FAILED, EXECUTION_FAILED, TIMEOUT, CONNECTION_LOST, RESPONSE_INVALID, EXECUTION_UNKNOWN.
+
+These are not one simple linear state machine. Connection loss may occur at different execution stages. The terms ENGINE_ACKNOWLEDGED and ACCEPTED are retained as distinct labels pending canonical state-vocabulary reconciliation; they must not be silently treated as synonyms.
+
+Mandatory distinction: ENGINE COMPLETED ≠ RESULT ACCEPTED ≠ QUALITY PASSED.
+
+### 40.3. RESPONSE HANDLING RULES RP-01–RP-05
+
+- **RP-01 PARTIAL RESPONSE:** preserve received material, mark incompleteness, and await continuation or record the incomplete outcome. A partial response is not a complete RESULT.
+- **RP-02 MULTIPLE OUTPUTS:** each distinct output item/variant has its own identity and links to the originating JOB, ATTEMPT, and RESPONSE.
+- **RP-03 MULTIPLE FILES:** verify file-set completeness and each file's relationship/purpose; one output item may consist of multiple files.
+- **RP-04 LATE RESPONSE:** correlate a late response to its original execution, including after TIMEOUT. Timeout alone neither cancels execution nor creates a new ATTEMPT.
+- **RP-05 CONFLICTING RESPONSE:** preserve contradictory facts and route them to reconciliation; do not silently overwrite or arbitrarily select one.
+
+Logical correlation identifiers:
+job_id, generation_operation_id, execution_attempt_id, engine_id, engine_version_id, connection_id, request_id, response_id, output_item_id, asset_id.
+
+Response-processing outcomes:
+RESPONSE_COMPLETE, RESPONSE_PARTIAL, RESPONSE_INVALID, RESPONSE_CONFLICTED, RESPONSE_UNCORRELATED, RESPONSE_PENDING.
+
+These outcomes do not replace ENGINE EXECUTION state or RESULT lifecycle status. A response without reliable correlation must not automatically enter the user-facing FEED.
+
+### 40.4. ENGINE ERROR CLASSIFICATION v0.1
+
+Error categories:
+- **EC-01 ENGINE / PROVIDER ERROR:** error originating in ENGINE or provider operation.
+- **EC-02 TRANSPORT / CONNECTION ERROR:** network, transport, endpoint, or connection failure.
+- **EC-03 EXECUTION ERROR:** accepted execution could not be completed.
+- **EC-04 RESOURCE ERROR:** insufficient resources, quota exhaustion, or resource unavailability.
+- **EC-05 CONFIGURATION ERROR:** invalid or incompatible ENGINE/CONNECTION configuration.
+- **EC-06 CONTRACT / RESPONSE ERROR:** contract violation, malformed response, missing required fields, or invalid payload.
+- **EC-07 AUTHORIZATION / POLICY ERROR:** missing, expired, revoked, or denied authorization; policy block.
+- **EC-08 GENERATOR INTERNAL ERROR:** internal GENERATOR failure during preparation, dispatch, intake, or processing.
+
+Each error has three independent characteristics:
+- **ERROR CLASS:** one or more applicable error categories.
+- **SEVERITY:** CRITICAL, HIGH, MEDIUM, or LOW.
+- **EXECUTION STATE:** NOT_STARTED, DISPATCHED, ACCEPTED, EXECUTING, COMPLETED, FAILED, or UNKNOWN.
+
+ERROR CLASS, SEVERITY, and EXECUTION STATE are independent; one must not be inferred from another. In particular, UNKNOWN is not FAILED.
+
+**ERROR RECORD v0.1** logically captures:
+error_id; JOB / GENERATION OPERATION / ATTEMPT; request_id / response_id; ENGINE / VERSION / CONNECTION; error_class; reason_code; severity; execution_state; retryability; detection_source; error_timestamp; evidence_reference; diagnostic_message; resolution_status.
+
+These are logical fields, not an approved physical database schema. One operation may have multiple related error records; facts are retained rather than collapsed into a single guessed cause.
+
+### 40.5. RETRY ELIGIBILITY & CONTROL v0.1
+
+Retry eligibility outcomes:
+- **RETRY_ALLOWED:** retry is safe and authorized.
+- **RETRY_CONDITIONAL:** retry may proceed only after stated conditions are met.
+- **RETRY_BLOCKED:** retry is prohibited.
+- **RETRY_UNKNOWN:** retry safety has not been established.
+
+Mandatory checks:
+- **RT-01:** execution state is known with sufficient confidence.
+- **RT-02:** duplicate execution and side-effect risks are controlled.
+- **RT-03:** the classified cause permits retry.
+- **RT-04:** ENGINE/CONNECTION is available, or an independently assessed permitted fallback is selected.
+- **RT-05:** resources and configuration are rechecked.
+- **RT-06:** current AUTHORIZATION covers the new ATTEMPT.
+
+Rules:
+1. No infinite automatic retry chains.
+2. Retry limits and backoff are defined by the applicable ENGINE/provider and operation policy; no universal numeric limit is assumed here.
+3. Each actually started technical retry receives a new ATTEMPT.
+4. A readiness recheck alone does not create an ATTEMPT.
+5. Every attempt, cause, engine choice, authorization basis, and outcome is retained.
+6. Exhausted retries lead to RECOVERY or ESCALATION, not uncontrolled repetition.
+7. A material change to GENERATION SPECIFICATION, STYLE, or OUTPUT PROFILE requires a new specification and JOB under the existing change rules.
+
+A TIMEOUT or missing response does not itself authorize retry. If execution is UNKNOWN, reconciliation must establish the actual state and duplicate-effect risk first.
+
+### 40.6. RECOVERY & RESUMPTION CONTROL v0.1
+
+Recovery types:
+- **RCY-01 CONNECTION RECOVERY:** restore or re-establish ENGINE connection.
+- **RCY-02 EXECUTION STATE RECOVERY:** determine the actual execution state.
+- **RCY-03 RESPONSE RECOVERY:** retrieve or restore a missing, delayed, or interrupted response.
+- **RCY-04 RESULT RECOVERY:** restore correct RESULT / ASSET registration from received evidence.
+- **RCY-05 RESOURCE RECOVERY:** restore required resource availability.
+- **RCY-06 GENERATOR PROCESS RECOVERY:** restore an interrupted internal GENERATOR process.
+
+**RESUMPTION POINT** records the JOB and ATTEMPT, last confirmed execution stage, confirmed and unfinished actions, received RESPONSE / RESULT / ASSET, checks that must be repeated, and remaining blocking conditions.
+
+A RESUMPTION POINT is a recovery reference, not a new JOB or ATTEMPT.
+
+Possible recovery decisions:
+RESUME, RETRY, WAIT, RECONCILE, ABORT, ESCALATE.
+
+Seven preservation rules:
+1. Received data is not discarded merely because execution was interrupted.
+2. A partial RESPONSE is not automatically promoted to a complete RESULT.
+3. A late RESPONSE is correlated to the original execution.
+4. Re-receipt of the same RESPONSE must not create a duplicate RESULT.
+5. Conflicting facts are preserved and reconciled.
+6. History is append-only for new facts; earlier events are not rewritten.
+7. RESUMPTION does not bypass current AUTHORIZATION or renewed resource/readiness checks.
+
+### 40.7. CANCELLATION & ABORT CONTROL v0.1
+
+**CANCELLATION** is a request to stop an operation. **ABORT** is controlled termination of execution where the mechanism supports it and termination is confirmed.
+
+Scenarios:
+- **CA-01:** before DISPATCH — prevent launch.
+- **CA-02:** after DISPATCH but before acknowledgement — request cancellation and establish actual state.
+- **CA-03:** during EXECUTION — request ENGINE stop if supported; verify actual termination.
+- **CA-04:** after ENGINE COMPLETED — do not represent completed execution as cancelled.
+- **CA-05:** during RESPONSE PROCESSING — preserve material already received.
+- **CA-06:** while state is UNKNOWN — do not claim cancellation succeeded without confirmation.
+
+Cancellation/abort states:
+CANCELLATION_REQUESTED, CANCELLATION_ACCEPTED, CANCELLATION_REJECTED, ABORT_IN_PROGRESS, ABORTED, CANCELLATION_UNCONFIRMED, CANCELLATION_FAILED, TOO_LATE_TO_CANCEL.
+
+Seven guarantees:
+1. Cancellation does not erase JOB or ATTEMPT history.
+2. Received RESPONSE, RESULT, and ASSET are preserved.
+3. Cancellation does not automatically delete user materials.
+4. A subsequent launch follows RETRY CONTROL and applicable authorization.
+5. A completed execution remains recorded even if cancellation was requested later.
+6. An uncertain cancellation outcome requires reconciliation.
+7. The user must not be told execution has stopped until that is confirmed.
+
+Provider acceptance of a cancellation request is not, by itself, proof that execution stopped.
+
+### 40.8. ESCALATION CONTROL v0.1
+
+Escalation levels:
+- **L0 AUTOMATED HANDLING:** permitted automated diagnosis and handling.
+- **L1 GENERATOR OPERATIONS:** GENERATOR operational handling.
+- **L2 ENGINE / PROVIDER SUPPORT:** ENGINE, VERSION, CONNECTION, and provider issues.
+- **L3 ORCHESTRA / SYSTEM COORDINATION:** cross-system, infrastructure, and shared-resource issues.
+- **L4 AUTHORIZATION / GOVERNANCE:** authorization, policy, security, and contested decisions.
+
+Escalation routes to the responsible owner; it need not pass sequentially through every level.
+
+Escalation triggers:
+- **ES-01:** repeated errors after permitted retries.
+- **ES-02:** EXECUTION STATE remains UNKNOWN.
+- **ES-03:** conflicting RESPONSE or RESULT.
+- **ES-04:** ENGINE EXECUTION CONTRACT violation.
+- **ES-05:** critical error or integrity risk.
+- **ES-06:** mandatory resources unavailable.
+- **ES-07:** authorization denied or uncertain.
+- **ES-08:** recovery deadline exceeded.
+- **ES-09:** recurring ENGINE/provider issue.
+- **ES-10:** issue exceeds the current owner's authority.
+
+**ESCALATION RECORD** logically captures escalation_id; JOB / GENERATION OPERATION / ATTEMPT; originating error and classification; confirmed execution state; recovery/retry history; related RESPONSE / RESULT / ASSET; actions already taken; unresolved risks and uncertainties; requested decision; responsible recipient; timestamps and evidence.
+
+Escalation states:
+ESCALATION_PENDING, ESCALATED, ACKNOWLEDGED, UNDER_REVIEW, ACTION_REQUIRED, RESOLVED, REJECTED, CLOSED.
+
+RESOLVED and CLOSED are distinct: technical resolution does not necessarily mean all verification and closure obligations are complete.
+
+Seven governance rules:
+1. Escalation does not create a new JOB or ATTEMPT.
+2. Transfer of responsibility does not erase prior history or preservation duties.
+3. UNKNOWN and unverified assumptions remain explicit.
+4. Critical errors may immediately block further execution.
+5. Escalation does not bypass AUTHORIZATION CONTROL.
+6. Return to a lower level requires a recorded decision and conditions.
+7. Recurring errors feed ENGINE/provider reliability analysis and improvement.
+
+### 40.9. Responsibility and interface boundaries
+
+- **A-02:** accepted-plan execution, dispatch, ENGINE interaction, execution-side error handling and cancellation.
+- **A-03:** RESPONSE intake and RESULT / ASSET registration; actual result validation boundaries.
+- **A-05:** ENGINE, VERSION, CONNECTION, and CAPABILITY information.
+- **A-06:** compatibility assessment, selection, planning, and reassessment; not execution.
+- **T-01.C:** shared EVENT / STATE / HISTORY / RECOVERY / correlation; no parallel local history.
+- **T-01.D:** shared dependency and resource coordination.
+- **T-01.E:** ENGINE interaction and execution contracts.
+- **Authorization Control:** authorization decisions and enforcement.
+
+A-02 does not independently select or silently substitute ENGINE. A-06 does not launch ENGINE. A-03 does not treat successful ENGINE completion as quality acceptance.
+
+### 40.10. Cross-model invariants
+
+1. ENGINE CAPABILITY ≠ COMPATIBILITY ≠ RESOURCE SUFFICIENCY ≠ RESULT QUALITY.
+2. COMPATIBLE ≠ SELECTED ≠ READY ≠ EXECUTED.
+3. ENGINE COMPLETED ≠ RESPONSE VALIDATED ≠ RESULT ACCEPTED ≠ QUALITY PASSED.
+4. TIMEOUT ≠ EXECUTION FAILED.
+5. CANCELLATION REQUESTED ≠ ABORTED.
+6. RECOVERY ≠ RETRY.
+7. ESCALATED ≠ RESOLVED.
+8. Monitoring and response records do not create a parallel T-01.C history.
+
+### 40.11. Remaining technical work and open questions
+
+The functional model is agreed; the following work remains open and must not be represented as implemented:
+- provider-specific reason-code mapping and normalization for EC-01–EC-08;
+- numeric retry limits, backoff, timeouts, monitoring deadlines, and provider-specific SLAs;
+- actual provider support/guarantees for cancellation, execution-state queries, response retrieval, and resumption;
+- detailed event/state mapping into T-01.C;
+- detailed contract fields and error scenarios in T-01.E;
+- canonical reconciliation of milestone terminology, including ENGINE_ACKNOWLEDGED versus ACCEPTED;
+- physical schema, API/adapter contracts, executable tests, and implementation.
+
+### 40.12. Readiness and source reconciliation
+
+GAP-05.5 functional readiness is estimated at **90%**. This is a qualitative assessment of functional-model maturity, not test coverage or implementation progress.
+
+This update consolidates decisions accepted in the working conversation. It does **not** prove that every original DRAGA1 proposition has been reviewed and assigned a destination.
+
+The mandatory sequential DRAGA1 review remains open:
+1. Review the complete relevant GENERATOR material, including untagged passages and earlier source wording.
+2. Classify each proposition as new, refinement, correction, contradiction, open question, or already covered.
+3. Assign each proposition to the Extract, IF-REGISTRY, baseline, functional model, or technical specification as appropriate.
+4. Verify that no source meaning, condition, limitation, or historical decision is lost.
+5. Record unresolved discrepancies and preserve source traceability.
+6. After separately authorized transfers, verify the actual destination content.
+
+DRAGA1 has not been modified. No code, database schema, technical implementation, or test suite has been changed or claimed complete.
