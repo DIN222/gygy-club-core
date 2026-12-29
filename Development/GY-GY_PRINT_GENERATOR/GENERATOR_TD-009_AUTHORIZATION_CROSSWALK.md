@@ -1,8 +1,8 @@
 # GY-GY PRINT GENERATOR — TD-009 AUTHORIZATION & EXECUTION CROSSWALK
 
 - **Document:** GENERATOR_TD-009_AUTHORIZATION_CROSSWALK
-- **Version:** 0.1.0
-- **Date:** 2026-12-27
+- **Version:** 0.1.1
+- **Date:** 2026-12-29
 - **Status:** USER-AGREED ARCHITECTURAL REQUIREMENTS — CROSSWALK DRAFT — TECHNICAL DESIGN / IMPLEMENTATION NOT VERIFIED
 - **Repository:** `DIN222/gygy-club-core`
 - **Branch:** `main`
@@ -124,6 +124,50 @@ The following contracts are agreed architectural requirements. They are grouped 
 27. **Secrets & Keys Lifecycle.** Credentials and cryptographic keys are centrally governed, purpose/service/environment separated, least-privileged, rotated and revocable; secrets are never exposed in audit evidence.
 28. **Inter-System Identity & Authorization.** System authentication does not grant in-system permissions; inbound requests are independently authorized using SFW-010 and SFW-013 boundaries.
 29. **Event / Message Authenticity & Authorization.** Verify source, integrity, context and replay/deduplication; an event or message is not an authorization grant.
+
+### 6.4 Configuration and policy change authorization
+
+30. **Configuration & Policy Change Authorization.** Configuration changes and policy changes are independently protected actions. Authorization to perform an operational Generator action does not itself grant authority to modify configuration or policy. The change must be bound to the authenticated actor, the affected configuration or policy object, the applicable authority and policy version, and the proposed change. Policy modification requires the distinct authority assigned to the policy owner or governance role. The resulting decision and change evidence must be retained. Where a material change affects the applicability of earlier authorization decisions, those decisions must be revalidated before further protected actions. If authority or applicability cannot be verified, the change is held or denied.
+
+This contract is the Crosswalk destination for **DRAGA1 §106.6 source contract 17**. The functional wording above is an architectural elaboration for traceability; it is not presented as a verbatim quotation of the original source entry.
+
+### 6.5 Source traceability — DRAGA1 §106.6
+
+The source numbering below is preserved independently of the Crosswalk's internal contract numbering. This table prevents later regrouping of Crosswalk contracts from obscuring the original 29 source contracts.
+
+| DRAGA1 §106.6 source no. | Original source contract title | Crosswalk contract no. | Traceability |
+|---:|---|---:|---|
+| 1 | Authorization Context Contract | 1 | Direct |
+| 2 | Context Validity & Replay Protection | 2 | Direct |
+| 3 | Executor Change & Reauthorization | 3 | Direct |
+| 4 | Authorization Denial & Escalation Responsibility | 4 | Direct |
+| 5 | Authorization Decision Response | 5 | Direct |
+| 6 | Authorization / Execution / Business Outcome Separation | 12 | Direct; regrouped |
+| 7 | Conditional Authorization & Satisfaction Verification | 6 | Direct; regrouped |
+| 8 | Concurrent Operations & Authorization Consistency | 13 | Direct; regrouped |
+| 9 | Batch Authorization & Per-Item Enforcement | 14 | Direct; regrouped |
+| 10 | Nested Operations & Authority Constraint Propagation | 15 | Direct; regrouped |
+| 11 | Deferred Execution & Just-in-Time Authorization | 16 | Direct; regrouped |
+| 12 | Retry Authorization & Attempt Revalidation | 17 | Direct; regrouped |
+| 13 | Manual Intervention & Operator Authorization | 8 | Direct; regrouped |
+| 14 | Data / Artifact Version Binding & Authorized Transfer | 20 | Direct; regrouped |
+| 15 | External Data Transfer & Export Authorization | 21 | Direct; regrouped |
+| 16 | Data Lifecycle Action Authorization | 22 | Direct; regrouped |
+| 17 | Configuration & Policy Change Authorization | 30 | Restored as a standalone Crosswalk contract |
+| 18 | AI Agent Identity & Authorization Boundaries | 7 | Direct; regrouped |
+| 19 | Resource Ownership & Shared Access Authorization | 23 | Direct; regrouped |
+| 20 | Inter-System Identity & Authorization | 28 | Direct; regrouped |
+| 21 | Event / Message Authenticity & Authorization | 29 | Direct; regrouped |
+| 22 | Data Read & Disclosure Authorization | 24 | Direct; regrouped |
+| 23 | Privileged & Administrative Action Authorization | 10 | Direct; regrouped |
+| 24 | Environment Isolation & Cross-Environment Authorization | 26 | Direct; regrouped |
+| 25 | Recovery & Authorization Revalidation | 18 | Direct; regrouped |
+| 26 | Operation Participant Change & Authorization | 9 | Direct; regrouped |
+| 27 | Data Transformation & Derived Result Authorization | 25 | Direct; regrouped |
+| 28 | Mid-Execution Revocation & Controlled Interruption | 11 | Direct; regrouped |
+| 29 | Security Failure Handling | 19 | Direct; regrouped |
+
+**Traceability result:** all 29 numbered source contracts have an explicit Crosswalk destination. Crosswalk contract 27, **Secrets & Keys Lifecycle**, remains an additional standalone refinement of the wider DEC-13 requirements recorded after the numbered source-contract list; it is not a replacement for any of the 29 source contracts.
 
 The wider DEC-13 work also preserves policy governance/versioning, trust boundaries, emergency access, incident response, audit/evidence integrity and privacy enforcement. These requirements use the established shared authorities rather than creating parallel Club-wide systems.
 
