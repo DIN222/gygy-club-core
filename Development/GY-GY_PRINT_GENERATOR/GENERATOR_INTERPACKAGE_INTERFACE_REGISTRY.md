@@ -1,7 +1,7 @@
 # GENERATOR INTERPACKAGE INTERFACE REGISTRY (IF-REGISTRY)
 
-**Version:** 0.2  
-**Status:** Working functional registry; IF-BE-05 and IF-CE-06 functionally agreed and logically checked  
+**Version:** 0.3  
+**Status:** Working functional registry; IF-AB-01, IF-BE-05 and IF-CE-06 functionally agreed; IF-BE-05 and IF-CE-06 logically checked  
 **Scope:** T-01.A–T-01.E and cross-package interfaces, including A-04 HANDOFF boundaries  
 **Repository:** `DIN222/gygy-club-core`  
 **Location:** `Development/GY-GY_PRINT_GENERATOR/`
@@ -12,12 +12,13 @@
 
 This registry defines the logical contracts between the GENERATOR functional models T-01.A–T-01.E. It identifies providers, consumers, responsibilities, exchanged information, control rules, invariants, and unresolved decisions.
 
-Version 0.2 incorporates the agreed detailed contracts for:
+Version 0.3 incorporates the agreed detailed contracts for:
 
 - **IF-BE-05 — Domain Entities & ENGINE Interaction**;
-- **IF-CE-06 — Event/State & ENGINE Interaction**.
+- **IF-CE-06 — Event/State & ENGINE Interaction**;
+- **IF-AB-01 — Identity & Domain Entities**, including all seven boundaries AB-01–AB-07 and the A-04 HANDOFF crosswalk.
 
-The other seven interfaces remain at the working definition established in v0.1 and are not declared complete.
+The remaining six interfaces (IF-AC-02, IF-AE-03, IF-BC-04, IF-BD-07, IF-CD-08 and IF-DE-09) remain partially defined.
 
 This is a functional contract. It does **not** establish physical database schemas, API endpoints, transport protocols, implementation, or passed software tests.
 
@@ -45,7 +46,7 @@ This is a functional contract. It does **not** establish physical database schem
 
 | ID | Interface | Provider → consumer | Purpose | Current status |
 |---|---|---|---|---|
-| IF-AB-01 | Identity & Domain Entities | T-01.A → T-01.B | IDs, ownership, relationships and cardinalities for domain records | Partially defined |
+| IF-AB-01 | Identity & Domain Entities | T-01.A → T-01.B | IDs, ownership, relationships and cardinalities for domain records | Functionally agreed; logical cross-check completed; technical details open |
 | IF-AC-02 | Identity & Event Correlation | T-01.A → T-01.C | Event identity, entity references, correlation and causation links | Partially defined |
 | IF-AE-03 | Identity & ENGINE References | T-01.A → T-01.E | ENGINE, VERSION, CONNECTION and external reference identity | Partially defined |
 | IF-BC-04 | Domain Entities & Event/State | T-01.B ↔ T-01.C | Mapping domain records to events, states, history and recovery | Partially defined |
@@ -521,8 +522,9 @@ A-04 uses the shared T-01.A–T-01.E contracts without taking ownership of them.
 ### 8.2. Open A-04 crosswalk decisions
 
 1. **HANDOFF identity crosswalk:** align `handoff_id`, `handoff_item_id`, `handoff_attempt_id`, `handoff_receipt_id`, `destination_id` with the A-04 entities for receipt confirmation and receipt evidence. These must not be conflated.
-2. **RESULT → HANDOFF cardinality:** 0:N remains a preliminary assumption, not a final decision.
-3. **DEPENDENCY → HANDOFF lifecycle:** clarify HANDOFF creation before dependency satisfaction, admission to execution, dependency re-evaluation, dependency history and ownership of re-check.
+2. **DEPENDENCY → HANDOFF lifecycle:** clarify HANDOFF creation before dependency satisfaction, admission to execution, dependency re-evaluation, dependency history and ownership of re-check.
+
+The RESULT ↔ HANDOFF logical relationship is resolved by IF-AB-01 §11.7: many-to-many through HANDOFF MANIFEST / HANDOFF ITEM. Physical link structure and manifest versioning remain open.
 
 ### 8.3. Manifest boundary
 
@@ -532,7 +534,7 @@ EXPECTED ASSET MANIFEST defines what the GENERATOR result is expected to contain
 
 The following interfaces are not closed by v0.2:
 
-- **IF-AB-01:** identity and domain-entity crosswalk, ownership, cardinalities and relationship history.
+- **IF-AB-01:** functionally agreed and logically cross-checked in §11; physical identity mapping, exact implementation fields and selected technical cardinalities remain open.
 - **IF-AC-02:** event identity, entity references, correlation scope, causation and HANDOFF-specific event mapping.
 - **IF-AE-03:** internal/external ID crosswalk for ENGINE, VERSION, CONNECTION and provider references.
 - **IF-BC-04:** event-to-domain-record mapping, state ownership and atomic transition boundaries.
@@ -558,9 +560,299 @@ The following interfaces are not closed by v0.2:
 | IF-CE-06 functional contract | Agreed; logically checked in INT-01 |
 | Q1–Q4 decisions | Agreed |
 | INT-01 logical scenario | Passed for examined branches; not software testing |
-| A-04 cross-package boundary | No direct contradiction found; three crosswalk decisions remain open |
-| IF-AB-01, IF-AC-02, IF-AE-03, IF-BC-04, IF-BD-07, IF-CD-08, IF-DE-09 | Partially defined; further contract work required |
+| A-04 cross-package boundary | Functional crosswalk agreed in IF-AB-01 §11.7; DEPENDENCY → HANDOFF lifecycle remains open |
+| IF-AB-01 | Functionally agreed; logical cross-check completed; technical details remain open |
+| IF-AC-02, IF-AE-03, IF-BC-04, IF-BD-07, IF-CD-08, IF-DE-09 | Partially defined; further contract work required |
 | Physical schemas/API/transport/implementation | Open |
 | Full T-01.A–T-01.E integration | Not complete |
 
-**Conclusion:** IF-REGISTRY v0.2 consolidates the agreed logical contracts for IF-BE-05 and IF-CE-06 and preserves the seven other interfaces as open/partially defined. It does not claim that all package integration is complete.
+**Conclusion:** IF-REGISTRY v0.3 consolidates the agreed logical contracts for IF-AB-01, IF-BE-05 and IF-CE-06. IF-AB-01 is functionally agreed and logically cross-checked; its physical schemas and unresolved technical cardinalities remain open. The six other interfaces remain partially defined. This registry does not claim that all package integration is complete.
+
+
+## 11. IF-AB-01 — IDENTITY & DOMAIN ENTITIES
+
+### 11.1. Scope and verification status
+
+IF-AB-01 defines the logical identity, ownership, relationships, history and cardinality boundaries between T-01.A (IDENTITY & RELATIONSHIPS) and T-01.B (DOMAIN ENTITIES & STORAGE), including the cross-package boundary to A-04 HANDOFF.
+
+**Status:** Functional model agreed in dialogue and cross-checked against the current Extract §38 and DRAGA1 §§113.20–113.21. The logical decisions below supersede earlier open or provisional statements only for the specific relationships they resolve. This does not close unrelated T-01.A/T-01.B questions, define physical schemas, or establish implementation/test readiness.
+
+### 11.2. AB-01 — DISPATCH / ENGINE REQUEST DELIVERY ATTEMPT
+
+Agreed rules:
+
+1. DISPATCH RECORD and REQUEST DELIVERY ATTEMPT are distinct logical records.
+2. One DISPATCH may have multiple REQUEST DELIVERY ATTEMPTS.
+3. Each REQUEST DELIVERY ATTEMPT records one distinct delivery attempt and has its own identity/history.
+4. Repeated delivery preserves the identity of the ENGINE REQUEST.
+5. Repeated delivery does not automatically create a new DISPATCH, GENERATOR ATTEMPT or GENERATION OPERATION.
+6. DELIVERY UNKNOWN requires reconciliation before a potentially duplicative retry.
+7. DISPATCH, DELIVERY, ENGINE ACCEPTANCE and EXECUTION START are four distinct facts.
+
+Open technical details: exact DISPATCH ↔ ENGINE REQUEST cardinality, physical relationship structure, and field-level identity mapping.
+
+### 11.3. AB-02 — ENGINE RESPONSE
+
+Agreed rules:
+
+1. ENGINE RESPONSE is a separately identifiable internal record preserving an original ENGINE message.
+2. Each logically distinct message is preserved with its own identity and origin.
+3. Re-delivery of an already identified message does not automatically create another logical RESPONSE; receipt/delivery observations may be recorded separately.
+4. Normalization and aggregation do not replace or rewrite original messages.
+5. ENGINE RESPONSE is not the same object as RESULT.
+
+Open technical details: OBSERVATION structure, grouping rules for messages, aggregated-response representation, and physical RESPONSE/OBSERVATION/NORMALIZED RESPONSE cardinalities.
+
+### 11.4. AB-03 — RESULT / RESULT REGISTRATION / RESULT PROVENANCE
+
+Agreed rules:
+
+1. RESULT has its own `result_id`; a registration identifier does not replace RESULT identity.
+2. Reprocessing or repeating registration for the same logical result does not create a second RESULT.
+3. RESULT may be registered before all expected ASSET have arrived.
+4. RESULT registration does not imply asset completeness, successful QC or USER ACCEPTANCE.
+5. RESULT PROVENANCE is not required to be a separate entity; exact source relationships and history must permit provenance reconstruction.
+6. Provenance must preserve links to exact source objects and revisions, including applicable JOB, GENERATION OPERATION, ATTEMPT, SPECIFICATION REVISION, ENGINE/version, EXECUTION OPERATION, source RESULT, VARIANT/ITERATION, RESULT ASSET and subsequent HANDOFF.
+7. A derived RESULT does not overwrite its source RESULT.
+8. Multiple source RESULTs may contribute to one derived RESULT, including a Creative MERGE.
+9. Provenance corrections preserve the original information and record the correction historically.
+10. `result_registration_id` identifies a registration fact/record, not the RESULT. One RESULT may have a registration history. Re-delivery does not automatically create a new registration; later ASSET supplementation updates the composition with history; corrections preserve history; a new independent result receives a new `result_id` and its own registration.
+
+Open technical details: idempotency scope, registration-event structure and physical provenance/relationship implementation.
+
+### 11.5. AB-04 — RESULT ASSET / STORAGE RECORD
+
+Agreed rules:
+
+1. RESULT ASSET and STORAGE RECORD have different identities and lifecycles.
+2. One RESULT ASSET may have multiple STORAGE RECORDs.
+3. Each STORAGE RECORD refers to one specific RESULT ASSET.
+4. Creating a backup or temporary copy does not automatically create a new RESULT ASSET.
+5. Moving an ASSET between storage locations does not change its identity.
+6. Closing or replacing a STORAGE RECORD preserves the history of prior placement.
+7. Losing one stored copy does not automatically mean that all copies or the domain RESULT ASSET are lost.
+8. A content change creates a new ASSET with provenance to the source, not a new STORAGE RECORD version.
+9. Matching checksums alone do not justify merging two independently identified ASSETs.
+10. Deleting a domain ASSET and deleting a physical stored copy are distinct operations; mandatory legal deletion overrides ordinary history-retention rules where applicable.
+
+Open technical details: storage states, physical-copy identity, recovery, retention, external storage and technical idempotency.
+
+### 11.6. AB-05 — VARIANT / ITERATION
+
+**VARIANT**
+
+1. VARIANT has its own immutable `variant_id`.
+2. VARIANT is a creative branch, not a technical execution attempt.
+3. One VARIANT may include multiple RESULTs.
+4. A new GENERATION OPERATION does not automatically create a new VARIANT.
+5. Returning to an existing VARIANT does not create a new VARIANT or imply regeneration.
+6. Changing PROMPT or STYLE alone does not determine whether a new VARIANT is created; creative intent and user choice govern that decision.
+
+**ITERATION**
+
+7. ITERATION has its own immutable `iteration_id`.
+8. ITERATION is a distinct development step in creative continuity.
+9. One ITERATION may include multiple GENERATION OPERATIONs.
+10. A GENERATION OPERATION may be associated with an ITERATION but is not itself an ITERATION.
+11. A new ITERATION does not automatically create a new VARIANT.
+12. A new GENERATION OPERATION does not automatically create a new ITERATION.
+
+**Separation and preservation**
+
+13. VARIANT and ITERATION are independent concepts and must not be collapsed into one linear hierarchy.
+14. Creating a new operation, result or iteration does not rewrite prior objects or history.
+15. Relationships among VARIANT, ITERATION, GENERATION OPERATION and RESULT must reconstruct creative history without duplicating the objects themselves.
+
+Open technical/functional details: whether one GENERATION OPERATION may produce RESULTs for multiple VARIANTs; whether an operation may participate in multiple ITERATIONs; whether a VARIANT may develop through multiple ITERATIONs; how transitions between VARIANTs are represented; how user choice to continue/create a branch is recorded; and whether a separate VARIANT↔ITERATION link entity is needed.
+
+### 11.7. AB-06 — FEED / MY ARCHIVE
+
+Agreed model, aligned with the later and more specific Extract §18:
+
+1. FEED membership refers to a VARIANT.
+2. MY ARCHIVE membership may refer to a VARIANT or to a separately selected RESULT/revision.
+3. FEED and MY ARCHIVE memberships are independent.
+4. Membership records have distinct identities: `feed_membership_id` and `archive_membership_id`.
+5. Adding or removing membership does not create or delete a copy of the source object.
+6. Removing membership does not delete the underlying VARIANT or RESULT.
+7. Membership changes do not alter ownership, provenance, quality, authorization or physical storage.
+8. Membership history is preserved.
+
+**Source discrepancy:** DRAGA1 §113.17 contains an earlier interpretation treating both collections as RESULT membership. Extract §18 contains the later VARIANT / selected RESULT-revision model. For the interface contract, the later Extract §18 model is adopted. DRAGA1 is not edited by this registry update; its earlier statement remains historical source material pending the broader DRAGA1 reconciliation.
+
+### 11.8. AB-07 — HANDOFF / RECEIPT / ACCEPTANCE / CLOSURE
+
+#### 11.8.1. RESULT ↔ HANDOFF
+
+Agreed logical relationship:
+
+1. A RESULT may never be transferred.
+2. One RESULT may participate in multiple HANDOFFs.
+3. Each HANDOFF identifies the exact RESULT revision and associated ASSET included.
+4. One HANDOFF may include material originating from multiple RESULTs.
+5. Each HANDOFF has its own identity and history.
+6. Reuse of a RESULT in another transfer does not create a copy of the domain RESULT.
+
+**Logical cardinality:** many-to-many, represented through HANDOFF MANIFEST / HANDOFF ITEM membership. The physical association structure and MANIFEST versioning remain technical-design work.
+
+This resolves the former open/provisional RESULT → HANDOFF statement in Extract §38.3 and the corresponding open question in DRAGA1 §113.21 for the logical interface contract. The source documents are not modified by this registry update.
+
+#### 11.8.2. HANDOFF / EXECUTION / ATTEMPT
+
+1. One HANDOFF may have 0..N HANDOFF EXECUTION records.
+2. Each HANDOFF EXECUTION has its own `handoff_execution_id`.
+3. Re-sending does not automatically create a new HANDOFF.
+4. Each EXECUTION retains its own history.
+5. One HANDOFF EXECUTION may have 0..N HANDOFF ATTEMPT records.
+6. Each ATTEMPT has its own `handoff_attempt_id` and belongs to one specific EXECUTION.
+7. A repeated delivery attempt within the same process may create a new ATTEMPT.
+8. An independently initiated new execution process creates a new EXECUTION.
+9. An uncertain outcome requires RECONCILIATION before a potentially duplicative launch.
+
+#### 11.8.3. HANDOFF ATTEMPT outcomes
+
+The agreed outcome vocabulary is:
+
+- `STARTED`
+- `DELIVERY_CONFIRMED`
+- `DELIVERY_REJECTED`
+- `DELIVERY_UNKNOWN`
+- `FAILED`
+
+Invariants:
+
+- `DELIVERY_UNKNOWN` is not `FAILED`.
+- `DELIVERY_CONFIRMED` is not RECEIPT ACCEPTANCE.
+- `DELIVERY_REJECTED` does not automatically close the HANDOFF.
+- Each ATTEMPT preserves its history; a later attempt does not erase an earlier outcome.
+- The initially recorded ATTEMPT outcome is not overwritten. Later facts are recorded as separate events and/or RECONCILIATION.
+- A `DELIVERY_UNKNOWN` outcome may be resolved later, while its original record remains intact.
+
+#### 11.8.4. DELIVERY / RECEIPT / ACCEPTANCE
+
+These are separate facts:
+
+- **DELIVERY** — the transport/channel reports that delivery occurred.
+- **RECEIPT** — the receiving party confirms receipt.
+- **RECEIPT EVIDENCE** — evidence supporting receipt.
+- **ACCEPTANCE** — a separate decision by the receiving party to accept the materials.
+
+Delivery does not prove receipt; receipt does not imply acceptance; missing receipt confirmation does not prove that delivery did not occur. ACCEPTANCE is bound to the exact HANDOFF and MANIFEST version.
+
+#### 11.8.5. RECEIPT identity and partial receipt
+
+1. One HANDOFF may have 0..N RECEIPT CONFIRMATION records.
+2. Each confirmation has its own `receipt_confirmation_id`.
+3. One confirmation may have 0..N RECEIPT EVIDENCE records.
+4. Each evidence record has its own `receipt_evidence_id`.
+5. Evidence may link to a confirmation or directly to the HANDOFF when a confirmation has not yet arrived.
+6. Repeated or contradictory confirmations are preserved, not overwritten.
+7. A RECEIPT CONFIRMATION may cover the whole MANIFEST or only specified items.
+8. Partial receipt identifies exact MANIFEST items; unreceived items remain explicitly unresolved.
+9. Later receipt of missing components is recorded in a separate confirmation.
+10. Partial receipt does not mean partial ACCEPTANCE.
+11. HANDOFF receipt completeness is determined by the status of each mandatory MANIFEST item.
+
+#### 11.8.6. ACCEPTANCE
+
+1. ACCEPTANCE applies to a specific HANDOFF and exact MANIFEST version.
+2. One HANDOFF may have multiple ACCEPTANCE records, each with its own `acceptance_id`.
+3. Allowed overall decisions are `ACCEPTED`, `PARTIALLY_ACCEPTED` and `REJECTED`.
+4. Partial acceptance is permitted only where the HANDOFF CONTRACT allows independent component acceptance and the agreed A-04 conditions are satisfied.
+5. A revised decision creates a new record; the earlier decision is not overwritten. The reason and link to the previous decision are retained.
+6. `ACCEPTED` means the complete MANIFEST is accepted.
+7. `PARTIALLY_ACCEPTED` means only a subset is accepted.
+8. `REJECTED` may apply to the entire HANDOFF or to specified items, with the decision scope explicit.
+9. Component decisions link to exact MANIFEST items. Acceptance of one component does not imply acceptance of the whole HANDOFF; rejection of one component does not automatically reject unrelated components.
+10. A new MANIFEST version does not automatically inherit earlier ACCEPTANCE. Reuse of decisions for unchanged items requires an explicit applicability confirmation; changed or added items require a new decision; excluded items remain historical but are not part of the new version.
+11. The final HANDOFF outcome is evaluated against the current MANIFEST version and applicable HANDOFF CONTRACT obligations.
+
+#### 11.8.7. HANDOFF CLOSURE
+
+A HANDOFF may close only when all required conditions are satisfied, or a specific exception is explicitly permitted by the HANDOFF CONTRACT:
+
+1. All mandatory MANIFEST items have a final status.
+2. All mandatory ACCEPTANCE decisions are recorded.
+3. No blocking EXCEPTION or DISPUTE remains open.
+4. All mandatory RECONCILIATION work is complete.
+5. HANDOFF CONTRACT obligations are fulfilled or explicitly waived as permitted by the contract.
+6. A HANDOFF CLOSURE RECORD is created with the decision basis, authority and evidence links.
+
+DELIVERY or RECEIPT alone does not close a HANDOFF. PARTIALLY_ACCEPTED does not automatically mean CLOSED. Unresolved obligations, exceptions or disputes block closure unless the contract expressly provides otherwise.
+
+The CLOSURE RECORD includes:
+
+- `handoff_closure_record_id`;
+- `handoff_id`;
+- exact MANIFEST and HANDOFF CONTRACT versions;
+- final closure status;
+- decision basis and date;
+- decision-making subject and evidence of authority;
+- links to ACCEPTANCE, EXCEPTION, DISPUTE and RECONCILIATION records;
+- list of obligations fulfilled or contractually permitted to remain unresolved at closure;
+- link to the preceding CLOSURE RECORD where closure is being revised.
+
+Closure history is immutable. Reopening and subsequent closure create new records; earlier closure records are not overwritten.
+
+Agreed final closure statuses:
+
+| Status | Meaning |
+|---|---|
+| `CLOSED_ACCEPTED` | All mandatory components are accepted. |
+| `CLOSED_PARTIALLY_ACCEPTED` | Some components are accepted; remaining items are contractually resolved for closure without acceptance. |
+| `CLOSED_REJECTED` | The transfer is concluded with a final rejection. |
+| `CLOSED_CANCELLED` | The transfer is terminated before reaching its ordinary outcome. |
+
+Each status requires a documented basis and HANDOFF CONTRACT check. Cancellation must not conceal delivery or receipt that already occurred. Partial acceptance must not be represented as full acceptance.
+
+#### 11.8.8. HANDOFF REOPEN
+
+1. A closed HANDOFF is not silently returned to an earlier state.
+2. Reopening creates a separate `HANDOFF REOPEN RECORD`.
+3. The record contains reason, authority, basis and a link to the prior CLOSURE RECORD.
+4. The original CLOSURE RECORD remains unchanged.
+5. The reopened scope is identified: the entire HANDOFF or specified MANIFEST items.
+6. Before resumption, current contract applicability, authorization and the need for a new MANIFEST version are checked.
+7. A subsequent closure creates a new CLOSURE RECORD linked to the prior closure and the REOPEN record.
+
+#### 11.8.9. HANDOFF identity after reopening
+
+1. Reopening preserves the original `handoff_id`.
+2. Reopening alone does not create a new HANDOFF.
+3. Subsequent executions, attempts, receipts and acceptance decisions remain linked to that HANDOFF.
+4. A transfer for a different purpose or to a different recipient creates a new HANDOFF.
+5. A new HANDOFF may reference the previous one as source, continuation or replacement, but does not automatically inherit its authorization or acceptance.
+
+### 11.9. Cross-check against A-04 and source documents
+
+The agreed IF-AB-01 model is compatible with the A-04 responsibility boundaries in Extract §38:
+
+- A-04 remains the functional owner of HANDOFF subject-matter lifecycle; it does not take ownership of T-01.A identity or T-01.B RESULT/ASSET entities.
+- HANDOFF EXECUTION and HANDOFF ATTEMPT remain distinct from GENERATOR EXECUTION OPERATION and GENERATOR ATTEMPT.
+- HANDOFF delivery is distinct from ENGINE REQUEST delivery.
+- HANDOFF MANIFEST is distinct from EXPECTED ASSET MANIFEST and RESULT ASSET MANIFEST.
+- RECEIPT, integrity verification and ACCEPTANCE remain separate.
+- Partial receipt is not partial acceptance; partial acceptance does not automatically close HANDOFF.
+- Authorization, contract preflight, reconciliation, exception/dispute handling and closure remain required A-04 controls.
+- The logical many-to-many RESULT ↔ HANDOFF rule resolves the earlier provisional/open cardinality in Extract §38.3 and DRAGA1 §113.21; physical association and MANIFEST versioning remain open.
+- The earlier DRAGA1 §113.17 FEED/ARCHIVE interpretation conflicts with the later Extract §18 model; IF-AB-01 adopts Extract §18 and records the source discrepancy rather than silently rewriting DRAGA1.
+
+The DRAGA1 §§113.20–113.21 material is T-01.B cross-check/open-question context, not a complete A-04 lifecycle specification. A-04 detailed controls are cross-checked against Extract §38. The broader DRAGA1 reconciliation remains incomplete and is not claimed by this registry revision.
+
+### 11.10. Remaining open items after IF-AB-01 agreement
+
+The following remain open and must not be inferred as decided:
+
+- exact physical schema, foreign-key structure and field naming for the relationships above;
+- exact DISPATCH ↔ ENGINE REQUEST cardinality and physical structure;
+- RESPONSE/OBSERVATION/NORMALIZED RESPONSE structures and cardinalities;
+- RESULT registration idempotency scope and registration-event structure;
+- VARIANT/ITERATION association model and the listed creative-continuity questions;
+- STORAGE RECORD states, physical-copy identity, recovery, retention and external storage;
+- HANDOFF MANIFEST / HANDOFF ITEM physical association and versioning;
+- detailed mapping of `receipt_confirmation_id`, `receipt_evidence_id`, `handoff_execution_id`, `handoff_attempt_id` and other A-04 identifiers to the universal T-01.A identity model;
+- detailed canonical HANDOFF state machine and event taxonomy;
+- DEPENDENCY → HANDOFF lifecycle, including creation before dependency satisfaction, admission to execution, re-evaluation, history and ownership of re-check;
+- implementation, API, transport, executable tests and production readiness.
+
+**IF-AB-01 conclusion:** all seven logical boundaries AB-01–AB-07 are functionally agreed and cross-checked at the logical level. This does not mean all physical cardinalities, schemas or implementation details are complete.
