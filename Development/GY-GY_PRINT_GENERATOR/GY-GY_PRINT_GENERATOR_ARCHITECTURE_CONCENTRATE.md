@@ -1,10 +1,10 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.8.8
+- **Version:** 0.8.9
 - **Date:** 2026-12-30
-- **Status:** Consolidated architectural baseline updated with the functional consolidation of the reviewed DRAGA1 §§116, 118–122 source ranges for A-04/GCC-12, the agreed functional architecture for GAP-05.2–GAP-05.5, and the Generator-specific IMAGE INPUT & REFERENCE MANAGEMENT functional design in §41; broader DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, upload/processing workflows, and implementation are not completed
-- **Supersedes:** v0.8.7
+- **Status:** Consolidated architectural baseline updated with the functional consolidation of the reviewed DRAGA1 §§116–122 source ranges for A-04/GCC-12, including the §117 PROVENANCE model; the agreed functional architecture for GAP-05.2–GAP-05.5; and the Generator-specific IMAGE INPUT & REFERENCE MANAGEMENT functional design in §41. Broader DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, upload/processing workflows, and implementation are not completed
+- **Supersedes:** v0.8.8
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
 - **Execution coordination model:** [GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md](GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md) v0.1.0 — dependencies, admission, concurrency and resource coordination; T-01.D-01–T-01.D-21 agreed at functional architectural level.
@@ -332,6 +332,11 @@ This register contains only matters that remain unresolved or require technical/
 | HANDOFF-specific event adapters, monitoring interfaces, notification delivery and acknowledgement integration | REQUIRES TECHNICAL DESIGN |
 | HANDOFF execution failure-injection, timeout, retry, recovery, queue, and concurrency test suite | REQUIRES TECHNICAL VALIDATION |
 | Destination-specific rejection reason mapping and recipient response integration | REQUIRES TECHNICAL DESIGN AND VALIDATION |
+| PROVENANCE RECORD physical schema and RESULT/ASSET/source-revision relationship constraints | REQUIRES TECHNICAL DESIGN |
+| Provenance evidence formats, integrity verification, confidence-status validation, and dispute workflow implementation | REQUIRES TECHNICAL DESIGN AND VALIDATION |
+| Provenance dependency-graph storage, derivative discovery, impact traversal, and reassessment orchestration | REQUIRES TECHNICAL DESIGN AND VALIDATION |
+| FULL / SUMMARY PROVENANCE REPORT generation, versioning, integrity references, and access-filtered export | REQUIRES TECHNICAL DESIGN AND VALIDATION |
+| Integration of shared PROVENANCE checks with A-04, A-03 RESULT INTAKE, A-08 RESULT VALIDATION, and Authorization Control | REQUIRES CROSS-DOCUMENT RECONCILIATION AND TECHNICAL DESIGN |
 | HANDOFF approval-expiration semantics: validity start, expiry trigger, pre-action enforcement, impact on pending/in-flight HANDOFFs, and renewed approval | REQUIRES TECHNICAL DESIGN |
 | Normalization of duplicate DRAGA1 source identifier 1.151 while preserving the distinct §118 APPROVAL EXPIRATION and §119 HANDOFF authorization decisions | OPEN; SOURCE-REGISTER MAINTENANCE |
 
@@ -2326,6 +2331,37 @@ A-04 uses the shared models without duplicating them:
 | T-01.E | ENGINE request/response interaction | HANDOFF delivery to recipient systems; this is not ENGINE REQUEST DELIVERY |
 
 PROVENANCE is preserved across the transfer: the package references exact source objects and revisions, the applicable contract, execution records, receipt evidence, acceptance outcomes, corrections, and closure.
+ 
+
+### 38.10.1. PROVENANCE RECORD and source-contribution model
+
+PROVENANCE is a shared, cross-domain functional responsibility. It is not owned by A-04 and must not be duplicated as an A-04 subsystem.
+
+Each registered RESULT receives a PROVENANCE RECORD. Each derivative material receives its own record linked to the exact source objects and revisions. Where a derivative combines multiple sources, all contributing source objects remain individually traceable. Missing information is explicitly represented as UNKNOWN, NOT_RECORDED, or NOT_APPLICABLE; absent facts must not be invented.
+
+The record captures, as applicable:
+- source-object identity and exact version/revision;
+- known author/source, acquisition method, and acquisition time;
+- relationship between each source and the resulting derivative;
+- source-contribution role, such as primary source, composition reference, palette, individual element, or supporting material;
+- material transformations that affect origin or identity;
+- actor (human, AI, or system), tool/engine, time, and relevant OPERATION / ATTEMPT references;
+- provenance confidence/status and linked evidence.
+
+Contribution roles describe the nature of contribution. Artificial percentage allocation is not required. Technical micro-actions that do not affect origin or material identity need not be recorded as separate provenance transformations.
+
+### 38.10.2. Evidence, confidence, disputes, and correction history
+
+PROVENANCE distinguishes the following evidence/confidence statuses:
+- **VERIFIED** — supported by checkable evidence;
+- **DECLARED** — asserted by a participant but not independently confirmed;
+- **SYSTEM_DETECTED** — detected automatically by the system but not necessarily confirmed against a primary source.
+
+A status must not be upgraded without supporting evidence. Evidence is linked to the exact provenance claim it supports and records its source, verification method, and relevant time. Historical statuses, evidence, assessments, and reasons for change are preserved.
+
+Conflicting provenance claims may be marked **DISPUTED**. Competing versions, their authors, timestamps, and evidence are retained independently; the system must not silently overwrite or automatically select a winning claim. PROVENANCE records the dispute and its process/outcome but does not act as a legal arbiter.
+
+Corrections are recorded as new events. The original record and the fact that a gap or error existed remain visible. A broken relationship may be restored only when supported by evidence; correction must not imply that the chain was always continuous.
 
 The relationship to EDITOR, ATELIER, PRINT CORE, and other recipients is governed by destination-specific contracts. The existing PRINT MASTER / placement / production handoff material in §15 remains a specific production-domain path; it does not replace or narrow the general A-04 HANDOFF MANAGER responsibility.
 
@@ -2462,6 +2498,18 @@ Event- or rule-triggered preparation and dispatch may be automated only within a
 
 Template and scenario revisions are versioned. Every resulting HANDOFF records the exact template/scenario version and the triggering event or rule, while preserving the independent identity and history of each HANDOFF. A change to a template or scenario does not silently alter pending or completed HANDOFFs.
 
+
+
+### 38.15.2. PROVENANCE reports, dependency impact, and corrective review
+
+PROVENANCE supports a **FULL PROVENANCE REPORT** for authorized participants and a **SUMMARY PROVENANCE REPORT** suitable for an external transfer context. Reports include applicable source identities, contribution roles, transformations, evidence, confidence statuses, unresolved disputes, report date/version, and an integrity reference. Report export does not grant access to restricted source materials or underlying evidence; disclosure is filtered by applicable access and confidentiality rules.
+
+A provenance/dependency graph identifies direct and indirect derivatives, related operations, and relevant uses. When new evidence, a rights/permission revocation, a provenance dispute, a broken source link, or a changed restriction affects a provenance claim, the system identifies potentially affected materials, operations, and HANDOFFs for reassessment.
+
+The system records an impact assessment and recommends proportionate follow-up, such as revalidation, notification, or temporary hold where an authorized rule requires it. Recommendations do not themselves make legal or administrative decisions, grant authority, or silently change an existing HANDOFF.
+
+Each pre-use validation remains bound to the exact material/version, intended purpose, checks performed, outcome, and rules version. Affected material is rechecked when relevant facts change. The original validation and subsequent assessments remain separately accessible.
+
 ### 38.16. Additional destination-contract governance requirements
 
 Each HANDOFF CONTRACT classifies requirements as:
@@ -2540,7 +2588,7 @@ Authority and role are checked immediately before each significant action. Separ
 | §111.4 | A-04 purpose, responsibility boundary, destinations, and separation from PRINT CORE production responsibilities |
 | §§112–115 | Shared identity/relationships, RESULT/ASSET model, event/state/recovery, and ENGINE interaction boundaries |
 | §116 | HANDOFF object types, recipient/direction, permissions, lifecycle, manifest, delivery modes/channels, material classification and mixed-package controls, independent access-expiration/retention/revocation semantics, reusable templates and group scenarios with controlled automation, cancellation/revocation, access, return transfer, and A-03 intake boundary → 38.12–38.15 / AC-60–AC-63 |
-| §117 | PROVENANCE chain, evidence, pre-use validation, dependency checks, and correction of provenance gaps |
+| §117 (1.101–1.120) | PROVENANCE RECORD for each RESULT and derivative; source identity and contribution roles; material transformation history; VERIFIED / DECLARED / SYSTEM_DETECTED evidence states; disputes and competing claims; full/summary reports; pre-use validation; dependency graph and impact assessment; evidence-based correction history → 38.10–38.10.2 / 38.15 / 38.15.2 / AC-24–AC-25, AC-64–AC-69 |
 | §118 | Destination-specific contracts and contract governance |
 | §119 (1.151–1.173) | HANDOFF execution authorization and final admission; HANDOFF EXECUTION / ATTEMPT identity and history; execution lifecycle, timeout, interruption, UNKNOWN outcome and safe resumption; package integrity, duplicate prevention and dependency checks; parallel execution and T-01.D resource coordination; priorities, queue, fairness and retry policy; error classification and root-cause analysis; execution event history, monitoring and notifications; completion, recipient rejection categories, correction and redelivery; PARTIAL DELIVERY ACCEPTANCE decision 1.173 → 38.5 / 38.7 / 38.8 / 38.10 / E2E scenarios |
 | §120 (1.174–1.198) | Recipient receipt confirmation and evidence validation; acknowledgement timeout; sender/recipient status reconciliation; offline confirmation retrieval; receipt completeness and partial receipt; component integrity, duplicate and dependency/order checks; source authentication and access control; quarantine and authorized disposition; reconciliation authority, deadlines, evidence, versioned report and reopening; anomaly detection, channel reliability and comparative analysis; failover, isolated backup-channel testing and failback → 38.6 / A04-E2E-07 / AC-36–AC-43 |
@@ -2560,6 +2608,12 @@ The reviewed DRAGA1 §118 material has been reconciled against §§38.4, 38.16, 
 APPROVAL EXPIRATION remains OPEN. Its technical semantics require definition, including validity start, expiry trigger, enforcement before significant actions, impact on pending and in-flight HANDOFFs, and renewed approval. The duplicate source identifier 1.151 remains unresolved: §118 APPROVAL EXPIRATION and §119 HANDOFF execution authorization are separate decisions and must not be conflated. Source-register normalization must preserve both original references.
 
 The §118 review was a source-to-Extract reconciliation for this section; it does not mean that the complete DRAGA1 has undergone sequential review.
+
+**§117 source reconciliation note.**
+
+The reviewed DRAGA1 §117 (points 1.101–1.120) has been reconciled against §§38.10, 38.15, and the related A-04 controls. The functional model now explicitly covers per-RESULT and derivative PROVENANCE RECORDs; exact source and revision links; source-contribution roles; material transformation history; evidence-linked confidence statuses; preservation of competing claims and disputes; full and summary reporting; pre-use validation; dependency/impact analysis; and evidence-based correction history.
+
+PROVENANCE remains a shared cross-domain responsibility. A-04 consumes provenance checks and preserves references to the exact evidence relevant to a HANDOFF; it does not own or duplicate the PROVENANCE model. This is a source-to-Extract reconciliation for §117, not a claim that the full DRAGA1 has undergone complete sequential review.
 
 **§116 source reconciliation note.**
 
@@ -2587,7 +2641,7 @@ The following remain OPEN or require technical design:
 - partial-operation recovery, resource coordination details, metrics, and notifications;
 - execution of the defined end-to-end scenarios, integration tests, and operational monitoring.
 
-**Functional decision status:** A-04 and GCC-12 responsibilities are consolidated at functional architectural level for the reviewed DRAGA1 §§116, 118–122 source ranges. HANDOFF object/recipient/direction and transfer lifecycle controls from §116; destination-specific contract governance from §118; execution/delivery control from §119; receipt and reconciliation from §120; HANDOFF closure from §121; and exception/dispute lifecycle from §122 are represented in the functional architecture and cross-scenario acceptance criteria. §117 and the broader sequential DRAGA1 reconciliation remain outside this completed source-range review; broader sequential reconciliation is incomplete.  
+**Functional decision status:** A-04 and GCC-12 responsibilities are consolidated at functional architectural level for the reviewed DRAGA1 §§116–122 source ranges. HANDOFF object/recipient/direction and transfer lifecycle controls from §116; PROVENANCE responsibilities and A-04 integration boundary from §117; destination-specific contract governance from §118; execution/delivery control from §119; receipt and reconciliation from §120; HANDOFF closure from §121; and exception/dispute lifecycle from §122 are represented in the functional architecture and cross-scenario acceptance criteria. Broader sequential DRAGA1 reconciliation remains incomplete.  
 **Source review limitation:** This consolidation reflects the reviewed source ranges §§119–122. It does not claim that the full DRAGA1 has undergone complete sequential reconciliation.  
 **Not claimed:** completed technical design, implementation, testing, deployment, or operational readiness.  
 **Source review limitation:** This consolidation reflects the reviewed source ranges §§120–122. It does not claim that the full DRAGA1 has undergone complete sequential reconciliation.  
@@ -3100,7 +3154,7 @@ No retry is initiated merely because acknowledgement is late or absent. If the p
 | AC-60 | Every HANDOFF MANIFEST item has an explicit material classification; mixed PACKAGES preserve item-level restrictions and are blocked or revised when recipient/channel protections are insufficient. |
 | AC-61 | ACCESS EXPIRATION, RETENTION PERIOD, and REVOCATION are separate recorded concepts and events; expiry or elapsed retention does not by itself prove deletion or compliance. |
 | AC-62 | HANDOFF TEMPLATES and GROUP HANDOFF SCENARIOS preserve separate recipient-specific HANDOFF identities, MANIFESTs, contracts, authorization, execution, receipt, and closure. |
-| AC-63 | Event/rule-triggered automation dispatches only within a versioned, explicitly approved scenario and after just-in-time validation of the concrete recipient, exact MANIFEST, rights, classification, contract, and authorization; uncertainty or scope change blocks dispatch. |
+| AC-63 | Event/rule-triggered automation dispatches only within a versioned, explicitly approved scenario and after just-in-time validation of the concrete recipient, exact MANIFEST, rights, classification, contract, and authorization; uncertainty or scope change blocks dispatch. |\n| AC-64 | Every RESULT and derivative has a PROVENANCE RECORD linked to exact source objects and revisions; missing facts remain explicitly UNKNOWN, NOT_RECORDED, or NOT_APPLICABLE. |\n| AC-65 | Source-contribution roles and material transformations are traceable to the resulting derivative, actor/tool/time, and relevant OPERATION / ATTEMPT without requiring artificial percentage allocation or immaterial micro-action logging. |\n| AC-66 | VERIFIED, DECLARED, and SYSTEM_DETECTED remain distinct; evidence is linked to exact provenance claims; conflicting claims and disputes are preserved without silent overwrite or automatic winner selection. |\n| AC-67 | Each pre-use PROVENANCE validation is bound to the exact material/version, purpose, checks, time, outcome, and rules version; relevant changed facts trigger reassessment. |\n| AC-68 | The provenance/dependency graph identifies potentially affected derivatives, operations, and HANDOFFs after relevant source, evidence, rights, dispute, or restriction changes. |\n| AC-69 | FULL and SUMMARY PROVENANCE REPORTS respect access restrictions; corrections are additive events that preserve original records and the history of gaps/errors. |
 
 #### 38.17.13. Cross-scenario reopening and lifecycle distinctions
 
