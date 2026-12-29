@@ -1,9 +1,9 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.8.3
+- **Version:** 0.8.4
 - **Date:** 2026-12-30
-- **Status:** Consolidated architectural baseline updated with the functional consolidation of DRAGA1 §§121–122 for A-04/GCC-12 and the agreed functional architecture for GAP-05.2–GAP-05.5; the reviewed §121–§122 source ranges are mapped below, while broader DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, and implementation are not completed
+- **Status:** Consolidated architectural baseline updated with the functional consolidation of the reviewed DRAGA1 §§120–122 source ranges for A-04/GCC-12 and the agreed functional architecture for GAP-05.2–GAP-05.5; broader DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, and implementation are not completed
 - **Supersedes:** v0.7.6
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
@@ -1824,20 +1824,106 @@ A corrected component or package version retains explicit provenance to the orig
 
 ### 38.6. Receipt, integrity, and reconciliation
 
-Technical delivery, recipient receipt, integrity verification, and acceptance are separate facts.
+Technical delivery, recipient receipt, receipt completeness, integrity verification, acceptance, and HANDOFF closure are separate facts and control outcomes.
 
 Receipt and reconciliation cover:
-- confirmation that the recipient actually received the package or component;
-- validation of the authenticity and reliability of receipt evidence;
-- completeness and per-component integrity checks;
-- duplicate and ordering/dependency checks;
-- sender/recipient status reconciliation;
-- registration of partial receipt;
-- quarantine and controlled disposition of suspicious or invalid material;
-- deadlines, evidence retention, reports, anomaly detection, channel reliability, and failover;
-- reopening reconciliation when new evidence justifies it.
 
-**Partial receipt is not partial acceptance.** Partial receipt means only that some components have physically or technically arrived. It does not establish that those components satisfy the receiving contract or have been accepted for use.
+**1. Recipient receipt confirmation**
+- Confirmation is bound to the exact HANDOFF, MANIFEST version, component identity/version, delivery attempt, and recipient.
+- System-generated acknowledgement and human acknowledgement are distinct evidence types.
+- SENT, DELIVERED, RECEIVED, and ACCEPTED are separate states and must not be inferred from one another.
+- A delivery-channel acknowledgement does not by itself prove that the intended recipient received the complete package.
+
+**2. Receipt evidence validation**
+- Validate the identity and authenticity of the evidence source, its authority, timestamp, integrity, and association with the exact HANDOFF and relevant component/version.
+- Detect expired, duplicated, conflicting, replayed, or otherwise invalid evidence.
+- Invalid or insufficient evidence cannot establish confirmed receipt.
+
+**3. Receipt acknowledgement timeout**
+- The applicable HANDOFF contract defines the expected acknowledgement period or the policy used to determine it.
+- Expiration of that period creates a distinct RECEIPT_TIMEOUT condition.
+- RECEIPT_TIMEOUT means that the required confirmation has not been obtained within the applicable period; it does not mean receipt, rejection, or delivery failure.
+- Timeout may trigger notification, escalation, or a controlled confirmation-retrieval request.
+- A new delivery attempt must not be initiated solely because acknowledgement is late or absent; the previous attempt must first be reconciled.
+
+**4. Receipt completeness and partial receipt**
+- The applicable contract and MANIFEST determine which receipt confirmations and components are mandatory.
+- Completeness is checked against that exact requirement set.
+- RECEIVED must not be assigned as a complete HANDOFF receipt while mandatory confirmations or components remain missing.
+- Each arrived component may be registered independently, with its identity, version, source, timestamp, integrity result, and relationship to the HANDOFF.
+- Partial receipt is not partial acceptance and does not establish permission to use or process the received components.
+
+**5. Component integrity**
+- Verify component identity, version, size where applicable, checksum or equivalent integrity evidence, and correspondence to the MANIFEST.
+- Detect corruption, unauthorized modification, substitution, and version mismatch.
+- Isolate affected components without invalidating unrelated components that have independently passed verification.
+- Reacquisition or replacement should target affected components where technically and contractually possible.
+- Original records and evidence remain preserved.
+
+**6. Duplicate and ordering/dependency control**
+- Distinguish an identical repeated arrival from a new version or a conflicting component.
+- Identical repeated arrivals must not create duplicate receipt or acceptance records.
+- Conflicting versions are referred to reconciliation; they must not be silently selected or overwritten.
+- Validate declared component dependencies and required processing order.
+- Independent components may be received in any order; dependent components remain pending until their prerequisites are satisfied.
+- Actual arrival order and all relevant dependency decisions remain traceable.
+
+**7. Source authentication and access control**
+- Authenticate the source and relevant participants, verify their authority for the exact HANDOFF and action, and preserve the result.
+- Distinguish permission to view, inspect, modify, confirm receipt, accept, release from quarantine, and resolve a dispute.
+- Unauthorized access or modification is blocked and recorded.
+- Authority changes, delegation, expiry, and revocation are traceable.
+
+**8. Quarantine and controlled disposition**
+- Suspicious, corrupted, unauthorized, mismatched, or otherwise untrusted components are isolated from ordinary processing.
+- Quarantine preserves the original material, its identity, evidence, and reason for isolation.
+- Authorized disposition decisions are distinct:
+  RELEASE, REJECT, RETURN_TO_SENDER, REPLACE, and RETAIN_FOR_REVIEW.
+- Each disposition records the decision-maker, authority, time, reason, evidence, affected component/version, and resulting status.
+- Release requires successful completion of the applicable checks; quarantine itself does not imply rejection.
+
+**9. Sender/recipient reconciliation**
+- Compare sender-side and recipient-side statuses and the evidence supporting each status.
+- Preserve conflicting, missing, delayed, or uncertain information as such.
+- Assign an accountable reconciliation owner and applicable deadline.
+- Separate technical investigation, evidence validation, and authorized final decision according to the applicable authority model.
+- No participant may silently rewrite the original sender or recipient record to remove a discrepancy.
+
+**10. Reconciliation report**
+- A completed reconciliation produces a separate, identifiable and versioned reconciliation report.
+- The report includes the HANDOFF and MANIFEST identity/version, original sender and recipient statuses, relevant components and attempts, evidence references, discrepancies, checks performed, findings, decisions and reasons, responsible participants, unresolved questions, limitations, and resulting status.
+- The original report remains immutable. Reopening or correcting reconciliation creates a linked new record/version and preserves the earlier report and its conclusions.
+
+**11. Deadlines, evidence retention, and reopening**
+- Receipt and reconciliation deadlines, reminders, overdue conditions, escalation, and permitted extensions are recorded.
+- Evidence is retained according to the applicable retention policy and remains linked to the HANDOFF and reconciliation history.
+- Reconciliation may be reopened when new material evidence or a significant error justifies review.
+- Reopening requires documented grounds and appropriate authority; it does not erase or silently replace the earlier outcome.
+
+**12. Anomaly detection and channel reliability**
+- Analyze recurring delays, timeouts, integrity failures, duplicate arrivals, status conflicts, and synchronization problems.
+- Channel reliability assessments identify the observation period, data volume, source indicators, calculation method, and limitations.
+- Missing observations must not be treated as proof of poor reliability.
+- Comparative channel analysis uses common criteria and sufficiently comparable periods and workloads; relevant speed, stability, compatibility, cost, recovery, and security constraints are disclosed.
+- Analytics may recommend corrective action but do not independently change authorization or block a channel.
+
+**13. Failover, testing, and failback**
+- Backup channels have defined readiness, compatibility, authentication, authorization, and integrity requirements.
+- Failover must preserve HANDOFF scope, MANIFEST identity, attempt history, and authorization conditions.
+- A channel change that materially changes the authorized HANDOFF terms requires the applicable renewed authorization.
+- Backup-channel testing is performed without creating a real receipt or changing real HANDOFF delivery/acceptance statuses.
+- Failback is controlled and verifies that the primary channel is stable and that active operations, queued work, evidence, and history remain consistent.
+- Repeated uncontrolled switching (flapping), loss, and duplicate execution must be prevented.
+
+**14. Core invariants**
+- UNKNOWN is not FAILED, DELIVERED, RECEIVED, or ACCEPTED.
+- Partial receipt is not partial acceptance.
+- Receipt is not acceptance.
+- Acceptance is not HANDOFF closure.
+- Absence of acknowledgement is not proof of non-delivery.
+- A retry is not justified by timeout alone.
+- Original evidence and event history are not silently overwritten.
+- Reconciliation and disposition decisions require the applicable authority and traceable evidence.
 
 ### 38.7. Acceptance, partial acceptance, correction, and closure
 
@@ -2048,7 +2134,7 @@ Authority and role are checked immediately before each significant action. Separ
 | §117 | PROVENANCE chain, evidence, pre-use validation, dependency checks, and correction of provenance gaps |
 | §118 | Destination-specific contracts and contract governance |
 | §119 | Execution, delivery control, retries, correction and delivery outcomes, including the agreed PARTIAL DELIVERY ACCEPTANCE decision (1.173) |
-| §120 | Receipt, evidence, integrity, reconciliation and partial receipt |
+| §120 (1.174–1.198) | Recipient receipt confirmation and evidence validation; acknowledgement timeout; sender/recipient status reconciliation; offline confirmation retrieval; receipt completeness and partial receipt; component integrity, duplicate and dependency/order checks; source authentication and access control; quarantine and authorized disposition; reconciliation authority, deadlines, evidence, versioned report and reopening; anomaly detection, channel reliability and comparative analysis; failover, isolated backup-channel testing and failback → 38.6 / A04-E2E-07 / AC-36–AC-43 |
 | §121.1–§121.3 (1.199–1.206) | HANDOFF closure eligibility, final status/record, post-closure access, correction/reopening, retention/disposition, final notification, and lifecycle completion verification → E2E-08 |
 | §121.4 (1.207–1.210) | Lifecycle metrics, improvement recommendations/tracking, authorization boundary, and effectiveness validation → 38.8 / E2E-10 / AC-28–AC-35 |
 | §121.5 (1.211–1.216) | Knowledge retention/reuse, canonical version statuses, conflict resolution, quality assessment, and deprecation/retirement → 38.8 / E2E-10 / AC-28–AC-35 |
@@ -2070,7 +2156,8 @@ The following remain OPEN or require technical design:
 - partial-operation recovery, resource coordination details, metrics, and notifications;
 - execution of the defined end-to-end scenarios, integration tests, and operational monitoring.
 
-**Functional decision status:** A-04 and GCC-12 responsibilities are consolidated at functional architectural level; PARTIAL DELIVERY ACCEPTANCE (1.173), including component-level outcomes and controlled partial acceptance, is AGREED.  
+**Functional decision status:** A-04 and GCC-12 responsibilities are consolidated at functional architectural level for the reviewed DRAGA1 §§120–122 source ranges. Receipt, reconciliation, HANDOFF closure, exception/dispute lifecycle, and related governance controls are represented in the functional architecture and cross-scenario acceptance criteria.  
+**Source review limitation:** This consolidation reflects the reviewed source ranges §§120–122. It does not claim that the full DRAGA1 has undergone complete sequential reconciliation.  
 **Not claimed:** completed technical design, implementation, testing, deployment, or operational readiness.
 
 
@@ -2311,45 +2398,74 @@ The following remain OPEN or require technical design:
 - Impact is assessed per HANDOFF and exact contract version.
 - Existing HANDOFF history remains immutable.
 
-#### 38.17.8. A04-E2E-07 — Delivery failure and reconciliation
+#### 38.17.8. A04-E2E-07 — Delivery, receipt, and reconciliation
 
 **Preconditions and inputs**
 - A HANDOFF, exact MANIFEST, recipient, selected contract, authorization context, and delivery channel are registered.
-- Delivery attempt history and reconciliation evidence can be associated with the HANDOFF and each relevant MANIFEST component.
-- Safe-retry policy and channel/failover constraints are defined or an authorized human decision path is available.
+- Each MANIFEST component has an identifiable object/version reference.
+- Delivery attempt history and receipt evidence can be associated with the HANDOFF, MANIFEST version, component, and relevant attempt.
+- The applicable receipt requirements, acknowledgement policy, safe-retry policy, and channel/failover constraints are defined, or an authorized human decision path is available.
 
 **Control flow**
-1. Execute a delivery attempt and record its attempt identity, channel, route/hop, executor, time, and available evidence.
-2. On timeout, disconnect, interruption, or conflicting status, preserve the attempt as unresolved rather than assuming success or failure.
-3. Reconcile late/offline confirmations after connectivity returns. Authenticate the confirmation source, verify its authority, and bind the evidence to the exact HANDOFF, MANIFEST version, component, and attempt.
-4. Compare sender-side and recipient-side statuses. Register a formal reconciliation record with responsible owner, evidence references, findings, resolution, and history.
-5. Quarantine corrupted, suspicious, unauthorized, or mismatched components. Quarantine does not silently alter the original MANIFEST or other unaffected components.
-6. Validate component dependencies and required order before resuming downstream delivery or acceptance.
-7. Where appropriate, fail over to a backup channel and later switch back. Every channel change requires applicable authorization revalidation; failover is not a permission bypass.
-8. Account for queues, priorities, resource limits, and deferred work without losing attempt history or allowing duplicate execution.
-9. Treat UNKNOWN as unresolved, not as FAILED. Reconcile the previous attempt before retry. Retry only under an explicit safe-retry/idempotency policy or an authorized human decision.
-10. Keep execution/attempt/channel control in A-04.3 and actual receipt verification/reconciliation in A-04.4; preserve the interface between them.
+
+1. Create or identify the delivery attempt and record its identity, HANDOFF, MANIFEST version, recipient, channel, route/hop, executor, time, and available evidence.
+2. Execute delivery under the applicable authorization and contract. Record sending and technical delivery outcomes separately from recipient receipt.
+3. Obtain the recipient acknowledgement, if available. Authenticate its source, verify the source's authority, and bind the evidence to the exact HANDOFF, MANIFEST version, component/version, recipient, and delivery attempt.
+4. Apply the acknowledgement policy. If the required confirmation does not arrive within the applicable period, record RECEIPT_TIMEOUT. Do not infer receipt, rejection, or failure from timeout alone.
+5. Validate receipt completeness against the exact HANDOFF contract and MANIFEST. Register each arrived component independently. Keep missing confirmations and components explicitly identifiable; partial receipt must not be represented as complete receipt or acceptance.
+6. Validate component identity, version, checksum or equivalent integrity evidence, duplicates, and dependencies/order. Preserve valid unaffected components when another component is invalid or missing.
+7. Quarantine corrupted, suspicious, unauthorized, or mismatched components. Record the reason, evidence, authority, and affected component. Apply a distinct authorized disposition: RELEASE, REJECT, RETURN_TO_SENDER, REPLACE, or RETAIN_FOR_REVIEW.
+8. Compare sender-side and recipient-side statuses. Where they differ, are delayed, or remain uncertain, preserve the discrepancy and establish REQUIRES_RECONCILIATION. Assign a responsible owner, applicable deadline, and evidence collection procedure.
+9. Produce a separate, identifiable and versioned reconciliation report. Record original statuses, evidence references, discrepancies, checks, findings, decisions and reasons, participants, unresolved questions, limitations, and resulting status. Preserve the report and its history.
+10. If new material evidence or a significant error justifies reopening, create a linked review record and a new report version. Preserve the original report and its original conclusions.
+11. Where appropriate and authorized, fail over to a backup channel. Verify backup-channel readiness and compatibility. Revalidate authorization whenever channel, route, or other relevant conditions require it. Preserve all prior attempts and prevent duplicate execution.
+12. Test the backup channel separately from actual delivery. A test must not create a real receipt, acceptance, or HANDOFF state transition.
+13. Where appropriate, return to the primary channel only after controlled verification of its stability and compatibility. Preserve active operations, queues, evidence, and attempt history; prevent uncontrolled repeated switching.
+14. Account for queues, priorities, resource limits, deferred work, and late/offline confirmations without losing evidence or creating duplicate receipt records.
+15. Treat UNKNOWN as unresolved, not as FAILED. Reconcile the previous attempt before retry. Retry only under an explicit safe-retry/idempotency policy or an authorized human decision. Revalidate applicable authorization before a new send.
+16. Keep execution/attempt/channel control in A-04.3 and actual receipt verification/reconciliation in A-04.4. Preserve their interface and responsibility boundaries.
 
 **Expected outcome**
-- Late confirmations can be reconciled without fabricating a new delivery event.
-- Every status is tied to its source and evidence.
-- Uncertain outcomes remain explicitly unresolved until supported by evidence.
-- Corrupted or unauthorized components are isolated while unrelated valid components remain unaffected.
-- Failover and switchback preserve authorization, route, and attempt traceability.
-- Reconciliation has an accountable owner and a recorded result.
+- Every delivery attempt and receipt confirmation is traceable to its source and exact HANDOFF scope.
+- Receipt completeness and component integrity are independently established.
+- Partial receipt is registered without being misrepresented as acceptance.
+- Invalid components are isolated without silently invalidating unrelated valid components.
+- Quarantine disposition is explicit, authorized, and evidenced.
+- Sender/recipient discrepancies have an accountable owner and a recorded reconciliation result.
+- Reconciliation reports are independently identifiable, versioned, and historically preserved.
+- UNKNOWN outcomes remain unresolved until supported by evidence or an authorized decision.
+- Failover, backup testing, and failback preserve authorization, scope, route, and attempt traceability.
+- Retry does not create unsafe duplicate delivery or erase prior outcomes.
 
 **Negative and recovery cases**
-- Duplicate or unauthenticated confirmation; confirmation for another HANDOFF/version; conflicting sender/recipient status; UNKNOWN outcome; unsafe retry; corrupted component; dependency/order violation; backup channel outside the authorized scope; resource exhaustion; and late confirmation arriving after a subsequent attempt.
-- No retry is initiated merely because an acknowledgement is late or absent. If the previous attempt may have succeeded, reconcile first. If evidence remains insufficient, retain unresolved status and escalate to an authorized decision-maker.
+- Missing, late, duplicated, replayed, unauthenticated, or conflicting acknowledgement.
+- Confirmation associated with another HANDOFF, recipient, MANIFEST version, component, or attempt.
+- RECEIPT_TIMEOUT followed by a late confirmation.
+- Partial receipt, missing component, checksum mismatch, corruption, unauthorized modification, or version conflict.
+- Dependency/order violation or duplicate component arrival.
+- Unauthorized quarantine release or disposition.
+- Conflicting sender/recipient status, expired reconciliation deadline, or insufficient evidence.
+- Reopening after a new evidence item or discovery of a material error.
+- Backup channel unavailable, incompatible, unauthorized, or outside the HANDOFF scope.
+- Failback while operations remain active or queued.
+- UNKNOWN outcome followed by a proposed retry.
+- Resource exhaustion, offline synchronization, or late confirmation arriving after a subsequent attempt.
+
+No retry is initiated merely because acknowledgement is late or absent. If the previous attempt may have succeeded, reconcile first. If evidence remains insufficient, retain unresolved status and escalate to an authorized decision-maker.
 
 **Acceptance criteria**
-- Attempt, route, channel, and evidence history is reconstructable.
+- Attempt, route, channel, MANIFEST, component, and evidence history is reconstructable.
 - Confirmation source and authority are validated.
-- UNKNOWN is never silently converted to FAILED or DELIVERED.
-- Quarantine and dependency controls are applied at component level where possible.
-- Failover/switchback does not bypass authorization.
+- Receipt completeness is checked against the exact contract and MANIFEST.
+- RECEIPT_TIMEOUT is distinct from confirmed receipt, rejection, and delivery failure.
+- Partial receipt is not treated as partial acceptance.
+- Integrity, duplicate, version, and dependency checks are independently evidenced.
+- Quarantine disposition records authority, reason, evidence, and outcome.
+- Reconciliation has an owner, deadline, evidence, and separate versioned report.
+- Reopening preserves the previous report and creates a linked new record/version.
+- UNKNOWN is never silently converted to FAILED, DELIVERED, RECEIVED, or ACCEPTED.
+- Failover, backup testing, and switchback do not bypass authorization or create fictitious receipt events.
 - Retry is demonstrably safe or explicitly authorized.
-- Reconciliation record includes owner, evidence, outcome, and rationale.
 
 #### 38.17.9. A04-E2E-08 — Acceptance, closure, and reopening
 
@@ -2524,6 +2640,14 @@ The following remain OPEN or require technical design:
 | AC-33 | Improvement tracking preserves PROPOSED, UNDER_REVIEW, APPROVED, REJECTED, DEFERRED, IMPLEMENTED, and VERIFIED; approval, implementation authorization, execution, and effectiveness verification remain distinct. |
 | AC-34 | Knowledge dependency/impact reports identify exact versions and affected HANDOFFs, contracts, decisions, recommendations, confidence, and follow-up ownership. |
 | AC-35 | Governance report issue, delivery, acknowledgement, review, and response are distinct, version-bound events; silence is not agreement. |
+| AC-36 | Receipt evidence is bound to the exact HANDOFF, MANIFEST version, recipient, component/version, source, and relevant delivery attempt. |
+| AC-37 | Acknowledgement timeout, missing confirmation, confirmed receipt, rejection, and unresolved delivery outcome are distinct recorded conditions; absence of acknowledgement is not treated as proof of non-delivery. |
+| AC-38 | Receipt completeness is validated against the applicable contract and MANIFEST; partial receipt, complete receipt, partial acceptance, and acceptance remain distinct outcomes. |
+| AC-39 | Component integrity, identity/version consistency, duplicate detection, and dependency/order validation are independently evidenced; invalid components do not silently invalidate unrelated valid components. |
+| AC-40 | Source authentication, participant authority, access rights, quarantine, and quarantine disposition are controlled, evidence-based, and traceable. |
+| AC-41 | Reconciliation has an accountable owner, applicable deadline, preserved evidence, and a separate identifiable/versioned report; reopening preserves the original report and creates a linked new record/version. |
+| AC-42 | Receipt and reconciliation analytics disclose observation period, data volume, source indicators, calculation method, and limitations; channel comparison uses common criteria and comparable evidence. |
+| AC-43 | Backup-channel readiness, failover, isolated backup testing, and controlled failback are evidenced; testing creates no real receipt or acceptance, and channel switching does not bypass authorization or lose active-operation history. |
 
 #### 38.17.13. Cross-scenario reopening and lifecycle distinctions
 
