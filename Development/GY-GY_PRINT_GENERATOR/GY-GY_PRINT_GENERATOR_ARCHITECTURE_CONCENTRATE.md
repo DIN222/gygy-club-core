@@ -1,9 +1,9 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.8.4
+- **Version:** 0.8.5
 - **Date:** 2026-12-30
-- **Status:** Consolidated architectural baseline updated with the functional consolidation of the reviewed DRAGA1 §§120–122 source ranges for A-04/GCC-12 and the agreed functional architecture for GAP-05.2–GAP-05.5; broader DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, and implementation are not completed
+- **Status:** Consolidated architectural baseline updated with the functional consolidation of the reviewed DRAGA1 §§120–122 source ranges for A-04/GCC-12, the agreed functional architecture for GAP-05.2–GAP-05.5, and the Generator-specific IMAGE INPUT & REFERENCE MANAGEMENT functional design in §41; broader DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, upload/processing workflows, and implementation are not completed
 - **Supersedes:** v0.7.6
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
@@ -322,8 +322,11 @@ This register contains only matters that remain unresolved or require technical/
 | USAGE_AUTHORIZATION delegation, revocation, pre-use checks and evidence model; alignment with AUTHORIZATION_CONTROL_SPECIFICATION | REQUIRES CROSS-DOCUMENT RECONCILIATION AND TECHNICAL DESIGN |
 | UNAUTHORIZED_USAGE_CASE, corrective action, effectiveness review and ROOT_CAUSE_ANALYSIS models | REQUIRES TECHNICAL DESIGN |
 | SYSTEMIC_IMPACT_ASSESSMENT scope, revision, independent review and object-discovery mechanisms | REQUIRES TECHNICAL DESIGN AND VALIDATION |
+| IMAGE INPUT ASSIGNMENT and IMAGE INPUT MANIFEST physical representation and integration with ATTEMPT / GENERATION CONFIGURATION SNAPSHOT | REQUIRES TECHNICAL DESIGN |
+| Upload transport, durable DIGITAL ASSET registration, preview/derivative pipeline, supported formats and file-size/dimension limits | REQUIRES TECHNICAL DESIGN AND VERIFICATION |
+| Provider-specific image-role capability evidence, external image-transfer enforcement and IMAGE INPUT acceptance tests | REQUIRES TECHNICAL DESIGN AND VALIDATION |
 
-The following decisions are AGREED and must not remain OPEN: JOB/GENERATION OPERATION/ATTEMPT/EXECUTION OPERATION separation; multiple GENERATION OPERATIONs within one authorized JOB and QUANTITY SCOPE; retry, resumption, idempotency and UNKNOWN reconciliation; first-confirmed-start creative quantity consumption; independent RESULT status dimensions; RESULT immutability and PRINT MASTER provenance; exact version references in placement and production files; partial execution and separate user acceptance; creative MERGE behavior and provenance; distinction between creative and technical MERGE; quantitative production accounting; legal erasure priority; four output/quality profiles; independent FEED and MY ARCHIVE membership; separation of ownership, stewardship, access, and usage authorization; distinction between REPRODUCE and RE-GENERATION; and distinction between quantity exhaustion and JOB EXECUTION CLOSURE; SECURITY_EXCEPTION governance and non-perpetual exceptions; architecture decision management and implementation traceability; change-impact analysis and backward compatibility; version lifecycle and unified version registry; immutable GENERATION CONFIGURATION SNAPSHOT; reproducibility levels and independent assessment; separation of technical quality from AUTHOR_ACCEPTANCE; independent USAGE_AUTHORIZATION and its evidence; unauthorized-use investigation and corrective-action lifecycle; root-cause analysis and systemic impact assessment.
+The following decisions are AGREED and must not remain OPEN: JOB/GENERATION OPERATION/ATTEMPT/EXECUTION OPERATION separation; multiple GENERATION OPERATIONs within one authorized JOB and QUANTITY SCOPE; retry, resumption, idempotency and UNKNOWN reconciliation; first-confirmed-start creative quantity consumption; independent RESULT status dimensions; RESULT immutability and PRINT MASTER provenance; exact version references in placement and production files; partial execution and separate user acceptance; creative MERGE behavior and provenance; distinction between creative and technical MERGE; quantitative production accounting; legal erasure priority; four output/quality profiles; independent FEED and MY ARCHIVE membership; separation of ownership, stewardship, access, and usage authorization; distinction between REPRODUCE and RE-GENERATION; and distinction between quantity exhaustion and JOB EXECUTION CLOSURE; SECURITY_EXCEPTION governance and non-perpetual exceptions; architecture decision management and implementation traceability; change-impact analysis and backward compatibility; version lifecycle and unified version registry; immutable GENERATION CONFIGURATION SNAPSHOT; reproducibility levels and independent assessment; separation of technical quality from AUTHOR_ACCEPTANCE; independent USAGE_AUTHORIZATION and its evidence; unauthorized-use investigation and corrective-action lifecycle; root-cause analysis and systemic impact assessment; separation of shared DIGITAL ASSET MANAGEMENT from Generator-specific IMAGE INPUT; explicit image assignment and user confirmation; immutable ATTEMPT-level IMAGE INPUT MANIFEST; distinction between selected, confirmed and actually submitted image inputs; rights-controlled external ENGINE transfer.
 
 ## 11. Document maintenance rules
 
@@ -3222,3 +3225,253 @@ The mandatory sequential DRAGA1 review remains open:
 6. After separately authorized transfers, verify the actual destination content.
 
 DRAGA1 has not been modified. No code, database schema, technical implementation, or test suite has been changed or claimed complete.
+
+## 41. IMAGE INPUT & REFERENCE MANAGEMENT
+
+**Status:** Functional design prepared and accepted in the working discussion. This section reuses the shared DIGITAL ASSET MANAGEMENT, PROVENANCE, RIGHTS and ENGINE CAPABILITY models. Technical schemas, upload implementation, engine-specific limits and tests remain open.
+
+### 41.1. Purpose and responsibility
+
+IMAGE INPUT provides the user-facing and operational workflow for selecting, uploading, previewing, validating, assigning and using images as inputs to a GENERATION SPECIFICATION.
+
+It supports:
+- generation of new images using one or more references;
+- reuse of images already available to the user;
+- preparation of image inputs for a specific generation task;
+- recording of the exact images and roles used in each ATTEMPT.
+
+IMAGE INPUT does not establish a separate image-storage system and does not replace shared DIGITAL ASSET MANAGEMENT, PROVENANCE, RIGHTS or ENGINE REGISTRY.
+
+### 41.2. Image sources
+
+Supported source categories:
+
+1. New image uploads from the user's device.
+2. Existing GENERATOR FEED materials.
+3. MY ARCHIVE materials.
+4. Previously registered GENERATION RESULT assets.
+5. Other GY-GY Club sources available to the user under applicable access and usage permissions.
+
+Every selected image must resolve to a specific DIGITAL ASSET and exact asset version.
+
+Selecting or uploading an image does not automatically make it an active generation input. The user must explicitly include and confirm it for the relevant specification.
+
+### 41.3. User-facing workflow
+
+The first-version workflow is available directly in the main GENERATOR interface.
+
+The user can:
+
+1. Add one or multiple images.
+2. Preview the selected images.
+3. Assign or change image roles where needed.
+4. Change their order where order is relevant.
+5. Replace or remove an image from the current specification.
+6. Review validation and ENGINE compatibility feedback.
+7. Review the final input set and external-transfer implications.
+8. Confirm the selected inputs for execution.
+
+The interface must not require unnecessary technical fields during ordinary upload. Additional information is requested only when required to resolve a material ambiguity, technical limitation, access condition or compatibility issue.
+
+### 41.4. Image roles
+
+The initial role catalogue is:
+
+- **CONTENT REFERENCE** — subject matter, content or visual elements.
+- **STYLE REFERENCE** — visual style and appearance.
+- **COMPOSITION REFERENCE** — layout, arrangement and composition.
+- **OBJECT REFERENCE** — a specific object or its characteristics.
+- **EDIT SOURCE** — an image used as the source for an editing operation.
+- **INSPIRATION** — a general conceptual or visual source of inspiration.
+
+Rules:
+
+1. A role describes the intended use of an image within a particular GENERATION SPECIFICATION. It does not redefine the image's authorship, ownership or provenance.
+2. The same DIGITAL ASSET may be reused in different tasks with different roles.
+3. One image may have multiple roles within one specification only where the user explicitly assigns them and the selected ENGINE supports the required combination.
+4. Unsupported or unknown role capabilities must not be presented as supported.
+5. Role changes are recorded as specification changes and must not rewrite earlier ATTEMPT history.
+6. The role catalogue is extensible; adding a role requires compatibility and responsibility review.
+
+### 41.5. IMAGE INPUT ASSIGNMENT
+
+IMAGE INPUT ASSIGNMENT is a logical relationship connecting an image to a specific GENERATION SPECIFICATION revision.
+
+It must support reconstruction of:
+
+- assignment identity;
+- DIGITAL ASSET identity and exact version;
+- GENERATION SPECIFICATION identity and revision;
+- one or more explicitly assigned roles;
+- ordering information where relevant;
+- usage conditions and user instructions;
+- assignment initiator and timestamps;
+- confirmation state;
+- removal or replacement history;
+- links to ATTEMPTs in which the image was actually used.
+
+This is a logical functional structure, not an approved physical database table or API schema.
+
+### 41.6. Validation and ENGINE compatibility
+
+Before execution, each selected image is assessed for applicable requirements:
+
+- actual media type and supported format;
+- file integrity and readability;
+- file size;
+- dimensions and resolution;
+- orientation and aspect ratio;
+- transparency and color characteristics where relevant;
+- preview availability;
+- access and usage permissions;
+- compatibility with the selected ENGINE and its relevant version.
+
+ENGINE compatibility must be assessed against the actual assigned role or combination of roles, not merely against the generic presence of an image input.
+
+Compatibility outcomes reuse the existing model:
+COMPATIBLE, CONDITIONALLY COMPATIBLE, INCOMPATIBLE and UNKNOWN.
+
+UNKNOWN must not be treated as COMPATIBLE. Unsupported mandatory input requirements prevent a COMPATIBLE conclusion.
+
+Exact supported formats, file-size limits, image dimensions, processing rules and provider-specific restrictions remain subject to technical specification and verified ENGINE capability evidence.
+
+### 41.7. IMAGE INPUT MANIFEST
+
+Each ATTEMPT must have an immutable IMAGE INPUT MANIFEST, or an equivalent immutable snapshot reference, sufficient to reconstruct the image inputs actually submitted for execution.
+
+It identifies, as applicable:
+
+- DIGITAL ASSET IDs and exact asset versions;
+- assigned roles;
+- relevant order and usage instructions;
+- exact GENERATION SPECIFICATION revision;
+- user confirmation;
+- compatibility assessment and its applicable versions;
+- the final image set submitted to the ENGINE;
+- any approved transformation or derivative used for submission;
+- ENGINE and provider context;
+- submission outcome and relevant limitations.
+
+The manifest distinguishes:
+- images selected by the user;
+- images confirmed for the specification;
+- images actually submitted to the ENGINE;
+- images accepted or rejected by the ENGINE.
+
+A selected or confirmed image must not be reported as actually used unless the execution record supports that conclusion.
+
+Changes to the image set or its material role assignments must follow the existing GENERATION SPECIFICATION revision and authorization rules. A previous ATTEMPT manifest is never silently rewritten.
+
+### 41.8. Upload and assignment states
+
+The workflow distinguishes asset intake from assignment to a generation task.
+
+**Asset intake states:**
+SELECTED, UPLOADING, VALIDATING, READY, UPLOAD_FAILED, INVALID, UNSUPPORTED, QUARANTINED.
+
+**Assignment/use states:**
+ASSIGNED, CONFIRMED, USED, REMOVED_FROM_SPECIFICATION, RESTRICTED.
+
+These states do not replace the lifecycle of the underlying DIGITAL ASSET. In particular:
+
+- REMOVED_FROM_SPECIFICATION means removal from the current task, not deletion of the original asset.
+- UPLOAD_FAILED does not imply creation of a valid DIGITAL ASSET.
+- USED requires evidence of actual use in an ATTEMPT.
+- RESTRICTED prevents use where the applicable access or authorization rules prohibit it.
+
+### 41.9. FEED, MY ARCHIVE and reuse
+
+IMAGE INPUT may select existing assets through FEED, MY ARCHIVE and other authorized user locations.
+
+Reuse creates or updates an assignment/reference; it does not automatically create a duplicate asset or transfer ownership.
+
+Removing an image from the current specification does not remove its independent FEED or MY ARCHIVE membership.
+
+Changes to the source asset, access rights or usage permissions must be evaluated before reuse. Historical ATTEMPT records retain their original asset-version references.
+
+### 41.10. Generation from reference and image editing
+
+Two distinct functional modes are recognized:
+
+**A. GENERATION FROM REFERENCE**
+
+Creation of a new image using one or more selected reference images. This mode is included in the first functional scope of IMAGE INPUT.
+
+**B. IMAGE EDITING**
+
+Modification of an existing source image, potentially including instructions to preserve, change, remove, add or protect particular elements or regions.
+
+Full IMAGE EDITING is not mandatory for the first working release. The architecture must remain compatible with its later introduction.
+
+EDIT SOURCE is not, by itself, proof that the selected ENGINE supports editing or that a particular editing operation is available.
+
+### 41.11. Rights, access and external ENGINE transfer
+
+The following invariants apply:
+
+1. Uploading an image does not establish authorship or ownership.
+2. Uploading or storing an image does not automatically grant GY-GY Club or an ENGINE provider permission to use it.
+3. Original assets must not be overwritten by previews, conversions or derivatives.
+4. Derivatives retain their relationship to their source assets.
+5. Removal from a specification does not delete the original asset.
+6. Access and usage permissions must be checked for the intended purpose and current context.
+7. External ENGINE transfer is permitted only within applicable rights, consent and authorization boundaries.
+8. The user must be informed which selected materials are to be sent to an external ENGINE where such transfer occurs.
+9. Upload, generation, publication, commercial use and production authorization remain distinct actions.
+10. Historical assignments and ATTEMPT manifests must not be rewritten to reflect later permission or source changes.
+
+### 41.12. Acceptance criteria
+
+| ID | Acceptance criterion |
+|---|---|
+| II-01 | Upload one image from the user's device |
+| II-02 | Upload multiple images |
+| II-03 | Preview images before confirmation |
+| II-04 | Assign and change supported roles |
+| II-05 | Change order and replace an assigned image |
+| II-06 | Remove an image from a specification without deleting the original |
+| II-07 | Select an image from GENERATOR FEED |
+| II-08 | Select an image from MY ARCHIVE |
+| II-09 | Assess compatibility for the actual role and ENGINE version |
+| II-10 | Record an immutable IMAGE INPUT MANIFEST for each ATTEMPT |
+| II-11 | Enforce access, rights and external-transfer restrictions |
+| II-12 | Report upload, validation and compatibility failures |
+| II-13 | Distinguish selected, confirmed and actually submitted images |
+| II-14 | Preserve source identity and version history across reuse |
+
+Full IMAGE EDITING has a separate acceptance and implementation scope.
+
+### 41.13. Responsibility boundaries and shared-model reuse
+
+| Model or component | Responsibility |
+|---|---|
+| DIGITAL ASSET MANAGEMENT | Asset identity, storage, versions, originals and derivatives |
+| IMAGE INPUT | User-facing intake, selection, preview, assignment and input preparation |
+| GENERATION SPECIFICATION | Operative creative requirements and their revisions |
+| ENGINE CAPABILITY REGISTRY | Verified or declared image and role capabilities |
+| ENGINE SELECTION / COMPATIBILITY | Assessment of the selected ENGINE for the actual input requirements |
+| ATTEMPT / EXECUTION SNAPSHOT | Exact execution context and actual input usage |
+| PROVENANCE | Source identity, contribution and transformation history |
+| RIGHTS / AUTHORIZATION | Access, consent and permitted use or transfer |
+
+IMAGE INPUT must not create parallel asset identity, storage, provenance, rights, event-history or ENGINE capability systems.
+
+### 41.14. Functional readiness and implementation boundary
+
+The functional design is prepared for approval.
+
+The following remain open for subsequent technical design and implementation:
+
+- physical representation of IMAGE INPUT ASSIGNMENT;
+- physical or embedded representation of IMAGE INPUT MANIFEST;
+- upload transport, temporary processing and durable asset registration;
+- file-size and format limits;
+- preview and derivative-generation policies;
+- provider-specific image and role capability evidence;
+- external transfer enforcement;
+- upload and assignment error recovery;
+- executable acceptance tests and user-interface implementation.
+
+This section does not claim that image upload, reference processing, editing, storage changes, ENGINE integrations or tests have been implemented.
+
+**Source and alignment basis:** DRAGA1 §§103, 107–108, 113 and 117; COMMON DATA ARCHITECTURE §§2, 5–6; Extract §§26–27, 30 and 39. The reviewed source passages establish the shared architecture and existing reference-image provisions; this section adds the missing Generator-specific intake and assignment workflow.
