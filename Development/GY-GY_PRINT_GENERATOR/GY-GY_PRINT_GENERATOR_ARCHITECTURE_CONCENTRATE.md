@@ -1,9 +1,9 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.8.0
+- **Version:** 0.8.1
 - **Date:** 2026-12-29
-- **Status:** Consolidated architectural baseline through agreed decisions Q120–Q156, T-01.D-01–T-01.D-21, and A-04 HANDOFF MANAGER functional architecture; ten end-to-end control scenarios and cross-scenario acceptance criteria defined; technical specifications, test execution, and implementation not completed
+- **Status:** Consolidated architectural baseline updated with the agreed functional architecture for GAP-05.2–GAP-05.4 and the current partial GAP-05.5 monitoring/response model; DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, and implementation are not completed
 - **Supersedes:** v0.7.6
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
@@ -2508,3 +2508,307 @@ The following work remains OPEN; defining scenarios does not complete it:
 
 **Scenario-suite status:** ten end-to-end control scenarios and the 27-item cross-scenario acceptance checklist are DEFINED at functional level.  
 **Not claimed:** technical test cases fully implemented, integration tests executed, or technical/operational readiness established.
+
+
+## 39. GAP-05 — ENGINE CAPABILITIES, SELECTION, READINESS, MONITORING & RESPONSE CONTROL
+
+**Documentary status:** This section records functional decisions agreed in the working conversation. It does not claim that the full DRAGA1 source array has been reconciled. The destination map and sequential DRAGA1 review remain working controls; no source material is considered transferred merely because a related concept appears here.
+
+### 39.1. Functional readiness register
+
+Percentages below are qualitative estimates of functional-model maturity, not measured test coverage, implementation progress, or proof of source-document reconciliation.
+
+| Work package | Functional readiness | Status and remaining work |
+|---|---:|---|
+| GAP-05.1 — ENGINE IDENTITY & REGISTRY | 100% | Functional package closed for this stage; technical detail for IF-AE-03 and EXECUTION SNAPSHOT remains separate work. |
+| GAP-05.2 — ENGINE CAPABILITIES & COMPATIBILITY | 85% | Functional model agreed; detailed evidence rules, schemas, test profiles, and implementation remain open. |
+| GAP-05.3 — ENGINE SELECTION LOGIC | 90% | Selection, ranking, primary/fallback, rejection trace, and substitution-equivalence model agreed; technical algorithms and evidence-backed validation remain open. |
+| GAP-05.4 — ENGINE EXECUTION READINESS | 100% | Functional readiness dimensions, change control, readiness record, and package boundaries agreed; technical implementation and tests remain open. |
+| GAP-05.5 — ENGINE EXECUTION MONITORING & RESPONSE CONTROL | 60% | Monitoring and response-handling foundations agreed; error classification, retry/recovery/escalation rules, and complete technical contracts remain unfinished. |
+
+These percentages must be updated when substantive functional decisions are accepted or gaps are closed. Do not increase them merely because prose has been moved into this document. Do not derive a single GAP-05 aggregate percentage by averaging unlike work packages.
+
+### 39.2. GAP-05.2 — ENGINE CAPABILITIES & COMPATIBILITY
+
+#### 39.2.1. ENGINE CAPABILITY RECORD
+
+The functional record for a particular engine capability includes the following logical information (not an approved physical schema):
+
+- engine_id;
+- engine_version_id;
+- connection_id;
+- capability_id and capability_revision_id;
+- capability_category and capability_description;
+- supported_conditions;
+- capability_status;
+- evidence_level;
+- evidence_reference;
+- verification_method_id;
+- verified_at;
+- validity_scope.
+
+Evidence levels and capability statuses are independent dimensions.
+
+**Evidence levels:** DECLARED, TESTED, VERIFIED.
+
+**Capability statuses:** ACTIVE, RESTRICTED, EXPIRED, SUSPENDED, REVOKED, UNKNOWN.
+
+Rules:
+1. TESTED + ACTIVE does not equal VERIFIED.
+2. VERIFIED + EXPIRED is not current evidence for a new assessment without applicable retesting.
+3. UNKNOWN capability evidence cannot be treated as support.
+4. Capability claims are bound to engine/version/connection, capability revision, conditions, and validity scope.
+
+Initial extensible capability categories: CREATIVE, STYLE, FORMAT, RESOLUTION, ASPECT RATIO, TRANSPARENCY, DETAIL, EDITING, BATCH, PRINT.
+
+#### 39.2.2. ENGINE TEST REGISTRY and TEST PROFILE
+
+The functional model separates:
+- **TEST PROFILE** — method, scope, conditions, inputs, mandatory/optional criteria, thresholds, expected evidence, and acceptance criteria;
+- **TEST RUN** — engine/version, capability revision, profile revisions, environment, parameters, resources, run time, actor/system, raw outputs/evidence, normalized outcome, and limitations.
+
+TEST RUN outcomes: PASSED, PASSED_WITH_WARNINGS, FAILED, INCONCLUSIVE, NOT_RUN.
+
+TEST RESULT, EVIDENCE LEVEL, and CAPABILITY STATUS are not interchangeable.
+
+VERIFIED requires an approved test profile, sufficient evidence, all mandatory criteria passed, current evidence, and a matching validity scope. For nondeterministic generation, reproducibility applies to the test protocol and acceptance thresholds; it does not require identical generated images.
+
+Retest triggers include engine version or capability revision changes, material connection/provider configuration changes, material test-profile changes, API/model behavior changes, expired evidence, and provider deprecation/incidents. No universal evidence-expiry duration is assumed.
+
+#### 39.2.3. Four compatibility assessments
+
+1. **ENGINE CAPABILITY ASSESSMENT:** C-01 capability existence; C-02 evidence validity; C-03 version applicability; C-04 conditions; C-05 operational availability.
+2. **SPECIFICATION COMPATIBILITY:** S-01 OUTPUT TYPE; S-02 FORMAT; S-03 DIMENSIONS; S-04 RESOLUTION; S-05 CONTENT REQUIREMENTS; S-06 CONSTRAINTS.
+3. **STYLE COMPATIBILITY:** ST-01 STYLE INTERPRETATION; ST-02 VISUAL CHARACTERISTICS; ST-03 STYLE CONSISTENCY; ST-04 REFERENCE ROLE; ST-05 STYLE LIMITATIONS; ST-06 STYLE TEST EVIDENCE.
+4. **OUTPUT PROFILE COMPATIBILITY:** O-01 OUTPUT FORMAT; O-02 DIMENSIONS; O-03 RESOLUTION; O-04 TRANSPARENCY; O-05 VISUAL QUALITY; O-06 PRODUCTION REQUIREMENTS; O-07 QUALITY EVIDENCE.
+
+Each assessment resolves to COMPATIBLE, CONDITIONALLY COMPATIBLE, INCOMPATIBLE, or UNKNOWN.
+
+Rules:
+- UNKNOWN is not COMPATIBLE.
+- An unsupported mandatory requirement means INCOMPATIBLE.
+- An unknown mandatory requirement prevents a COMPATIBLE conclusion.
+- ENGINE capability, compatibility, resource sufficiency, and actual RESULT quality are separate concepts.
+- Specification requirements and output-profile acceptance criteria may be related but are not duplicate assessments.
+- ENGINE format support does not establish production readiness.
+- Compatibility assessments are version-bound to the relevant engine, connection, capability, specification, style, output profile, and evidence/test-profile revisions.
+- A material revision invalidates automatic reuse of an earlier assessment.
+
+The Extract's existing OUTPUT PROFILE concepts remain distinct: CREATIVE OUTPUT, PRINT-ORIENTED OUTPUT, A3 DTF PRINT OUTPUT, and PRODUCTION QUALITY. A3 DTF 300 DPI reference dimensions are portrait 3508×4961 px and landscape 4961×3508 px; PNG transparency is required where the applicable profile says so. These are target requirements, not proof that any engine supports them.
+
+### 39.3. GAP-05.3 — ENGINE SELECTION LOGIC
+
+#### 39.3.1. Selection sequence
+
+ENGINE SELECTION LOGIC v0.1 follows this order:
+
+1. CANDIDATE DISCOVERY — retrieve available engines, versions, and connections from the registry.
+2. MANDATORY FILTERING — exclude candidates that fail mandatory requirements.
+3. COMPATIBILITY CLASSIFICATION — classify each candidate using the four compatibility outcomes.
+4. RESOURCE CHECK — apply T-01.D resource sufficiency and coordination.
+5. CANDIDATE RANKING — compare only eligible candidates.
+6. SELECTION & RECORD — record PRIMARY, FALLBACK, and the reasons.
+
+Rules:
+- INCOMPATIBLE candidates are excluded.
+- UNKNOWN candidates are not admitted to ordinary selection; they may be routed to testing or clarification.
+- CONDITIONALLY COMPATIBLE candidates are admitted only when their conditions are explicit and acceptable for the task.
+- Ranking occurs only after mandatory filtering.
+- No universal QUALITY/COST/SPEED weights are imposed; priorities depend on the task and OUTPUT PROFILE.
+- Quality is non-compensable where it is mandatory.
+- Reliability uses observed evidence/statistics; performance comparisons require comparable conditions; economics includes retries and additional operations; operational fit includes connection-specific constraints.
+
+#### 39.3.2. PRIMARY, FALLBACK and selection record
+
+PRIMARY is selected using compatibility, task priorities, reliability, resource sufficiency, and a recorded reason.
+
+FALLBACK must pass an independent assessment and must not lower mandatory quality or bypass authorization.
+
+ENGINE SELECTION RECORD v0.1 logically references:
+- JOB, GENERATION OPERATION, ATTEMPT and selection identity;
+- specification, style-profile and output-profile revisions;
+- engine/version/connection;
+- capability records/revisions and evidence/test-profile/test-run references;
+- the four compatibility assessments;
+- resource check;
+- ranking criteria, priorities and results;
+- primary/fallback decision and reason;
+- replacement history;
+- REJECTION TRACE, recording excluded candidates and reasons;
+- SUBSTITUTION EQUIVALENCE ASSESSMENT.
+
+This record does not create a parallel event/history system; T-01.C remains the shared history mechanism.
+
+#### 39.3.3. Substitution equivalence
+
+SUBSTITUTION EQUIVALENCE is assessed independently from compatibility across:
+- SE-01 SPECIFICATION;
+- SE-02 STYLE;
+- SE-03 OUTPUT;
+- SE-04 QUALITY;
+- SE-05 OPERATIONAL;
+- SE-06 AUTHORIZATION.
+
+Outcomes: EQUIVALENT, CONDITIONALLY EQUIVALENT, NON-EQUIVALENT, UNKNOWN.
+
+EQUIVALENT permits substitution only within the active authorization and execution contract. CONDITIONALLY EQUIVALENT requires explicit recorded conditions. NON-EQUIVALENT prohibits automatic substitution and requires a separate decision; if requirements change, a new specification/JOB follows the existing rule. UNKNOWN blocks substitution until adequate evidence or an authorized decision exists.
+
+A fallback engine is never presumed equivalent to PRIMARY. Compatibility does not prove equivalence.
+
+### 39.4. GAP-05.4 — ENGINE EXECUTION READINESS
+
+#### 39.4.1. EXECUTION READINESS ASSESSMENT
+
+The assessment contains seven dimensions:
+- ER-01 ENGINE IDENTITY — engine, version and connection match the approved plan;
+- ER-02 COMPATIBILITY VALIDITY — assessment remains valid for current specification and profiles;
+- ER-03 RESOURCE READINESS — required resources are available and sufficient;
+- ER-04 CONFIGURATION READINESS — engine and connection parameters are valid;
+- ER-05 INPUT READINESS — required inputs and references are available;
+- ER-06 AUTHORIZATION READINESS — execution is permitted by current authorization;
+- ER-07 EXECUTION CONTRACT READINESS — request, dispatch, response and error handling conform to T-01.E.
+
+Overall outcomes: READY, CONDITIONALLY READY, NOT READY, UNKNOWN.
+
+CONDITIONALLY READY never waives mandatory authorization or mandatory technical requirements.
+
+#### 39.4.2. Change control between assessment and dispatch
+
+Changes after a READY assessment are controlled as follows:
+- RC-01 ENGINE VERSION change: recheck identity, capability and compatibility.
+- RC-02 CONNECTION or configuration change: recheck availability and configuration.
+- RC-03 resource change: repeat resource readiness assessment.
+- RC-04 SPECIFICATION, STYLE or OUTPUT PROFILE change: previous readiness is invalid; perform new compatibility assessment and planning.
+- RC-05 authorization change, expiry or revocation: block dispatch until current authorization is confirmed.
+
+Repeat only the affected checks for a non-material or localized change, but perform an overall reassessment where requirements or authorization change. A previous assessment remains in history but cannot authorize dispatch after material conditions have changed.
+
+A readiness result is bound to the exact plan revision, engine/version, connection/configuration revision, specification/profile revisions, input state, resource snapshot, authorization reference, and execution-contract revision. Revalidation creates a new assessment; it does not rewrite the prior one.
+
+#### 39.4.3. EXECUTION READINESS RECORD v0.1
+
+The logical record groups:
+- identity: JOB, GENERATION OPERATION, ATTEMPT;
+- plan and plan revision;
+- engine/version/connection;
+- compatibility references;
+- resource readiness/snapshot;
+- configuration revision;
+- input and reference availability/integrity;
+- authorization reference and validity;
+- execution-contract revision;
+- outcome, reasons, conditions, limitations, and assessment time.
+
+Each assessment has its own identity. Reassessment creates a new record. Blocking reasons and their resolution are preserved. The record may reference an ATTEMPT but a repeated readiness check does not itself create an ATTEMPT. An ATTEMPT begins when a new technical execution attempt actually begins.
+
+READINESS confirms permission/conditions to proceed; it does not prove dispatch, execution, ENGINE completion, RESULT registration, or quality acceptance.
+
+#### 39.4.4. Responsibility and final gate
+
+- A-05 supplies current engine/version/connection/capability information.
+- A-06 owns selection/planning and reevaluation of the selected candidate.
+- T-01.D/ORCHESTRA provide external resource and dependency status.
+- Authorization Control confirms authorization state.
+- A-02 performs final just-in-time revalidation and the dispatch gate; it does not silently switch engines or bypass checks.
+- T-01.E defines the execution interaction contract.
+- T-01.C owns shared events, state, history, correlation and recovery.
+
+If dispatch outcome is uncertain, reconcile using correlation/idempotency and execution history before retrying. Absence of a response does not prove non-execution. Preserve idempotency and prohibit hidden engine substitution.
+
+### 39.5. GAP-05.5 — ENGINE EXECUTION MONITORING & RESPONSE CONTROL (PARTIAL)
+
+#### 39.5.1. ENGINE EXECUTION MONITORING v0.1
+
+Monitoring separates:
+- EM-01 DISPATCH — whether the request was sent and transport dispatch confirmed;
+- EM-02 EXECUTION STATE — whether ENGINE acknowledged, started, continued or completed execution;
+- EM-03 CONNECTION — connection state and ability to receive a response;
+- EM-04 RESPONSE — whether a response arrived and whether its structure/completeness can be checked;
+- EM-05 TIME & FAILURE — timeouts, errors, delays and missing responses.
+
+The agreed normal monitoring milestones are:
+DISPATCH_PENDING, DISPATCHED, ENGINE_ACKNOWLEDGED, EXECUTING, ENGINE_COMPLETED, RESPONSE_RECEIVED, RESPONSE_VALIDATED.
+
+Exceptional observations include:
+DISPATCH_FAILED, EXECUTION_FAILED, TIMEOUT, CONNECTION_LOST, RESPONSE_INVALID, EXECUTION_UNKNOWN.
+
+These are not one simple linear state machine. For example, connection loss may occur at different execution stages. ENGINE_COMPLETED, RESULT ACCEPTED, and QUALITY PASSED remain distinct outcomes.
+
+#### 39.5.2. RESPONSE HANDLING RULES v0.1
+
+- RP-01 PARTIAL RESPONSE: preserve received material, mark the response incomplete, and await continuation or record incompleteness. Partial response is not a complete RESULT.
+- RP-02 MULTIPLE OUTPUTS: register each distinct output variant/item with its own identity and links to the source JOB, ATTEMPT and RESPONSE.
+- RP-03 MULTIPLE FILES: assess completeness and the relationship/purpose of each file; do not assume each file is a separate creative variant.
+- RP-04 LATE RESPONSE: correlate it to the original execution even after TIMEOUT; timeout alone does not cancel execution or justify a new ATTEMPT.
+- RP-05 CONFLICTING RESPONSE: preserve contradictory facts and route them to reconciliation; do not silently overwrite or arbitrarily select one.
+
+A single ENGINE RESPONSE may contain multiple output items. A single output item may be represented by multiple files (for example, image, preview and metadata). These relationships must remain explicit.
+
+#### 39.5.3. RESPONSE IDENTITY & CORRELATION
+
+The agreed logical correlation context includes:
+job_id, generation_operation_id, execution_attempt_id, engine_id, engine_version_id, connection_id, request_id, response_id, output_item_id and asset_id.
+
+These are logical identifiers, not an approved physical schema. A response without reliable correlation must not automatically enter the user-facing FEED.
+
+Response-processing outcomes:
+RESPONSE_COMPLETE, RESPONSE_PARTIAL, RESPONSE_INVALID, RESPONSE_CONFLICTED, RESPONSE_UNCORRELATED, RESPONSE_PENDING.
+
+These outcomes do not replace ENGINE EXECUTION state or RESULT lifecycle status.
+
+#### 39.5.4. Responsibility boundaries
+
+- A-02 receives and routes ENGINE RESPONSE under the execution contract.
+- A-03 registers RESULT and ASSET.
+- A-05 supplies engine identity/version context.
+- A-06 may verify correspondence with the selected plan; it does not replace response intake.
+- T-01.C owns shared event, state, history, correlation and recovery mechanisms.
+- T-01.E defines engine request/response contracts.
+- RESULT VALIDATION/QC checks the actual result against specification and output/production criteria.
+
+#### 39.5.5. Open work — do not treat GAP-05.5 as closed
+
+The following have not yet been functionally completed in this work sequence:
+- ENGINE ERROR CLASSIFICATION and reason-code taxonomy;
+- distinction among provider/engine errors, transport errors, contract errors, malformed responses, policy/authorization blocks, resource failures and internal GENERATOR failures;
+- retry eligibility, retry limits/backoff, retryable vs non-retryable conditions, and authorization/resource revalidation on retry;
+- reconciliation rules for UNKNOWN start/completion and late/duplicate/conflicting responses;
+- recovery, resumption, cancellation/abort semantics and escalation paths;
+- monitoring deadlines/SLAs and provider-specific timeout behavior;
+- detailed event/state mapping into T-01.C and contract details in T-01.E;
+- technical schema, API/adapter contracts, executable tests and implementation.
+
+No automatic retry may be inferred from TIMEOUT or missing response. Reconcile uncertain execution state first, preserve idempotency/correlation, and do not create duplicate execution effects.
+
+### 39.6. Cross-package consistency and ownership
+
+The functional responsibility boundaries agreed for GAP-05.2–05.5 are:
+- A-05 owns ENGINE, VERSION, CONNECTION and CAPABILITY registry information.
+- A-06 owns compatibility assessment, ranking, selection and planning.
+- A-02 executes the accepted plan and performs the final execution/dispatch gate; it does not independently select or silently replace ENGINE.
+- A-03 owns RESULT/ASSET intake and registration and participates in result validation boundaries.
+- T-01.D owns shared dependency/resource coordination; ORCHESTRA coordinates external resources and environment without taking over engine selection.
+- T-01.E owns ENGINE interaction/execution contracts.
+- T-01.C owns shared EVENT/STATE/HISTORY/RECOVERY and correlation mechanisms.
+- Authorization Control owns permission/authorization decisions.
+- RESULT VALIDATION/QC assesses actual output quality; successful ENGINE execution is not quality acceptance.
+
+The following distinctions are mandatory:
+ENGINE CAPABILITY ≠ COMPATIBILITY ≠ RESOURCE SUFFICIENCY ≠ RESULT QUALITY.
+COMPATIBLE ≠ SELECTED ≠ READY ≠ EXECUTED.
+ENGINE COMPLETED ≠ RESPONSE VALIDATED ≠ RESULT ACCEPTED ≠ QUALITY PASSED.
+A readiness assessment or response record does not create a parallel T-01.C history system.
+
+### 39.7. Source reconciliation and documentary limitations
+
+This update records the decisions accepted in the working conversation and their functional boundaries. It is not proof that every original DRAGA1 proposition has been reviewed and assigned a destination.
+
+Still required:
+1. Continue sequential review of the complete relevant DRAGA1 GENERATOR material, including untagged passages and earlier source wording.
+2. Classify each proposition as new, refinement, correction, contradiction, open question, or already covered.
+3. Map each proposition to the Extract, IF-REGISTRY, baseline, functional model or technical specification as appropriate.
+4. Verify that no source meaning, condition, limitation, or historical decision is lost.
+5. Record unresolved discrepancies and preserve source traceability.
+6. Only after separate authorization for each transfer, verify the actual destination content after the write.
+
+DRAGA1 has not been modified by this update. No code, database schema, technical implementation, or test suite has been changed or claimed complete.
