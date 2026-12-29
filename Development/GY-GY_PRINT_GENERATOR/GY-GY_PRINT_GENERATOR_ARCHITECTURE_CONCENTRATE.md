@@ -1,10 +1,10 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.8.7
+- **Version:** 0.8.8
 - **Date:** 2026-12-30
-- **Status:** Consolidated architectural baseline updated with the functional consolidation of the reviewed DRAGA1 §118 and §§119–122 source ranges for A-04/GCC-12, the agreed functional architecture for GAP-05.2–GAP-05.5, and the Generator-specific IMAGE INPUT & REFERENCE MANAGEMENT functional design in §41; broader DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, upload/processing workflows, and implementation are not completed
-- **Supersedes:** v0.8.6
+- **Status:** Consolidated architectural baseline updated with the functional consolidation of the reviewed DRAGA1 §§116, 118–122 source ranges for A-04/GCC-12, the agreed functional architecture for GAP-05.2–GAP-05.5, and the Generator-specific IMAGE INPUT & REFERENCE MANAGEMENT functional design in §41; broader DRAGA1 sequential reconciliation remains incomplete; technical specifications, executable tests, upload/processing workflows, and implementation are not completed
+- **Supersedes:** v0.8.7
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
 - **Execution coordination model:** [GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md](GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md) v0.1.0 — dependencies, admission, concurrency and resource coordination; T-01.D-01–T-01.D-21 agreed at functional architectural level.
@@ -2392,6 +2392,19 @@ Where recipient consent or approval is required, access or use is not enabled un
 
 AI may interpret requirements, identify risks, and recommend actions, but it does not grant authorization, override DENY, approve a recipient, or independently cancel/revoke a HANDOFF. Authorization governance remains with the designated policy and authority owners; A-04 applies the decision.
 
+### 38.13.1. Material classification and mixed-package controls
+
+Each HANDOFF MANIFEST item receives an explicit material classification under the applicable classification policy. The baseline classification levels are:
+
+- **PUBLIC** — approved for public disclosure within the defined scope;
+- **RESTRICTED** — access is limited to identified recipients, roles, or purposes;
+- **CONFIDENTIAL** — disclosure is limited to specifically authorized recipients and protected handling conditions;
+- **SENSITIVE** — material requiring the highest applicable protection and explicit review of legal, privacy, security, rights, or other special restrictions.
+
+Classification is attached to each individual MANIFEST item and its exact version, not inferred solely from the PACKAGE as a whole. A mixed PACKAGE retains the classification and restrictions of every component. The effective handling of the PACKAGE must satisfy the strictest applicable requirements for the included items; this does not downgrade or replace item-level classification. If a recipient, channel, or transfer environment cannot meet the requirements for one or more items, those items must be excluded through an explicitly authorized package revision or the HANDOFF must be blocked. Classification uncertainty is not treated as PUBLIC or as permission to disclose.
+
+Classification does not itself grant or deny usage rights; authorization, consent, recipient eligibility, and purpose restrictions remain independently evaluated. Classification changes are versioned and recorded without rewriting historical MANIFESTs or prior transfer decisions.
+
 ### 38.14. Cancellation, revocation, use restrictions, and access termination
 
 Before the HANDOFF reaches DISPATCHED, its initiator may cancel it subject to applicable authority and lifecycle rules. After dispatch, the historical HANDOFF and its evidence are not erased or rewritten. A separate revocation, withdrawal, or access-termination action may be initiated.
@@ -2407,6 +2420,18 @@ Restrictions are distinguished as:
 The system must not claim that a restriction is technically enforced when the actual mechanism does not provide that assurance.
 
 A **USAGE CONFIRMATION** is an optional report that the recipient began or completed use. It is not a permission and does not replace **USAGE_AUTHORIZATION**. Usage completion, access termination, confirmed return/deletion of materials, and an unconfirmed outcome are separately recorded where applicable. Expiry of an access link or access period does not prove that the recipient deleted or ceased to retain previously received materials.
+
+### 38.14.1. Independent access, retention, and revocation semantics
+
+The following concepts are independent and must not be collapsed into one expiry or deletion status:
+
+- **ACCESS EXPIRATION** — the end of a defined permission or technical access window. It prevents further access through the controlled mechanism after effective expiry, subject to technical enforcement and any separately authorized extension or renewal.
+- **RETENTION PERIOD** — the period during which a system or recipient is required or permitted to retain a particular record or material under the applicable policy, contract, legal obligation, or consent. Its end triggers a separately governed disposition or deletion process; it does not itself revoke an access grant before that point.
+- **REVOCATION** — a distinct authorized action withdrawing or terminating a previously granted permission, consent, or authorization. It is recorded as a new event with its authority, scope, effective time, reason, and affected HANDOFF/MANIFEST items.
+
+Expiry of access does not prove deletion of retained copies. End of a retention period does not prove that deletion has occurred. Revocation does not retroactively erase prior lawful actions or automatically establish deletion of copies already received. Where deletion, return, or cessation of use is required, the system records the obligation, responsible party, deadline, requested action, evidence received, and whether the outcome is CONFIRMED, UNCONFIRMED, DISPUTED, or NOT_VERIFIABLE. A system must not claim deletion or recipient compliance without sufficient evidence.
+
+The applicable retention schedule, legal holds, deletion methods, recipient obligations, and technical enforcement remain subject to policy, contract, legal review, and technical verification. If applicable periods or effects are unknown or conflict, the affected disposition or transfer action is routed for authorized review rather than guessed.
 
 ### 38.15. Delivery modes, channels, updates, and provenance checks
 
@@ -2426,6 +2451,16 @@ Internal object references and external identifiers/links are tied to the HANDOF
 An update to previously transferred material does not replace the original HANDOFF or MANIFEST. It is represented by a separate HANDOFF or controlled new transfer version, and the recipient is notified and asked to confirm the update where required. A recipient request for resend, missing components, additional material, or a newer version is independently checked and does not automatically expand the original authorization or HANDOFF scope.
 
 PROVENANCE is checked before publication, printing, transfer, commercial or other use. The check considers completeness of the origin chain, current permissions and restrictions, open disputes, evidence currency, and consistency with the intended purpose. Critical violations block the protected action; uncertainty is routed for human review. Each check records the exact material/version, purpose, time, conditions checked, issues, outcome (**PASSED**, **FAILED**, or **REQUIRES_REVIEW**), and applicable rules version. Unknown or unrecorded provenance must remain explicitly unknown; it must not be invented.
+
+### 38.15.1. Reusable HANDOFF TEMPLATES, group scenarios, and controlled automation
+
+A **HANDOFF TEMPLATE** is a reusable, versioned preparation pattern for a recurring transfer purpose. It may define default object categories, recipient role or destination class, required MANIFEST fields, applicable contract-selection constraints, validation steps, delivery mode, notification expectations, and required approvals. A template is a preparation aid; it is not itself a HANDOFF, authorization, consent, recipient identity, or proof that a future transfer is permitted.
+
+A **GROUP HANDOFF SCENARIO** coordinates a set of related transfers to multiple recipients or destination processes. It may share a parent scenario identity and common preparation context, but each concrete recipient receives a separate HANDOFF with its own recipient-specific MANIFEST, contract/version, authorization, pre-dispatch validation, execution/attempt history, receipt, acceptance, and closure. Failure, cancellation, revocation, or acceptance for one recipient does not automatically change the state or authority of another recipient's HANDOFF.
+
+Event- or rule-triggered preparation and dispatch may be automated only within a previously approved and versioned scenario whose scope, triggering conditions, eligible recipients, permitted object classes, purposes, channels, quantity/frequency limits, authority basis, and stop conditions are explicit. Prior approval of a template or scenario does not create blanket authorization for arbitrary future contents or recipients. Immediately before each actual dispatch, the system must resolve the concrete recipient and exact MANIFEST, verify the current contract and rights/consent/authorization, check classification and compatibility, and confirm that all scenario conditions remain valid. Any changed, ambiguous, expired, revoked, UNKNOWN, or out-of-scope condition blocks dispatch and routes the case for authorized human review. AI or automation may prepare, validate, and recommend; neither may expand the approved scope, override DENY, or grant missing authority.
+
+Template and scenario revisions are versioned. Every resulting HANDOFF records the exact template/scenario version and the triggering event or rule, while preserving the independent identity and history of each HANDOFF. A change to a template or scenario does not silently alter pending or completed HANDOFFs.
 
 ### 38.16. Additional destination-contract governance requirements
 
@@ -2504,7 +2539,7 @@ Authority and role are checked immediately before each significant action. Separ
 | §106 | Authorization context, protected transfer actions, version binding, just-in-time revalidation, and fail-closed rules |
 | §111.4 | A-04 purpose, responsibility boundary, destinations, and separation from PRINT CORE production responsibilities |
 | §§112–115 | Shared identity/relationships, RESULT/ASSET model, event/state/recovery, and ENGINE interaction boundaries |
-| §116 | HANDOFF object types, recipient/direction, permissions, lifecycle, manifest, delivery modes/channels, cancellation/revocation, access, return transfer, and A-03 intake boundary |
+| §116 | HANDOFF object types, recipient/direction, permissions, lifecycle, manifest, delivery modes/channels, material classification and mixed-package controls, independent access-expiration/retention/revocation semantics, reusable templates and group scenarios with controlled automation, cancellation/revocation, access, return transfer, and A-03 intake boundary → 38.12–38.15 / AC-60–AC-63 |
 | §117 | PROVENANCE chain, evidence, pre-use validation, dependency checks, and correction of provenance gaps |
 | §118 | Destination-specific contracts and contract governance |
 | §119 (1.151–1.173) | HANDOFF execution authorization and final admission; HANDOFF EXECUTION / ATTEMPT identity and history; execution lifecycle, timeout, interruption, UNKNOWN outcome and safe resumption; package integrity, duplicate prevention and dependency checks; parallel execution and T-01.D resource coordination; priorities, queue, fairness and retry policy; error classification and root-cause analysis; execution event history, monitoring and notifications; completion, recipient rejection categories, correction and redelivery; PARTIAL DELIVERY ACCEPTANCE decision 1.173 → 38.5 / 38.7 / 38.8 / 38.10 / E2E scenarios |
@@ -2525,6 +2560,10 @@ The reviewed DRAGA1 §118 material has been reconciled against §§38.4, 38.16, 
 APPROVAL EXPIRATION remains OPEN. Its technical semantics require definition, including validity start, expiry trigger, enforcement before significant actions, impact on pending and in-flight HANDOFFs, and renewed approval. The duplicate source identifier 1.151 remains unresolved: §118 APPROVAL EXPIRATION and §119 HANDOFF execution authorization are separate decisions and must not be conflated. Source-register normalization must preserve both original references.
 
 The §118 review was a source-to-Extract reconciliation for this section; it does not mean that the complete DRAGA1 has undergone sequential review.
+
+**§116 source reconciliation note.**
+
+The reviewed DRAGA1 §116 material has been reconciled against §§38.12–38.15 and the A-04 acceptance criteria. The functional model now explicitly records per-item material classification and mixed-PACKAGE controls; separates ACCESS EXPIRATION, RETENTION PERIOD, and REVOCATION; and defines reusable HANDOFF TEMPLATES, GROUP HANDOFF SCENARIOS, and the boundaries for event/rule-triggered automation. Each concrete recipient retains an independent HANDOFF and authorization lifecycle. This is a source-to-Extract reconciliation for §116, not a claim that the full DRAGA1 has undergone complete sequential review.
 
 **§119 source reconciliation note.**
 
@@ -2548,7 +2587,7 @@ The following remain OPEN or require technical design:
 - partial-operation recovery, resource coordination details, metrics, and notifications;
 - execution of the defined end-to-end scenarios, integration tests, and operational monitoring.
 
-**Functional decision status:** A-04 and GCC-12 responsibilities are consolidated at functional architectural level for the reviewed DRAGA1 §118 and §§119–122 source ranges. Destination-specific contract governance from §118, execution/delivery control from §119, receipt and reconciliation from §120, HANDOFF closure from §121, and exception/dispute lifecycle from §122 are represented in the functional architecture and cross-scenario acceptance criteria. §116 remains to be reviewed; broader sequential DRAGA1 reconciliation is incomplete.  
+**Functional decision status:** A-04 and GCC-12 responsibilities are consolidated at functional architectural level for the reviewed DRAGA1 §§116, 118–122 source ranges. HANDOFF object/recipient/direction and transfer lifecycle controls from §116; destination-specific contract governance from §118; execution/delivery control from §119; receipt and reconciliation from §120; HANDOFF closure from §121; and exception/dispute lifecycle from §122 are represented in the functional architecture and cross-scenario acceptance criteria. §117 and the broader sequential DRAGA1 reconciliation remain outside this completed source-range review; broader sequential reconciliation is incomplete.  
 **Source review limitation:** This consolidation reflects the reviewed source ranges §§119–122. It does not claim that the full DRAGA1 has undergone complete sequential reconciliation.  
 **Not claimed:** completed technical design, implementation, testing, deployment, or operational readiness.  
 **Source review limitation:** This consolidation reflects the reviewed source ranges §§120–122. It does not claim that the full DRAGA1 has undergone complete sequential reconciliation.  
@@ -3058,6 +3097,10 @@ No retry is initiated merely because acknowledgement is late or absent. If the p
 | AC-57 | Each assessed HANDOFF receives UNAFFECTED, AFFECTED, BLOCKED, or REQUIRES_REVIEW with an evidence-based rationale and exact contract-version binding. |
 | AC-58 | Contract-change notifications preserve recipient, content, affected HANDOFF/version, channel, dispatch/delivery evidence, response, and applicable deadline. |
 | AC-59 | Contract-governance escalation preserves each responsibility transfer and decision trail without automatically expanding authority or lifting restrictions. |
+| AC-60 | Every HANDOFF MANIFEST item has an explicit material classification; mixed PACKAGES preserve item-level restrictions and are blocked or revised when recipient/channel protections are insufficient. |
+| AC-61 | ACCESS EXPIRATION, RETENTION PERIOD, and REVOCATION are separate recorded concepts and events; expiry or elapsed retention does not by itself prove deletion or compliance. |
+| AC-62 | HANDOFF TEMPLATES and GROUP HANDOFF SCENARIOS preserve separate recipient-specific HANDOFF identities, MANIFESTs, contracts, authorization, execution, receipt, and closure. |
+| AC-63 | Event/rule-triggered automation dispatches only within a versioned, explicitly approved scenario and after just-in-time validation of the concrete recipient, exact MANIFEST, rights, classification, contract, and authorization; uncertainty or scope change blocks dispatch. |
 
 #### 38.17.13. Cross-scenario reopening and lifecycle distinctions
 
