@@ -1,10 +1,10 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.9.3
+- **Version:** 0.9.4
 - **Date:** 2026-12-30
-- **Status:** Consolidated architectural baseline v0.9.3. This revision aligns the functional boundaries and cross-component responsibilities of A-01–A-06, ORCHESTRA, ENGINE RESPONSE handling, RESULT INTAKE and RESULT VALIDATION / QC. It does not claim complete sequential reconciliation of DRAGA1, technical design completion, implementation, executed tests, deployment, or operational readiness.
-- **Supersedes:** v0.9.2
+- **Status:** Consolidated architectural baseline v0.9.4. This revision consolidates the functional RESULT CHAIN, RESULT / ASSET registration and provenance, ASSET completeness and storage separation, QC records, creative continuity, USER SELECTION and AUTHOR_ACCEPTANCE boundaries, and partial-result intake rules. It does not claim complete sequential reconciliation of DRAGA1, technical design completion, implementation, executed tests, deployment, or operational readiness.
+- **Supersedes:** v0.9.3
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
 - **Execution coordination model:** [GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md](GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md) v0.1.0 — dependencies, admission, concurrency and resource coordination; T-01.D-01–T-01.D-21 agreed at functional architectural level.
@@ -732,6 +732,120 @@ Independent status dimensions:
 
 RESULT has no GENERATION STATUS. RESULT CREATED is an event, not a RESULT status. Execution state belongs to JOB, GENERATION OPERATION, ATTEMPT, and EXECUTION OPERATION. Quality, user selection, and availability/deletion dimensions must not be merged.
 
+
+
+#### 17.3.1. RESULT REGISTRATION
+
+RESULT is a distinct GENERATOR domain object representing one identifiable generated or derived outcome. It is not identical to an ENGINE RESPONSE, a file, an ASSET, a QC RECORD, or an author decision.
+
+- Each RESULT has its own immutable `result_id`.
+- One ATTEMPT may produce zero or more RESULTs; each RESULT is linked to the ATTEMPT that produced it.
+- Where the originating EXECUTION OPERATION is known, the RESULT links to that exact operation. If the source cannot yet be established reliably, the provenance state remains explicitly UNRESOLVED; the system must not invent a source link.
+- The RESULT preserves links to JOB, GENERATION OPERATION, ATTEMPT, exact GENERATION SPECIFICATION revision, ENGINE and ENGINE VERSION, and EXECUTION OPERATION where established.
+- A RESULT derived from an earlier RESULT identifies the exact source RESULT/version and the derivation or creative operation.
+- ENGINE RESPONSE does not become RESULT automatically. A-02 validates the technical response boundary; A-03 determines whether the material output meets the minimum criteria for RESULT registration.
+- A RESULT may be registered before all expected ASSETs have arrived. Registration and ASSET COMPLETENESS are independent.
+- Repeated registration of the same domain result within the applicable idempotency scope must not create a duplicate RESULT. Registration events and corrections remain traceable; an existing RESULT identity is not silently overwritten.
+- RESULT identity and its established history are immutable. Later facts, corrections, registrations of additional ASSETs, QC checks and author decisions are appended or separately recorded.
+
+Registration does not establish ASSET completeness, storage availability, successful QC, USER SELECTION, AUTHOR_ACCEPTANCE, production readiness or usage permission.
+
+#### 17.3.2. RESULT ASSET AND ASSET DERIVATION
+
+RESULT ASSET is a separately identifiable material component belonging to a RESULT.
+
+- Each RESULT ASSET has its own `result_asset_id`.
+- One RESULT may have zero or more RESULT ASSETs. Each RESULT ASSET belongs to exactly one RESULT.
+- A RESULT may exist before any ASSET is registered.
+- ASSET identity is independent of its filename, storage location or physical copy.
+- ASSET metadata includes, as applicable, media/type, format, dimensions or size, checksum, integrity facts and storage references.
+- A checksum match is evidence of content equivalence for the checked bytes; it does not by itself establish identity of domain objects or authorship.
+- A content-changing transformation creates a new ASSET identity linked to its source; it does not overwrite the source ASSET.
+- Removal or loss of an ASSET does not automatically delete the RESULT.
+
+ASSET DERIVATION is a traceable directed graph:
+
+- one source ASSET may produce multiple derived ASSETs;
+- one derived ASSET may have multiple source ASSETs;
+- each derivation records the transformation type and the responsible operation/tool where known;
+- original source ASSETs remain unchanged;
+- derivation relationships must be acyclic.
+
+ASSET DERIVATION records material lineage. It does not itself create a new creative GENERATION OPERATION unless the work includes a new creative realization under the Generator's operation rules.
+
+#### 17.3.3. EXPECTED ASSET MANIFEST AND ASSET COMPLETENESS
+
+EXPECTED ASSET MANIFEST describes the expected material composition of an execution result, based on the applicable TASK SPECIFICATION and OUTPUT PROFILE.
+
+It identifies:
+- expected output-item and ASSET types;
+- expected multiplicity where relevant;
+- MANDATORY and OPTIONAL components;
+- applicable format, dimension, resolution, transparency or other output constraints.
+
+Rules:
+
+- Absence of an OPTIONAL component does not make the RESULT incomplete.
+- Absence of a MANDATORY component means the expected ASSET set is incomplete.
+- The manifest applicable to an execution is fixed and traceable to that execution's planning/configuration snapshot.
+- A later change in output requirements does not rewrite the earlier manifest. A material change requires the appropriate specification/configuration revision and authorization.
+- A RESULT may be REGISTERED while its ASSET COMPLETENESS remains INCOMPLETE or not yet assessed.
+- ASSET COMPLETENESS is independent of QUALITY STATUS and STORAGE AVAILABILITY.
+
+The logical manifest and its applicable revision must be identifiable. Whether it is implemented as a separately versioned domain object or as an immutable part of EXECUTION SNAPSHOT remains open for technical design.
+
+#### 17.3.4. ASSET STORAGE RECORD AND STORAGE AVAILABILITY
+
+ASSET identity is not a storage location.
+
+- `result_asset_id` identifies the material ASSET.
+- `asset_storage_record_id` identifies a particular storage placement or copy of that ASSET.
+- One ASSET may have multiple storage records, including replicas or copies across providers.
+- Moving or copying an ASSET creates or updates a separately traceable storage record; it does not change the ASSET identity.
+- A provider change does not change `result_asset_id`.
+- Unavailability of one copy does not establish loss of the ASSET if another copy is confirmed available.
+- Deletion of a physical copy does not automatically delete the ASSET domain record or its RESULT.
+- Deletion of the last available copy is a controlled lifecycle action subject to applicable retention, authorization and recovery rules.
+
+ASSET COMPLETENESS answers whether the expected material components exist. STORAGE AVAILABILITY answers whether the registered material can currently be retrieved from an available copy. These dimensions must not be collapsed.
+
+Storage-provider states, replica consistency, retention enforcement, recovery procedures and physical deletion mechanics remain technical-design matters.
+
+#### 17.3.5. QC RECORD
+
+QC RECORD is an independently identifiable record of a quality assessment performed against a specific RESULT and its applicable version.
+
+- One RESULT may have zero or more QC RECORDs.
+- Each new assessment creates a new record; it does not overwrite a previous assessment.
+- A QC RECORD identifies the assessed RESULT/version, applicable criteria/profile and revision, assessment time, outcome, findings and evidence references, as applicable.
+- An assessment may conclude PASSED, PASSED WITH WARNINGS, FAILED or INDETERMINATE.
+- The current QUALITY STATUS is derived from the applicable QC decision and policy; the history of earlier checks remains available.
+- ASSET integrity and completeness checks by A-03 are not a substitute for the full output-quality assessment owned by A-08.
+- A repeated QC assessment may be required after a correction, new ASSET arrival, changed criteria or a disputed finding.
+
+The existing QUALITY STATUS values in §17.3 remain in force: PENDING, PASSED, PASSED WITH WARNINGS, FAILED and NOT REQUIRED. NOT REQUIRED is not equivalent to PASSED and does not itself authorize use or transfer.
+
+QC RECORD does not modify the RESULT, confer AUTHOR_ACCEPTANCE or grant usage rights.
+
+#### 17.3.6. RESULT CHAIN AND INDEPENDENT DECISION DIMENSIONS
+
+The functional relationship is:
+
+`ENGINE RESPONSE → A-02 TECHNICAL RESPONSE HANDLING → A-03 RESULT INTAKE / REGISTRATION → ASSET COMPLETENESS & STORAGE AVAILABILITY → A-08 RESULT VALIDATION / QC → USER REVIEW`
+
+Following USER REVIEW, two distinct decision paths may be recorded:
+
+- **USER SELECTION:** which RESULT/version or VARIANT the user wishes to develop, retain as a preferred direction or return to.
+- **AUTHOR_ACCEPTANCE:** whether the author accepts a specific RESULT/version as an author decision.
+
+These paths may occur close together or in either order where the applicable workflow permits. Neither decision is inferred from the other. The chain is a functional responsibility map, not a rigid requirement that every stage be completed before any subsequent creative action.
+
+A partial but identifiable output may be registered as an incomplete RESULT when the minimum intake criteria are satisfied. Its incomplete state must remain visible; it must not be presented as a complete or QC-passed RESULT.
+
+The following dimensions remain independent:
+
+RESULT REGISTRATION ≠ ASSET COMPLETENESS ≠ STORAGE AVAILABILITY ≠ QUALITY STATUS ≠ USER SELECTION ≠ AUTHOR_ACCEPTANCE.
+
 ### 17.4. VARIANT and ITERATION
 
 VARIANT is a creative branch; ITERATION is a development step.
@@ -745,6 +859,24 @@ A new independent creative action may develop an existing VARIANT and still cons
 Returning to an existing branch, selecting an existing RESULT, or changing collection membership does not itself consume creative quantity.
 
 Each RESULT's branch association is explicit and traceable. The number of VARIANTs, ITERATIONs or RESULTs is not a substitute for the GENERATION OPERATION quantity ledger.
+
+
+
+#### 17.4.1. CREATIVE CONTINUITY MANAGEMENT
+
+CREATIVE CONTINUITY MANAGEMENT is an internal functional responsibility of GENERATOR CORE. This designation does not assign a new A-block number and does not establish a separate software module.
+
+It manages the continuity of the user's creative development across VARIANTs, ITERATIONs, GENERATION OPERATIONs and RESULTs. Its responsibilities include:
+
+- maintaining explicit links between creative branches (VARIANTs), development stages (ITERATIONs), GENERATION OPERATIONs and their RESULTs;
+- preserving the history of how a creative branch and its results developed;
+- allowing the user to select the exact existing RESULT/version to serve as the source for further creative work;
+- recording which characteristics or elements are intended to continue, change, combine or be excluded;
+- supporting parallel branches and returns to earlier branches without rewriting their history.
+
+CREATIVE CONTINUITY MANAGEMENT does not itself create authorization, JOBs, GENERATION OPERATIONs or ATTEMPTs. A new creative realization based on an existing RESULT is admitted and lifecycle-managed by A-01 under the applicable authorization and quantity rules. Planning remains with A-06; material RESULT intake remains with A-03; quality assessment remains with A-08. Selection or return to an existing branch, without a new creative realization, does not by itself consume creative quantity.
+
+The responsibility may use shared identity, event, state and history mechanisms; it must not create a parallel identity or history system.
 
 ### 17.5. MERGE
 
@@ -1668,6 +1800,32 @@ Author acceptance does not waive technical defects, security restrictions, manda
 The author may withdraw an earlier acceptance. Withdrawal creates a new record with reason, actor and time; it does not delete the original acceptance or alter the RESULT. A material concern may pause new dependent use pending assessment. Existing completed operations retain their history. Dependent packages and operations are identified for review, but withdrawal alone does not establish technical invalidity.
 
 The author may later accept the same or a revised RESULT again. Renewed acceptance is a new record that identifies what changed: the RESULT, assessment conditions or the author's decision. If the RESULT did not change, this is stated explicitly. Earlier rejection or withdrawal remains in history. Renewed acceptance does not remove independent technical, cryptographic, legal or administrative restrictions.
+
+
+
+### 31.3. USER SELECTION is not AUTHOR_ACCEPTANCE
+
+USER SELECTION records the user's preferred creative direction. It may apply to a specific RESULT/version or to a VARIANT as a creative branch.
+
+- Selection of a VARIANT does not automatically select or accept every RESULT associated with that branch.
+- Selection of a RESULT/version does not automatically accept it as an author decision.
+- USER SELECTION may guide subsequent planning and creative continuity, but it does not by itself create a new GENERATION OPERATION, authorize execution or grant usage rights.
+- The existing USER SELECTION STATUS values in §17.3 (UNREVIEWED, SELECTED, REJECTED, DEFERRED) remain the status vocabulary for a specific RESULT. A selection of a VARIANT is recorded against that VARIANT and must not be projected as an acceptance or selection status for every RESULT within it.
+- Selection and deselection/change of preference are retained as traceable decisions; the current selection is a view of that history, not a reason to rewrite RESULT or QC records.
+
+USER SELECTION and AUTHOR_ACCEPTANCE may occur at the same time, but one must never automatically generate the other.
+
+### 31.4. AUTHOR_ACCEPTANCE applies to an exact RESULT/version
+
+AUTHOR_ACCEPTANCE is recorded against the exact RESULT and version under consideration. It is independent of USER SELECTION, QC outcome, ASSET completeness, storage availability and usage authorization.
+
+- A specific RESULT/version may have no author decision or multiple historical decision records.
+- Acceptance, rejection, withdrawal and renewed acceptance are separate recorded decisions; later decisions do not delete or rewrite earlier ones.
+- Where the RESULT content changes, the revised content is a distinct version/derived RESULT as applicable and requires its own explicit author decision. Acceptance of an earlier version does not automatically extend to changed content.
+- Where the RESULT has not changed but the author reconsiders a prior decision, the new decision identifies that it concerns the same RESULT/version.
+- The current AUTHOR_ACCEPTANCE state is derived from the applicable decision history and rules; the exact event schema and precedence rules remain for technical design.
+
+AUTHOR_ACCEPTANCE does not establish production readiness, publication permission, transfer permission, manufacturing permission or commercial-use rights. Those remain subject to their own controls.
 
 ## 32. Authorship, usage rights and authorization control
 
@@ -3812,6 +3970,7 @@ The functional responsibility boundaries are:
 - **A-03 — RESULT INTAKE:** owns material response intake, payload and file integrity/readability checks, output-item and file-set interpretation, idempotent RESULT / ASSET registration, identity and provenance linkage. It does not own technical ENGINE protocol handling, JOB / ATTEMPT lifecycle decisions or actual output quality assessment.
 - **A-05 — ENGINE REGISTRY:** owns ENGINE, ENGINE VERSION, ENGINE CONNECTION and ENGINE CAPABILITY registry information; capability evidence and status; registry history; ENGINE TEST PROFILE registry; test evidence references and comparative BENCHMARK history.
 - **A-06 — GENERATION PLANNER:** owns task planning, TASK SPECIFICATION, PLANNED EXECUTION CONFIGURATION, task-specific compatibility assessment, candidate evaluation, ranking, ENGINE selection, selection rationale, execution-mode planning, PRIMARY/FALLBACK planning, preference application, plan reassessment and ENGINE SELECTION RECORD.
+- **CREATIVE CONTINUITY MANAGEMENT (internal functional responsibility; no A-block number assigned):** owns the functional coordination of VARIANT / ITERATION continuity, explicit creative-branch relationships, selection of an exact source RESULT/version for further development, and preservation of creative-development history. It does not create JOBs, GENERATION OPERATIONs, ATTEMPTs or authorization and does not replace A-01, A-03, A-06 or A-08.
 - **T-01.A — IDENTITY & RELATIONSHIPS:** owns internal identity, ownership, relationships, external identity mapping and correlation.
 - **T-01.B — DOMAIN MODEL:** owns the shared logical domain entities and their relationships within its defined scope.
 - **T-01.C — EVENT / STATE / HISTORY / RECOVERY:** owns shared event, state, history, reconciliation and recovery mechanisms.
@@ -3832,6 +3991,9 @@ Ownership invariants:
 6. T-01.C remains the shared event, state, history, reconciliation and recovery owner.
 7. A-05 test evidence and BENCHMARK records do not replace RESULT VALIDATION / QC.
 8. ORCHESTRA coordinates external infrastructure when required but does not change GENERATOR domain rules or become a mandatory intermediary for every generation.
+9. CREATIVE CONTINUITY MANAGEMENT preserves creative branch and development history but does not create authorization or take over JOB / ATTEMPT lifecycle, planning, RESULT intake or QC.
+10. USER SELECTION is a creative-direction decision and is not AUTHOR_ACCEPTANCE.
+11. RESULT REGISTRATION, ASSET COMPLETENESS, STORAGE AVAILABILITY, QUALITY STATUS, USER SELECTION and AUTHOR_ACCEPTANCE remain independent dimensions.
 
 The following distinctions are mandatory:
 
@@ -3883,6 +4045,24 @@ The reconciliation clarifies:
 This is a targeted integration reconciliation. It is not a claim that the complete DRAGA1 has undergone a sequential review.
 
 No DRAGA1 source history is modified or cleared by this update.
+
+RESULT CHAIN reconciliation — DRAGA1 §113.9–§113.19 and current Extract §§17, 18 and 31:
+
+This v0.9.4 update consolidates the scoped RESULT CHAIN material from DRAGA1 §113.9–§113.19 against the current Extract domain model and the established A-01–A-06 / A-08 responsibility boundaries. This is a targeted section-focused reconciliation, not a claim that the complete DRAGA1 has undergone a full sequential review.
+
+The reconciliation records the following source outcomes:
+- RESULT identity, registration, provenance and cardinality: incorporated or clarified in §§17.3.1–17.3.6.
+- RESULT ASSET identity, derivation and storage separation: incorporated or clarified in §§17.3.2–17.3.4.
+- EXPECTED ASSET MANIFEST and ASSET COMPLETENESS: incorporated functionally; physical entity/version representation remains open.
+- QC RECORD and independent QC history: incorporated in §17.3.5; detailed record schema remains technical work.
+- USER SELECTION versus AUTHOR_ACCEPTANCE: clarified in §§31.3–31.4.
+- VARIANT / ITERATION creative continuity: clarified in §17.4.1 without assigning an A-block number or creating a separate software module.
+- Lifecycles and cardinality: functional distinctions retained; final state machines, decision precedence and physical data structures remain open.
+
+Source divergence — DRAGA1 §113.17 described FEED and MY ARCHIVE as independent collections of RESULT membership. The later and currently normative Extract §18 refines this model: FEED displays VARIANTs, while MY ARCHIVE may contain VARIANTs or individually selected RESULT/version entries. This v0.9.4 update preserves the later Extract rule and does not revert FEED to individual RESULT cards.
+
+The update does not create a separate RESULT PROVENANCE engine or duplicate the shared PROVENANCE service. RESULT source relationships and evidence references remain linked to the established provenance responsibilities. No DRAGA1 source history is modified or cleared by this update.
+
 
 The IF-REGISTRY v0.5 is not changed by this update: A-06 consumes the existing T-01.A–T-01.E logical boundaries; no additional technical interface contract is approved by this functional consolidation.
 
@@ -3970,7 +4150,7 @@ Mandatory distinction: ENGINE COMPLETED ≠ RESULT ACCEPTED ≠ QUALITY PASSED.
 
 ### 40.3. RESPONSE HANDLING RULES RP-01–RP-05
 
-- **RP-01 PARTIAL RESPONSE:** preserve received material, mark incompleteness, and await continuation or record the incomplete outcome. A partial response is not a complete RESULT.
+- **RP-01 PARTIAL RESPONSE:** preserve received material and mark incompleteness. A partial response is not by itself a complete RESULT. Where a discrete output item has reliable correlation and sufficient identity and integrity to satisfy the minimum A-03 intake criteria, A-03 may register it as a RESULT with incomplete ASSET COMPLETENESS. Where those minimum criteria are not met, preserve the material as unregistered or quarantined intake material pending reconciliation. Never present an incomplete RESULT as complete.
 - **RP-02 MULTIPLE OUTPUTS:** each distinct output item/variant has its own identity and links to the originating JOB, ATTEMPT, and RESPONSE.
 - **RP-03 MULTIPLE FILES:** verify file-set completeness and each file's relationship/purpose; one output item may consist of multiple files.
 - **RP-04 LATE RESPONSE:** correlate a late response to its original execution, including after TIMEOUT. Timeout alone neither cancels execution nor creates a new ATTEMPT.
@@ -4005,7 +4185,7 @@ A-03 owns material RESULT INTAKE after technical response handling:
 
 A technically received or protocol-validated response is not automatically a registered RESULT.
 
-A partial, damaged, inaccessible or incomplete payload must not be represented as a complete registered RESULT unless the applicable intake criteria are satisfied.
+A partial, damaged, inaccessible or incomplete payload must not be represented as a complete registered RESULT unless the applicable intake criteria are satisfied. A discrete partial output that meets minimum identity, correlation and integrity criteria may be registered as an incomplete RESULT; material that does not meet those criteria remains unregistered or quarantined pending reconciliation. Registration of a partial RESULT does not imply completeness, QC success or author acceptance.
 
 A-03 does not repeat A-02 protocol handling and does not perform actual output quality assessment.
 
