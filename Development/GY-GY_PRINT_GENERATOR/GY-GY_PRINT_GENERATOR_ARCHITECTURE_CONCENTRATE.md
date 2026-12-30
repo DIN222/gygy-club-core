@@ -1,9 +1,9 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.9.2
+- **Version:** 0.9.3
 - **Date:** 2026-12-30
-- **Status:** Consolidated architectural baseline v0.9.2. A-04/GCC-12 remains closed for its functional design stage; A-05 ENGINE REGISTRY is functionally consolidated; this revision consolidates A-06 GENERATION PLANNER as a functional responsibility of GENERATOR CORE. It does not claim complete sequential reconciliation of DRAGA1, technical design completion, implementation, executed tests, deployment, or operational readiness.
+- **Status:** Consolidated architectural baseline v0.9.3. This revision aligns the functional boundaries and cross-component responsibilities of A-01–A-06, ORCHESTRA, ENGINE RESPONSE handling, RESULT INTAKE and RESULT VALIDATION / QC. It does not claim complete sequential reconciliation of DRAGA1, technical design completion, implementation, executed tests, deployment, or operational readiness.
 - **Supersedes:** v0.9.1
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
@@ -431,19 +431,25 @@ The exact sufficiency criteria and the handling of different classes of optional
 
 ### 12.7. Base configuration and task-specific execution configuration
 
-**Agreed architectural refinement:** the Generator–ORCHESTRA interaction uses a standing base configuration that can be adapted for each individual task. A task does not require the entire connection to be established from scratch.
+The Generator–ORCHESTRA interaction uses a standing BASE CONFIGURATION and task-specific execution planning and materialization.
 
-- **BASE CONFIGURATION:** the standing configuration associated with the Generator's normal connection to ORCHESTRA in **STANDBY** mode. It provides standard interaction and readiness to form and submit task specifications. It does not have to include every resource that could be needed for every possible generation task.
-- **TASK SPECIFICATION:** the Generator's description of the requirements of a particular creative task. It provides the basis for determining which adjustments are needed for that task.
-- **ORCHESTRA task adaptation:** ORCHESTRA uses the TASK SPECIFICATION to adapt the base configuration, arranging, activating, or adjusting the connections, services, engines, and other resources needed for the particular task.
-- **EXECUTION CONFIGURATION:** the resulting configuration prepared for execution of that specific task. It consists of the applicable base configuration together with the task-specific adjustments.
-- **Task isolation:** task-specific adjustments do not automatically become permanent changes to the BASE CONFIGURATION. After the task is completed, the system returns to the base standby mode unless a separate decision is made to change the standing configuration.
+- BASE CONFIGURATION: the standing configuration associated with the Generator's normal connection to ORCHESTRA in STANDBY mode. It provides standard interaction and readiness to form and submit task specifications.
+- TASK SPECIFICATION: the description of requirements for a particular generation task, prepared by GENERATION PLANNER.
+- PLANNED EXECUTION CONFIGURATION: the versioned planning artifact owned by A-06 GENERATION PLANNER. It describes the intended ENGINE, ENGINE VERSION, CONNECTION, execution mode, parameters, capabilities, dependencies, resources, inputs, fallback conditions and other requirements for execution.
+- EFFECTIVE EXECUTION CONFIGURATION: the task-specific configuration materialized by ORCHESTRA, where external infrastructure coordination is required. It combines the applicable BASE CONFIGURATION with task-specific infrastructure and resource adjustments while preserving the requirements and constraints of the approved plan.
+- EXECUTION CONFIGURATION VALIDATION: A-02 ENGINE EXECUTION GATEWAY verifies that the effective configuration corresponds to the applicable plan and satisfies technical pre-dispatch conditions.
 
-The need for a resource is assessed in relation to the requirements of the particular task, not by assigning that resource a universal mandatory status. A resource may be essential for one task, replaceable for another, and unnecessary for a third. Any substitution must preserve the user's specified requirements and material execution conditions; if it would change them, the Generator must obtain the user's decision before proceeding.
+PLANNED EXECUTION CONFIGURATION and EFFECTIVE EXECUTION CONFIGURATION are linked but distinct representations. Their identities, revisions and relationship must remain traceable.
 
-**Responsibility boundary:** the Generator specifies the task requirements and assesses whether the resulting configuration can satisfy the creative task. ORCHESTRA organizes and reports the available execution environment and the configuration adjustments. Neither system may silently change the user's creative intent or material conditions.
+ORCHESTRA must not silently change the creative intent, mandatory task requirements, selected ENGINE, material execution conditions or permitted substitution boundaries established by the plan.
 
-The detailed resource classification, equivalence criteria for substitutions, configuration lifecycle, and technical representation remain **OPEN** for later specification.
+If infrastructure materialization cannot satisfy the plan, or requires a material change to it, the configuration is returned for reassessment by A-06 and, where required, A-01 and the applicable authorization controls. Such a change must not be silently applied during dispatch.
+
+Task-specific adjustments do not automatically become permanent changes to BASE CONFIGURATION. After the task is completed, the system returns to the base standby mode unless a separate decision is made to change the standing configuration.
+
+ORCHESTRA coordinates external infrastructure and resources where required. It is not a mandatory intermediary for every generation operation.
+
+The detailed resource classification, equivalence criteria for substitutions, configuration lifecycle and technical representation remain OPEN for later specification.
 
 ## 13. Request interpretation and generation authorization
 
@@ -3494,12 +3500,14 @@ TASK SPECIFICATION does not redefine or silently modify the source GENERATION SP
 
 #### 39.3.3. EXECUTION CONFIGURATION
 
-EXECUTION CONFIGURATION describes how the planned task is intended to be executed.
+A-06 owns and versions the PLANNED EXECUTION CONFIGURATION as part of GENERATION PLANNER.
+
+PLANNED EXECUTION CONFIGURATION describes how the task is intended to be executed.
 
 Its logical contents include:
 - selected ENGINE, ENGINE VERSION and ENGINE CONNECTION;
 - selected execution mode: LOCAL, CLOUD or HYBRID;
-- relevant ENGINE parameters and configuration revision;
+- relevant ENGINE parameters and planned configuration revision;
 - required capabilities and their evidence references;
 - applicable compatibility assessments and their revisions;
 - required dependency and resource conditions;
@@ -3508,13 +3516,21 @@ Its logical contents include:
 - PRIMARY and FALLBACK references, where available;
 - fallback policy and permitted substitution conditions;
 - known limitations, warnings and conditions;
-- references to the TASK SPECIFICATION and source revisions.
+- references to TASK SPECIFICATION and source revisions.
 
-TASK SPECIFICATION and EXECUTION CONFIGURATION are separate logical objects. TASK SPECIFICATION describes the task requirements; EXECUTION CONFIGURATION describes the proposed means and configuration for executing them.
+TASK SPECIFICATION and PLANNED EXECUTION CONFIGURATION are separate logical objects. TASK SPECIFICATION describes what must be executed; PLANNED EXECUTION CONFIGURATION describes the intended means and conditions of execution.
 
-Both are versioned and traceable. A material change creates a new plan revision; previous plans and their assessments remain preserved.
+ORCHESTRA may materialize an EFFECTIVE EXECUTION CONFIGURATION from the BASE CONFIGURATION and the requirements of the planned configuration where external infrastructure coordination is required.
 
-EXECUTION CONFIGURATION is a planning artifact. It does not prove that resources remain available, authorization is valid, or dispatch is permitted.
+The EFFECTIVE EXECUTION CONFIGURATION must preserve the material requirements and constraints of the PLANNED EXECUTION CONFIGURATION. Any material deviation requires reassessment and must not be silently applied.
+
+A-02 ENGINE EXECUTION GATEWAY validates the effective technical configuration before dispatch.
+
+The planned and effective configurations, their revisions and their relationship must remain traceable.
+
+A material change creates a new plan revision or a corresponding effective-configuration revision; previous plans and assessments remain preserved.
+
+PLANNED EXECUTION CONFIGURATION does not prove that resources remain available, authorization is valid, or dispatch is permitted.
 
 #### 39.3.4. ENGINE candidate assessment and selection sequence
 
@@ -3759,85 +3775,50 @@ EXECUTION READINESS is therefore a coordinated control, not a permission created
 
 If dispatch outcome is uncertain, reconcile using correlation, idempotency and execution history before retrying. Absence of a response does not prove non-execution. Preserve idempotency and prohibit hidden ENGINE substitution.
 
-### 39.5. GAP-05.5 — ENGINE EXECUTION MONITORING & RESPONSE CONTROL (PARTIAL)
+### 39.5. GAP-05.5 — ENGINE EXECUTION MONITORING & RESPONSE CONTROL
 
-#### 39.5.1. ENGINE EXECUTION MONITORING v0.1
+**Normative reference:** Section 40 — GAP-05.5 ENGINE EXECUTION MONITORING & RESPONSE CONTROL.
 
-Monitoring separates:
-- EM-01 DISPATCH — whether the request was sent and transport dispatch confirmed;
-- EM-02 EXECUTION STATE — whether ENGINE acknowledged, started, continued or completed execution;
-- EM-03 CONNECTION — connection state and ability to receive a response;
-- EM-04 RESPONSE — whether a response arrived and whether its structure/completeness can be checked;
-- EM-05 TIME & FAILURE — timeouts, errors, delays and missing responses.
+Section 40 is the single canonical functional model for:
+- ENGINE EXECUTION MONITORING;
+- ENGINE RESPONSE handling and correlation;
+- ENGINE error classification;
+- RETRY eligibility and control;
+- RECOVERY and RESUMPTION;
+- CANCELLATION and ABORT;
+- ESCALATION;
+- associated responsibility and interface boundaries.
 
-The agreed normal monitoring milestones are:
-DISPATCH_PENDING, DISPATCHED, ENGINE_ACKNOWLEDGED, EXECUTING, ENGINE_COMPLETED, RESPONSE_RECEIVED, RESPONSE_VALIDATED.
+This section retains the architectural cross-reference and traceability of GAP-05.5 within the Section 39 functional architecture.
 
-Exceptional observations include:
-DISPATCH_FAILED, EXECUTION_FAILED, TIMEOUT, CONNECTION_LOST, RESPONSE_INVALID, EXECUTION_UNKNOWN.
+No independent or competing monitoring, response-handling, retry or recovery model is established by this section.
 
-These are not one simple linear state machine. For example, connection loss may occur at different execution stages. ENGINE_COMPLETED, RESULT ACCEPTED, and QUALITY PASSED remain distinct outcomes.
+The responsibility boundaries are:
+- A-01 owns JOB, GENERATION OPERATION and ATTEMPT lifecycle decisions, including RETRY and RESUMPTION decisions.
+- A-02 owns technical ENGINE dispatch, execution-side interaction, technical response handling and reporting of confirmed execution facts.
+- A-03 owns RESULT INTAKE and RESULT / ASSET registration.
+- A-08 owns RESULT VALIDATION / QC.
+- T-01.C owns shared events, states, history, correlation, reconciliation and recovery mechanisms.
+- T-01.E owns ENGINE interaction contracts.
 
-#### 39.5.2. RESPONSE HANDLING RULES v0.1
-
-- RP-01 PARTIAL RESPONSE: preserve received material, mark the response incomplete, and await continuation or record incompleteness. Partial response is not a complete RESULT.
-- RP-02 MULTIPLE OUTPUTS: register each distinct output variant/item with its own identity and links to the source JOB, ATTEMPT and RESPONSE.
-- RP-03 MULTIPLE FILES: assess completeness and the relationship/purpose of each file; do not assume each file is a separate creative variant.
-- RP-04 LATE RESPONSE: correlate it to the original execution even after TIMEOUT; timeout alone does not cancel execution or justify a new ATTEMPT.
-- RP-05 CONFLICTING RESPONSE: preserve contradictory facts and route them to reconciliation; do not silently overwrite or arbitrarily select one.
-
-A single ENGINE RESPONSE may contain multiple output items. A single output item may be represented by multiple files (for example, image, preview and metadata). These relationships must remain explicit.
-
-#### 39.5.3. RESPONSE IDENTITY & CORRELATION
-
-The agreed logical correlation context includes:
-job_id, generation_operation_id, execution_attempt_id, engine_id, engine_version_id, connection_id, request_id, response_id, output_item_id and asset_id.
-
-These are logical identifiers, not an approved physical schema. A response without reliable correlation must not automatically enter the user-facing FEED.
-
-Response-processing outcomes:
-RESPONSE_COMPLETE, RESPONSE_PARTIAL, RESPONSE_INVALID, RESPONSE_CONFLICTED, RESPONSE_UNCORRELATED, RESPONSE_PENDING.
-
-These outcomes do not replace ENGINE EXECUTION state or RESULT lifecycle status.
-
-#### 39.5.4. Responsibility boundaries
-
-- A-02 receives and routes ENGINE RESPONSE under the execution contract.
-- A-03 registers RESULT and ASSET.
-- A-05 supplies engine identity/version context.
-- A-06 may verify correspondence with the selected plan; it does not replace response intake.
-- T-01.C owns shared event, state, history, correlation and recovery mechanisms.
-- T-01.E defines engine request/response contracts.
-- RESULT VALIDATION/QC checks the actual result against specification and output/production criteria.
-
-#### 39.5.5. Remaining technical work
-
-The functional areas listed below are now covered by the agreed GAP-05.5 model in Section 40. The following implementation-level and provider-specific work remains open:
-- provider-specific reason-code mapping and diagnostic normalization for EC-01–EC-08;
-- numeric retry limits, backoff, timeout and monitoring deadlines by ENGINE/CONNECTION/operation;
-- provider-specific support and guarantees for cancellation, execution-state queries, response retrieval and resumption;
-- detailed event/state mapping into T-01.C and contract fields/error scenarios in T-01.E;
-- technical schema, API/adapter contracts, executable tests and implementation;
-- reconciliation of canonical naming for related milestones and execution states.
-
-No automatic retry may be inferred from TIMEOUT or missing response. Reconcile uncertain execution state first, preserve idempotency/correlation, and do not create duplicate execution effects.
+The detailed functional rules and remaining technical work are defined exclusively in Section 40.
 
 ### 39.6. Cross-package consistency and ownership
 
 The functional responsibility boundaries are:
 
-- **A-01 — JOB ORCHESTRATOR:** owns JOB and GENERATION OPERATION lifecycle management, authorized-work admission, the mandatory Generator Authorization Gate, ATTEMPT lifecycle control, and coordination of retry, resumption and closure. It does not perform task-specific ENGINE selection or technical ENGINE dispatch.
-- **A-02 — ENGINE EXECUTION GATEWAY:** owns the technical boundary for admitted ENGINE commands, final technical pre-dispatch checks, command transmission, ENGINE interaction and execution-side technical exchange. It does not create JOBs, grant authorization, alter the creative plan or independently select or silently replace an ENGINE.
-- **A-03 — RESULT INTAKE:** owns response intake and RESULT / ASSET registration within its defined responsibility. It does not equate ENGINE completion with RESULT acceptance or quality approval.
+- **A-01 — JOB ORCHESTRATOR:** owns JOB and GENERATION OPERATION lifecycle management, authorized-work admission, the mandatory Generator Authorization Gate, ATTEMPT creation and lifecycle control, RETRY and RESUMPTION decisions, lifecycle transitions and JOB closure. It uses confirmed technical facts reported by A-02. It does not perform ENGINE dispatch or technical ENGINE interaction.
+- **A-02 — ENGINE EXECUTION GATEWAY:** owns the technical boundary for admitted ENGINE commands, final technical pre-dispatch checks, validation of the EFFECTIVE EXECUTION CONFIGURATION, command transmission, ENGINE interaction, technical response handling, execution-side cancellation and reporting of confirmed technical facts to A-01 and A-03. It does not create ATTEMPTs, decide JOB lifecycle transitions, grant authorization or independently select or silently replace an ENGINE.
+- **A-03 — RESULT INTAKE:** owns material response intake, payload and file integrity/readability checks, output-item and file-set interpretation, idempotent RESULT / ASSET registration, identity and provenance linkage. It does not own technical ENGINE protocol handling, JOB / ATTEMPT lifecycle decisions or actual output quality assessment.
 - **A-05 — ENGINE REGISTRY:** owns ENGINE, ENGINE VERSION, ENGINE CONNECTION and ENGINE CAPABILITY registry information; capability evidence and status; registry history; ENGINE TEST PROFILE registry; test evidence references and comparative BENCHMARK history.
-- **A-06 — GENERATION PLANNER:** owns task planning, TASK SPECIFICATION, EXECUTION CONFIGURATION, task-specific compatibility assessment, candidate evaluation, ranking, ENGINE selection, selection rationale, execution-mode planning, PRIMARY/FALLBACK planning, preference application, plan reassessment and ENGINE SELECTION RECORD.
+- **A-06 — GENERATION PLANNER:** owns task planning, TASK SPECIFICATION, PLANNED EXECUTION CONFIGURATION, task-specific compatibility assessment, candidate evaluation, ranking, ENGINE selection, selection rationale, execution-mode planning, PRIMARY/FALLBACK planning, preference application, plan reassessment and ENGINE SELECTION RECORD.
 - **T-01.A — IDENTITY & RELATIONSHIPS:** owns internal identity, ownership, relationships, external identity mapping and correlation.
 - **T-01.B — DOMAIN MODEL:** owns the shared logical domain entities and their relationships within its defined scope.
 - **T-01.C — EVENT / STATE / HISTORY / RECOVERY:** owns shared event, state, history, reconciliation and recovery mechanisms.
 - **T-01.D — DEPENDENCY:** owns shared dependency evaluation and resource coordination. It consumes applicable ENGINE availability, capability and resource facts but does not own ENGINE registry information, external ENGINE telemetry or ENGINE SELECTION.
 - **T-01.E — ENGINE INTERACTION:** owns external ENGINE interaction contracts, CONNECTION interaction facts, request, delivery, execution, response and ENGINE-specific normalization.
 - **Authorization Control:** owns authorization rules and permission decisions. The Generator Authorization Gate is the mandatory internal control boundary and is not owned by A-06.
-- **ORCHESTRA:** coordinates external infrastructure, services, routes and resources where required. It does not own GENERATOR task requirements, creative decisions, ENGINE selection or authorization decisions.
+- **ORCHESTRA:** coordinates external infrastructure, services, routes and resources where required. Where applicable, it materializes EFFECTIVE EXECUTION CONFIGURATION from BASE CONFIGURATION and A-06 planning requirements. It does not own GENERATOR task requirements, creative decisions, ENGINE selection, authorization decisions, JOB / ATTEMPT lifecycle or the PLANNED EXECUTION CONFIGURATION.
 - **RESULT VALIDATION / QC:** owns actual generated-output quality assessment; successful ENGINE execution is not quality acceptance.
 - **Generator administrator:** controls the standard ENGINE TEST PROFILE methodology within the Generator governance model.
 
@@ -3860,7 +3841,7 @@ ENGINE CAPABILITY ≠ CAPABILITY EVIDENCE ≠ CAPABILITY STATUS.
 
 CAPABILITY ≠ COMPATIBILITY ≠ RESOURCE SUFFICIENCY ≠ RESULT QUALITY.
 
-TASK SPECIFICATION ≠ EXECUTION CONFIGURATION.
+TASK SPECIFICATION ≠ PLANNED EXECUTION CONFIGURATION ≠ EFFECTIVE EXECUTION CONFIGURATION.
 
 PLAN PREPARED ≠ AUTHORIZED ≠ READY ≠ DISPATCHED ≠ EXECUTED.
 
@@ -3869,6 +3850,10 @@ REGISTERED ≠ AVAILABLE ≠ COMPATIBLE ≠ SELECTED ≠ READY ≠ EXECUTED.
 TESTED ≠ VERIFIED.
 
 ENGINE EXECUTION COMPLETION ≠ RESPONSE VALIDATED ≠ RESULT ACCEPTED ≠ QUALITY PASSED.
+
+ENGINE RESPONSE HANDLING ≠ RESULT INTAKE ≠ RESULT VALIDATION / QC.
+
+ATTEMPT LIFECYCLE DECISION ≠ TECHNICAL EXECUTION ACTION.
 
 ### 39.7. Source reconciliation and documentary limitations
 
@@ -3885,6 +3870,19 @@ Still required:
 A-05 F-01–F-06 in v0.9.1 consolidate the scoped functional clarifications based on DRAGA1 §§107–115, the current Extract §§27 and 39, and IF-REGISTRY v0.4. This is a targeted source-to-model reconciliation for the identified A-05 material; it is not a claim that every DRAGA1 section has undergone a complete sequential review.
 
 A-06 F-01–F-07 in v0.9.2 consolidate the scoped GENERATION PLANNER responsibility based on DRAGA1 §§108.3–108.18 and §111.6, the current Extract §§27 and 39, and IF-REGISTRY v0.5. The reconciliation integrates the existing selection, resource, execution-mode, monitoring, test, BENCHMARK, failover and preference rules into one A-06 responsibility without creating duplicate registry, resource, authorization, JOB-lifecycle or ENGINE-interaction mechanisms. This is a targeted source-to-model reconciliation, not a claim that every DRAGA1 section has undergone a complete sequential review.
+
+A-01–A-06 integration corrections F-01–F-05 in v0.9.3 reconcile the functional responsibility boundaries using the current Extract v0.9.2, DRAGA1 §111.1–§111.6 and related existing execution, configuration, response, recovery and result-assessment sections.
+
+The reconciliation clarifies:
+- A-06 planned execution configuration versus ORCHESTRA effective configuration materialization;
+- A-01 lifecycle ownership versus A-02 technical execution and recovery actions;
+- A-02 technical response handling versus A-03 material RESULT intake and registration;
+- Section 40 as the canonical GAP-05.5 functional model;
+- RESULT INTAKE versus RESULT VALIDATION / QC terminology and ownership.
+
+This is a targeted integration reconciliation. It is not a claim that the complete DRAGA1 has undergone a sequential review.
+
+No DRAGA1 source history is modified or cleared by this update.
 
 The IF-REGISTRY v0.5 is not changed by this update: A-06 consumes the existing T-01.A–T-01.E logical boundaries; no additional technical interface contract is approved by this functional consolidation.
 
@@ -3942,6 +3940,15 @@ Mandatory distinctions:
 - Recovery does not automatically create a new ATTEMPT.
 - Shared events, states, history, correlation, and recovery remain under T-01.C; no parallel history system is introduced.
 
+Responsibility boundary:
+
+- A-01 owns the JOB / GENERATION OPERATION / ATTEMPT lifecycle and decides whether RETRY, RESUMPTION, WAIT, RECONCILE or other lifecycle transitions are permitted.
+- A-02 performs technical execution and recovery actions within the admitted operation, obtains technical confirmations and reports execution facts to A-01.
+- A-03 handles material RESULT INTAKE and registration after technical response handling.
+- A-08 owns actual RESULT VALIDATION / QC.
+
+Technical monitoring and recovery mechanisms do not transfer lifecycle ownership from A-01 to A-02.
+
 ### 40.2. ENGINE EXECUTION MONITORING v0.1
 
 Five monitoring areas:
@@ -3976,6 +3983,41 @@ Response-processing outcomes:
 RESPONSE_COMPLETE, RESPONSE_PARTIAL, RESPONSE_INVALID, RESPONSE_CONFLICTED, RESPONSE_UNCORRELATED, RESPONSE_PENDING.
 
 These outcomes do not replace ENGINE EXECUTION state or RESULT lifecycle status. A response without reliable correlation must not automatically enter the user-facing FEED.
+
+#### RESPONSE HANDLING AND RESULT INTAKE BOUNDARY
+
+A-02 owns ENGINE RESPONSE handling at the technical interaction level:
+- receipt of the ENGINE response;
+- request/response correlation;
+- ENGINE interaction-contract and protocol checks;
+- technical response structure and transport-level validation;
+- identification of missing, late, duplicated or conflicting technical responses;
+- reporting of confirmed execution and response facts to A-01 and A-03.
+
+A-03 owns material RESULT INTAKE after technical response handling:
+- verification that expected output data and files are present;
+- file integrity, availability and readability checks;
+- interpretation of output-item and multi-file composition;
+- distinction between one RESULT with multiple files and multiple independent RESULT items;
+- assignment of RESULT and ASSET identities;
+- idempotent registration and duplicate protection;
+- preservation of links to JOB, GENERATION OPERATION, ATTEMPT, ENGINE, ENGINE VERSION, exact specification and configuration revisions, and input/reference provenance.
+
+A technically received or protocol-validated response is not automatically a registered RESULT.
+
+A partial, damaged, inaccessible or incomplete payload must not be represented as a complete registered RESULT unless the applicable intake criteria are satisfied.
+
+A-03 does not repeat A-02 protocol handling and does not perform actual output quality assessment.
+
+A-08 RESULT VALIDATION / QC assesses the registered RESULT against the applicable creative, technical and output requirements.
+
+The following stages remain distinct:
+
+ENGINE RESPONSE RECEIVED
+≠ RESPONSE TECHNICALLY VALIDATED
+≠ RESULT INTAKE COMPLETED
+≠ RESULT VALIDATED / QC PASSED
+≠ AUTHOR ACCEPTANCE.
 
 ### 40.4. ENGINE ERROR CLASSIFICATION v0.1
 
@@ -4020,11 +4062,19 @@ Mandatory checks:
 Rules:
 1. No infinite automatic retry chains.
 2. Retry limits and backoff are defined by the applicable ENGINE/provider and operation policy; no universal numeric limit is assumed here.
-3. Each actually started technical retry receives a new ATTEMPT.
+3. A retry that requires a new technical execution is authorized and registered as a new ATTEMPT by A-01 before the corresponding execution is dispatched. A-02 must not independently create or register ATTEMPTs.
 4. A readiness recheck alone does not create an ATTEMPT.
 5. Every attempt, cause, engine choice, authorization basis, and outcome is retained.
 6. Exhausted retries lead to RECOVERY or ESCALATION, not uncontrolled repetition.
 7. A material change to GENERATION SPECIFICATION, STYLE, or OUTPUT PROFILE requires a new specification and JOB under the existing change rules.
+
+#### ATTEMPT LIFECYCLE OWNERSHIP
+
+A-01 evaluates retry eligibility, verifies the applicable authorization and creates the new ATTEMPT when a retry is permitted.
+
+A-02 performs the technical retry only after receiving the admitted execution command and the applicable ATTEMPT identity. It reports dispatch, execution, error and response facts to A-01.
+
+A technical recovery action that continues the same ATTEMPT does not automatically create a new ATTEMPT. A new execution requiring a new ATTEMPT must pass through A-01 lifecycle and authorization controls.
 
 A TIMEOUT or missing response does not itself authorize retry. If execution is UNKNOWN, reconciliation must establish the actual state and duplicate-effect risk first.
 
@@ -4044,6 +4094,16 @@ A RESUMPTION POINT is a recovery reference, not a new JOB or ATTEMPT.
 
 Possible recovery decisions:
 RESUME, RETRY, WAIT, RECONCILE, ABORT, ESCALATE.
+
+#### RECOVERY DECISION OWNERSHIP
+
+A-01 owns the lifecycle decision to RESUME, RETRY, WAIT, RECONCILE or ABORT within its authority and applicable authorization rules.
+
+A-02 performs the corresponding technical recovery actions, including connection recovery, execution-state queries, response retrieval and provider-supported resumption or cancellation. It reports confirmed facts and unresolved uncertainty to A-01.
+
+A-02 must not convert a technical recovery outcome into an independent JOB or ATTEMPT lifecycle transition.
+
+A-03 performs RESULT / ASSET recovery and registration actions within its intake responsibility, preserving idempotency and provenance.
 
 Seven preservation rules:
 1. Received data is not discarded merely because execution was interrupted.
@@ -4079,6 +4139,16 @@ Seven guarantees:
 7. The user must not be told execution has stopped until that is confirmed.
 
 Provider acceptance of a cancellation request is not, by itself, proof that execution stopped.
+
+#### CANCELLATION OWNERSHIP
+
+A-01 owns the GENERATOR-side decision and lifecycle recording associated with cancellation or abort of a JOB or ATTEMPT.
+
+A-02 performs the technical cancellation or abort request through the applicable ENGINE interaction contract and obtains or reports confirmation of the actual execution state.
+
+A technical cancellation request or provider acknowledgement does not independently close the JOB or ATTEMPT. A-01 records the lifecycle outcome based on confirmed technical facts.
+
+A-02 must not report successful termination without sufficient confirmation from the ENGINE or execution environment.
 
 ### 40.8. ESCALATION CONTROL v0.1
 
@@ -4121,16 +4191,39 @@ Seven governance rules:
 
 ### 40.9. Responsibility and interface boundaries
 
-- **A-02:** accepted-plan execution, dispatch, ENGINE interaction, execution-side error handling and cancellation.
-- **A-03:** RESPONSE intake and RESULT / ASSET registration; actual result validation boundaries.
-- **A-05:** ENGINE, VERSION, CONNECTION, and CAPABILITY information.
-- **A-06:** compatibility assessment, selection, planning, and reassessment; not execution.
-- **T-01.C:** shared EVENT / STATE / HISTORY / RECOVERY / correlation; no parallel local history.
-- **T-01.D:** shared dependency and resource coordination.
-- **T-01.E:** ENGINE interaction and execution contracts.
-- **Authorization Control:** authorization decisions and enforcement.
+- A-01 — JOB ORCHESTRATOR: owns JOB and GENERATION OPERATION lifecycle, ATTEMPT creation and lifecycle transitions, admission, Generator Authorization Gate application, RETRY and RESUMPTION decisions, cancellation-related lifecycle decisions and closure. It uses confirmed technical facts from A-02.
 
-A-02 does not independently select or silently substitute ENGINE. A-06 does not launch ENGINE. A-03 does not treat successful ENGINE completion as quality acceptance.
+- A-02 — ENGINE EXECUTION GATEWAY: owns technical readiness checks, EFFECTIVE EXECUTION CONFIGURATION validation, dispatch, ENGINE interaction, technical response receipt and protocol/correlation validation, execution-side error handling, technical recovery and cancellation actions. It reports confirmed execution and response facts to A-01 and A-03. It does not create ATTEMPTs or independently decide lifecycle transitions.
+
+- A-03 — RESULT INTAKE: owns material payload intake, output completeness and integrity checks, file-set interpretation, RESULT / ASSET identity, idempotent registration, provenance and source linkage. It does not own technical ENGINE protocol handling or quality assessment.
+
+- A-04 — HANDOFF MANAGER: owns subsequent controlled transfer of registered materials and results under the applicable HANDOFF contracts. HANDOFF does not replace RESULT INTAKE or RESULT VALIDATION / QC.
+
+- A-05 — ENGINE REGISTRY: owns ENGINE, VERSION, CONNECTION and CAPABILITY registry information, capability evidence/status, registry history, TEST PROFILE registry and comparative BENCHMARK history.
+
+- A-06 — GENERATION PLANNER: owns TASK SPECIFICATION, PLANNED EXECUTION CONFIGURATION, compatibility assessment, candidate evaluation, ranking, ENGINE selection, execution-mode planning, PRIMARY/FALLBACK planning and reassessment. It does not materialize external infrastructure configuration or execute the ENGINE.
+
+- A-08 — RESULT VALIDATION / QC: owns actual generated-output assessment against applicable creative, technical and output requirements. It does not register incoming ENGINE responses or create RESULT / ASSET identities.
+
+- ORCHESTRA: owns external infrastructure coordination and, where required, materialization of EFFECTIVE EXECUTION CONFIGURATION from BASE CONFIGURATION and A-06 planning requirements. It does not own Generator lifecycle, authorization, ENGINE selection or RESULT registration.
+
+- T-01.C: owns shared EVENT / STATE / HISTORY / RECOVERY / correlation and reconciliation mechanisms; no parallel history system is created.
+
+- T-01.D: owns shared dependency evaluation and resource coordination.
+
+- T-01.E: owns ENGINE interaction contracts, CONNECTION interaction facts and provider-specific request/dispatch/execution/response behavior.
+
+- Authorization Control: owns authorization rules and permission decisions. A-01 applies the mandatory Generator Authorization Gate.
+
+Responsibility invariants:
+
+1. A-01 creates and manages ATTEMPT identities and lifecycle transitions; A-02 executes only an admitted ATTEMPT.
+2. A-02 validates and reports technical response facts; A-03 validates and registers material RESULT payloads.
+3. A-03 registration does not certify output quality; A-08 owns RESULT VALIDATION / QC.
+4. A-06 plans; ORCHESTRA materializes infrastructure configuration where required; A-02 validates the effective technical configuration before dispatch.
+5. A-05 supplies engine registry and evidence facts; A-06 consumes them for planning and selection.
+6. T-01.C remains the shared event, state, history, correlation, reconciliation and recovery owner.
+7. No component may silently transfer ownership of JOB / ATTEMPT lifecycle, authorization, ENGINE selection, RESULT registration or QC to another component.
 
 ### 40.10. Cross-model invariants
 
@@ -4142,6 +4235,15 @@ A-02 does not independently select or silently substitute ENGINE. A-06 does not 
 6. RECOVERY ≠ RETRY.
 7. ESCALATED ≠ RESOLVED.
 8. Monitoring and response records do not create a parallel T-01.C history.
+9. PLANNED EXECUTION CONFIGURATION ≠ EFFECTIVE EXECUTION CONFIGURATION.
+10. ATTEMPT CREATION / LIFECYCLE DECISION ≠ TECHNICAL RETRY ACTION.
+11. ENGINE RESPONSE VALIDATION ≠ RESULT INTAKE.
+12. RESULT INTAKE ≠ RESULT VALIDATION / QC.
+13. RESULT VALIDATION / QC ≠ AUTHOR ACCEPTANCE.
+9. A-06 owns PLANNED EXECUTION CONFIGURATION; ORCHESTRA materializes EFFECTIVE EXECUTION CONFIGURATION where required; A-02 validates the effective technical configuration before dispatch.
+10. A-01 owns ATTEMPT creation and lifecycle transitions. A-02 reports technical facts and performs technical execution actions but does not independently create ATTEMPTs or decide JOB lifecycle transitions.
+11. A-02 owns ENGINE protocol and technical response handling. A-03 owns material RESULT INTAKE and registration. A-08 owns RESULT VALIDATION / QC.
+12. ENGINE RESPONSE RECEIVED or technically validated does not mean that a complete RESULT has been registered. RESULT registration does not mean that QC has passed.
 
 ### 40.11. Remaining technical work and open questions
 
