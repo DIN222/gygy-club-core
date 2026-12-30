@@ -1,7 +1,7 @@
 # GENERATOR INTERPACKAGE INTERFACE REGISTRY (IF-REGISTRY)
 
-**Version:** 0.4  
-**Status:** Working functional registry; IF-AB-01, IF-AC-02, IF-BE-05 and IF-CE-06 functionally agreed; IF-AB-01, IF-AC-02, IF-BE-05 and IF-CE-06 logically cross-checked  
+**Version:** 0.5  
+**Status:** Working functional registry v0.5; IF-AB-01, IF-AC-02, IF-BE-05 and IF-CE-06 functionally agreed and logically cross-checked; IF-AE-03 and IF-DE-09 functional boundaries clarified but remain partially defined  
 **Scope:** T-01.A–T-01.E and cross-package interfaces, including A-04 HANDOFF boundaries  
 **Repository:** `DIN222/gygy-club-core`  
 **Location:** `Development/GY-GY_PRINT_GENERATOR/`
@@ -19,7 +19,7 @@ Version 0.4 incorporates the agreed detailed contracts for:
 - **IF-AB-01 — Identity & Domain Entities**, including all seven boundaries AB-01–AB-07 and the A-04 HANDOFF crosswalk;
 - **IF-AC-02 — Identity & Event Correlation**, including EVENT CORRELATION, ENTITY CORRELATION, causal links, external identity, audit/history, and A-04 HANDOFF mapping.
 
-The remaining five interfaces (IF-AE-03, IF-BC-04, IF-BD-07, IF-CD-08 and IF-DE-09) remain partially defined.
+The remaining five interfaces (IF-AE-03, IF-BC-04, IF-BD-07, IF-CD-08 and IF-DE-09) remain partially defined. Version 0.5 clarifies the functional identity boundary for IF-AE-03 and the ENGINE-facts-to-dependency boundary for IF-DE-09; detailed logical and technical contracts remain open.
 
 This is a functional contract. It does **not** establish physical database schemas, API endpoints, transport protocols, implementation, or passed software tests.
 
@@ -533,15 +533,15 @@ EXPECTED ASSET MANIFEST defines what the GENERATOR result is expected to contain
 
 ## 9. Remaining interface work
 
-The following interfaces are not closed by v0.2:
+The following interfaces are not closed by v0.5:
 
 - **IF-AB-01:** functionally agreed and logically cross-checked in §11; physical identity mapping, exact implementation fields and selected technical cardinalities remain open.
 - **IF-AC-02:** event identity, entity references, correlation scope, causation and HANDOFF-specific event mapping.
-- **IF-AE-03:** internal/external ID crosswalk for ENGINE, VERSION, CONNECTION and provider references.
+- **IF-AE-03:** functional identity distinctions for ENGINE, VERSION, CONNECTION and external provider references are clarified. Detailed logical crosswalk, exact cardinalities, physical identity mapping and implementation remain open.
 - **IF-BC-04:** event-to-domain-record mapping, state ownership and atomic transition boundaries.
 - **IF-BD-07:** DEPENDENCY links to JOB/OPERATION/ATTEMPT and HANDOFF prerequisites/admission.
 - **IF-CD-08:** dependency state/event/history mapping, invalidation, resource-lock lifecycle and usage reconciliation.
-- **IF-DE-09:** interface by which T-01.E exposes ENGINE availability/capability/resource facts to T-01.D for evaluation, without transferring ENGINE telemetry/selection ownership to T-01.D.
+- **IF-DE-09:** functional responsibility for exposing ENGINE availability, capability and resource-related facts from T-01.E to T-01.D is clarified. Detailed payload, freshness rules, state mapping, correlation and technical implementation remain open.
 
 ### 9.1. Cross-package duplication risks to resolve
 
@@ -563,11 +563,11 @@ The following interfaces are not closed by v0.2:
 | INT-01 logical scenario | Passed for examined branches; not software testing |
 | A-04 cross-package boundary | Functional crosswalk agreed in IF-AB-01 §11.7; DEPENDENCY → HANDOFF lifecycle remains open |
 | IF-AB-01 | Functionally agreed; logical cross-check completed; technical details remain open |
-| IF-AC-02, IF-AE-03, IF-BC-04, IF-BD-07, IF-CD-08, IF-DE-09 | Partially defined; further contract work required |
+| IF-AE-03, IF-BC-04, IF-BD-07, IF-CD-08, IF-DE-09 | Partially defined; IF-AE-03 and IF-DE-09 have clarified functional boundaries; further contract work required |
 | Physical schemas/API/transport/implementation | Open |
 | Full T-01.A–T-01.E integration | Not complete |
 
-**Conclusion:** IF-REGISTRY v0.3 consolidates the agreed logical contracts for IF-AB-01, IF-BE-05 and IF-CE-06. IF-AB-01 is functionally agreed and logically cross-checked; its physical schemas and unresolved technical cardinalities remain open. The six other interfaces remain partially defined. This registry does not claim that all package integration is complete.
+**Conclusion:** IF-REGISTRY v0.5 consolidates the agreed logical contracts for IF-AB-01, IF-AC-02, IF-BE-05 and IF-CE-06. IF-AE-03 and IF-DE-09 now have clarified functional responsibility boundaries, but their detailed logical and technical contracts remain open. The five interfaces IF-AE-03, IF-BC-04, IF-BD-07, IF-CD-08 and IF-DE-09 remain partially defined. This registry does not claim that all package integration is complete.
 
 
 ## 11. IF-AB-01 — IDENTITY & DOMAIN ENTITIES
@@ -1140,3 +1140,83 @@ The following remain open and must not be inferred as decided:
 - executable tests, implementation and production readiness.
 
 **IF-AC-02 conclusion:** the functional/logical contract is agreed and cross-checked against the identified DRAGA1 §§112/114 and Extract §38.10 source boundaries. It does not establish a physical schema, completed implementation, passed software tests or production readiness. The broader DRAGA1 reconciliation remains incomplete and is not claimed by this registry revision.
+
+
+## 13. IF-AE-03 — IDENTITY & ENGINE REFERENCES
+
+**Provider / consumer:** T-01.A → T-01.E, with A-05 as the ENGINE-domain consumer of identity services.
+
+**Purpose:** establish a consistent internal/external identity crosswalk for ENGINE, ENGINE VERSION, ENGINE CONNECTION and provider references.
+
+Functional rules:
+
+1. Internal ENGINE identity is stable and is not replaced by an external provider identifier.
+2. ENGINE VERSION has its own internal identity and is linked to its parent ENGINE.
+3. ENGINE CONNECTION has its own internal identity and is linked to the applicable ENGINE.
+4. External provider identifiers are retained as references with their provider/source context.
+5. API VERSION and ENGINE INTERFACE CONTRACT VERSION are distinct from ENGINE VERSION.
+6. A change in an external identifier does not silently rewrite internal identity or historical records.
+7. Historical mappings remain traceable so that prior ATTEMPTs, TEST RUNs, capability evidence and ENGINE SELECTION RECORDs retain their original references.
+8. A-05 consumes and maintains ENGINE-domain registry references but does not replace T-01.A identity ownership.
+
+**Logical information exchanged:**
+
+- internal ENGINE ID;
+- internal ENGINE VERSION ID;
+- internal ENGINE CONNECTION ID;
+- external provider ID and provider namespace;
+- API VERSION reference, where applicable;
+- ENGINE INTERFACE CONTRACT VERSION reference;
+- mapping validity and history;
+- source and timestamp of mapping changes.
+
+**Boundary:** this is a functional identity contract. Physical key formats, database cardinalities, uniqueness constraints, API fields and migration mechanics remain technical design items.
+
+**Status:** functional responsibility and identity distinctions clarified; detailed logical crosswalk and technical implementation remain open.
+
+## 14. IF-DE-09 — DEPENDENCY & ENGINE INTERACTION
+
+**Provider / consumer:** T-01.E → T-01.D.
+
+**Purpose:** expose ENGINE-related facts required by T-01.D to evaluate dependencies and resource sufficiency for a specific operation.
+
+T-01.E may expose:
+
+- ENGINE and ENGINE VERSION references;
+- ENGINE CONNECTION reference;
+- observed connection state;
+- observed provider/route availability;
+- relevant capability facts and their applicability scope;
+- resource-related facts available through the interaction boundary;
+- observation timestamp, source and freshness/validity information;
+- known restrictions, errors or unavailable facts.
+
+T-01.D evaluates these facts as inputs to dependency and resource-sufficiency assessment.
+
+Functional rules:
+
+1. T-01.E remains responsible for ENGINE interaction facts and external connection/response handling.
+2. A-05 remains responsible for registered ENGINE identity, versions, capability records and supporting evidence.
+3. T-01.D consumes relevant facts but does not take ownership of ENGINE registry data or external telemetry.
+4. T-01.D does not perform ENGINE SELECTION or modify ENGINE REGISTRY.
+5. Capability evidence and current operational availability remain separate inputs.
+6. A declared or previously tested capability does not prove that the ENGINE is currently available.
+7. A currently available ENGINE does not prove that it supports the mandatory requirements of a particular GENERATION SPECIFICATION.
+8. Resource sufficiency is evaluated for the relevant operation and execution conditions; it is not a permanent ENGINE capability.
+9. Missing, stale or UNKNOWN information must remain explicitly identifiable and must not be silently converted into a positive dependency result.
+10. The interface must preserve source and observation time so that dependency decisions can be reviewed and reconciled.
+
+**Logical information exchanged:**
+
+- ENGINE / VERSION / CONNECTION references;
+- capability references and applicable conditions;
+- connection and provider availability facts;
+- resource facts relevant to the operation;
+- observation timestamp and source;
+- freshness/validity information;
+- restrictions and uncertainty;
+- dependency evaluation correlation reference.
+
+**Boundary:** IF-DE-09 provides facts for dependency evaluation. It does not transfer ENGINE registry, telemetry, selection, execution or resource ownership to T-01.D.
+
+**Status:** functional direction and ownership boundaries clarified; detailed payload, state/freshness mapping and technical implementation remain open.
