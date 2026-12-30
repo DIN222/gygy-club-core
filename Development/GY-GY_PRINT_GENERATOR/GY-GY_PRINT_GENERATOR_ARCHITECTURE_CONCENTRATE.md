@@ -4,7 +4,7 @@
 - **Version:** 0.9.3
 - **Date:** 2026-12-30
 - **Status:** Consolidated architectural baseline v0.9.3. This revision aligns the functional boundaries and cross-component responsibilities of A-01–A-06, ORCHESTRA, ENGINE RESPONSE handling, RESULT INTAKE and RESULT VALIDATION / QC. It does not claim complete sequential reconciliation of DRAGA1, technical design completion, implementation, executed tests, deployment, or operational readiness.
-- **Supersedes:** v0.9.1
+- **Supersedes:** v0.9.2
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
 - **Execution coordination model:** [GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md](GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md) v0.1.0 — dependencies, admission, concurrency and resource coordination; T-01.D-01–T-01.D-21 agreed at functional architectural level.
