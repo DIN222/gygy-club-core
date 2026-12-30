@@ -1,10 +1,10 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.9.1
+- **Version:** 0.9.2
 - **Date:** 2026-12-30
-- **Status:** Consolidated architectural baseline v0.9.1. A-04/GCC-12 remains closed for its functional design stage. This revision consolidates the A-05 ENGINE REGISTRY functional clarifications F-01–F-06 across the Extract and IF-REGISTRY boundary. It does not claim complete sequential reconciliation of DRAGA1, technical design completion, implementation, executed tests, deployment, or operational readiness.
-- **Supersedes:** v0.9.0
+- **Status:** Consolidated architectural baseline v0.9.2. A-04/GCC-12 remains closed for its functional design stage; A-05 ENGINE REGISTRY is functionally consolidated; this revision consolidates A-06 GENERATION PLANNER as a functional responsibility of GENERATOR CORE. It does not claim complete sequential reconciliation of DRAGA1, technical design completion, implementation, executed tests, deployment, or operational readiness.
+- **Supersedes:** v0.9.1
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
 - **Execution coordination model:** [GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md](GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md) v0.1.0 — dependencies, admission, concurrency and resource coordination; T-01.D-01–T-01.D-21 agreed at functional architectural level.
@@ -1285,7 +1285,9 @@ Mandatory rules:
 9. Previous evidence and status transitions remain available in history; a new assessment does not overwrite the previous record.
 
 The registry provides capability facts and their evidence to ENGINE SELECTION and other consuming functions. It does not perform task-specific compatibility assessment, ranking or ENGINE SELECTION.
-### 27.2. ENGINE SELECTION
+### 27.2. ENGINE SELECTION — A-06 GENERATION PLANNER
+
+This subsection records the functional baseline for ENGINE SELECTION. Its unified ownership, planning context, execution-mode relationship and integrated selection model are consolidated under A-06 in §39.3. This is one selection responsibility, not a second or parallel selection mechanism.
 
 Engine selection follows a controlled sequence:
 
@@ -1309,7 +1311,7 @@ Among engines that have passed all mandatory checks, the agreed comparison prior
 4. execution speed;
 5. cost.
 
-When candidates are tied at one criterion, comparison proceeds to the next criterion. If the criteria remain equal, preference is given to the engine whose relevant capability evidence is more reliable, in this order: VERIFIED, DECLARED, UNKNOWN. If equality remains, an applicable user preference is considered. If no preference resolves the tie, the Generator asks the user to choose rather than inventing a distinction.
+When candidates are tied at one criterion, comparison proceeds to the next criterion. If the criteria remain equal, preference is given to the engine whose relevant capability evidence is stronger, in this order: VERIFIED, TESTED, DECLARED. UNKNOWN evidence does not establish a tie-break advantage and cannot satisfy an unknown mandatory capability. Evidence strength is considered only within its applicable ENGINE, VERSION, CONNECTION and condition scope. If equality remains, an applicable user preference is considered. If no preference resolves the tie, the Generator asks the user to choose rather than inventing a distinction.
 
 The user may set a preferred ENGINE. This preference is advisory: all mandatory capability, compatibility and resource checks still apply, and preference does not guarantee selection.
 
@@ -3439,64 +3441,259 @@ A successful engine test does not automatically establish that every generated R
 Personal BENCHMARK data, PROMPTs, reference images and personal information must not be disclosed or reused for shared assessments without the applicable permission.
 
 
-### 39.3. GAP-05.3 — ENGINE SELECTION LOGIC
+### 39.3. A-06 — GENERATION PLANNER: TASK PLANNING & ENGINE SELECTION
 
-#### 39.3.1. Selection sequence
+This section consolidates the A-06 responsibility and integrates the existing functional rules in §§27.2–27.14. Those earlier subsections remain the functional baseline for selection priorities, resource sufficiency, execution modes, monitoring, testing, benchmarks, failover and preferences; §39.3 defines their ownership and their relationship to the executable plan. They must not be implemented as parallel selection or registry mechanisms.
 
-ENGINE SELECTION LOGIC v0.1 follows this order:
+#### 39.3.1. Purpose and responsibility
 
-1. CANDIDATE DISCOVERY — retrieve available engines, versions, and connections from the registry.
-2. MANDATORY FILTERING — exclude candidates that fail mandatory requirements.
-3. COMPATIBILITY CLASSIFICATION — classify each candidate using the four compatibility outcomes.
-4. RESOURCE CHECK — apply T-01.D resource sufficiency and coordination.
-5. CANDIDATE RANKING — compare only eligible candidates.
-6. SELECTION & RECORD — record PRIMARY, FALLBACK, and the reasons.
+A-06 — GENERATION PLANNER is the internal functional responsibility of GENERATOR CORE that transforms a ready GENERATION SPECIFICATION into a structured execution plan.
 
-Rules:
-- INCOMPATIBLE candidates are excluded.
-- UNKNOWN candidates are not admitted to ordinary selection; they may be routed to testing or clarification.
-- CONDITIONALLY COMPATIBLE candidates are admitted only when their conditions are explicit and acceptable for the task.
-- Ranking occurs only after mandatory filtering.
-- No universal QUALITY/COST/SPEED weights are imposed; priorities depend on the task and OUTPUT PROFILE.
-- Quality is non-compensable where it is mandatory.
-- Reliability uses observed evidence/statistics; performance comparisons require comparable conditions; economics includes retries and additional operations; operational fit includes connection-specific constraints.
+A-06 determines execution requirements, mandatory capabilities, eligible ENGINE candidates, resource and format constraints, the proposed execution mode and configuration. It creates TASK SPECIFICATION and EXECUTION CONFIGURATION, submits the plan for the applicable readiness and authorization process, and preserves plan versions and selection rationale for traceability and reproducibility.
 
-#### 39.3.2. PRIMARY, FALLBACK and selection record
+A ready GENERATION SPECIFICATION is an input to planning; it is not, by itself, authorization to execute.
 
-PRIMARY is selected using compatibility, task priorities, reliability, resource sufficiency, and a recorded reason.
+A-06 owns:
+- derivation of task-specific execution requirements from the exact GENERATION SPECIFICATION and applicable profiles;
+- preparation and revision of TASK SPECIFICATION;
+- identification of mandatory ENGINE capabilities, input requirements and constraints;
+- candidate discovery and task-specific compatibility assessment using A-05 registry facts;
+- ENGINE candidate evaluation, ranking and selection;
+- PRIMARY and FALLBACK planning;
+- LOCAL, CLOUD or HYBRID execution-mode planning;
+- preparation and revision of EXECUTION CONFIGURATION;
+- application of persistent and JOB-specific ENGINE preferences;
+- recording of selection rationale, alternatives, conditions, evidence and limitations;
+- re-evaluation of the plan when material requirements or execution conditions change.
 
-FALLBACK must pass an independent assessment and must not lower mandatory quality or bypass authorization.
+A-06 must not change the user's creative intent or materially alter the GENERATION SPECIFICATION without the user's applicable confirmation. It does not grant authorization, consume creative quota, create or manage JOB lifecycle, launch an ENGINE, perform runtime monitoring, own external infrastructure or guarantee resource availability.
 
-ENGINE SELECTION RECORD v0.1 logically references:
-- JOB, GENERATION OPERATION, ATTEMPT and selection identity;
-- specification, style-profile and output-profile revisions;
-- engine/version/connection;
-- capability records/revisions and evidence/test-profile/test-run references;
-- the four compatibility assessments;
-- resource check;
-- ranking criteria, priorities and results;
-- primary/fallback decision and reason;
-- replacement history;
-- REJECTION TRACE, recording excluded candidates and reasons;
-- SUBSTITUTION EQUIVALENCE ASSESSMENT.
+The first implementation may use a simple, deterministic planning and selection procedure. Complex autonomous optimization is deferred until practical use demonstrates a need for it.
 
-This record does not create a parallel event/history system; T-01.C remains the shared history mechanism.
+#### 39.3.2. TASK SPECIFICATION
 
-#### 39.3.3. Substitution equivalence
+TASK SPECIFICATION is the structured description of what must be accomplished for a particular planned GENERATION OPERATION.
 
-SUBSTITUTION EQUIVALENCE is assessed independently from compatibility across:
-- SE-01 SPECIFICATION;
-- SE-02 STYLE;
-- SE-03 OUTPUT;
-- SE-04 QUALITY;
-- SE-05 OPERATIONAL;
-- SE-06 AUTHORIZATION.
+It is derived from the exact GENERATION SPECIFICATION revision and applicable PROMPT, STYLE PROFILE, OUTPUT PROFILE, reference assignments and other mandatory inputs.
 
-Outcomes: EQUIVALENT, CONDITIONALLY EQUIVALENT, NON-EQUIVALENT, UNKNOWN.
+Its logical contents include:
+- source JOB and GENERATION OPERATION references, where assigned;
+- GENERATION SPECIFICATION identity and revision;
+- applicable PROMPT, STYLE PROFILE and OUTPUT PROFILE revisions;
+- required input and reference identities and their assigned roles;
+- mandatory and optional output requirements;
+- mandatory ENGINE capabilities and supported operation types;
+- format, dimensions, resolution, transparency and production constraints where applicable;
+- quality, content and style requirements;
+- prohibited conditions and other explicit constraints;
+- applicable privacy, external-processing and data-transfer restrictions;
+- task-specific priorities and acceptable conditions;
+- unresolved requirements, assumptions or insufficient information.
 
-EQUIVALENT permits substitution only within the active authorization and execution contract. CONDITIONALLY EQUIVALENT requires explicit recorded conditions. NON-EQUIVALENT prohibits automatic substitution and requires a separate decision; if requirements change, a new specification/JOB follows the existing rule. UNKNOWN blocks substitution until adequate evidence or an authorized decision exists.
+TASK SPECIFICATION does not redefine or silently modify the source GENERATION SPECIFICATION. A material change to the user's requirements follows the existing specification-revision, JOB and authorization rules.
 
-A fallback engine is never presumed equivalent to PRIMARY. Compatibility does not prove equivalence.
+#### 39.3.3. EXECUTION CONFIGURATION
+
+EXECUTION CONFIGURATION describes how the planned task is intended to be executed.
+
+Its logical contents include:
+- selected ENGINE, ENGINE VERSION and ENGINE CONNECTION;
+- selected execution mode: LOCAL, CLOUD or HYBRID;
+- relevant ENGINE parameters and configuration revision;
+- required capabilities and their evidence references;
+- applicable compatibility assessments and their revisions;
+- required dependency and resource conditions;
+- input and reference delivery requirements;
+- applicable ENGINE interaction-contract revision;
+- PRIMARY and FALLBACK references, where available;
+- fallback policy and permitted substitution conditions;
+- known limitations, warnings and conditions;
+- references to the TASK SPECIFICATION and source revisions.
+
+TASK SPECIFICATION and EXECUTION CONFIGURATION are separate logical objects. TASK SPECIFICATION describes the task requirements; EXECUTION CONFIGURATION describes the proposed means and configuration for executing them.
+
+Both are versioned and traceable. A material change creates a new plan revision; previous plans and their assessments remain preserved.
+
+EXECUTION CONFIGURATION is a planning artifact. It does not prove that resources remain available, authorization is valid, or dispatch is permitted.
+
+#### 39.3.4. ENGINE candidate assessment and selection sequence
+
+The unified A-06 selection sequence is:
+
+1. **CANDIDATE DISCOVERY** — retrieve registered ENGINE, VERSION, CONNECTION and capability information from A-05.
+2. **REGISTRY AND EVIDENCE FILTER** — exclude candidates whose registry status, capability status, evidence scope or known restrictions do not support the proposed task. RESTRICTED candidates may proceed only where their explicit conditions are satisfied. EXPIRED, SUSPENDED, REVOKED or UNKNOWN mandatory capability status is not treated as current confirmation.
+3. **MANDATORY REQUIREMENTS FILTER** — exclude candidates that fail any mandatory GENERATION SPECIFICATION or TASK SPECIFICATION requirement.
+4. **COMPATIBILITY ASSESSMENT** — assess ENGINE CAPABILITY against the exact specification, STYLE PROFILE, OUTPUT PROFILE, assigned inputs and applicable conditions.
+5. **RESOURCE SUFFICIENCY CHECK** — obtain the applicable dependency and resource assessment from T-01.D and the supporting infrastructure context from ORCHESTRA where required.
+6. **CANDIDATE RANKING** — compare only eligible candidates that have passed mandatory filtering.
+7. **PRIMARY / FALLBACK PLANNING** — determine the preferred candidate and any independently qualified fallback.
+8. **SELECTION RECORD** — preserve the decision, evidence, alternatives, conditions and reasons.
+
+Compatibility outcomes remain:
+- COMPATIBLE;
+- CONDITIONALLY COMPATIBLE;
+- INCOMPATIBLE;
+- UNKNOWN.
+
+UNKNOWN is not COMPATIBLE. An unknown mandatory requirement prevents an unconditional compatibility conclusion. CONDITIONALLY COMPATIBLE candidates may be admitted only when their conditions are explicit and acceptable for the task.
+
+INCOMPATIBLE candidates are excluded from ordinary selection. UNKNOWN candidates may be routed to testing, clarification or reassessment, but are not treated as ordinarily eligible.
+
+Among candidates that pass all mandatory checks, the agreed comparison priority is lexicographic and remains:
+1. result quality;
+2. correspondence to the selected STYLE PROFILE;
+3. reliability and stability;
+4. execution speed;
+5. cost.
+
+Comparison proceeds to the next criterion only when candidates are tied at the preceding criterion. The task and OUTPUT PROFILE determine how each criterion is assessed, but no universal numeric weights are imposed. Mandatory quality and other non-negotiable requirements cannot be compensated by speed, cost or another advantage.
+
+Where relevant evidence is used as a tie-break, its strength is considered in the current A-05 evidence model: VERIFIED, then TESTED, then DECLARED. UNKNOWN does not establish a capability and cannot be used to manufacture a ranking advantage. Evidence is valid only within its recorded ENGINE, VERSION, CONNECTION and condition scope. Evidence from one materially different ENGINE VERSION is not automatically transferred to another.
+
+An applicable user preference may resolve a remaining tie, subject to all mandatory checks. If no evidence or preference resolves the tie, GENERATOR presents the remaining alternatives and asks the user rather than inventing a distinction.
+
+If evidence is insufficient for a defensible comparative assessment, GENERATOR must not invent a score. It reports INSUFFICIENT DATA, the number of relevant tests and material uncertainty. A candidate may still be considered only where mandatory capabilities, compatibility and resources are independently confirmed.
+
+#### 39.3.5. ENGINE control modes
+
+ENGINE selection supports three user control modes:
+- **AUTOMATIC** — GENERATOR selects the best eligible candidate according to the agreed requirements, priority order and available evidence.
+- **RECOMMENDED** — GENERATOR presents a recommended candidate and relevant alternatives for user consideration. A recommendation is not silently treated as user approval where confirmation is required.
+- **USER-SELECTED** — the user selects an available ENGINE; GENERATOR still performs all mandatory capability, compatibility, resource, privacy and authorization checks.
+
+A manual selection does not override mandatory requirements. If the selected ENGINE is unsuitable or cannot be confirmed, GENERATOR explains the reason and blocks execution planning or requests clarification as applicable.
+
+The selected control mode and its effective preferences are preserved in the selection record.
+
+#### 39.3.6. Execution-mode planning
+
+A-06 evaluates the intended execution mode:
+- **LOCAL** — execution in the user's local or otherwise user-controlled environment;
+- **CLOUD** — execution through an external service or provider;
+- **HYBRID** — a defined combination of local and cloud processing.
+
+The functional evaluation sequence remains:
+1. Evaluate LOCAL against mandatory task requirements and resource conditions.
+2. If LOCAL satisfies all mandatory requirements, it may be selected.
+3. Otherwise evaluate CLOUD, including external-processing, privacy, disclosure and consent requirements.
+4. If neither LOCAL nor CLOUD independently supports the complete task, evaluate whether HYBRID can satisfy it through a defined division of operations.
+5. If no permissible mode satisfies the requirements, stop planning and explain the blocking conditions.
+
+LOCAL is not selected solely for privacy if it cannot satisfy mandatory quality, format or output requirements. CLOUD or HYBRID must not transfer user data externally without applicable disclosure, permission and authorization.
+
+A-06 determines the planned mode and its requirements. ORCHESTRA coordinates or provides external infrastructure and services where required; it is not a mandatory intermediary for every generation operation. T-01.D evaluates shared dependencies and resource sufficiency. A-01 manages the authorized JOB and operation lifecycle. A-02 performs the applicable technical pre-dispatch checks and ENGINE command interaction.
+
+The selection of a mode does not establish that the relevant infrastructure is connected, available or operational.
+
+#### 39.3.7. ENGINE performance evidence, tests and BENCHMARK
+
+A-06 consumes historical ENGINE evidence maintained by A-05 when evaluating candidates.
+
+Relevant evidence may include:
+- overall ENGINE reliability and stability;
+- quality and consistency for the applicable STYLE PROFILE;
+- error frequency and severity;
+- speed and performance under comparable conditions;
+- resource consumption and cost;
+- number and recency of relevant tests;
+- evidence level, validity scope, confidence and known limitations.
+
+General ENGINE assessment and ENGINE-plus-STYLE PROFILE assessment remain distinct.
+
+Historical performance is informative but does not replace current capability, compatibility, connection, availability or resource checks. Stale, incomparable or out-of-scope evidence must be identified and must not be presented as current confirmation. If stale or insufficient evidence concerns a mandatory requirement, the candidate cannot be treated as confirmed for that requirement.
+
+A materially changed ENGINE VERSION is evaluated separately. Evidence from a previous version is not automatically transferred.
+
+A-05 owns ENGINE TEST REGISTRY, standard ENGINE TEST PROFILE versions, TEST RUN evidence and BENCHMARK history. A-06 consumes those records for candidate assessment. Test execution uses the applicable A-01/A-02 and T-01.E responsibilities; RESULT intake follows A-03; actual generated-output quality remains the responsibility of RESULT VALIDATION / QC.
+
+Personal tests and BENCHMARK data remain private by default. Their use in shared comparative assessments requires the applicable explicit owner consent and review. BENCHMARK evidence supports comparison; it does not itself approve a task or select an ENGINE.
+
+#### 39.3.8. PRIMARY, FALLBACK and failover policy
+
+A-06 may prepare a PRIMARY ENGINE and one or more FALLBACK candidates where technically and functionally justified.
+
+Each FALLBACK candidate requires an independent assessment of:
+- mandatory capabilities;
+- specification, style and output compatibility;
+- resource sufficiency;
+- applicable connection and availability conditions;
+- substitution equivalence;
+- authorization and execution-contract constraints.
+
+A FALLBACK candidate is never presumed equivalent to PRIMARY. Compatibility alone does not establish substitution equivalence.
+
+The existing SUBSTITUTION EQUIVALENCE assessment remains independent from compatibility. Its outcomes remain EQUIVALENT, CONDITIONALLY EQUIVALENT, NON-EQUIVALENT and UNKNOWN.
+
+Fallback control modes are:
+- **AUTOMATIC** — automatic substitution is permitted only for an independently assessed equivalent candidate, with current evidence, unchanged mandatory requirements and valid authorization and execution conditions.
+- **ASK USER** — GENERATOR informs the user and requests consent before substitution.
+- **DISABLED** — automatic substitution is disabled; execution stops or remains safely suspended and the user is informed.
+
+CONDITIONALLY EQUIVALENT substitution requires all recorded conditions to be satisfied and the applicable explicit decision. NON-EQUIVALENT or UNKNOWN candidates cannot be used for automatic substitution.
+
+A substitution that materially changes the user's requirements, expected output or authorization scope requires the applicable new decision and, where required, a new specification revision or JOB.
+
+If an ATTEMPT is still executing or its state is UNKNOWN, its actual state must first be reconciled. A running ATTEMPT must not be silently redirected. Any subsequent ATTEMPT follows the established retry, resumption, authorization, idempotency and JOB-lifecycle rules.
+
+A-06 plans PRIMARY and FALLBACK. A-01 manages the authorized JOB and ATTEMPT lifecycle. A-02 performs the technical ENGINE command and interaction responsibilities. T-01.C preserves shared execution state, events, history and recovery.
+
+#### 39.3.9. Persistent and JOB-specific ENGINE preferences
+
+Persistent ENGINE preferences are maintained in GENERATOR settings separately from JOB settings.
+
+At JOB creation, GENERATOR preserves a snapshot of the effective persistent preferences.
+
+The user may override the preferred ENGINE, control mode, execution mode or fallback policy for a particular JOB where those settings are supported. A JOB-specific override takes precedence only within that JOB and is recorded in its preference snapshot.
+
+Subsequent changes to persistent preferences do not rewrite existing JOB snapshots or historical selection records.
+
+An ENGINE may be changed after JOB creation before an ATTEMPT begins, or for a new ATTEMPT after the previous ATTEMPT has been stopped and its state reconciled.
+
+An executing ATTEMPT must not be silently redirected. The actual state of the current ATTEMPT must first be established; a subsequent selection and execution decision is recorded separately.
+
+Preferences do not override mandatory capability, compatibility, resource, privacy, authorization or execution-readiness requirements.
+
+#### 39.3.10. ENGINE SELECTION RECORD and plan traceability
+
+For every planned ENGINE selection, the ENGINE SELECTION RECORD preserves, at minimum:
+- JOB and GENERATION OPERATION references, where assigned;
+- ATTEMPT reference when applicable;
+- source GENERATION SPECIFICATION and revision;
+- TASK SPECIFICATION identity and revision;
+- EXECUTION CONFIGURATION identity and revision;
+- PROMPT, STYLE PROFILE and OUTPUT PROFILE revisions;
+- selected ENGINE, VERSION and CONNECTION;
+- capability records, evidence and test references;
+- compatibility assessments and their revisions;
+- resource/dependency assessment references;
+- candidate list and REJECTION TRACE;
+- ranking criteria, priority order and comparison results;
+- control mode: AUTOMATIC, RECOMMENDED or USER-SELECTED;
+- execution mode: LOCAL, CLOUD or HYBRID;
+- PRIMARY and FALLBACK decisions;
+- substitution-equivalence assessment and conditions;
+- persistent and JOB-specific preference snapshot;
+- reasons, limitations, warnings and unresolved uncertainty;
+- decision actor/system and decision time.
+
+Each materially revised selection creates a new record or revision linked to the preceding decision. Historical records are preserved.
+
+ENGINE SELECTION RECORD does not create a parallel event/history mechanism. T-01.C remains responsible for shared event, state and history mechanisms.
+
+#### 39.3.11. Plan change and reassessment
+
+A-06 must reassess the plan when a material planning input or condition changes.
+
+At minimum:
+- a GENERATION SPECIFICATION, PROMPT, STYLE PROFILE or OUTPUT PROFILE change invalidates the affected plan and compatibility conclusions;
+- an ENGINE VERSION, CONNECTION or material configuration change requires the applicable identity, capability and compatibility reassessment;
+- a material resource or dependency change requires a renewed resource assessment from T-01.D;
+- a material input/reference change requires reassessment of the affected input and ENGINE compatibility conditions;
+- a change in privacy, external-processing or authorization conditions must be referred to the applicable permission and authorization controls.
+
+A previous plan, selection or readiness assessment remains in history but must not be treated as current after material conditions change. Reassessment creates a new traceable record; it does not rewrite the prior decision.
+
+A-06 does not itself approve changed creative requirements, renew authorization or dispatch a revised plan. Those actions remain with the user, Authorization Control, A-01 and A-02 within their respective boundaries.
 
 ### 39.4. GAP-05.4 — ENGINE EXECUTION READINESS
 
@@ -3548,15 +3745,19 @@ READINESS confirms permission/conditions to proceed; it does not prove dispatch,
 
 #### 39.4.4. Responsibility and final gate
 
-- A-05 supplies current engine/version/connection/capability information.
-- A-06 owns selection/planning and reevaluation of the selected candidate.
-- T-01.D/ORCHESTRA provide external resource and dependency status.
-- Authorization Control confirms authorization state.
-- A-02 performs final just-in-time revalidation and the dispatch gate; it does not silently switch engines or bypass checks.
-- T-01.E defines the execution interaction contract.
-- T-01.C owns shared events, state, history, correlation and recovery.
+- **A-05** supplies current ENGINE, VERSION, CONNECTION and capability registry information and evidence.
+- **A-06 — GENERATION PLANNER** owns TASK SPECIFICATION, EXECUTION CONFIGURATION, task-specific compatibility assessment, candidate evaluation, ENGINE selection, execution-mode planning, PRIMARY/FALLBACK planning and selection re-evaluation.
+- **A-01 — JOB ORCHESTRATOR** manages the authorized JOB and GENERATION OPERATION lifecycle, admission and ATTEMPT lifecycle, including the mandatory Generator Authorization Gate. It applies the applicable authorization decision; it does not create task plans or perform ENGINE dispatch.
+- **Authorization Control** owns authorization rules and permission decisions. The Generator Authorization Gate is the mandatory GENERATOR-side control boundary and cannot be bypassed.
+- **A-02 — ENGINE EXECUTION GATEWAY** accepts only commands admitted through the applicable JOB and authorization controls; it performs final technical pre-dispatch checks, verifies the relevant ENGINE interaction conditions and controls command transmission and technical exchange. It does not create authorization, change the creative plan or independently select or silently replace an ENGINE.
+- **T-01.D / ORCHESTRA** provide shared dependency/resource evaluation and external infrastructure coordination within their respective boundaries. ORCHESTRA is involved where required by the selected execution mode; it is not a mandatory intermediary for every operation.
+- **T-01.E** defines ENGINE interaction contracts and provider-specific request/response behavior.
+- **T-01.C** owns shared events, states, history, correlation, reconciliation and recovery.
+- **A-03** owns response intake and RESULT / ASSET registration within its defined responsibility; actual output quality remains with RESULT VALIDATION / QC.
 
-If dispatch outcome is uncertain, reconcile using correlation/idempotency and execution history before retrying. Absence of a response does not prove non-execution. Preserve idempotency and prohibit hidden engine substitution.
+EXECUTION READINESS is therefore a coordinated control, not a permission created by A-06. A-01 controls JOB admission and the Generator Authorization Gate; A-02 enforces the applicable technical pre-dispatch and ENGINE interaction conditions.
+
+If dispatch outcome is uncertain, reconcile using correlation, idempotency and execution history before retrying. Absence of a response does not prove non-execution. Preserve idempotency and prohibit hidden ENGINE substitution.
 
 ### 39.5. GAP-05.5 — ENGINE EXECUTION MONITORING & RESPONSE CONTROL (PARTIAL)
 
@@ -3625,19 +3826,31 @@ No automatic retry may be inferred from TIMEOUT or missing response. Reconcile u
 
 The functional responsibility boundaries are:
 
-- **A-05 — ENGINE REGISTRY:** owns ENGINE, ENGINE VERSION, ENGINE CONNECTION and ENGINE CAPABILITY registry information; capability evidence; registry history; ENGINE TEST PROFILE registry; test evidence references and comparative BENCHMARK history.
-- **A-06 — ENGINE SELECTION:** owns task-specific compatibility assessment, candidate evaluation, ranking, selection, selection rationale and ENGINE SELECTION RECORD.
-- **A-02 — EXECUTION CONTROL:** owns accepted execution planning control, final execution/dispatch gate and execution coordination within its scope. It does not independently select or silently replace an ENGINE.
-- **A-03 — RESULT / ASSET INTAKE:** owns RESULT and ASSET intake and registration within its defined responsibility.
+- **A-01 — JOB ORCHESTRATOR:** owns JOB and GENERATION OPERATION lifecycle management, authorized-work admission, the mandatory Generator Authorization Gate, ATTEMPT lifecycle control, and coordination of retry, resumption and closure. It does not perform task-specific ENGINE selection or technical ENGINE dispatch.
+- **A-02 — ENGINE EXECUTION GATEWAY:** owns the technical boundary for admitted ENGINE commands, final technical pre-dispatch checks, command transmission, ENGINE interaction and execution-side technical exchange. It does not create JOBs, grant authorization, alter the creative plan or independently select or silently replace an ENGINE.
+- **A-03 — RESULT INTAKE:** owns response intake and RESULT / ASSET registration within its defined responsibility. It does not equate ENGINE completion with RESULT acceptance or quality approval.
+- **A-05 — ENGINE REGISTRY:** owns ENGINE, ENGINE VERSION, ENGINE CONNECTION and ENGINE CAPABILITY registry information; capability evidence and status; registry history; ENGINE TEST PROFILE registry; test evidence references and comparative BENCHMARK history.
+- **A-06 — GENERATION PLANNER:** owns task planning, TASK SPECIFICATION, EXECUTION CONFIGURATION, task-specific compatibility assessment, candidate evaluation, ranking, ENGINE selection, selection rationale, execution-mode planning, PRIMARY/FALLBACK planning, preference application, plan reassessment and ENGINE SELECTION RECORD.
+- **T-01.A — IDENTITY & RELATIONSHIPS:** owns internal identity, ownership, relationships, external identity mapping and correlation.
+- **T-01.B — DOMAIN MODEL:** owns the shared logical domain entities and their relationships within its defined scope.
+- **T-01.C — EVENT / STATE / HISTORY / RECOVERY:** owns shared event, state, history, reconciliation and recovery mechanisms.
 - **T-01.D — DEPENDENCY:** owns shared dependency evaluation and resource coordination. It consumes applicable ENGINE availability, capability and resource facts but does not own ENGINE registry information, external ENGINE telemetry or ENGINE SELECTION.
 - **T-01.E — ENGINE INTERACTION:** owns external ENGINE interaction contracts, CONNECTION interaction facts, request, delivery, execution, response and ENGINE-specific normalization.
-- **T-01.C — EVENT / STATE / HISTORY / RECOVERY:** owns shared event, state, history, reconciliation and recovery mechanisms.
-- **T-01.A — IDENTITY & RELATIONSHIPS:** owns internal identity, ownership, relationships, external identity mapping and correlation.
-- **Authorization Control:** owns authorization decisions and applicable permission boundaries.
+- **Authorization Control:** owns authorization rules and permission decisions. The Generator Authorization Gate is the mandatory internal control boundary and is not owned by A-06.
+- **ORCHESTRA:** coordinates external infrastructure, services, routes and resources where required. It does not own GENERATOR task requirements, creative decisions, ENGINE selection or authorization decisions.
 - **RESULT VALIDATION / QC:** owns actual generated-output quality assessment; successful ENGINE execution is not quality acceptance.
 - **Generator administrator:** controls the standard ENGINE TEST PROFILE methodology within the Generator governance model.
 
-A-05 supplies trustworthy, scoped and traceable ENGINE information. It does not perform task-specific selection, resource sufficiency evaluation, external runtime monitoring, execution or final RESULT quality acceptance.
+Ownership invariants:
+
+1. A-05 supplies trustworthy, scoped and traceable ENGINE information; A-06 consumes it for task-specific planning and selection.
+2. A-06 prepares and versions the plan; A-01 manages the authorized JOB and operation lifecycle and applies the Generator Authorization Gate; A-02 performs technical dispatch and ENGINE interaction.
+3. T-01.D evaluates dependencies and resource sufficiency; it does not select an ENGINE.
+4. Authorization Control owns permission decisions; neither A-06 nor ORCHESTRA can create or expand authorization.
+5. T-01.E provides ENGINE interaction contracts and facts; it does not take over A-06 planning or business selection logic.
+6. T-01.C remains the shared event, state, history, reconciliation and recovery owner.
+7. A-05 test evidence and BENCHMARK records do not replace RESULT VALIDATION / QC.
+8. ORCHESTRA coordinates external infrastructure when required but does not change GENERATOR domain rules or become a mandatory intermediary for every generation.
 
 The following distinctions are mandatory:
 
@@ -3647,11 +3860,16 @@ ENGINE CAPABILITY ≠ CAPABILITY EVIDENCE ≠ CAPABILITY STATUS.
 
 CAPABILITY ≠ COMPATIBILITY ≠ RESOURCE SUFFICIENCY ≠ RESULT QUALITY.
 
+TASK SPECIFICATION ≠ EXECUTION CONFIGURATION.
+
+PLAN PREPARED ≠ AUTHORIZED ≠ READY ≠ DISPATCHED ≠ EXECUTED.
+
 REGISTERED ≠ AVAILABLE ≠ COMPATIBLE ≠ SELECTED ≠ READY ≠ EXECUTED.
 
 TESTED ≠ VERIFIED.
 
 ENGINE EXECUTION COMPLETION ≠ RESPONSE VALIDATED ≠ RESULT ACCEPTED ≠ QUALITY PASSED.
+
 ### 39.7. Source reconciliation and documentary limitations
 
 This update records the decisions accepted in the working conversation and their functional boundaries. It is not proof that every original DRAGA1 proposition has been reviewed and assigned a destination.
@@ -3666,8 +3884,48 @@ Still required:
 
 A-05 F-01–F-06 in v0.9.1 consolidate the scoped functional clarifications based on DRAGA1 §§107–115, the current Extract §§27 and 39, and IF-REGISTRY v0.4. This is a targeted source-to-model reconciliation for the identified A-05 material; it is not a claim that every DRAGA1 section has undergone a complete sequential review.
 
+A-06 F-01–F-07 in v0.9.2 consolidate the scoped GENERATION PLANNER responsibility based on DRAGA1 §§108.3–108.18 and §111.6, the current Extract §§27 and 39, and IF-REGISTRY v0.5. The reconciliation integrates the existing selection, resource, execution-mode, monitoring, test, BENCHMARK, failover and preference rules into one A-06 responsibility without creating duplicate registry, resource, authorization, JOB-lifecycle or ENGINE-interaction mechanisms. This is a targeted source-to-model reconciliation, not a claim that every DRAGA1 section has undergone a complete sequential review.
+
+The IF-REGISTRY v0.5 is not changed by this update: A-06 consumes the existing T-01.A–T-01.E logical boundaries; no additional technical interface contract is approved by this functional consolidation.
+
 DRAGA1 has not been modified by this update. No code, database schema, technical implementation, or test suite has been changed or claimed complete.
 
+
+### 39.8. A-06 GENERATION PLANNER — FUNCTIONAL EXIT POINT
+
+**Status: CLOSED FOR THIS DESIGN STAGE — FUNCTIONAL ARCHITECTURAL LEVEL.**
+
+A-06 — GENERATION PLANNER is functionally consolidated for the current design stage.
+
+The consolidated responsibility includes:
+- transformation of a ready GENERATION SPECIFICATION into TASK SPECIFICATION and EXECUTION CONFIGURATION;
+- ENGINE candidate discovery, mandatory filtering, compatibility assessment, ranking and selection;
+- application of the agreed comparison priority order and evidence constraints;
+- AUTOMATIC, RECOMMENDED and USER-SELECTED control modes;
+- LOCAL / CLOUD / HYBRID execution-mode planning;
+- use of scoped ENGINE capability, test and BENCHMARK evidence;
+- PRIMARY / FALLBACK planning and controlled substitution;
+- persistent and JOB-specific ENGINE preferences;
+- versioned ENGINE SELECTION RECORD and plan reassessment;
+- explicit responsibility boundaries with A-01, A-02, A-03, A-05, T-01.A–T-01.E, Authorization Control, RESULT VALIDATION / QC and ORCHESTRA.
+
+The existing functional rules in §§27.2–27.14 remain the baseline for selection priorities, resource sufficiency, execution modes, monitoring, tests, BENCHMARK, failover and preferences. §39.3 integrates these rules under the single A-06 GENERATION PLANNER responsibility. No parallel selection engine or duplicate registry/resource/history mechanism is created.
+
+A-06 prepares the plan; A-01 manages JOB admission, authorization-gate application and the ATTEMPT lifecycle; A-02 controls technical dispatch and ENGINE interaction. A-06 does not grant authorization, consume creative quota, launch an ENGINE or guarantee resource availability.
+
+This functional closure does not mean:
+- physical data models or database schemas are complete;
+- TASK SPECIFICATION or EXECUTION CONFIGURATION has been implemented;
+- ranking formulas, numeric weights or statistical methods have been technically specified;
+- LOCAL / CLOUD / HYBRID routing has been implemented;
+- provider integrations or ENGINE adapters have been completed;
+- authorization, dispatch, retry, recovery or failover algorithms have been implemented;
+- software tests have been executed or passed;
+- the Generator is deployed or operationally ready.
+
+Remaining work belongs to subsequent technical design, implementation and validation. It does not prevent closure of the current functional architecture stage.
+
+DRAGA1 source history is preserved and is not modified or cleared by this consolidation.
 
 ## 40. GAP-05.5 — ENGINE EXECUTION MONITORING & RESPONSE CONTROL
 
