@@ -1,10 +1,10 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.9.4
+- **Version:** 0.9.5
 - **Date:** 2026-12-30
-- **Status:** Consolidated architectural baseline v0.9.4. This revision consolidates the functional RESULT CHAIN, RESULT / ASSET registration and provenance, ASSET completeness and storage separation, QC records, creative continuity, USER SELECTION and AUTHOR_ACCEPTANCE boundaries, and partial-result intake rules. It does not claim complete sequential reconciliation of DRAGA1, technical design completion, implementation, executed tests, deployment, or operational readiness.
-- **Supersedes:** v0.9.3
+- **Status:** Consolidated architectural baseline v0.9.5. This revision preserves v0.9.4 and adds §42, the functional model for Generator diagnostics, system status, service messages, event analysis, maintenance, domain recovery, backup/restore boundaries and recovery readiness, based on targeted reconciliation of DRAGA1 §109.1–§109.12. It does not claim complete sequential reconciliation of DRAGA1, technical design completion, implementation, executed tests, deployment, or operational readiness.
+- **Supersedes:** v0.9.4
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
 - **Execution coordination model:** [GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md](GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md) v0.1.0 — dependencies, admission, concurrency and resource coordination; T-01.D-01–T-01.D-21 agreed at functional architectural level.
@@ -297,7 +297,7 @@ This register contains only matters that remain unresolved or require technical/
 | Detailed GENERATION SPECIFICATION schema and field validation | OPEN |
 | STYLE PROFILE schema and STYLE LIBRARY taxonomy | OPEN |
 | ENGINE CAPABILITY REGISTRY and engine-selection rules | OPEN |
-| Diagnostic status model, reason codes, and service-message catalog | OPEN |
+| Diagnostic and service-message functional model | FUNCTIONALLY DEFINED IN §42; detailed schemas, thresholds, catalog implementation and delivery integration require technical design |
 | Formal name and technical protocol of Generator–ORCHESTRA interface | OPEN |
 | Resource sufficiency criteria and substitution equivalence | OPEN |
 | EDITOR integration contract | REQUIRES TECHNICAL SPECIFICATION |
@@ -415,7 +415,7 @@ The internal GENERATION ENGINE CONTRACT remains a separate concept: it concerns 
 
 **Responsibility boundary:** ORCHESTRA is responsible for reporting and investigating the state of the external environment and the reasons it cannot provide the required configuration. The Generator is responsible for translating the returned information into a clear and appropriate service message for the user, without taking over ORCHESTRA's diagnostic responsibility.
 
-The exact diagnostic status model, reason codes, message catalog, and criteria for disclosing particular details remain **OPEN** for later specification.
+The functional diagnostic, reason-code and service-message model is defined in §42. Detailed schemas, reason-code catalogue implementation, severity thresholds, disclosure rules and delivery integration remain subject to technical design.
 
 ### 12.6. Partial configuration and execution decision
 
@@ -4701,3 +4701,596 @@ The following remain open for subsequent technical design and implementation:
 This section does not claim that image upload, reference processing, editing, storage changes, ENGINE integrations or tests have been implemented.
 
 **Source and alignment basis:** DRAGA1 §§103, 107–108, 113 and 117; COMMON DATA ARCHITECTURE §§2, 5–6; Extract §§26–27, 30 and 39. The reviewed source passages establish the shared architecture and existing reference-image provisions; this section adds the missing Generator-specific intake and assignment workflow.
+
+
+## 42. GENERATOR DIAGNOSTICS, SYSTEM STATUS & RECOVERY READINESS
+
+**Status:** Functional Architecture v0.1  
+**Scope:** GENERATOR CORE  
+**Source:** DRAGA1 §109.1–§109.12; functional boundaries of Extract §§17, 22, 23, 27, 39–41.  
+**Purpose:** Define Generator-specific diagnostics, system status, service messages, event analysis, maintenance, recovery requirements and recovery readiness.
+
+### 42.1. PURPOSE AND RESPONSIBILITY
+
+GENERATOR DIAGNOSTICS, SYSTEM STATUS & RECOVERY READINESS defines how GENERATOR CORE detects, classifies, records, communicates and resolves operational problems, and how it determines whether the Generator can safely continue, resume or accept new work.
+
+GENERATOR CORE owns:
+- Generator-specific diagnostic semantics, ERROR CLASS and REASON CODE usage;
+- DIAGNOSTIC SEVERITY and Generator-specific operational response rules;
+- root cause analysis within the Generator domain;
+- service-message content and notification policy;
+- domain rules for blocking, pausing, resuming and restoring work;
+- Generator self-test requirements and alert conditions;
+- Generator system-mode restrictions;
+- domain recovery plans, data-integrity requirements and recovery readiness criteria;
+- requirements for preserving JOB, GENERATION OPERATION, ATTEMPT, RESULT, ASSET and creative continuity records.
+
+This responsibility does not create a second universal event-history, infrastructure-monitoring, storage-backup or recovery-orchestration system.
+
+### 42.2. DIAGNOSTIC MODEL
+
+A diagnostic event records a detected condition that may affect the Generator, a specific operation, a result or the user.
+
+A logical diagnostic record identifies, where applicable:
+- unique diagnostic event ID;
+- related JOB, GENERATION OPERATION, ATTEMPT, EXECUTION OPERATION, RESULT or ASSET;
+- event type and ERROR CLASS;
+- REASON CODE;
+- DIAGNOSTIC SEVERITY;
+- OPERATIONAL IMPACT / PRIORITY;
+- current execution or lifecycle state;
+- detection source and timestamp;
+- evidence and references to technical records;
+- diagnostic message;
+- resolution status;
+- links to related events and RCA records.
+
+Missing or uncertain facts remain UNKNOWN or UNRESOLVED. They must not be inferred or silently replaced by assumptions.
+
+#### 42.2.1. ERROR CLASS
+
+The existing §40.4 error classes remain canonical for Generator execution and response control:
+- EC-01 ENGINE / PROVIDER;
+- EC-02 TRANSPORT / CONNECTION;
+- EC-03 EXECUTION;
+- EC-04 RESOURCE;
+- EC-05 CONFIGURATION;
+- EC-06 CONTRACT / RESPONSE;
+- EC-07 AUTHORIZATION / POLICY;
+- EC-08 GENERATOR INTERNAL.
+
+ERROR CLASS identifies the broad failure domain, not the complete cause.
+
+#### 42.2.2. REASON CODE
+
+REASON CODE identifies a more specific cause or condition within an ERROR CLASS.
+
+Initial categories:
+- AUTHORIZATION;
+- ENGINE;
+- RESOURCE;
+- VALIDATION;
+- INPUT;
+- NETWORK;
+- TIMEOUT;
+- POLICY;
+- USER_ACTION;
+- SYSTEM.
+
+Each code has a unique identifier, category, description, explanation and, where possible, a recommended corrective action. The catalogue is expandable.
+
+One incident may have multiple linked reason codes or error records. Related causes must not be collapsed into one guessed cause.
+
+#### 42.2.3. DIAGNOSTIC SEVERITY AND OPERATIONAL IMPACT
+
+Two independent dimensions are maintained.
+
+**DIAGNOSTIC SEVERITY** describes the urgency and significance of the condition:
+- INFO;
+- NOTICE;
+- WARNING;
+- ERROR;
+- CRITICAL.
+
+**OPERATIONAL IMPACT / PRIORITY** describes the impact on execution and operational handling, retaining the §40.4 scale:
+- CRITICAL;
+- HIGH;
+- MEDIUM;
+- LOW.
+
+These dimensions are not synonyms and have no automatic one-to-one mapping. Their relationship is determined by the actual condition, affected scope, evidence and operational context.
+
+WARNING does not necessarily stop execution. ERROR blocks the affected operation where required by its rules. CRITICAL requires protective handling and may require stopping an affected process or system function.
+
+Severity escalation and reduction must be evidence-based. Repeated warnings may be raised when their cumulative effect is confirmed. ERROR may be raised to CRITICAL when safety, data integrity or the execution chain is threatened. A reduction requires evidence of the changed condition. The history of severity changes is preserved.
+
+#### 42.2.4. ROOT CAUSE ANALYSIS AND RESOLUTION
+
+ROOT CAUSE ANALYSIS (RCA) must:
+- distinguish confirmed facts from hypotheses;
+- identify a confirmed or suspected primary cause;
+- link secondary errors to their primary cause where evidence supports the relationship;
+- record confidence or uncertainty;
+- preserve unresolved causes as unresolved;
+- retain the history of consequences after correction.
+
+DIAGNOSTIC RESOLUTION STATUS:
+- OPEN;
+- INVESTIGATING;
+- IDENTIFIED;
+- RESOLVING;
+- RESOLVED;
+- UNRESOLVED;
+- ACCEPTED_RISK.
+
+RESOLVED does not automatically restore a JOB, ATTEMPT or ENGINE to an operational state. ACCEPTED_RISK requires an explicit decision by an authorized person. Unresolved problems remain visible.
+
+Repeated events may be grouped for presentation and analytics, but each actual event remains individually recorded. Grouping must not conceal new consequences or severity changes.
+
+### 42.3. DIAGNOSTIC EVENT HISTORY, AUDIT AND ANALYTICS
+
+Generator diagnostic events use the shared T-01.C event, state, history, correlation and reconciliation mechanisms.
+
+The Generator defines the domain meaning of its events. T-01.C provides the shared mechanisms for recording, correlating and retrieving them.
+
+The event history links the execution chain, where applicable:
+
+`REQUEST → JOB → OPERATION → ATTEMPT → RESULT`
+
+Each event retains its identity, time, type, severity, reason code, affected entity, original state, action taken and resolution outcome. Corrections and subsequent findings are additive events; earlier history is not silently rewritten.
+
+DIAGNOSTIC AUDIT records, for each diagnostic or recovery-related action:
+- actor: SYSTEM, USER or ADMIN;
+- action and reason;
+- timestamp;
+- state before and after;
+- outcome;
+- evidence;
+- whether additional authorization was required and obtained.
+
+Diagnostics do not grant the system permission to change user requirements, delete results or make administrative decisions.
+
+History is retained independently of JOB closure under the applicable retention and personal-data policies. Archiving is not physical deletion. Access to user and specialist information is controlled by permissions.
+
+#### 42.3.1. DIAGNOSTIC EXPORT AND ANALYTICS
+
+DIAGNOSTIC EXPORT may provide PDF, JSON, CSV and TECHNICAL REPORT representations.
+
+Exports preserve event relationships, identify their date and scope, respect access permissions and do not disclose secrets, credentials or protected information.
+
+DIAGNOSTIC ANALYTICS may include:
+- error frequency by ENGINE and version;
+- error frequency by JOB and OPERATION;
+- distribution by REASON CODE;
+- average resolution time;
+- successful recovery rate;
+- recurring root causes;
+- CRITICAL event frequency;
+- reliability trends over time.
+
+Analytics use registered facts only. Insufficient data is reported as INSUFFICIENT DATA rather than replaced by estimates.
+
+#### 42.3.2. DIAGNOSTIC DASHBOARD AND HEALTH SCORE
+
+The diagnostic presentation may contain four functional areas:
+- CURRENT STATUS — relevant JOB, OPERATION, ATTEMPT and RESULT states;
+- ACTIVE ISSUES — active warnings and failures;
+- EVENT HISTORY — event chronology;
+- ANALYTICS — statistics and trends.
+
+Extended technical information is available only to appropriately authorized roles.
+
+DIAGNOSTIC HEALTH SCORE may summarize active errors, critical failures, ENGINE stability, recovery success, recurring problems and data freshness.
+
+The score does not replace concrete statuses, must not hide a CRITICAL condition behind an average value, and must disclose its evidence basis and limitations. Insufficient evidence produces INSUFFICIENT DATA.
+
+The dashboard and its visual presentation belong to the Generator interface/workspace responsibility; this section defines diagnostic semantics and required information.
+
+### 42.4. SERVICE MESSAGES AND NOTIFICATION POLICY
+
+A SERVICE MESSAGE identifies, where applicable:
+1. what happened;
+2. where it happened — JOB, OPERATION, ATTEMPT or RESULT;
+3. the REASON CODE;
+4. DIAGNOSTIC SEVERITY;
+5. consequences and affected scope;
+6. recommended action;
+7. available technical details.
+
+Technical codes must be accompanied by an understandable explanation.
+
+USER NOTIFICATION POLICY:
+- INFO — recorded in history; no mandatory notification;
+- NOTICE — displayed in the interface;
+- WARNING — user notification;
+- ERROR — notification with consequences and recommended actions;
+- CRITICAL — immediate notification and required protective handling.
+
+Users may configure non-critical notifications. Mandatory critical notifications cannot be disabled.
+
+Functional delivery channels may include IN_APP, PUSH, EMAIL and MESSAGE_CENTER. CRITICAL messages must be preserved in MESSAGE_CENTER; additional channels are configurable.
+
+Message delivery success and delivery failure are separately recorded. A delivery failure must not silently discard the message.
+
+DIAGNOSTIC ACKNOWLEDGEMENT:
+- INFO — not required;
+- NOTICE — where appropriate;
+- WARNING — when material risk requires confirmation;
+- ERROR — when a user decision is required;
+- CRITICAL — mandatory acknowledgment of notice.
+
+Acknowledgment of reading does not mean agreement with system action and does not resolve the underlying problem.
+
+The Generator owns notification policy and message meaning. Shared services and the interface layer provide delivery mechanisms and presentation.
+
+### 42.5. SELF-TEST, ALERT RULES, SYSTEM MODE AND MAINTENANCE
+
+DIAGNOSTIC SELF-TEST functionally covers:
+- essential Generator components;
+- inter-component connections;
+- ENGINE availability;
+- storage availability and record integrity;
+- queues and processes;
+- notification channels;
+- recovery capability.
+
+Each test result is recorded. Self-tests must not modify user JOBs or RESULTs.
+
+DIAGNOSTIC ALERT RULES may cover ENGINE unavailability, insufficient resources, execution timeouts, repeated errors, integrity failures, fallback ENGINE failure, accumulation of unfinished JOBs and missed recovery targets.
+
+Each alert rule defines its condition, severity, recipient, affected scope and required action. Mandatory protective alerts cannot be disabled.
+
+#### 42.5.1. SYSTEM MODE
+
+Functional system modes:
+- NORMAL;
+- MAINTENANCE;
+- DEGRADED;
+- RECOVERY;
+- OFFLINE.
+
+The system mode is independent of JOB, ATTEMPT and ENGINE lifecycle states.
+
+Permitted functional transitions:
+- NORMAL → MAINTENANCE;
+- NORMAL → DEGRADED;
+- DEGRADED → RECOVERY;
+- RECOVERY → NORMAL;
+- RECOVERY → DEGRADED;
+- ANY → OFFLINE;
+- OFFLINE → RECOVERY.
+
+Every transition records its reason, time, initiator, previous and new mode, and outcome.
+
+Users can see maintenance and availability status. An administrator may initiate planned maintenance. Protective modes may be activated automatically under defined rules.
+
+Leaving OFFLINE requires component checks. Returning to NORMAL is prohibited while mandatory checks fail or unresolved CRITICAL conditions prevent safe operation.
+
+A mode change does not automatically rewrite the state of running operations.
+
+#### 42.5.2. MAINTENANCE CONTROL
+
+Before MAINTENANCE, the Generator assesses active JOBs and ATTEMPTs, affected ENGINEs, blocked operations, safe suspension or completion options, and risks to RESULT integrity.
+
+Where active generation is affected, the user is notified in advance. Safe completion, suspension or controlled stopping is selected and recorded. Silent interruption is prohibited.
+
+Before returning to NORMAL, mandatory components, ENGINE operation, storage integrity, queues, inter-component connections, notification channels and unresolved CRITICAL conditions are checked.
+
+After each maintenance activity, a MAINTENANCE REPORT is generated, identifying:
+- reason and initiator;
+- start and completion times;
+- affected components;
+- detected failures;
+- actions performed;
+- verification results;
+- remaining limitations;
+- final Generator mode.
+
+The report is linked to DIAGNOSTIC EVENT HISTORY and retained independently of JOB closure.
+
+### 42.6. GENERATOR DOMAIN RECOVERY
+
+The Generator defines recovery priorities, checkpoints, validation requirements and safe-resumption conditions.
+
+**Recovery priority:**
+1. integrity and preservation of user data;
+2. storage and registries;
+3. functional-module relationships;
+4. ENGINE availability;
+5. queues and processes;
+6. user interface;
+7. resumption of generation.
+
+Data preservation takes priority over speed of returning the Generator to service.
+
+#### 42.6.1. RECOVERY CHECKPOINT AND VALIDATION
+
+A RECOVERY CHECKPOINT identifies a confirmed state of JOB, active ATTEMPT, received RESULTs, queues, unfinished operations and the last confirmed event.
+
+A checkpoint must be assessed for integrity. It is not automatically equivalent to a complete physical backup.
+
+RECOVERY VALIDATION checks, as applicable:
+- JOB and ATTEMPT consistency;
+- OPERATION relationships;
+- RESULT preservation;
+- absence of duplicate effects or registrations;
+- event sequence consistency;
+- file integrity and availability;
+- whether safe continuation is possible.
+
+If the actual state cannot be established, the affected entity is marked accordingly, the user is notified and successful recovery is not claimed.
+
+#### 42.6.2. RECOVERY RESUMPTION POLICY
+
+Functional recovery outcomes:
+- RESUME — continue from a confirmed state when safe and authorized;
+- RESTART ATTEMPT — create a new ATTEMPT when the previous one cannot safely continue;
+- RESTART JOB — create a new JOB when the authorized task has materially changed;
+- MANUAL REVIEW — obtain a user or authorized administrator decision when the state or consequences remain ambiguous.
+
+A-01 owns lifecycle and ATTEMPT decisions. A-02 performs technical execution recovery and reports confirmed facts. A-03 handles RESULT and ASSET recovery and registration. A-08 retains QC responsibility.
+
+Technical recovery does not itself create a new ATTEMPT or authorize execution.
+
+Previous JOBs, ATTEMPTs and RESULTs are not silently rewritten or destroyed.
+
+#### 42.6.3. RECOVERY DATA INTEGRITY
+
+Silent correction or substitution of damaged data is prohibited.
+
+The original record is preserved where legally permissible; discrepancies are recorded; evidence and confidence are assessed; automatic correction is allowed only through a verifiable procedure.
+
+Ambiguous cases require MANUAL REVIEW. Corrections retain the state before and after the action, the reason and the responsible actor.
+
+Legal erasure and applicable personal-data requirements take precedence over ordinary retention. Recovery and audit mechanisms must not preserve information that must lawfully be erased.
+
+### 42.7. BACKUP, RESTORE AND RETENTION BOUNDARIES
+
+The Generator defines the domain data that must be covered by backup and restore arrangements, including:
+- JOB, ATTEMPT and OPERATION records;
+- RESULT and ASSET identities and relationships;
+- user settings and preferences;
+- ENGINE registry and relevant configuration;
+- diagnostic events and entity relationships;
+- provenance references and creative continuity records.
+
+Physical backup, replication, storage retention and restore mechanisms belong to the shared storage and infrastructure architecture.
+
+#### 42.7.1. BACKUP POLICY AND RESTORE VALIDATION
+
+Each backup has an identifiable date, version and integrity evidence. Successful creation is confirmed separately; a failed operation must not be marked successful.
+
+Restore validation checks:
+- backup integrity and completeness;
+- entity relationships;
+- version compatibility;
+- availability of RESULT files;
+- test restoration without overwriting working data;
+- ability to restore the required scope.
+
+An untested or unverified backup is not considered a proven recovery capability.
+
+#### 42.7.2. BACKUP RETENTION AND RESTORE PRIORITY
+
+Retention arrangements provide for multiple generations of backups, copies before and after significant changes, protected control copies, deletion protection and recorded retention-policy enforcement.
+
+While recovery of the relevant data remains required, at least one verified backup must be retained under the applicable policy.
+
+Restore priority:
+1. data integrity and structure;
+2. registries and entity relationships;
+3. JOB, ATTEMPT, OPERATION and RESULT;
+4. user settings;
+5. diagnostic history;
+6. version compatibility;
+7. permission to resume after successful validation.
+
+More recent confirmed data must not be overwritten without separate authorization.
+
+Restoring a physical copy does not automatically establish RESULT completeness, storage availability, QC success or AUTHOR_ACCEPTANCE.
+
+### 42.8. RECOVERY TESTING AND READINESS
+
+RECOVERY TESTING covers simulated failures, restoration from backup, recovery of unfinished JOBs, RESULT and relationship verification, prevention of data loss and duplication, and recording of test time and outcome.
+
+Tests are isolated from working user data.
+
+#### 42.8.1. RECOVERY TEST SCHEDULE
+
+Functional test policy includes:
+- integrity check after each backup;
+- periodic test restoration;
+- full recovery test after significant architectural change;
+- additional test after a serious incident;
+- unscheduled test when required by an administrator or a material risk.
+
+#### 42.8.2. RECOVERY READINESS STATUS
+
+- READY — backup and recovery capability have been demonstrated by sufficient evidence;
+- PARTIALLY_READY — some capabilities are demonstrated, with known limitations;
+- NOT_READY — required recovery capability is not demonstrated or is critically impaired;
+- UNKNOWN — insufficient evidence.
+
+The status is independent of SYSTEM MODE and JOB STATUS and should be visible before a failure occurs.
+
+RECOVERY READINESS REPORT includes current status, last successful backup and test-restoration dates, tested and untested components, limitations, available checkpoints and recommended actions.
+
+A failed recovery attempt must be recorded. Original data and diagnostics are preserved; dangerous automatic repetitions are blocked; the cause and scope are assessed; an alternative verified backup may be used where available; ambiguous cases require MANUAL REVIEW and user notification.
+
+Recovery is complete only when data integrity, entity relationships, JOB/ATTEMPT/OPERATION/RESULT consistency, file availability, diagnostic history and mandatory checks are confirmed. Otherwise recovery remains incomplete.
+
+Technical readiness is confirmed through evidence. The administrator confirms recovery of system components where required; the user receives a report. User JOBs resume under their lifecycle and authorization rules, not automatically merely because the system has returned to NORMAL.
+
+RECOVERY AUDIT TRAIL records the initiator, reason, backups and checkpoints, operations, checks, errors, decisions, confirming actor and final status. The history is append-only.
+
+#### 42.8.3. RECOVERY METRICS AND CAPACITY
+
+RECOVERY PERFORMANCE METRICS may include:
+- actual RTO;
+- potential data loss relative to the last confirmed recovery point (RPO);
+- recovery success rate;
+- failed recovery attempts;
+- proportion of restored JOBs and RESULTs;
+- time until generation can resume;
+- errors detected after recovery.
+
+Metrics use registered facts. Missing data is not replaced by estimates.
+
+RTO/RPO targets are defined separately by criticality level. Numeric targets remain subject to infrastructure assessment and practical testing. Actual performance is compared with targets; deviations are recorded as diagnostic events.
+
+RECOVERY CAPACITY PLANNING assesses storage, compute resources, backup ENGINE availability, network capacity, backup volume, restoration time for large datasets and safe parallel recovery capacity. Insufficient capacity generates a warning about the risk of missing recovery targets.
+
+RECOVERY DEPENDENCY MAP defines restoration order, component dependencies, safe parallel operations, prerequisites, components that block generation and components that may permit a temporary degraded mode.
+
+The map must be revalidated after relevant module, architecture, ENGINE, storage or network changes, before full recovery testing, and after a recovery-sequence failure. An unvalidated map is not a confirmed basis for full recovery.
+
+### 42.9. RECOVERY ORCHESTRATION AND COORDINATION
+
+The Generator owns its domain recovery plan, domain-specific recovery criteria, safe-resumption conditions and assessment of Generator functional readiness.
+
+A shared ORCHESTRA coordination mechanism provides cross-component recovery coordination, dependency coordination and resource coordination. T-01.C provides shared event, state, history, correlation and reconciliation mechanisms within its contract.
+
+The relevant storage and infrastructure services provide physical restoration and infrastructure recovery capabilities.
+
+The shared coordinator must:
+- use the applicable RECOVERY DEPENDENCY MAP;
+- control component readiness and restoration order;
+- permit parallel operations only where dependencies and safety allow;
+- prevent premature start of dependent components;
+- record progress, errors and decisions;
+- escalate ambiguous decisions to the authorized user or administrator.
+
+The coordinator cannot change user requirements, delete results or bypass mandatory checks.
+
+#### 42.9.1. COORDINATION FAILURE AND AUDIT
+
+If the shared coordinator fails:
+- preserve the last confirmed state;
+- verify already completed operations before repeating them;
+- transfer control to a verified backup coordination capability where one exists;
+- otherwise stop safely and notify the responsible parties;
+- record cause and consequences;
+- resume only after state integrity is checked.
+
+Coordination audit records operations, order and parallelism, dependency checks, continuation or stop decisions, failover, errors, repetitions and stage outcomes. It is linked to the shared RECOVERY AUDIT TRAIL.
+
+#### 42.9.2. COORDINATION TESTING AND READINESS
+
+Isolated tests cover operation order, safe parallel recovery, dependencies, component failure, coordinator failure, transfer to backup coordination capability and recovery after interruption.
+
+RECOVERY ORCHESTRATION READINESS is assessed separately:
+- READY;
+- PARTIALLY_READY;
+- NOT_READY;
+- UNKNOWN.
+
+The status is supported by test evidence and reported separately from overall RECOVERY READINESS. Full recovery readiness cannot be claimed when the required coordination capability is not ready.
+
+RECOVERY ORCHESTRATION REPORT identifies status, tested and untested functions, test results, failures, backup coordination capability, limitations and recommendations. It is updated after tests and relevant configuration changes.
+
+The Generator does not create a separate universal recovery coordinator or duplicate ORCHESTRA's cross-system coordination role.
+
+### 42.10. VERSIONING, CHANGE CONTROL, RELEASE AND INCIDENTS
+
+Changes to recovery coordination configuration, sequences or dependencies are versioned and traceable. Tests are linked to the applicable version. Previous verified versions are retained for controlled rollback.
+
+Each change proposal records its reason, content, expected effect and impact on dependencies and safety. Changes are tested in isolation. Changes affecting user data or user requirements require separate authorization.
+
+Rollback records its reason, selects a compatible verified version, preserves current state, validates data and dependency compatibility, and performs control tests. If safe rollback cannot be established, coordination stops and MANUAL REVIEW is required. Rollback does not erase recovery history.
+
+#### 42.10.1. RELEASE CONTROL
+
+A release has a unique ID, change list, test evidence, compatibility confirmation and known limitations.
+
+Release statuses:
+- DRAFT;
+- TESTING;
+- APPROVED;
+- RELEASED;
+- REJECTED;
+- DEPRECATED.
+
+Only RELEASED is permitted for ordinary operation.
+
+APPROVED means that release approval has been granted; it does not mean that publication has occurred. RELEASED records the actual release.
+
+Release approval requires completed technical review, mandatory tests, absence of unresolved critical errors, confirmed compatibility and documented limitations. The responsible administrator and decision are recorded.
+
+#### 42.10.2. RELEASE MONITORING AND INCIDENT CONTROL
+
+Release monitoring covers actual coordination behavior, dependency compliance, operation times, recovery success, deviations from tested behavior and the need to suspend or roll back a release.
+
+A critical deviation requires affected unsafe operations to be stopped, state to be preserved and the responsible administrator to be notified.
+
+Each release incident has a unique ID and records:
+- coordinator version and affected components;
+- severity and impact scope;
+- related JOB, ATTEMPT and RESULT;
+- confirmed root cause and hypotheses with confidence;
+- temporary protective actions;
+- final resolution.
+
+The incident links to the release, diagnostic history and audit. Corrective action does not rewrite the history of the previous release.
+
+### 42.11. RESPONSIBILITY AND INTERFACE MATRIX
+
+| Responsibility | Owner |
+|---|---|
+| Generator diagnostic semantics, reason codes, RCA and domain rules | GENERATOR CORE |
+| Technical ENGINE execution facts and response | A-02 |
+| RESULT and ASSET intake, integrity and registration | A-03 |
+| ENGINE registry, test evidence and benchmarks | A-05 |
+| Output quality assessment | A-08 |
+| JOB, GENERATION OPERATION and ATTEMPT lifecycle and recovery decisions | A-01 |
+| Shared event, state, history, correlation and reconciliation mechanisms | T-01.C |
+| Cross-component infrastructure, dependency and resource coordination | ORCHESTRA / T-01.D |
+| Technical interfaces and external execution exchange | A-02 / T-01.E |
+| Physical backup, storage retention and restore mechanisms | Shared storage and infrastructure architecture |
+| Diagnostic presentation, dashboard and user interaction | Generator interface / workspace responsibility |
+
+The matrix identifies functional ownership and does not replace the detailed contracts of referenced components.
+
+### 42.12. CROSS-MODEL INVARIANTS
+
+1. DIAGNOSTIC SEVERITY ≠ OPERATIONAL IMPACT / PRIORITY.
+2. ERROR CLASS ≠ REASON CODE ≠ ROOT CAUSE ASSESSMENT.
+3. DIAGNOSTIC EVENT HISTORY uses T-01.C; no parallel universal event engine is created.
+4. SYSTEM MODE ≠ JOB / GENERATION OPERATION / ATTEMPT lifecycle state.
+5. INFRASTRUCTURE AVAILABILITY ≠ GENERATOR FUNCTIONAL READINESS.
+6. BACKUP EXISTENCE ≠ VERIFIED RESTORE CAPABILITY.
+7. TECHNICAL RECOVERY ≠ AUTHORIZATION TO CREATE A NEW ATTEMPT.
+8. RESULT RESTORATION ≠ RESULT VALIDATION / QC ≠ AUTHOR ACCEPTANCE.
+9. RECOVERY READINESS must be evidence-based; unknown capability remains UNKNOWN.
+10. GENERATOR DOMAIN RECOVERY ≠ UNIVERSAL CROSS-SYSTEM RECOVERY ORCHESTRATION.
+11. A diagnostic or recovery action does not grant authority to change user requirements, delete results or bypass authorization.
+12. Recovery and reconciliation must prevent silent data loss, duplicate execution and duplicate RESULT registration.
+
+### 42.13. RESULT LIFECYCLE ALIGNMENT AND SOURCE RECONCILIATION
+
+The existing canonical lifecycle definitions for JOB, ATTEMPT and OPERATION remain governed by their applicable sections of this concentrate. §42 does not introduce alternative lifecycle states.
+
+The legacy RESULT status list in DRAGA1 §109.1 is not carried forward as a single RESULT lifecycle. Current §§17.3 and 31 govern the independent RESULT dimensions, including quality, availability, USER SELECTION and AUTHOR_ACCEPTANCE. Archive membership is not a RESULT status.
+
+**Source reconciliation:** §42 v0.1 consolidates DRAGA1 §109.1–§109.12 through targeted source-to-destination reconciliation. The original functional decisions are preserved subject to explicit alignment with the newer canonical models in §§17, 23, 31 and 40. This review is not a complete sequential reconciliation of all DRAGA1.
+
+### 42.14. FUNCTIONAL EXIT CRITERIA
+
+The functional model is considered consolidated when:
+- diagnostic events, ERROR CLASS, REASON CODE, RCA and resolution states are defined;
+- DIAGNOSTIC SEVERITY and OPERATIONAL IMPACT remain distinct;
+- event history and audit use shared T-01.C mechanisms;
+- export, analytics, dashboard and health-score boundaries are defined;
+- service-message, notification, delivery and acknowledgment responsibilities are allocated;
+- self-test, alert, system-mode and maintenance controls are defined;
+- Generator domain recovery, checkpoints, validation and resumption boundaries are explicit;
+- backup, restore, retention and recovery testing responsibilities are separated from shared infrastructure;
+- recovery readiness, metrics, capacity and dependency requirements are defined;
+- shared recovery coordination, failover and release responsibilities are allocated without creating a duplicate universal coordinator;
+- responsibilities and interfaces are traceable to A-01–A-08, T-01.C/D/E and ORCHESTRA;
+- no contradictory or duplicate universal diagnostic, event-history, backup or recovery engine is introduced.
+
+**Exit status:** FUNCTIONALLY DEFINED — v0.1.
+
+This status does not mean that technical schemas, database structures, APIs, alert thresholds, RTO/RPO values, physical backup implementation, recovery algorithms, coordinator implementation, integration tests, deployment or operational readiness are complete.
+
+These items remain subject to subsequent technical design, implementation and validation.
