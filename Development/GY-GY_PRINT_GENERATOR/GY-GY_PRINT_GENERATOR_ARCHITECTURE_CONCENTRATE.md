@@ -1,14 +1,14 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.9.6
+- **Version:** 0.9.7
 - **Date:** 2026-12-30
-- **Status:** Consolidated architectural baseline v0.9.6. This revision preserves v0.9.5 and adds §43, the functional model for Generator user experience, interface and workspace, based on targeted reconciliation of DRAGA1 §110.1–§110.13. It does not claim complete sequential reconciliation of DRAGA1, technical design completion, implementation, executed tests, deployment, or operational readiness.
-- **Supersedes:** v0.9.5
+- **Status:** Consolidated architectural baseline v0.9.7. This revision preserves v0.9.6 and completes the functional mapping of the original twelve-module, three-layer and five-mechanism baseline; records AC-01–AC-04 and their responsibility boundaries; defines the cross-system functional boundaries and the canonical GENERATOR–ORCHESTRA SYSTEM CONNECTION INTERFACE. It does not claim complete sequential reconciliation of DRAGA1, completion of companion-document synchronization, technical design completion, implementation, executed tests, deployment, or operational readiness.
+- **Supersedes:** v0.9.6
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
 - **Execution coordination model:** [GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md](GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md) v0.1.0 — dependencies, admission, concurrency and resource coordination; T-01.D-01–T-01.D-21 agreed at functional architectural level.
-- **Original architectural baseline:** [GY-GY_PRINT_GENERATOR_ORIGINAL_ARCHITECTURAL_BASELINE.md](GY-GY_PRINT_GENERATOR_ORIGINAL_ARCHITECTURAL_BASELINE.md) v0.1.0 — preliminary 12-module / 3-layer / 5-mechanism composition preserved; mapping required.
+- **Original architectural baseline:** [GY-GY_PRINT_GENERATOR_ORIGINAL_ARCHITECTURAL_BASELINE.md](GY-GY_PRINT_GENERATOR_ORIGINAL_ARCHITECTURAL_BASELINE.md) v0.1.0 — preliminary 12-module / 3-layer / 5-mechanism composition preserved and functionally mapped in §36; companion document remains a source-preservation reference, not a detailed approved specification.
 - **Document type:** Architectural concentrate; not a technical specification
 
 ## 1. Purpose and architectural position
@@ -298,7 +298,8 @@ This register contains only matters that remain unresolved or require technical/
 | STYLE PROFILE schema and STYLE LIBRARY taxonomy | OPEN |
 | ENGINE CAPABILITY REGISTRY and engine-selection rules | OPEN |
 | Diagnostic and service-message functional model | FUNCTIONALLY DEFINED IN §42; detailed schemas, thresholds, catalog implementation and delivery integration require technical design |
-| Formal name and technical protocol of Generator–ORCHESTRA interface | OPEN |
+| Technical API, protocol, schemas, transport, authentication, failure handling and implementation of the GENERATOR–ORCHESTRA SYSTEM CONNECTION INTERFACE | REQUIRES TECHNICAL DESIGN |
+| Formal name and functional responsibility boundary of Generator–ORCHESTRA interface | FUNCTIONALLY AGREED IN §12.4 AND §36.7 |
 | Resource sufficiency criteria and substitution equivalence | OPEN |
 | EDITOR integration contract | REQUIRES TECHNICAL SPECIFICATION |
 | ATELIER integration contract | REQUIRES TECHNICAL SPECIFICATION |
@@ -319,7 +320,7 @@ This register contains only matters that remain unresolved or require technical/
 | GENERATION CONFIGURATION SNAPSHOT schema, completeness rules and ATTEMPT-level change records | REQUIRES TECHNICAL DESIGN |
 | Reproducibility assessment methods, thresholds, independent verification and evidence model | REQUIRES TECHNICAL DESIGN AND VALIDATION |
 | AUTHOR_ACCEPTANCE lifecycle and dependency-impact handling | REQUIRES TECHNICAL DESIGN |
-| USAGE_AUTHORIZATION delegation, revocation, pre-use checks and evidence model; alignment with AUTHORIZATION_CONTROL_SPECIFICATION | REQUIRES CROSS-DOCUMENT RECONCILIATION AND TECHNICAL DESIGN |
+| USAGE_AUTHORIZATION delegation, revocation, pre-use checks and evidence model; alignment with AUTHORIZATION_CONTROL_SPECIFICATION | REQUIRES TECHNICAL DESIGN; functional principles and AC-01–AC-04 cross-references incorporated, companion-document reconciliation remains open |
 | UNAUTHORIZED_USAGE_CASE, corrective action, effectiveness review and ROOT_CAUSE_ANALYSIS models | REQUIRES TECHNICAL DESIGN |
 | SYSTEMIC_IMPACT_ASSESSMENT scope, revision, independent review and object-discovery mechanisms | REQUIRES TECHNICAL DESIGN AND VALIDATION |
 | IMAGE INPUT ASSIGNMENT and IMAGE INPUT MANIFEST physical representation and integration with ATTEMPT / GENERATION CONFIGURATION SNAPSHOT | REQUIRES TECHNICAL DESIGN |
@@ -343,6 +344,9 @@ This register contains only matters that remain unresolved or require technical/
 | Accessibility implementation and interface acceptance criteria | REQUIRES TECHNICAL DESIGN AND VALIDATION |
 | Draft autosave frequency, persistence format, conflict resolution and recovery implementation | REQUIRES TECHNICAL DESIGN |
 | VARIANT formation and RESULT-to-VARIANT association rules, including FEED synchronization | REQUIRES TECHNICAL DESIGN |
+| Cross-document reconciliation of AC-01–AC-04 with AUTHORIZATION CONTROL, GY-GY CLUB COMMON DATA ARCHITECTURE, OPS-026 CONSENT_MANAGEMENT, Provider Governance and Rights & Content Usage Framework | REQUIRES COMPANION-DOCUMENT RECONCILIATION |
+| Cross-system interface contracts and acknowledgement semantics for PRINT Object, EDITOR, PRINT CORE, THE PRINT PARLOUR and ATELIER | REQUIRES TECHNICAL DESIGN |
+| Legal/policy and technical procedures for consent withdrawal, external copies, retention and downstream-use restrictions | REQUIRES POLICY DEFINITION AND TECHNICAL DESIGN |
 
 The following decisions are AGREED and must not remain OPEN: JOB/GENERATION OPERATION/ATTEMPT/EXECUTION OPERATION separation; multiple GENERATION OPERATIONs within one authorized JOB and QUANTITY SCOPE; retry, resumption, idempotency and UNKNOWN reconciliation; first-confirmed-start creative quantity consumption; independent RESULT status dimensions; RESULT immutability and PRINT MASTER provenance; exact version references in placement and production files; partial execution and separate user acceptance; creative MERGE behavior and provenance; distinction between creative and technical MERGE; quantitative production accounting; legal erasure priority; four output/quality profiles; independent FEED and MY ARCHIVE membership; separation of ownership, stewardship, access, and usage authorization; distinction between REPRODUCE and RE-GENERATION; and distinction between quantity exhaustion and JOB EXECUTION CLOSURE; SECURITY_EXCEPTION governance and non-perpetual exceptions; architecture decision management and implementation traceability; change-impact analysis and backward compatibility; version lifecycle and unified version registry; immutable GENERATION CONFIGURATION SNAPSHOT; reproducibility levels and independent assessment; separation of technical quality from AUTHOR_ACCEPTANCE; independent USAGE_AUTHORIZATION and its evidence; unauthorized-use investigation and corrective-action lifecycle; root-cause analysis and systemic impact assessment; separation of shared DIGITAL ASSET MANAGEMENT from Generator-specific IMAGE INPUT; explicit image assignment and user confirmation; immutable ATTEMPT-level IMAGE INPUT MANIFEST; distinction between selected, confirmed and actually submitted image inputs; rights-controlled external ENGINE transfer.
 
@@ -401,9 +405,13 @@ This defers unnecessary complexity without preventing later architectural extens
 
 ### 12.4. Interface terminology
 
-The Generator-to-ORCHESTRA interaction requires a defined system connection interface and contract. The exact formal name, structure, and technical protocol are **OPEN**. The previously discussed term SYSTEM CONNECTION INTERFACE is a candidate description, not an approved canonical component name.
+**Canonical functional name: GENERATOR–ORCHESTRA SYSTEM CONNECTION INTERFACE.** This names the system-level functional connection through which GENERATOR communicates its task requirements and execution needs, and ORCHESTRA coordinates the relevant external environment, resources and shared capabilities.
 
-The internal GENERATION ENGINE CONTRACT remains a separate concept: it concerns connections to execution engines within the Generator's execution domain and must not be conflated with the system-level connection to ORCHESTRA.
+The functional responsibility boundary is agreed: GENERATOR owns the creative task, its specification and creative authorization; ORCHESTRA coordinates the external environment and shared resources and does not assume creative intent, rights ownership, consent ownership or the Generator's operation-specific authorization decision.
+
+The canonical name does not define a deployed software component or a technical API. Physical API/protocol, schemas, transport, authentication, error handling, acknowledgements, versioning and implementation remain technical-design work and are tracked in §10.
+
+The internal GENERATION ENGINE CONTRACT remains separate: it governs connections to execution engines within the Generator's execution domain and must not be conflated with the system-level connection to ORCHESTRA.
 
 ### 12.5. Failure diagnosis and user-facing service messages
 
@@ -1081,7 +1089,7 @@ The architecture distinguishes USER OWNERSHIP / AUTHORSHIP, DOMAIN STEWARDSHIP, 
 
 Domain stewardship does not imply ownership or a right to use material. Access permission does not automatically grant production or publication authority. Transfer between systems does not transfer ownership.
 
-GENERATION ENGINE CONTRACT governs interaction with an execution engine. SYSTEM CONNECTION INTERFACE governs system-level interaction between Generator and ORCHESTRA. These contracts are distinct.
+GENERATION ENGINE CONTRACT governs interaction with an execution engine. GENERATOR–ORCHESTRA SYSTEM CONNECTION INTERFACE governs system-level interaction between Generator and ORCHESTRA. These contracts are distinct.
 
 Generator defines the creative task and requirements; ORCHESTRA organizes external resources and execution environment; generation engines perform assigned operations.
 
@@ -1853,6 +1861,8 @@ USAGE_AUTHORIZATION_EVIDENCE is an immutable record linked to the exact authoriz
 
 The actual use is compared with the authorized purpose and scope. Use outside the permitted boundaries is blocked; a changed purpose requires a new or updated authorization. An indeterminate purpose is routed for review. The comparison result is linked to the evidence record.
 
+The functional permission and consent principles in §36.4 (AC-01–AC-04) apply across usage authorization and consent-related checks. They do not merge RIGHT TO USE, CONSENT, GENERATION AUTHORIZATION or TECHNICAL ACCESS into one permission. Detailed cross-document reconciliation with the common consent, rights and provider-governance records remains an Open Item under §10.
+
 ## 33. Unauthorized use investigation and response
 
 ### 33.1. Detection and case lifecycle
@@ -1911,25 +1921,145 @@ The decisions in this block are **AGREED at architectural level**. They do not e
 
 The next technical-design work must reconcile these additions with the existing domain model and the companion AUTHORIZATION_CONTROL_SPECIFICATION, identify which functions can be supplied by existing ORCHESTRA infrastructure, define the required GENERATOR domain records and contracts, and produce acceptance scenarios. No duplicate execution/audit subsystem is implied: existing ORCHESTRA task, event, evidence and access-control mechanisms should be reused through explicit contracts wherever they can satisfy the requirements.
 
-## 36. Original architectural baseline — preservation and mapping requirement
+## 36. Original architectural baseline — preservation and functional mapping
 
-The preliminary GENERATOR CORE composition recorded in DRAGA1 §103 (2026-12-25) has been preserved in the companion document [GY-GY_PRINT_GENERATOR_ORIGINAL_ARCHITECTURAL_BASELINE.md](GY-GY_PRINT_GENERATOR_ORIGINAL_ARCHITECTURAL_BASELINE.md) v0.1.0.
+The preliminary GENERATOR CORE composition recorded in DRAGA1 §103 (2026-12-25) is preserved in the companion document [GY-GY_PRINT_GENERATOR_ORIGINAL_ARCHITECTURAL_BASELINE.md](GY-GY_PRINT_GENERATOR_ORIGINAL_ARCHITECTURAL_BASELINE.md) v0.1.0. This section now records the functional mapping between that preliminary baseline and the current architecture concentrate.
 
-The preserved baseline consists of:
-- twelve preliminary modules, GCC-01–GCC-12;
-- three functional layers: CONTROL LAYER, EXECUTION & RESULT LAYER, CREATIVE CONTINUITY LAYER;
-- five cross-cutting mechanisms: Identity & Correlation, State Management, Event & History, Error & Recovery, Access & Consent.
+### 36.1. Mapping of the twelve original modules
 
-**Status:** PRELIMINARY ARCHITECTURAL BASELINE — PRESERVED; MAPPING REQUIRED.
+| Original module | Current functional representation | Mapping |
+|---|---|---|
+| GCC-01 REQUEST INTAKE | §§26.1, 43.2 | DIRECT |
+| GCC-02 REQUEST INTERPRETER | §§26.2–26.3 | DIRECT |
+| GCC-03 GENERATION SPECIFICATION | §26 | DIRECT |
+| GCC-04 GENERATION PLANNER | A-06, §39.3 | DIRECT |
+| GCC-05 ENGINE REGISTRY | A-05, §39.2 | DIRECT |
+| GCC-06 RESOURCE MANAGER | T-01.D, ORCHESTRA, §§27.6–27.8, §39.3 | DISTRIBUTED |
+| GCC-07 JOB ORCHESTRATOR | A-01, §§17, 23, 39.6, 42.11 | DISTRIBUTED |
+| GCC-08 ENGINE EXECUTION GATEWAY | A-02, T-01.E, §§39.4, 39.6, 40 | DISTRIBUTED |
+| GCC-09 RESULT INTAKE | A-03, §§17.3, 40.3 | DIRECT |
+| GCC-10 RESULT VALIDATOR | A-08, §§17.3.5, 39.6, 42.11 | DISTRIBUTED |
+| GCC-11 RESULT & ITERATION MANAGER | §§17.4, 18, 31 | TRANSFORMED |
+| GCC-12 PROVENANCE & HANDOFF MANAGER | Shared PROVENANCE, A-04, §38 | TRANSFORMED |
 
-This preservation does not assert that the original decomposition is final, that the current concentrate is incorrect, or that each original module must remain a separate component. The current concentrate distributes detailed responsibilities across domain entities, functional blocks, lifecycle rules, integration contracts, and governance provisions. Their relationship to the original grouping must be made explicit before decisions are taken to retain, merge, split, rename, relocate, or replace any element.
+Mapping terms:
+- **DIRECT** — the original responsibility is represented by a clearly corresponding current function or section.
+- **DISTRIBUTED** — the original responsibility is preserved but allocated across multiple functional responsibilities, shared mechanisms or systems.
+- **TRANSFORMED** — the original grouping has been reorganized into current domain entities, lifecycle rules or cross-cutting responsibilities without losing its functional purpose.
+- **MISSING** — no current functional representation has been identified.
+- **UNRESOLVED** — available evidence is insufficient to determine the relationship.
 
-The mapping must cover all twelve modules, all three layers, and all five cross-cutting mechanisms. It must distinguish direct correspondence, distributed responsibility, transformed responsibility, missing representation, and unresolved evidence. Differences in document organization or level of detail alone do not constitute an architectural contradiction.
+The current mapping identifies no MISSING original module function. This is a functional traceability conclusion based on the original baseline and the current concentrate; it is not proof that every technical detail is specified or implemented. The companion baseline's role descriptions are orientation glosses and must not be treated as approved detailed module specifications.
 
-The engine landscape and Generation Engine Contract recorded in DRAGA1 §103 are also preserved as adjacent context in the companion baseline document; they are not part of the twelve-module count.
+### 36.2. Mapping of the three functional layers
 
-This section and the companion baseline preserve the source architecture and define a traceability task. They do not complete the mapping, approve a final redesign, or declare technical implementation complete.
+| Original layer | Current functional allocation | Interpretation |
+|---|---|---|
+| CONTROL LAYER | GCC-01–GCC-05, GCC-07 and the control/planning part of GCC-06 | Request intake and interpretation, specification, planning, engine registry, resource requirements, authorization/admission and JOB/operation control |
+| EXECUTION & RESULT LAYER | GCC-08–GCC-10 and the execution/resource part of GCC-06 | Engine dispatch and execution, monitoring, ATTEMPT control, result intake/registration, validation and technical quality control |
+| CREATIVE CONTINUITY LAYER | GCC-11 and the creative-continuity part of GCC-12 | RESULT/VARIANT relationships, iteration, FEED/archive use, creative continuation and provenance continuity |
 
+The original baseline did not establish a one-to-one assignment of all twelve modules to the three layers. The allocation above is the current functional interpretation: GCC-06 crosses control and execution/resource coordination; GCC-12 includes cross-cutting PROVENANCE and the cross-system HANDOFF responsibility. The layers are functional groupings, not separate products, services, deployment tiers or mandatory software boundaries.
+
+### 36.3. Mapping of the five cross-cutting mechanisms
+
+| Original mechanism | Current functional representation | Status |
+|---|---|---|
+| Identity & Correlation | T-01.A; JOB, GENERATION OPERATION, ATTEMPT, EXECUTION OPERATION, RESULT and ASSET identity/correlation | FUNCTIONALLY COVERED |
+| State Management | T-01.C; lifecycle responsibilities across A-01, A-02, A-03 and independent RESULT status dimensions | FUNCTIONALLY COVERED |
+| Event & History | T-01.C; §23; §40 monitoring and execution history; HANDOFF and PROVENANCE event/history | FUNCTIONALLY COVERED |
+| Error & Recovery | §§40, 42; T-01.C; A-01/A-02/A-03; shared ORCHESTRA coordination where applicable | FUNCTIONALLY COVERED |
+| Access & Consent | Authorization Control, rights and consent frameworks, Provider Governance, Generator Authorization Gate and common technical access enforcement; detailed principles in §36.4 | FUNCTIONALLY COVERED; COMPANION-DOCUMENT RECONCILIATION REMAINS OPEN |
+
+These mechanisms span the functional layers; they are not additional Generator modules and do not require a separate Block 5.
+
+### 36.4. Access & Consent — agreed functional principles AC-01–AC-04
+
+Access & Consent is functionally covered through coordinated responsibilities. The following principles clarify the relationships; they do not merge distinct rights, permissions, consents or authorization decisions into a single record.
+
+**AC-01 — Permission binding.** Each permission or consent is bound, as applicable, to the subject, the object/material and its exact version, the permitted action, purpose, recipient or route, validity period and limitations. GENERATION AUTHORIZATION remains a separate authorization for a specific GENERATION OPERATION.
+
+**AC-02 — Consent-purpose separation.** The consent model distinguishes PROCESSING, EXTERNAL TRANSFER, STORAGE, REUSE and ANALYTICS / TRAINING. These are distinct purposes or modes and a consent for one does not automatically extend to another. This classification does not mean that five separate consents are always required: the applicable legal/policy basis and scenario determine whether consent is required and how it is recorded.
+
+**AC-03 — Change and withdrawal impact.** A change or withdrawal triggers an impact assessment covering active or pending operations, source and derived materials, external providers/copies, RESULTs and further HANDOFF, publication or production. Consent withdrawal, stopping further processing, access restriction, deletion, retention expiry and legal erasure are distinct events and must not be treated as interchangeable.
+
+**AC-04 — Verifiable evidence and history.** Each permission/consent decision has verifiable evidence identifying the subject, applicable legal/policy basis and version, object/material, decision, scope, purpose, recipient/route, validity, limitations and history. A new decision or later withdrawal does not rewrite the historical record of an earlier decision.
+
+Four concepts remain distinct:
+- **RIGHT TO USE** — a rights-based permission to use the relevant material for a defined purpose.
+- **CONSENT** — a consent decision where required for a defined processing or use purpose.
+- **GENERATION AUTHORIZATION** — Generator's authorization for a specific creative GENERATION OPERATION.
+- **TECHNICAL ACCESS / ADMISSION** — enforcement of whether an actor or system may perform the requested action in the current technical context.
+
+None of these concepts substitutes for another. In particular, access to a file does not establish a right to use it; consent does not itself grant copyright or other usage rights; a right to use does not authorize a particular generation operation; and a Generator authorization does not override technical access controls or provider restrictions.
+
+### 36.5. Access & Consent responsibility boundaries
+
+| Responsibility | Functional owner / authoritative model |
+|---|---|
+| Identity and subject resolution | Common identity/data architecture and applicable ORCHESTRA identity capabilities |
+| Rights in material and permitted uses | Rights & Content Usage Framework and applicable rights records |
+| Consent records, purpose, change, withdrawal and history | Common Data Architecture / Consent Management, including OPS-026 CONSENT_MANAGEMENT |
+| External provider and route conditions | Provider Governance / AI Provider Model Supply Chain Governance |
+| Authorization for a specific creative operation | Generator Authorization Control and Generator Authorization Gate |
+| Shared technical access enforcement | SFW-013 / applicable common security infrastructure; ORCHESTRA coordinates or consumes relevant capabilities through its defined integration |
+| RESULT provenance and onward HANDOFF checks | Generator PROVENANCE responsibilities, A-03 and A-04, using authoritative rights/consent/authorization records |
+
+SFW-013 and applicable common security infrastructure provide technical access enforcement. ORCHESTRA coordinates or consumes relevant shared capabilities through defined integration; it is not the owner of material rights, consent decisions or Generator creative authorization. Generator remains responsible for checking the authorization required for its specific creative operation.
+
+### 36.6. Cross-system functional boundaries
+
+| System / domain | Primary responsibility | Boundary with Generator |
+|---|---|---|
+| GY-GY PRINT GENERATOR | Creative content generation, specification, planning, execution lifecycle, RESULT/VARIANT management and creative continuity | Owns the creative task and operation-specific generation authorization |
+| ORCHESTRA | Shared club-wide coordination, external environment, resource and integration coordination | Supplies/coordinates shared capabilities; does not absorb Generator creative logic or grant creative authorization |
+| PRINT Object | Identity, versions, authorship, provenance, rights and lifecycle of print-related objects | Generator provides/consumes linked materials and provenance; PRINT Object remains authoritative for its object-domain responsibilities |
+| GY-GY EDITOR | Manual editing, objects/layers and project preparation | Receives exact RESULT/material references and applicable provenance; does not replace Generator generation lifecycle |
+| PRINT CORE | Print-specific workflow, storage and production handoff | Receives approved/authorized print materials under its own workflow and contracts |
+| THE PRINT PARLOUR | Catalogue, review and publication | Publication/review decisions remain in that domain; Generator output or user selection alone does not publish |
+| ATELIER | Product configuration and manufacturing | Consumes eligible designs/materials under product and manufacturing rules; does not grant rights or author acceptance |
+| External GENERATION ENGINE providers | Assigned execution under the applicable GENERATION ENGINE CONTRACT and provider conditions | Execute only the admitted operation and permitted inputs; do not own Generator task or authorization decisions |
+
+Mandatory boundary rules:
+
+1. Generator retains ownership of its creative task, GENERATION SPECIFICATION, GENERATION OPERATION lifecycle and creative-continuity decisions.
+2. ORCHESTRA coordinates shared environment, external connections and resources; it does not grant rights, consent or Generator creative authorization.
+3. PRINT Object's identity, version, authorship, provenance, rights and lifecycle responsibilities are not duplicated as a parallel Generator ownership registry.
+4. EDITOR's manual editing and project-preparation responsibilities remain distinct from Generator generation and iteration.
+5. PRINT CORE owns print-specific workflow and handoff; Generator does not claim production completion merely because a RESULT was generated or selected.
+6. THE PRINT PARLOUR owns catalogue/review/publication decisions; no Generator status implies publication.
+7. ATELIER owns product configuration/manufacturing decisions; receipt of a design does not itself authorize manufacture.
+8. External engines execute only within the assigned contract, permitted route, input rights/consent, and operation-specific authorization.
+
+The referenced PRINT Object and THE PRINT PARLOUR architecture documents are currently marked **Architectural Draft — For Review**. Their inclusion here records functional boundaries only and does not declare those companion architectures approved. Technical interface contracts, acknowledgements, failure semantics and acceptance tests remain open under §10.
+
+### 36.7. Canonical Generator–ORCHESTRA interface
+
+**Canonical functional name: GENERATOR–ORCHESTRA SYSTEM CONNECTION INTERFACE.**
+
+The interface connects the Generator's task and execution requirements with ORCHESTRA's coordination of the shared external environment, resources and relevant integration capabilities.
+
+- Generator defines the creative task, required execution configuration, operation-specific authorization and expected functional outcome.
+- ORCHESTRA coordinates the relevant external environment, resources, connections and shared capabilities in response to the Generator's task requirements.
+- ORCHESTRA does not determine artistic intent, grant usage rights or consent, or replace Generator Authorization Control.
+- Generator does not take over ORCHESTRA's club-wide external-environment and shared-resource coordination.
+- This system-level interface is distinct from GENERATION ENGINE CONTRACT, which governs Generator interaction with an execution engine.
+
+The name and functional responsibility boundary are agreed. The term does not imply a deployed software component or settle API/protocol, schemas, transport, authentication, acknowledgements, versioning, failure handling or implementation; those remain technical-design work listed in §10.
+
+### 36.8. Mapping conclusion and Stage 2 status
+
+The original twelve-module composition is functionally represented in the current architecture concentrate. The three original layers have a documented current functional allocation, and all five cross-cutting mechanisms have functional representation. GCC-06 and GCC-12 are intentionally distributed across functional responsibilities; GCC-11 is represented through the current RESULT, VARIANT and creative-continuity model.
+
+Access & Consent is functionally closed at the agreed architectural level through AC-01–AC-04 and the responsibility boundaries above. Its companion-document synchronization, policy/legal procedures and technical enforcement details remain open work. No separate standalone Block 5 is justified by the current mapping: the identified residuals are cross-document alignment, interface contracts and technical design, not an uncovered Generator functional domain.
+
+Stage 2 consolidation status:
+- **S2-01 — FUNCTIONALLY CLOSED:** mapping of twelve modules, three layers and five mechanisms recorded.
+- **S2-02 — FUNCTIONAL PRINCIPLES AGREED AND KEY EXTRACT CROSS-REFERENCES INCORPORATED:** companion-document reconciliation and technical design remain open.
+- **S2-03 — FUNCTIONALLY DEFINED:** cross-system responsibilities and boundaries recorded; technical contracts and acknowledgement semantics remain open.
+- **S2-04 — FUNCTIONALLY AGREED:** canonical interface name and responsibility boundary recorded; technical interface design remains open.
+
+This mapping is based on targeted comparison of the preserved original baseline and the current Extract, together with the reviewed architecture references. It is not a claim of complete sequential DRAGA1 review, complete companion-document synchronization, technical design completion, implementation, testing or operational readiness. Stage 2 remains in progress until the remaining architecture-document reconciliation and integrated-document review are completed. Stage 3 functional specification remains a separate subsequent phase.
 
 ## 37. Execution coordination and resource management — T-01.D
 
@@ -1966,6 +2096,8 @@ A-04 is a functional responsibility, not a requirement for a separately deployed
 
 A-04 does not replace:
 - T-01.A universal identity, ownership, relationship, foreign-key, and correlation mechanisms;
+
+A-04 HANDOFF permission checks must apply the AC-01–AC-04 principles in §36.4 to the exact material and version, action, purpose, recipient/route, validity and limitations. A HANDOFF approval is not a substitute for underlying rights, required consent, Generator authorization or technical access enforcement. Changes or withdrawal require impact assessment for pending/in-flight transfers, external copies and downstream use; the applicable policy and technical procedures remain an Open Item under §10.
 - T-01.B JOB, ATTEMPT, RESULT, ASSET, and storage responsibilities;
 - T-01.C generic event, state, history, and recovery mechanisms;
 - T-01.D shared dependency, execution-admission, and resource coordination;
@@ -4649,6 +4781,8 @@ The following invariants apply:
 8. The user must be informed which selected materials are to be sent to an external ENGINE where such transfer occurs.
 9. Upload, generation, publication, commercial use and production authorization remain distinct actions.
 10. Historical assignments and ATTEMPT manifests must not be rewritten to reflect later permission or source changes.
+
+The AC-01–AC-04 principles in §36.4 apply to IMAGE INPUT use and external ENGINE transfer. A specific image assignment or upload does not itself grant rights, consent, generation authorization or technical access. The relevant permission/consent scope and current status must be checked for the actual purpose, route and recipient; the common rights, consent and provider-governance records remain authoritative.
 
 ### 41.12. Acceptance criteria
 
