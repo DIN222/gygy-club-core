@@ -49,13 +49,13 @@ This is a functional contract. It does **not** establish physical database schem
 |---|---|---|---|---|
 | IF-AB-01 | Identity & Domain Entities | T-01.A → T-01.B | IDs, ownership, relationships and cardinalities for domain records | Functionally agreed; logical cross-check completed; technical details open |
 | IF-AC-02 | Identity & Event Correlation | T-01.A ↔ T-01.C | Event identity, entity references, event/process correlation, entity/external correlation and causation links | Functionally agreed; logical cross-check against DRAGA1 §112/§114 and Extract §38.10 completed; physical design open |
-| IF-AE-03 | Identity & ENGINE References | T-01.A → T-01.E | ENGINE, VERSION, CONNECTION and external reference identity | Partially defined |
+| IF-AE-03 | Identity & ENGINE References | T-01.A → T-01.E | ENGINE, VERSION, CONNECTION and external reference identity | Functional identity boundaries clarified; logical crosswalk and technical details open |
 | IF-BC-04 | Domain Entities & Event/State | T-01.B ↔ T-01.C | Mapping domain records to events, states, history and recovery | Partially defined |
 | IF-BE-05 | Domain Entities & ENGINE Interaction | T-01.B ↔ T-01.E | DISPATCH, ENGINE REQUEST, delivery, execution, response and RESULT intake | Functionally agreed; logically checked |
 | IF-CE-06 | Event/State & ENGINE Interaction | T-01.C ↔ T-01.E | Source message preservation, normalization, EVENT, STATE and reconciliation | Functionally agreed; logically checked |
 | IF-BD-07 | Domain Entities & Dependency | T-01.D ↔ T-01.B | Dependencies attached to JOB/OPERATION/ATTEMPT and related domain entities | Partially defined |
 | IF-CD-08 | Event/State & Dependency | T-01.C ↔ T-01.D | Dependency state changes, events, history, invalidation and recovery | Partially defined |
-| IF-DE-09 | Dependency & ENGINE Interaction | T-01.D ↔ T-01.E | ENGINE availability/capability/resource facts as dependency inputs | Partially defined |
+| IF-DE-09 | Dependency & ENGINE Interaction | T-01.D ↔ T-01.E | ENGINE availability/capability/resource facts as dependency inputs | Functional information boundary clarified; detailed state/freshness mapping and technical details open |
 
 ## 4. Shared cross-package invariants
 
