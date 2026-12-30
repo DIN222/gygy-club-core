@@ -1,10 +1,10 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.9.0
+- **Version:** 0.9.1
 - **Date:** 2026-12-30
-- **Status:** Consolidated architectural baseline v0.9.0. A-04/GCC-12 functional architecture is consolidated for the reviewed DRAGA1 §§116–122 source ranges following the integrated functional audit and corrections F-01–F-05 plus PROVENANCE terminology clarification. This status does not claim complete sequential reconciliation of DRAGA1, technical design completion, implementation, executed tests, deployment, or operational readiness.
-- **Supersedes:** v0.8.8
+- **Status:** Consolidated architectural baseline v0.9.1. A-04/GCC-12 remains closed for its functional design stage. This revision consolidates the A-05 ENGINE REGISTRY functional clarifications F-01–F-06 across the Extract and IF-REGISTRY boundary. It does not claim complete sequential reconciliation of DRAGA1, technical design completion, implementation, executed tests, deployment, or operational readiness.
+- **Supersedes:** v0.9.0
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
 - **Execution coordination model:** [GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md](GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md) v0.1.0 — dependencies, admission, concurrency and resource coordination; T-01.D-01–T-01.D-21 agreed at functional architectural level.
@@ -1238,26 +1238,53 @@ This block is ready for architectural consolidation, but is not a technical spec
 
 ### 27.1. ENGINE CAPABILITY REGISTRY
 
-The Generator maintains a capability registry for available GENERATION ENGINEs. For each engine and relevant version, the registry records, as applicable:
+The Generator maintains a centralized, expandable registry of available GENERATION ENGINEs and their capabilities.
 
+The registry records, as applicable:
+
+- ENGINE identity and provider;
+- ENGINE VERSION and relevant version history;
+- ENGINE CONNECTION and its internal/external references;
 - supported generation types and use cases;
 - supported styles, techniques and STYLE PROFILE compatibility;
 - PROMPT handling and reference-image handling;
-- supported output formats and resolutions;
+- supported output formats, resolutions, dimensions and output quantities;
 - transparent-background support;
-- maximum dimensions and output quantity limits;
-- known quality limits;
+- known quality limits and operational constraints;
 - compute, memory, storage and other resource requirements;
-- known limitations, dependencies and unknown capabilities;
-- engine/provider version and the evidence/update time for the recorded information.
+- dependencies, limitations, incompatibilities and unknown capabilities;
+- capability evidence, verification methods, test references and update timestamps.
 
-Capability evidence is classified independently:
-- **VERIFIED** — practically tested;
-- **DECLARED** — stated by the provider/developer but not practically verified;
-- **UNKNOWN** — absent, insufficient or inconclusive evidence.
+**Capability evidence and capability status are independent dimensions.**
 
-A provider declaration must not be presented as practical verification. An unknown mandatory capability cannot be treated as supported.
+EVIDENCE LEVEL:
+- DECLARED — capability stated by the provider/developer but not yet tested under an applicable controlled procedure;
+- TESTED — capability has been tested and a test result is recorded, but the evidence does not necessarily meet the requirements for VERIFIED;
+- VERIFIED — capability has passed an applicable approved verification procedure, with sufficient current evidence and matching validity scope.
 
+CAPABILITY STATUS:
+- ACTIVE — currently applicable and available within its recorded conditions;
+- RESTRICTED — available only within explicitly recorded limitations;
+- EXPIRED — previously supported evidence or validity has expired;
+- SUSPENDED — temporarily unavailable or suspended pending reassessment;
+- REVOKED — capability support has been withdrawn or invalidated;
+- UNKNOWN — current support cannot be established.
+
+The registry must not collapse EVIDENCE LEVEL and CAPABILITY STATUS into one status.
+
+Mandatory rules:
+
+1. DECLARED does not mean TESTED or VERIFIED.
+2. TESTED does not automatically mean VERIFIED.
+3. VERIFIED does not mean permanently valid.
+4. VERIFIED + EXPIRED is not current verification for a new assessment.
+5. RESTRICTED requires explicit conditions and limitations.
+6. UNKNOWN cannot be treated as confirmation of a mandatory capability.
+7. Evidence must identify the ENGINE, applicable VERSION, CONNECTION, capability revision, conditions and validity scope.
+8. A capability may be confirmed at one scope and unconfirmed at another.
+9. Previous evidence and status transitions remain available in history; a new assessment does not overwrite the previous record.
+
+The registry provides capability facts and their evidence to ENGINE SELECTION and other consuming functions. It does not perform task-specific compatibility assessment, ranking or ENGINE SELECTION.
 ### 27.2. ENGINE SELECTION
 
 Engine selection follows a controlled sequence:
@@ -1446,6 +1473,17 @@ User-run tests do not automatically affect the general ENGINE rating. They remai
 
 Each displayed ENGINE assessment must be explainable by its supporting tests, criteria, detected deficiencies, evidence confidence and test count. The previous assessment history is retained after recalculation.
 
+**Ownership clarification:**
+
+ENGINE TEST REGISTRY and the registry of standard ENGINE TEST PROFILE versions belong to A-05. TEST RUN execution follows A-02 and T-01.E execution/interaction responsibilities. RESULT intake follows A-03. Actual output quality assessment remains with RESULT VALIDATION / QC.
+
+TEST PROFILE, TEST RUN, TEST RESULT, EVIDENCE LEVEL and CAPABILITY STATUS are distinct records or dimensions and must not be represented as interchangeable statuses.
+
+The standard test method is versioned. A change to the method does not rewrite previous TEST RUN records or their results.
+
+Personal user tests remain private by default. Their contribution to a shared ENGINE assessment requires explicit consent and review.
+
+
 ### 27.13. BENCHMARK and comparative engine tests
 
 The user may compare two or more engines on the same task using the same GENERATION SPECIFICATION. Each engine receives a separate ATTEMPT and independently passes authorization, capability, compatibility and resource checks. Each RESULT and its cost/usage evidence is retained separately. The Generator provides a visual comparison; equal specifications do not guarantee identical outputs or equal costs.
@@ -1455,6 +1493,15 @@ The Generator may suggest a comparative test when an ENGINE or STYLE PROFILE is 
 **BENCHMARK** is the persistent history of comparative engine tests. It retains the specification, style profile, engine/version, individual ATTEMPTs and RESULTs, and relevant quality, speed and cost comparisons. Previous comparisons remain available for review and may be compared with later engine versions.
 
 Personal BENCHMARK records are private by default. Their contribution to a shared engine assessment requires the owner's consent. Publication or sharing must not disclose PROMPTs, images or personal data without separate explicit permission.
+
+**BENCHMARK ownership clarification:**
+
+A-05 maintains the registry and traceability of comparative ENGINE test records and their evidence. BENCHMARK comparison does not independently select an ENGINE, approve a generation task or replace RESULT VALIDATION / QC.
+
+A comparison between ENGINEs under the same GENERATION SPECIFICATION provides comparative evidence, not a guarantee of identical outputs, equal quality or equal resource cost.
+
+Personal BENCHMARK records remain private by default. Their contribution to shared assessments requires explicit owner consent.
+
 
 ### 27.14. Failover, backup engines and user preferences
 
@@ -3302,6 +3349,96 @@ Rules:
 
 The Extract's existing OUTPUT PROFILE concepts remain distinct: CREATIVE OUTPUT, PRINT-ORIENTED OUTPUT, A3 DTF PRINT OUTPUT, and PRODUCTION QUALITY. A3 DTF 300 DPI reference dimensions are portrait 3508×4961 px and landscape 4961×3508 px; PNG transparency is required where the applicable profile says so. These are target requirements, not proof that any engine supports them.
 
+
+#### 39.2.4. ENGINE IDENTITY AND VERSION CROSSWALK
+
+The functional identity model distinguishes:
+
+- ENGINE — stable internal identity of a generation engine;
+- ENGINE VERSION — a specific model, engine or provider-relevant version;
+- ENGINE CONNECTION — a specific internal connection/configuration through which the engine is accessed;
+- ENGINE CAPABILITY — a separately identified capability with its own revision, evidence and applicability scope;
+- EXTERNAL PROVIDER REFERENCE — an identifier assigned by an external provider.
+
+An external provider identifier does not replace an internal GENERATOR identity.
+
+The logical relationships are:
+
+1. One ENGINE may have multiple ENGINE VERSION records.
+2. One ENGINE may have multiple ENGINE CONNECTION records.
+3. A capability record must reference the ENGINE and identify the applicable VERSION and CONNECTION scope where relevant.
+4. Changes to an external provider identifier must not silently create a new internal ENGINE identity.
+5. A new ENGINE VERSION does not overwrite or invalidate the historical identity and evidence of a previous version.
+6. ENGINE VERSION, API VERSION and ENGINE INTERFACE CONTRACT VERSION are distinct version dimensions. Their relationships must be explicitly recorded where applicable.
+
+The exact physical identifiers, cardinalities and storage implementation remain technical design matters.
+
+#### 39.2.5. CAPABILITY APPLICABILITY SCOPE
+
+A capability claim must specify the scope to which its evidence applies.
+
+Possible scopes include:
+
+- ENGINE-wide;
+- ENGINE VERSION-specific;
+- ENGINE CONNECTION-specific;
+- CONDITION-specific, including provider route, account tier, configuration or execution mode.
+
+A capability confirmed for one VERSION or CONNECTION must not automatically be assumed valid for another.
+
+Where a capability is supported by the underlying ENGINE but restricted by a particular CONNECTION or execution route, the registry must preserve both facts and expose the effective restriction.
+
+The effective capability available to a consuming assessment is the capability supported by the applicable ENGINE, VERSION, CONNECTION and recorded CONDITIONS together.
+
+#### 39.2.6. REGISTRY STATUS, CONNECTION STATUS AND AVAILABILITY
+
+The following concepts remain separate:
+
+- ENGINE REGISTRY STATUS — whether the ENGINE and its records are registered and eligible for consideration;
+- ENGINE CONNECTION STATUS — the state of a specific connection, maintained through the ENGINE interaction boundary;
+- CURRENT PROVIDER AVAILABILITY — observed availability of the external provider or route;
+- RESOURCE SUFFICIENCY — whether the required resources are sufficient for a particular operation;
+- TASK-SPECIFIC COMPATIBILITY — whether the ENGINE can satisfy a particular GENERATION SPECIFICATION.
+
+A-05 owns registry information and capability evidence. T-01.E owns ENGINE interaction facts and connection/external response handling. T-01.D evaluates shared dependency and resource conditions. A-06 performs task-specific compatibility assessment and selection.
+
+A-05 must not become a parallel runtime monitoring, dependency evaluation or resource coordination mechanism.
+
+Time-sensitive information must retain its observation time and source. Stale or inconclusive information must not be presented as current confirmation.
+
+#### 39.2.7. ENGINE TEST EVIDENCE AND BENCHMARK OWNERSHIP
+
+A-05 maintains the functional registry of ENGINE TEST PROFILES, TEST RUN references, test evidence and ENGINE capability assessments.
+
+The following responsibilities are distinct:
+
+- TEST PROFILE — controlled test methodology, scope, conditions, inputs, criteria, thresholds and acceptance rules;
+- TEST RUN — an individual execution of a test profile against a specific ENGINE VERSION and applicable CONNECTION;
+- TEST RESULT — the recorded outcome of a test run;
+- CAPABILITY EVIDENCE — evidence supporting a capability claim;
+- RESULT VALIDATION / QC — assessment of the actual generated RESULT;
+- BENCHMARK — persistent comparative history of tests involving multiple engines.
+
+A-05 owns the registry and traceability of test methods and evidence. Execution of a test uses the applicable A-02 / T-01.E execution and interaction mechanisms. Result intake and registration follow A-03 responsibilities. Actual generated-output quality remains subject to RESULT VALIDATION / QC.
+
+Standard ENGINE TEST PROFILE methodology is controlled by the designated Generator administrator. Changes create a new profile version; previous versions and their results remain preserved.
+
+Personal user tests remain private by default. Their inclusion in shared assessments or shared BENCHMARK conclusions requires the user's explicit consent and the applicable review.
+
+TEST RUN outcomes are:
+- PASSED;
+- PASSED_WITH_WARNINGS;
+- FAILED;
+- INCONCLUSIVE;
+- NOT_RUN.
+
+A TEST RESULT, EVIDENCE LEVEL and CAPABILITY STATUS are not interchangeable.
+
+A successful engine test does not automatically establish that every generated RESULT is acceptable. Likewise, successful execution does not itself establish quality compliance.
+
+Personal BENCHMARK data, PROMPTs, reference images and personal information must not be disclosed or reused for shared assessments without the applicable permission.
+
+
 ### 39.3. GAP-05.3 — ENGINE SELECTION LOGIC
 
 #### 39.3.1. Selection sequence
@@ -3486,23 +3623,35 @@ No automatic retry may be inferred from TIMEOUT or missing response. Reconcile u
 
 ### 39.6. Cross-package consistency and ownership
 
-The functional responsibility boundaries agreed for GAP-05.2–05.5 are:
-- A-05 owns ENGINE, VERSION, CONNECTION and CAPABILITY registry information.
-- A-06 owns compatibility assessment, ranking, selection and planning.
-- A-02 executes the accepted plan and performs the final execution/dispatch gate; it does not independently select or silently replace ENGINE.
-- A-03 owns RESULT/ASSET intake and registration and participates in result validation boundaries.
-- T-01.D owns shared dependency/resource coordination; ORCHESTRA coordinates external resources and environment without taking over engine selection.
-- T-01.E owns ENGINE interaction/execution contracts.
-- T-01.C owns shared EVENT/STATE/HISTORY/RECOVERY and correlation mechanisms.
-- Authorization Control owns permission/authorization decisions.
-- RESULT VALIDATION/QC assesses actual output quality; successful ENGINE execution is not quality acceptance.
+The functional responsibility boundaries are:
+
+- **A-05 — ENGINE REGISTRY:** owns ENGINE, ENGINE VERSION, ENGINE CONNECTION and ENGINE CAPABILITY registry information; capability evidence; registry history; ENGINE TEST PROFILE registry; test evidence references and comparative BENCHMARK history.
+- **A-06 — ENGINE SELECTION:** owns task-specific compatibility assessment, candidate evaluation, ranking, selection, selection rationale and ENGINE SELECTION RECORD.
+- **A-02 — EXECUTION CONTROL:** owns accepted execution planning control, final execution/dispatch gate and execution coordination within its scope. It does not independently select or silently replace an ENGINE.
+- **A-03 — RESULT / ASSET INTAKE:** owns RESULT and ASSET intake and registration within its defined responsibility.
+- **T-01.D — DEPENDENCY:** owns shared dependency evaluation and resource coordination. It consumes applicable ENGINE availability, capability and resource facts but does not own ENGINE registry information, external ENGINE telemetry or ENGINE SELECTION.
+- **T-01.E — ENGINE INTERACTION:** owns external ENGINE interaction contracts, CONNECTION interaction facts, request, delivery, execution, response and ENGINE-specific normalization.
+- **T-01.C — EVENT / STATE / HISTORY / RECOVERY:** owns shared event, state, history, reconciliation and recovery mechanisms.
+- **T-01.A — IDENTITY & RELATIONSHIPS:** owns internal identity, ownership, relationships, external identity mapping and correlation.
+- **Authorization Control:** owns authorization decisions and applicable permission boundaries.
+- **RESULT VALIDATION / QC:** owns actual generated-output quality assessment; successful ENGINE execution is not quality acceptance.
+- **Generator administrator:** controls the standard ENGINE TEST PROFILE methodology within the Generator governance model.
+
+A-05 supplies trustworthy, scoped and traceable ENGINE information. It does not perform task-specific selection, resource sufficiency evaluation, external runtime monitoring, execution or final RESULT quality acceptance.
 
 The following distinctions are mandatory:
-ENGINE CAPABILITY ≠ COMPATIBILITY ≠ RESOURCE SUFFICIENCY ≠ RESULT QUALITY.
-COMPATIBLE ≠ SELECTED ≠ READY ≠ EXECUTED.
-ENGINE COMPLETED ≠ RESPONSE VALIDATED ≠ RESULT ACCEPTED ≠ QUALITY PASSED.
-A readiness assessment or response record does not create a parallel T-01.C history system.
 
+ENGINE IDENTITY ≠ ENGINE VERSION ≠ ENGINE CONNECTION.
+
+ENGINE CAPABILITY ≠ CAPABILITY EVIDENCE ≠ CAPABILITY STATUS.
+
+CAPABILITY ≠ COMPATIBILITY ≠ RESOURCE SUFFICIENCY ≠ RESULT QUALITY.
+
+REGISTERED ≠ AVAILABLE ≠ COMPATIBLE ≠ SELECTED ≠ READY ≠ EXECUTED.
+
+TESTED ≠ VERIFIED.
+
+ENGINE EXECUTION COMPLETION ≠ RESPONSE VALIDATED ≠ RESULT ACCEPTED ≠ QUALITY PASSED.
 ### 39.7. Source reconciliation and documentary limitations
 
 This update records the decisions accepted in the working conversation and their functional boundaries. It is not proof that every original DRAGA1 proposition has been reviewed and assigned a destination.
@@ -3514,6 +3663,8 @@ Still required:
 4. Verify that no source meaning, condition, limitation, or historical decision is lost.
 5. Record unresolved discrepancies and preserve source traceability.
 6. Only after separate authorization for each transfer, verify the actual destination content after the write.
+
+A-05 F-01–F-06 in v0.9.1 consolidate the scoped functional clarifications based on DRAGA1 §§107–115, the current Extract §§27 and 39, and IF-REGISTRY v0.4. This is a targeted source-to-model reconciliation for the identified A-05 material; it is not a claim that every DRAGA1 section has undergone a complete sequential review.
 
 DRAGA1 has not been modified by this update. No code, database schema, technical implementation, or test suite has been changed or claimed complete.
 
