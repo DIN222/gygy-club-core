@@ -1,10 +1,10 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.9.5
+- **Version:** 0.9.6
 - **Date:** 2026-12-30
-- **Status:** Consolidated architectural baseline v0.9.5. This revision preserves v0.9.4 and adds §42, the functional model for Generator diagnostics, system status, service messages, event analysis, maintenance, domain recovery, backup/restore boundaries and recovery readiness, based on targeted reconciliation of DRAGA1 §109.1–§109.12. It does not claim complete sequential reconciliation of DRAGA1, technical design completion, implementation, executed tests, deployment, or operational readiness.
-- **Supersedes:** v0.9.4
+- **Status:** Consolidated architectural baseline v0.9.6. This revision preserves v0.9.5 and adds §43, the functional model for Generator user experience, interface and workspace, based on targeted reconciliation of DRAGA1 §110.1–§110.13. It does not claim complete sequential reconciliation of DRAGA1, technical design completion, implementation, executed tests, deployment, or operational readiness.
+- **Supersedes:** v0.9.5
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
 - **Execution coordination model:** [GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md](GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md) v0.1.0 — dependencies, admission, concurrency and resource coordination; T-01.D-01–T-01.D-21 agreed at functional architectural level.
@@ -339,6 +339,10 @@ This register contains only matters that remain unresolved or require technical/
 | Integration of shared PROVENANCE checks with A-04, A-03 RESULT INTAKE, A-08 RESULT VALIDATION, and Authorization Control | REQUIRES CROSS-DOCUMENT RECONCILIATION AND TECHNICAL DESIGN |
 | HANDOFF approval-expiration semantics: validity start, expiry trigger, pre-action enforcement, impact on pending/in-flight HANDOFFs, and renewed approval | REQUIRES TECHNICAL DESIGN |
 | Normalization of duplicate DRAGA1 source identifier 1.151 while preserving the distinct §118 APPROVAL EXPIRATION and §119 HANDOFF authorization decisions | OPEN; SOURCE-REGISTER MAINTENANCE |
+| Workspace information architecture, screen layouts, interaction states and responsive breakpoints | REQUIRES UI TECHNICAL DESIGN |
+| Accessibility implementation and interface acceptance criteria | REQUIRES TECHNICAL DESIGN AND VALIDATION |
+| Draft autosave frequency, persistence format, conflict resolution and recovery implementation | REQUIRES TECHNICAL DESIGN |
+| VARIANT formation and RESULT-to-VARIANT association rules, including FEED synchronization | REQUIRES TECHNICAL DESIGN |
 
 The following decisions are AGREED and must not remain OPEN: JOB/GENERATION OPERATION/ATTEMPT/EXECUTION OPERATION separation; multiple GENERATION OPERATIONs within one authorized JOB and QUANTITY SCOPE; retry, resumption, idempotency and UNKNOWN reconciliation; first-confirmed-start creative quantity consumption; independent RESULT status dimensions; RESULT immutability and PRINT MASTER provenance; exact version references in placement and production files; partial execution and separate user acceptance; creative MERGE behavior and provenance; distinction between creative and technical MERGE; quantitative production accounting; legal erasure priority; four output/quality profiles; independent FEED and MY ARCHIVE membership; separation of ownership, stewardship, access, and usage authorization; distinction between REPRODUCE and RE-GENERATION; and distinction between quantity exhaustion and JOB EXECUTION CLOSURE; SECURITY_EXCEPTION governance and non-perpetual exceptions; architecture decision management and implementation traceability; change-impact analysis and backward compatibility; version lifecycle and unified version registry; immutable GENERATION CONFIGURATION SNAPSHOT; reproducibility levels and independent assessment; separation of technical quality from AUTHOR_ACCEPTANCE; independent USAGE_AUTHORIZATION and its evidence; unauthorized-use investigation and corrective-action lifecycle; root-cause analysis and systemic impact assessment; separation of shared DIGITAL ASSET MANAGEMENT from Generator-specific IMAGE INPUT; explicit image assignment and user confirmation; immutable ATTEMPT-level IMAGE INPUT MANIFEST; distinction between selected, confirmed and actually submitted image inputs; rights-controlled external ENGINE transfer.
 
@@ -5246,7 +5250,7 @@ The incident links to the release, diagnostic history and audit. Corrective acti
 | Cross-component infrastructure, dependency and resource coordination | ORCHESTRA / T-01.D |
 | Technical interfaces and external execution exchange | A-02 / T-01.E |
 | Physical backup, storage retention and restore mechanisms | Shared storage and infrastructure architecture |
-| Diagnostic presentation, dashboard and user interaction | Generator interface / workspace responsibility |
+| Diagnostic presentation, dashboard and user interaction | Generator interface / workspace under §43; diagnostic semantics and policy remain under §42 |
 
 The matrix identifies functional ownership and does not replace the detailed contracts of referenced components.
 
@@ -5294,3 +5298,270 @@ The functional model is considered consolidated when:
 This status does not mean that technical schemas, database structures, APIs, alert thresholds, RTO/RPO values, physical backup implementation, recovery algorithms, coordinator implementation, integration tests, deployment or operational readiness are complete.
 
 These items remain subject to subsequent technical design, implementation and validation.
+
+## 43. GENERATOR USER EXPERIENCE, INTERFACE & WORKSPACE
+
+**Status:** Functional model agreed at the architectural level. This section consolidates the user-facing workspace, interaction and recovery requirements derived from targeted reconciliation of DRAGA1 §110.1–§110.13.
+
+### 43.1. WORKSPACE ARCHITECTURE
+
+The Generator workspace consists of four connected but functionally distinct zones:
+
+- **CREATE** — preparation and configuration of a JOB and its GENERATION SPECIFICATION.
+- **WORKSPACE** — the current task, its applicable settings, execution progress, statuses, diagnostics and available actions.
+- **GENERATOR FEED** — the user's persistent working selection of creative VARIANTs.
+- **MY ARCHIVE** — the user's separate collection of saved VARIANTs and/or selected RESULTs or revisions.
+
+The zones provide a coherent workflow but do not merge their data identities or responsibilities. In particular:
+
+- CREATE prepares a task; it does not itself authorize or start execution.
+- WORKSPACE presents the current task and its actual execution facts.
+- GENERATOR FEED displays VARIANTs in accordance with §§6.1 and 18. Its membership, persistence and presentation rules are governed by those sections. §43 defines workspace interaction and does not establish an alternative FEED model.
+- MY ARCHIVE remains distinct from FEED. Adding or removing membership in one collection does not silently change membership in the other.
+
+The interface must make the current zone, selected object and consequences of an action understandable to the user.
+
+### 43.2. CREATE — JOB SETUP AND SETTINGS
+
+The initial task-creation experience exposes the principal settings without overwhelming the user with every technical option.
+
+**Main settings** include, as applicable:
+- PROMPT and the user's creative intent;
+- STYLE selection;
+- requested output format/profile;
+- requested number of alternatives or outputs, within the applicable authorization and quantity rules.
+
+**Advanced settings**, available when requested, may include:
+- ENGINE preference or permitted engine selection;
+- quality and resolution;
+- transparency/background requirements;
+- technical restrictions and other supported execution parameters.
+
+The interface must distinguish user requirements from system-proposed or automatically selected execution parameters. It must not imply that a requested ENGINE or parameter is guaranteed where capability, authorization, compatibility or resource checks have not confirmed it.
+
+Before execution admission, the system validates the specification, compatibility, applicable authorization and resource availability under the relevant Generator and ORCHESTRA contracts. The user is shown material conflicts, unavailable requirements and permitted alternatives before a consequential decision is required.
+
+### 43.3. SPECIFICATION EDITING AND EXECUTION LOCK
+
+Before execution begins, the user may edit the draft task and its requirements. The interface must make material changes visible and must not silently discard earlier user input.
+
+The following states are distinct:
+- an editable user-input draft;
+- a draft GENERATION SPECIFICATION;
+- a registered JOB;
+- an authorized GENERATION OPERATION;
+- an ATTEMPT that has been admitted or started.
+
+A visual READY indication is not proof of authorization. Authorization is not proof that execution has actually started.
+
+When an execution cycle is admitted or started, the exact applicable specification revision and execution configuration are fixed for that operation and ATTEMPT in accordance with the canonical snapshot and lifecycle rules. A material change to PROMPT, STYLE, output requirements or other essential creative requirements must not be applied silently to an already admitted execution.
+
+A material change is handled through the appropriate specification revision and authorization path. A new JOB is required where the authorized task itself materially changes. A technical RETRY or RESUMPTION without material change follows §§17 and 23 and does not become a new creative task merely because the interface is reopened.
+
+The interface must show which specification revision is being edited, which revision governs an existing operation, and whether a proposed change will affect a new or existing task.
+
+### 43.4. EXECUTION PROGRESS AND STATUS PRESENTATION
+
+The WORKSPACE presents confirmed execution facts and user-relevant state, including as applicable:
+- current processing stage;
+- JOB, GENERATION OPERATION and ATTEMPT statuses;
+- completed, active, blocked and pending stages;
+- estimated remaining time only where a sufficiently reliable estimate exists;
+- diagnostics, warnings, errors and service messages;
+- actions currently available to the user.
+
+Progress indicators must be based on actual reported state. The interface must not invent, simulate or imply progress when execution state is UNKNOWN or unavailable.
+
+UNKNOWN is distinct from FAILED, CANCELLED, COMPLETED and NOT_STARTED. Loss of connection or absence of a recent update must not be presented as proof that execution has stopped.
+
+Diagnostic semantics, severity, reason codes, event history, service-message policy and recovery status remain governed by §42 and shared T-01.C mechanisms. §43 governs their user-facing presentation, not a second diagnostic model.
+
+### 43.5. VARIANT AND RESULT PRESENTATION
+
+The working FEED card represents a VARIANT, not an independent replacement for the underlying RESULT model.
+
+VARIANT card presentation and access to associated RESULTs implement the normative FEED model defined in §18.1. This section does not introduce an alternative FEED membership model or change RESULT identity, cardinality or lifecycle rules defined in §17.
+
+Opening a VARIANT allows the user to inspect its associated RESULTs and their applicable revisions. The interface presents relevant identifying and contextual information, including where available:
+- preview or image;
+- RESULT identity and revision;
+- originating JOB, GENERATION OPERATION and ATTEMPT;
+- creation or registration time;
+- completeness, quality and availability information;
+- warnings or other material limitations.
+
+Incomplete, partial, invalid, unavailable or technically failed outputs must be visibly distinguished from complete and usable material. A partial or failed output must not be visually represented as an ordinary successful result without an appropriate status indication.
+
+A RESULT and its registered revisions are immutable historical records under §17. A new or transformed output is represented by the appropriate new RESULT or ASSET/derivation record; the interface must not imply that an earlier RESULT has been overwritten.
+
+Image-input assignment, confirmation, submission and IMAGE INPUT MANIFEST requirements remain governed by §41. This section does not duplicate image-input or asset-management rules.
+
+### 43.6. RESULT COMPARISON
+
+The interface supports two complementary comparison modes:
+
+**Visual comparison**
+- display multiple selected outputs together;
+- allow enlargement and inspection of details;
+- support comparison of composition, subject, style, color and other visible characteristics.
+
+**Technical comparison**
+- show applicable format, dimensions, resolution, file size and transparency;
+- show ENGINE and ENGINE version where available;
+- show generation or processing time where reliably recorded;
+- show conformity with the applicable JOB and output requirements.
+
+Comparison must preserve the identity and status of each compared RESULT. It does not modify the RESULT, its provenance or its QC record.
+
+User comparison, preference or feedback does not automatically change ENGINE BENCHMARK, ENGINE ranking or capability evidence. Benchmark changes remain subject to the separate registry and testing procedures.
+
+### 43.7. USER RESULT ACTIONS AND MATERIAL MANAGEMENT
+
+The interface may provide the following user actions where they are valid for the selected object and current state:
+
+- **SELECT** — mark one or more VARIANTs or RESULTs for a subsequent action or creative direction.
+- **SAVE** — add the selected object to MY ARCHIVE.
+- **DOWNLOAD** — request delivery of an available file to the user's device.
+- **COMPARE** — open the selected objects in the comparison experience.
+- **REMOVE FROM FEED** — remove FEED membership without deleting the VARIANT or its RESULTs.
+- **DELETE** — initiate a separately controlled deletion process after explanation and explicit confirmation.
+
+The interface must distinguish collection membership from the underlying material:
+- removing a FEED item does not delete the VARIANT, RESULT or ASSET;
+- removing an item from MY ARCHIVE does not by itself delete the underlying material;
+- SAVE does not imply publication, transfer of ownership or usage permission;
+- DOWNLOAD does not imply AUTHOR_ACCEPTANCE or grant rights beyond those already applicable.
+
+SELECT is a user preference or direction for further work. It is not AUTHOR_ACCEPTANCE. USER SELECTION and AUTHOR_ACCEPTANCE remain separate decision dimensions under §31.
+
+Before DELETE, the user is shown known consequences and dependencies to the extent available and is asked for explicit confirmation. Deletion of a RESULT must not silently delete its JOB, ATTEMPT, other RESULTs or dependent objects.
+
+DELETE, retention, access, dependency and physical-erasure consequences remain governed by §§8 and 19 and applicable data-governance rules. This section defines the user-facing action and confirmation requirements; it does not establish a separate deletion or retention mechanism.
+
+### 43.8. USER FEEDBACK
+
+The interface supports three broad feedback categories:
+
+1. **RESULT FEEDBACK** — positive or negative preference, quality impression and optional comment.
+2. **PROBLEM REPORT** — suspected image defect, mismatch with PROMPT or requirements, or technical problem.
+3. **IMPROVEMENT SUGGESTION** — a proposed change to the result, workflow or a future creative direction.
+
+Where known, feedback is linked to the exact RESULT and revision, JOB, GENERATION OPERATION and ATTEMPT. Feedback records preserve their source and context in accordance with the applicable provenance and evidence rules, including §22.
+
+Feedback does not modify an immutable RESULT, replace A-08 QC, constitute AUTHOR_ACCEPTANCE, automatically change ENGINE BENCHMARK or initiate a new generation. A new generation or other consequential action requires the normal user decision, specification and authorization process.
+
+### 43.9. RESPONSIVE DESIGN AND ACCESSIBILITY
+
+The workspace must support desktop computers, tablets and smartphones. Layout, panels and cards adapt to the available viewport without hiding essential information or consequential controls.
+
+The FEED retains its horizontal navigation model, including scrolling and left/right navigation controls where appropriate to the device and interaction mode.
+
+The interface should support:
+- keyboard navigation and operation;
+- meaningful control labels and accessible names;
+- readable typography and sufficient contrast;
+- clear focus and interaction states;
+- understandable status and error messages;
+- layouts that remain usable at narrower screen widths.
+
+User-selected interface preferences may persist between visits where supported. Responsive breakpoints, detailed component behavior and accessibility conformance criteria remain subject to technical design and validation.
+
+### 43.10. DRAFT PERSISTENCE AND WORKSPACE RECOVERY
+
+The workspace protects unfinished user work through draft persistence and recovery mechanisms.
+
+Draft user input and draft GENERATION SPECIFICATION content should be saved as the user works, subject to the eventual technical persistence policy. After navigation, refresh, closure or an interruption, the system should restore the last reliably saved state where possible.
+
+On recovery, the interface explains what was preserved, what could not be restored and which actions are available. It must not conceal uncertainty or claim that unsaved content was recovered.
+
+Saving or restoring a draft does not itself register a JOB, create an ATTEMPT, grant authorization or initiate a GENERATION OPERATION. Restored draft content remains subject to the normal validation, authorization and execution procedures.
+
+Recovery must not create duplicate JOBs, ATTEMPTs, RESULTs or execution effects. Existing unfinished operations are reconciled under their canonical lifecycle and shared event/history mechanisms. The interface reports confirmed state and routes unresolved or UNKNOWN cases through the diagnostic and recovery controls in §42 and T-01.C.
+
+Autosave frequency, persistence format, conflict resolution, retention and recovery implementation remain technical-design matters. The functional requirements do not prescribe a physical storage schema.
+
+### 43.11. JOB COMPLETION AND RETURN TO WORK
+
+When a JOB or its current work cycle reaches a reportable outcome, the interface presents the confirmed outcome and all available RESULTs, including partial, incomplete, failed or otherwise restricted items where they can safely be shown.
+
+The completion view distinguishes:
+- JOB execution outcome;
+- GENERATION OPERATION and ATTEMPT outcomes;
+- registered RESULTs and their completeness/quality/availability;
+- USER SELECTION;
+- AUTHOR_ACCEPTANCE, where separately recorded;
+- unresolved diagnostics or follow-up actions.
+
+The user may return to existing RESULTs, save selected material, compare outputs, or begin a new task within the applicable authorization rules.
+
+Continuing unfinished work is RESUMPTION of the same GENERATION OPERATION where the canonical conditions permit it. Starting a new creative action based on an existing RESULT creates a new GENERATION OPERATION and references the exact source RESULT/revision; a new JOB is required where the authorized task has changed or the prior JOB execution lifecycle is closed. The interface must not describe this new creative action as a technical RETRY.
+
+The system must not declare a JOB successfully completed merely because an ENGINE stopped or a technical process ended. The reported outcome follows the canonical lifecycle and closure rules.
+
+RETRY, RESUMPTION, GENERATION OPERATION creation and JOB lifecycle consequences are governed by §§17 and 23 and the applicable execution-control rules. This section defines their user-facing presentation and interaction only.
+
+### 43.12. ACTION CLARITY AND SAFE INTERACTION
+
+Every available action must have a clear label and a predictable, accurately described effect.
+
+The interface must:
+- explain the reason when an action is unavailable;
+- distinguish reversible actions from consequential or irreversible actions;
+- request explicit confirmation for deletion and other materially consequential actions;
+- display the resulting status or outcome after an action is confirmed;
+- avoid offering actions that the system cannot currently perform;
+- provide a comprehensible explanation and a safe next step when an action fails.
+
+The following distinctions must remain visible and understandable:
+- READY ≠ AUTHORIZED ≠ ACTUAL START;
+- SAVE ≠ DOWNLOAD;
+- REMOVE FROM FEED ≠ DELETE;
+- ENGINE COMPLETED ≠ JOB SUCCESSFULLY CLOSED;
+- USER SELECTION ≠ AUTHOR_ACCEPTANCE;
+- draft persistence ≠ JOB registration or execution authorization.
+
+A user-interface confirmation must not be represented as proof that a remote or external action succeeded unless the relevant service has returned sufficient confirmation. An UNKNOWN outcome remains UNKNOWN until reconciled.
+
+### 43.13. RESPONSIBILITY BOUNDARIES AND FUNCTIONAL EXIT CRITERIA
+
+The Generator interface is responsible for presenting and collecting user interactions. It does not replace the domain responsibilities of the functional architecture.
+
+- A-01 retains JOB, GENERATION OPERATION and ATTEMPT lifecycle ownership.
+- A-02 retains technical ENGINE execution and response handling.
+- A-03 retains RESULT INTAKE and registration.
+- A-08 retains RESULT validation and QC.
+- A-04 retains HANDOFF and transfer control.
+- §41 retains IMAGE INPUT and reference-management rules.
+- §42 retains diagnostic semantics, service-message policy and Generator recovery requirements.
+- §17, §18, §22, §23 and §31 retain their respective RESULT, VARIANT/FEED, provenance, lifecycle and author-control rules.
+- T-01.C retains shared event, state, history, correlation and reconciliation mechanisms.
+- ORCHESTRA provides shared coordination and infrastructure services within their defined contracts; it does not grant creative authorization or replace Generator domain decisions.
+
+**Functional exit criteria**
+
+The functional model is considered consolidated when:
+- the four workspace zones and their distinct purposes are defined;
+- CREATE settings and the distinction between main and advanced options are defined;
+- specification editing and execution-lock behavior are aligned with the canonical lifecycle;
+- progress, status and UNKNOWN presentation rules prohibit fabricated progress;
+- VARIANT and RESULT presentation follows the canonical FEED and RESULT models;
+- visual and technical comparison are defined without changing benchmark or QC;
+- SELECT, SAVE, DOWNLOAD, COMPARE, FEED removal and DELETE remain distinct actions;
+- feedback is linked to its source context without silently changing RESULT, QC, benchmark or execution;
+- responsive design and accessibility requirements are stated;
+- draft persistence and recovery cannot silently create JOBs, ATTEMPTs or execution;
+- JOB completion, continuation and new creative work follow §§17 and 23;
+- action clarity, confirmation and outcome reporting requirements are defined;
+- responsibility boundaries and cross-model references are explicit.
+
+**Source reconciliation:** This section consolidates all thirteen subsections of DRAGA1 §110 through targeted source-to-destination reconciliation.
+
+The reconciliation preserves the original functional intent subject to two explicit corrections:
+- DRAGA1 §110.5 individual RESULT-card wording is aligned with the later normative FEED model in §18.1, where FEED contains VARIANTs and associated RESULTs are presented within them.
+- DRAGA1 §110.11 continuation wording is aligned with §§17 and 23: RESUMPTION of an unfinished GENERATION OPERATION is distinct from a new creative GENERATION OPERATION based on an existing RESULT.
+
+This is a targeted reconciliation of DRAGA1 §110. It is not a claim that the complete DRAGA1 has undergone sequential source reconciliation. No DRAGA1 source history is modified or cleared by this update.
+
+**Exit status:** FUNCTIONALLY DEFINED — v0.1.
+
+This status does not mean that interface layouts, technical schemas, database structures, responsive breakpoints, accessibility conformance, autosave mechanisms, integrations, implementation or tests are complete. Those matters remain subject to subsequent technical design, implementation and validation.
