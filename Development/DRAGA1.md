@@ -1,9 +1,9 @@
 # DRAGA1
 ## Промежуточное рабочее пространство GY-GY Club и ORCHESTRA
 
-**Версия:** 0.4.8  
+**Версия:** 0.4.9  
 **Дата:** 2027-01-01  
-**Статус:** WORKING DOCUMENT — T-01.A, T-01.B, T-01.C AND T-01.E RECORDED; T-01.D TRANSFERRED TO GENERATOR REPOSITORY; GCC-12 HANDOFF CONTRACTS, HANDOFF EXECUTION & DELIVERY CONTROL, HANDOFF RECEIPT & DELIVERY RECONCILIATION, HANDOFF CLOSURE & LIFECYCLE FINALIZATION, AND HANDOFF EXCEPTION & DISPUTE MANAGEMENT RECORDED; FGF v0.1 AND ITS 33-DECISION RECONCILIATION RECORDED; AMS INTERFACE CONTRACT IF-01–IF-06 AND CROSS-04 RECORDED; AMS FINAL REVIEW FCR-01, FCR-02 AND FCR-03 RECORDED; EXISTING WORKING UNITS RETAINED
+**Статус:** WORKING DOCUMENT — T-01.A, T-01.B, T-01.C AND T-01.E RECORDED; T-01.D TRANSFERRED TO GENERATOR REPOSITORY; GCC-12 HANDOFF CONTRACTS, HANDOFF EXECUTION & DELIVERY CONTROL, HANDOFF RECEIPT & DELIVERY RECONCILIATION, HANDOFF CLOSURE & LIFECYCLE FINALIZATION, AND HANDOFF EXCEPTION & DISPUTE MANAGEMENT RECORDED; FGF v0.1 AND ITS 33-DECISION RECONCILIATION RECORDED; AMS INTERFACE CONTRACT IF-01–IF-06 AND CROSS-04 RECORDED; AMS FINAL REVIEW FCR-01, FCR-02, FCR-03 AND FCR-04 RECORDED; EXISTING WORKING UNITS RETAINED
 
 ### 1. Назначение и область применения
 
@@ -12640,6 +12640,70 @@ FCR-03 согласует принцип: AMS контролирует прав�
 Согласование не закрывает OQ-08/OQ-13, не выбирает провайдера и не подтверждает техническую реализацию или прохождение тестов.
 
 **Точка продолжения:** FCR-04 — 14 Mandatory Functional Areas Crosswalk. Требуется проверить сквозное соответствие всех 14 обязательных функциональных областей первой реализации между AMS-TD-001 §26.1, FS, Unified Module Map, Work Packages, Gates, сценариями и критериями приёмки.
+
+**Граница изменений:** настоящая запись изменяет только DRAGA1. Blueprint, AMS Architecture, Technical Design, OI-01, исходный код, Supabase и DRAGA не изменялись.
+
+#### 125.16. AMS Final Review — FCR-04: Mandatory Functional Areas Crosswalk
+
+**Дата:** 2027-01-01  
+**Контекст:** четвёртый этап Final Review Package E — сквозная проверка 14 обязательных функциональных областей первой реализации AMS по AMS-TD-001 §26.1, FS-01–FS-15, Unified Module Map, Work Packages и шести Gates.
+
+**Статус:** архитектурное решение FCR-04 согласовано. Все 14 обязательных областей представлены в Unified Implementation Blueprint v0.1. Это подтверждает покрытие на уровне функциональных областей, но не завершённость точной трассировки каждого требования, реализацию или прохождение тестов.
+
+##### 1. Согласованная карта соответствия
+
+| № | Обязательная область | FS | Основной модуль / capability | WP | Primary Gate |
+|---:|---|---|---|---|---|
+| 1 | Asset Identity & Issuance Continuity | FS-01 | Asset Identity + OI-01 | WP-01 | G1 |
+| 2 | Asset Registry | FS-02 | Asset Registry | WP-02 | G2 |
+| 3 | Version & Derivation | FS-03 | Version & Derivation | WP-02 | G2 |
+| 4 | Content & Storage | FS-04 | Asset Storage + Integrity | WP-03 | G3 |
+| 5 | Lifecycle Management | FS-05 | Lifecycle Manager | WP-02, WP-03, WP-04 | G2 |
+| 6 | Client Registry & Isolation | FS-06 | Client Registry / Tenant Context | WP-04 | G4 |
+| 7 | Access Control & Policy Enforcement | FS-07 | Access Control | WP-04 | G4 |
+| 8 | Operation Control & Idempotency | FS-08 | Operation Control | WP-03 | G3 |
+| 9 | Audit, History & Baseline Provenance | FS-09 | Audit | WP-04, cross-cutting | G4 |
+| 10 | Integrity Verification | FS-10 | Integrity Verification | WP-03, WP-05 | G3 |
+| 11 | Backup, Restore & Recovery | FS-11 | Recovery capabilities | WP-05 | G5 |
+| 12 | Privacy & Data Governance | FS-12 | Privacy capability | WP-04, WP-05 | G4 |
+| 13 | API & Integration | FS-13 | API & Integration | WP-06 | G6 |
+| 14 | Monitoring, Logging & Platform Operations | FS-14 | Monitoring / Operation Control | WP-05 | G5 |
+
+Primary Gate определяет основную ответственность за проектирование и оценку готовности области. Он не ограничивает применение соответствующих механизмов другими Gates.
+
+##### 2. Согласованные архитектурные уточнения
+
+- Content & Storage (FS-04) и Integrity Verification (FS-10) остаются отдельными функциональными областями. Хранение и регистрация содержимого не подменяют проверку целостности.
+- OI-01 сохраняет отдельную границу полномочий и выдачи идентификаторов. Его интеграция через FS-01/WP-01 не превращает Ledger в обычную таблицу AMS.
+- Audit, Operation Control, API, Monitoring, Privacy и Recovery имеют сквозные зависимости. Их нельзя искусственно ограничивать одним модулем или Gate.
+- FS-15 является сквозной E2E-приёмкой, а не дополнительной пятнадцатой обязательной областью или самостоятельным deployable module.
+- Архитектура первой реализации остаётся Modular Monolith. Четырнадцать функциональных областей не означают четырнадцать независимо развёртываемых сервисов.
+
+##### 3. Тестовое покрытие и ограничения статуса
+
+Рабочая Functional Specification содержит 185 декомпозированных строк требований и 142 предложенных теста по FS-01–FS-15.
+
+**Статус всех 142 тестов: `NOT_TESTED`.**
+
+Наличие тестового идентификатора не означает наличия выполненного теста или доказательства результата. FS-15 обеспечивает сквозную проверку потока:
+
+`GENERATOR → AMS → EDITOR → AMS → GENERATOR`
+
+##### 4. Оставшийся GAP
+
+Покрытие 14 обязательных областей подтверждено на архитектурном уровне. При этом остаётся GAP точной трассировки всех 185 рабочих строк требований:
+
+`Source Decision / Scenario → Requirement → Module / Capability → WP / Gate → Test → Evidence → Acceptance Result`.
+
+Рабочие идентификаторы и формулировки не следует выдавать за дословно восстановленные исторические требования. Для закрытия GAP необходима проверка на уровне отдельных строк и подтверждающих источников.
+
+##### 5. Итог и точка продолжения
+
+**FCR-04: согласовано, концептуальная готовность — ориентировочно 85%.**
+
+Подтверждено покрытие 14/14 обязательных областей. Не подтверждены реализация, исполнение тестов и полная построчная трассировка.
+
+**Точка продолжения:** FCR-05 — Work Package vs Gate Lifecycle Status. Уточнить различие статусов выполнения Work Package и результатов прохождения Gate, чтобы `DONE` не трактовался как `PASSED` или `PRODUCTION_READY`.
 
 **Граница изменений:** настоящая запись изменяет только DRAGA1. Blueprint, AMS Architecture, Technical Design, OI-01, исходный код, Supabase и DRAGA не изменялись.
 
