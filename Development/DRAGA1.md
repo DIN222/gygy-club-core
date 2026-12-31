@@ -1,9 +1,9 @@
 # DRAGA1
 ## Промежуточное рабочее пространство GY-GY Club и ORCHESTRA
 
-**Версия:** 0.4.5  
+**Версия:** 0.4.6  
 **Дата:** 2027-01-01  
-**Статус:** WORKING DOCUMENT — T-01.A, T-01.B, T-01.C AND T-01.E RECORDED; T-01.D TRANSFERRED TO GENERATOR REPOSITORY; GCC-12 HANDOFF CONTRACTS, HANDOFF EXECUTION & DELIVERY CONTROL, HANDOFF RECEIPT & DELIVERY RECONCILIATION, HANDOFF CLOSURE & LIFECYCLE FINALIZATION, AND HANDOFF EXCEPTION & DISPUTE MANAGEMENT RECORDED; FGF v0.1 AND ITS 33-DECISION RECONCILIATION RECORDED; AMS INTERFACE CONTRACT IF-01–IF-06 AND CROSS-04 RECORDED; EXISTING WORKING UNITS RETAINED
+**Статус:** WORKING DOCUMENT — T-01.A, T-01.B, T-01.C AND T-01.E RECORDED; T-01.D TRANSFERRED TO GENERATOR REPOSITORY; GCC-12 HANDOFF CONTRACTS, HANDOFF EXECUTION & DELIVERY CONTROL, HANDOFF RECEIPT & DELIVERY RECONCILIATION, HANDOFF CLOSURE & LIFECYCLE FINALIZATION, AND HANDOFF EXCEPTION & DISPUTE MANAGEMENT RECORDED; FGF v0.1 AND ITS 33-DECISION RECONCILIATION RECORDED; AMS INTERFACE CONTRACT IF-01–IF-06 AND CROSS-04 RECORDED; AMS FINAL REVIEW FCR-01 RECORDED; EXISTING WORKING UNITS RETAINED
 
 ### 1. Назначение и область применения
 
@@ -12416,3 +12416,65 @@ Package E E1–E8 концептуально подготовлен и конс�
 **Next step:** Package E Final Review — сверка Blueprint с AMS-ARCH-001 v0.1, AMS-TD-001 v0.2, OI-01 v0.3 и Package D v0.1; выявление противоречий/пропусков, уточнение requirement-level traceability и консолидация остаточных GAP перед следующим техническим этапом.
 
 **Состояние передачи:** GitHub publication выполнена; повторная проверка GitHub и запись DRAGA1 выполнены в рамках данного эпизода. DRAGA chronology и очистка DRAGA1 отдельно не выполнялись и не подразумеваются настоящей записью.
+
+
+#### 125.13. AMS Final Review — FCR-01: Operation Retry / Resume
+
+**Дата:** 2027-01-01  
+**Контекст:** первый этап Final Review Package E — проверка внутренней согласованности E1–E8. При анализе E3 Unified Operation Model и OI-01 v0.3 выявлена неоднозначность между статусом Operation и возможностью продолжения выполнения после сбоя.
+
+**Статус:** архитектурный принцип FCR-01 согласован пользователем и внесён в рабочую хронику. Это согласование принципа, а не утверждение окончательной технической state machine. Blueprint v0.1 пока не изменялся; отдельная консолидация исправления в Blueprint потребует самостоятельного рассмотрения и разрешения.
+
+##### 1. Разделение понятий
+
+- **Operation** — исходная бизнес-операция с устойчивым `OPERATION_ID`.
+- **Attempt** — отдельная попытка исполнения, фиксируемая собственной записью/идентификатором `ATTEMPT_ID`.
+- **Retry** — повторное обращение клиента к исходной Operation.
+- **Resume** — продолжение исходной Operation после временного сбоя или восстановления.
+- История Attempt дополняется; предыдущие попытки не переписываются и не удаляются.
+
+##### 2. Согласованные правила Retry / Resume
+
+1. Повтор с тем же idempotency key и тем же содержимым запроса возвращает исходную Operation и её `OPERATION_ID`.
+2. Тот же idempotency key с иным содержимым запроса приводит к конфликту.
+3. Retry не создаёт новую бизнес-операцию; Resume продолжает исходную Operation.
+4. Retry / Resume сами по себе не создают дубликаты Asset, Version или иных идентификаторов сущностей.
+5. Каждая фактическая попытка исполнения сохраняется в истории Attempt.
+6. Если результат предыдущего выполнения неопределён, сначала требуется Reconciliation; неопределённость не должна трактоваться как доказанный окончательный отказ.
+7. Для OI-01 правила необратимости резервирования и подтверждения выдачи имеют приоритет над общей моделью AMS.
+
+##### 3. Обязательное соблюдение OI-01
+
+- До `QUORUM_CONFIRMED_RESERVATION` повторное выполнение должно продолжать исходную операцию в рамках её idempotency semantics; повтор не должен порождать конкурирующую выдачу.
+- После `QUORUM_CONFIRMED_RESERVATION` зарезервированный `ASSET_ID` необратимо потреблён и не может быть освобождён, заменён новым ID или выдан повторно.
+- После подтверждённого резервирования Retry / Resume / Reconciliation продолжают исходную операцию и сохраняют исходный `OPERATION_ID` и зарезервированный `ASSET_ID`.
+- Клиентское подтверждение выдачи допустимо только после `DURABILITY_VERIFIED` в соответствии с OI-01.
+- При неопределённом состоянии требуется безопасная блокировка и сверка; нельзя выдавать новый идентификатор как обход незавершённой операции.
+- Возможный статус `ISSUANCE_ABORTED` не отменяет необратимость уже подтверждённого резервирования и не освобождает ID. Его точная связь с общим Operation outcome требует формализации.
+
+##### 4. Критерии проверки FCR-01
+
+| ID | Критерий |
+|---|---|
+| FCR-01-A | Retry не создаёт новую Operation |
+| FCR-01-B | Resume продолжает исходную Operation |
+| FCR-01-C | История Attempt сохраняется append-only |
+| FCR-01-D | Повтор не создаёт дубликат Asset |
+| FCR-01-E | Повтор не создаёт дубликат Version |
+| FCR-01-F | Зарезервированный OI-01 ID не освобождается, не заменяется и не используется повторно |
+| FCR-01-G | Неопределённый результат требует Reconciliation и безопасного поведения |
+| FCR-01-H | Клиентское подтверждение выдачи OI-01 возможно только после `DURABILITY_VERIFIED` |
+
+**Статус всех проверок:** `NOT_TESTED`. Критерии сформулированы; исполнение тестов и доказательства реализации отсутствуют.
+
+##### 5. Открытые технические вопросы
+
+- Формальная таблица состояний и переходов Operation, Execution и Attempt.
+- Точное разделение клиентского Operation outcome и внутреннего execution/recovery state.
+- Условия, при которых общий AMS Operation может считаться окончательно `FAILED`, а также правила отмены до и после необратимого резервирования.
+- Точная семантика `ISSUANCE_ABORTED` относительно Operation outcome и сохранения зарезервированного ID.
+- Согласование общей state machine AMS с отдельными статусами OI-01: `RESERVED`, `EVIDENCE_PENDING`, `LEDGER_PENDING`, `DURABILITY_VERIFIED`, `RECONCILIATION_REQUIRED`.
+
+**Точка продолжения:** перейти к FCR-02 — Recovery Authorization. Отдельно проверить, как E6 должен отражать разделение административного разрешения, технической валидации, независимой технической проверки и controlled re-admission, установленные OI-01 v0.3.
+
+**Граница изменений:** настоящая запись изменяет только DRAGA1. Blueprint, AMS Architecture, Technical Design, OI-01, исходный код, Supabase и DRAGA не изменялись.
