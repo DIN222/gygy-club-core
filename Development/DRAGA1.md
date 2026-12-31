@@ -1,8 +1,8 @@
 # DRAGA1
 ## Промежуточное рабочее пространство GY-GY Club и ORCHESTRA
 
-**Версия:** 0.4.4  
-**Дата:** 2026-12-31  
+**Версия:** 0.4.5  
+**Дата:** 2027-01-01  
 **Статус:** WORKING DOCUMENT — T-01.A, T-01.B, T-01.C AND T-01.E RECORDED; T-01.D TRANSFERRED TO GENERATOR REPOSITORY; GCC-12 HANDOFF CONTRACTS, HANDOFF EXECUTION & DELIVERY CONTROL, HANDOFF RECEIPT & DELIVERY RECONCILIATION, HANDOFF CLOSURE & LIFECYCLE FINALIZATION, AND HANDOFF EXCEPTION & DISPUTE MANAGEMENT RECORDED; FGF v0.1 AND ITS 33-DECISION RECONCILIATION RECORDED; AMS INTERFACE CONTRACT IF-01–IF-06 AND CROSS-04 RECORDED; EXISTING WORKING UNITS RETAINED
 
 ### 1. Назначение и область применения
@@ -12356,3 +12356,63 @@ AMS может прекратить принимать новые запросы
 - Техническая спецификация IF-01–IF-06, интеграционные испытания и production validation не считаются выполненными.
 
 **Следующая точка продолжения:** переход от концептуальной модели Interface Contract к планированию технической спецификации и проверке реализации, без повторного открытия согласованных архитектурных решений при отсутствии новых противоречий или доказательств.
+
+
+#### 125.12. AMS — Package E: Unified Implementation Blueprint (E1–E8)
+
+**Дата:** 2027-01-01  
+**Тип эпизода:** консолидация архитектурной и функциональной подготовки AMS в единый план реализации и приёмки.  
+**Контекст:** продолжение Package D — Cross-Gate Consolidation v0.1. В чате последовательно подготовлены Package E sections E1–E8. Пользователь явно разрешил создать единый документ в GitHub и внести запись в DRAGA1.  
+**Статус:** Package E E1–E8 консолидированы в GitHub как `AMS_UNIFIED_IMPLEMENTATION_BLUEPRINT.md`, версия v0.1. Запись DRAGA1 добавлена. Концептуальная консолидация завершена; техническая реализация, исполнение тестов и прохождение Gates не заявляются.
+
+##### 1. Назначение Package E
+
+Package E преобразует архитектурную и функциональную основу AMS, а также шесть Gates Package D, в единый Implementation Blueprint: унифицированная карта модулей, модель данных, модель операций, модель безопасности, API boundary, модель восстановления, план рабочих пакетов и единая Acceptance Matrix.
+
+##### 2. Состав и результаты E1–E8
+
+**E1 — Unified Module Map.**
+Сведены AMS-ARCH-001 v0.1 и AMS-TD-001 v0.2. Различие в количестве/гранулярности логических модулей трактуется как разные уровни представления, а не автоматически как противоречие. Технической базой остаётся TD-001 v0.2. Единая карта включает Asset Identity, Asset Registry, Version & Derivation, Asset Storage, Lifecycle Manager, Access Control, Operation Control, API & Integration, Audit. Client Registry/Tenant Context и Integrity, Privacy, Recovery, Monitoring представлены как сквозные возможности. OI-01 остаётся отдельной подсистемой/границей выдачи идентичности. Начальная архитектура — Modular Monolith, а не набор микросервисов.
+
+**E2 — Unified Data Model.**
+Зафиксирована концептуальная цепочка ASSET → ASSET_VERSION → ASSET_CONTENT → STORAGE_OBJECT и отдельные сущности/связи операций, grants, sessions, audit и provenance. Разграничены ASSET_ID, ASSET_VERSION_ID, CONTENT_ID, STORAGE_OBJECT_ID, CLIENT_ID, CLIENT_REFERENCE_ID, TENANT_ID и OPERATION_ID. Подтверждены ранее согласованные правила: необратимость ASSET_ID после QUORUM_CONFIRMED_RESERVATION; новая версия сохраняет ASSET_ID; derivative получает новый ASSET_ID; transfer сохраняет ID; независимая копия получает новый ID; checksum equality не объединяет активы. Administrative tenant association не означает юридическую собственность; provenance relation не означает правовое разрешение. Физическая схема, metadata contract и ограничения остаются техническими задачами.
+
+**E3 — Unified Operation Model.**
+Разделены Operation, Attempt и статусы сущностей. История попыток дополняет, а не переписывает операцию. Сохранены правила idempotency: тот же ключ и запрос возвращают исходную операцию; тот же ключ с иным запросом — conflict; параллельные запросы не создают дубли; потерянный ответ не должен приводить к повторному выполнению. Кандидатная модель статусов ACCEPTED, PROCESSING, COMPLETED, FAILED, BLOCKED, CANCELLED требует формального state-machine contract. Upload flow и обязательная сверка PostgreSQL с Object Storage зафиксированы концептуально; глобальная атомарная транзакция между ними не предполагается.
+
+**E4 — Unified Security Model.**
+Закреплена граница: AMS исполняет подтверждённые полномочия, но самостоятельно не определяет ownership, authorship, rights или consent. Объединены Client Identity, Tenant Context, Authentication, Authorization, Rights & Consent, Enforcement и Audit & Evidence. DENY BY DEFAULT, OAuth 2.0 Client Credentials, short-lived tokens, scopes и least privilege остаются базовыми принципами; mTLS — возможное дополнение. AC-03 требует повторной проверки доступа после восстановления; неизвестное/устаревшее состояние не даёт ALLOW. AC-02 Authority Fencing и AC-05 Federation Trust включены в общую модель; точные протоколы и технические контракты открыты.
+
+**E5 — Unified API Boundary.**
+Определено, что Generator, Editor, PRINT CORE и другие клиенты взаимодействуют с AMS через API и не получают прямого доступа к PostgreSQL, Registry или Storage Adapter. Сохранены девять API-групп TD-001 §9. Контракты должны включать authn/authz, tenant context, request/response, idempotency, concurrency, ошибки, operation status, audit и compatibility. Разделены HTTP status, Operation status, Asset status и Version status. Generator отвечает за generation specification/style/variants/FEED/user choice; AMS — за identity, registry, versions, content, storage, access, operations и history; Editor работает с точной версией и base-version reference; PRINT CORE не обходит AMS controls. OpenAPI и точные схемы остаются открытыми.
+
+**E6 — Unified Recovery Model.**
+Разделены Service Recovery, Data Recovery и Operational Re-admission. Возврат приложения к работе не равнозначен разрешению клиентских операций. Восстановление охватывает PostgreSQL, Object Storage, OI-01 Ledger, Independent Journal/WORM, authority/fencing, grants/sessions, credentials/keys, operations и audit. Определена кандидатная последовательность containment → isolated restore → evidence/data reconciliation → security revalidation → Recovery Gate → controlled re-admission. Recovery Gate использует PASS/BLOCKED/FAIL; неизвестное критическое состояние не считается PASS. RPO/RTO/SLA, backup architecture, retention и DR topology остаются OPEN.
+
+**E7 — Unified Implementation Work Breakdown.**
+Сформированы шесть рабочих пакетов: WP-01 Identity Foundation; WP-02 Asset Core; WP-03 Content & Operations; WP-04 Security & Governance; WP-05 Recovery & Operational Readiness; WP-06 API & Generator E2E. Указаны основные зависимости, ожидаемые результаты и Definition of Done. Допускается параллельная работа при обеспеченных зависимостях. DONE не означает автоматически PRODUCTION_READY. Полная федерация, полная DAIP реализация, AI & Intelligence Layer и ряд расширенных сервисов могут быть отложены; базовые identity/security/integrity/audit/recovery controls не откладываются.
+
+**E8 — Unified Acceptance Matrix.**
+Сведены 15 функциональных блоков FS и 185 рабочих декомпозированных требований. Рабочие идентификаторы/описания не выдаются за восстановленные дословно исторические строки. Определена цепочка SOURCE/DECISION → REQUIREMENT → MODULE → WORK PACKAGE/GATE → SCENARIO/TEST → EXECUTION EVIDENCE → ACCEPTANCE RESULT. Разделены TR-01–TR-32, FS acceptance tests и Gate tests. Введены статусы NOT_TESTED, PASS, FAIL, BLOCKED, NOT_APPLICABLE, WAIVED; NOT_TESTED не равен PASS, WAIVED требует обоснования и полномочий. Для каждого теста предусмотрены build/spec version, environment, inputs, expected/actual result, logs/traces/checksums и defect reference.
+
+##### 3. Единый план реализации и контрольные Gates
+
+Package E использует шесть Gates Package D: G1 Identity Foundation; G2 Asset Core; G3 Content & Operations; G4 Security & Governance; G5 Recovery & Operational Readiness; G6 API & Generator E2E. Gates — контрольные точки проекта, а не отдельные deployable services и не уже пройденные этапы.
+
+##### 4. Сохранённые ограничения и открытые вопросы
+
+- 185 строк требований — рабочая декомпозиция; точные исторические названия/ID источника не восстановлены.
+- Связи отдельных требований с TR-сценариями и тестами требуют дальнейшего уточнения; широкие candidate mappings нельзя выдавать за полностью подтверждённую построчную трассировку.
+- Все acceptance tests остаются NOT_TESTED; тесты не исполнялись в рамках Package E.
+- Ни один Gate не объявляется PASSED.
+- Физическая PostgreSQL schema, metadata contract, operation state machine, upload protocol, Storage Adapter, API/OpenAPI, error catalogue, access policy freshness, credentials/key lifecycle, privacy/erasure, Recovery Gate protocol, backup/DR, RPO/RTO/SLA, DAIP и federation technical contracts остаются открытыми в соответствующих OQ/GAP.
+- Концептуальная подготовка Package E не является реализацией, production readiness или завершением технического проектирования.
+
+##### 5. Сводный статус и точка продолжения
+
+Package E E1–E8 концептуально подготовлен и консолидирован в единый документ v0.1. Рабочие оценки зрелости разделов, использованные при подготовке: E1 90%, E2 85%, E3 85%, E4 85%, E5 85%, E6 80%, E7 85%, E8 85%. Это качественные оценки зрелости содержания, а не проценты реализации.
+
+**GitHub result:** `Development/ASSET_MANAGEMENT_SERVICE/AMS_UNIFIED_IMPLEMENTATION_BLUEPRINT.md`, v0.1.  
+**Next step:** Package E Final Review — сверка Blueprint с AMS-ARCH-001 v0.1, AMS-TD-001 v0.2, OI-01 v0.3 и Package D v0.1; выявление противоречий/пропусков, уточнение requirement-level traceability и консолидация остаточных GAP перед следующим техническим этапом.
+
+**Состояние передачи:** GitHub publication выполнена; повторная проверка GitHub и запись DRAGA1 выполнены в рамках данного эпизода. DRAGA chronology и очистка DRAGA1 отдельно не выполнялись и не подразумеваются настоящей записью.
