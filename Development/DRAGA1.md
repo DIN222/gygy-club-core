@@ -1,9 +1,9 @@
 # DRAGA1
 ## Промежуточное рабочее пространство GY-GY Club и ORCHESTRA
 
-**Версия:** 0.4.6  
+**Версия:** 0.4.7  
 **Дата:** 2027-01-01  
-**Статус:** WORKING DOCUMENT — T-01.A, T-01.B, T-01.C AND T-01.E RECORDED; T-01.D TRANSFERRED TO GENERATOR REPOSITORY; GCC-12 HANDOFF CONTRACTS, HANDOFF EXECUTION & DELIVERY CONTROL, HANDOFF RECEIPT & DELIVERY RECONCILIATION, HANDOFF CLOSURE & LIFECYCLE FINALIZATION, AND HANDOFF EXCEPTION & DISPUTE MANAGEMENT RECORDED; FGF v0.1 AND ITS 33-DECISION RECONCILIATION RECORDED; AMS INTERFACE CONTRACT IF-01–IF-06 AND CROSS-04 RECORDED; AMS FINAL REVIEW FCR-01 RECORDED; EXISTING WORKING UNITS RETAINED
+**Статус:** WORKING DOCUMENT — T-01.A, T-01.B, T-01.C AND T-01.E RECORDED; T-01.D TRANSFERRED TO GENERATOR REPOSITORY; GCC-12 HANDOFF CONTRACTS, HANDOFF EXECUTION & DELIVERY CONTROL, HANDOFF RECEIPT & DELIVERY RECONCILIATION, HANDOFF CLOSURE & LIFECYCLE FINALIZATION, AND HANDOFF EXCEPTION & DISPUTE MANAGEMENT RECORDED; FGF v0.1 AND ITS 33-DECISION RECONCILIATION RECORDED; AMS INTERFACE CONTRACT IF-01–IF-06 AND CROSS-04 RECORDED; AMS FINAL REVIEW FCR-01 AND FCR-02 RECORDED; EXISTING WORKING UNITS RETAINED
 
 ### 1. Назначение и область применения
 
@@ -12476,5 +12476,82 @@ Package E E1–E8 концептуально подготовлен и конс�
 - Согласование общей state machine AMS с отдельными статусами OI-01: `RESERVED`, `EVIDENCE_PENDING`, `LEDGER_PENDING`, `DURABILITY_VERIFIED`, `RECONCILIATION_REQUIRED`.
 
 **Точка продолжения:** перейти к FCR-02 — Recovery Authorization. Отдельно проверить, как E6 должен отражать разделение административного разрешения, технической валидации, независимой технической проверки и controlled re-admission, установленные OI-01 v0.3.
+
+**Граница изменений:** настоящая запись изменяет только DRAGA1. Blueprint, AMS Architecture, Technical Design, OI-01, исходный код, Supabase и DRAGA не изменялись.
+
+
+#### 125.14. AMS Final Review — FCR-02: Recovery Authorization
+
+**Дата:** 2027-01-01  
+**Контекст:** второй этап Final Review Package E — проверка внутренней согласованности E1–E8. Сопоставлены E6 Unified Recovery Model, OI-01 v0.3 и разделение полномочий, установленное OI-01.
+
+**Статус:** архитектурный принцип FCR-02 согласован пользователем и внесён в рабочую хронику. Это согласование модели полномочий и последовательности Controlled Recovery, а не подтверждение реализации, окончательной Recovery State Machine или прохождения Recovery Gate. Blueprint v0.1 пока не изменялся.
+
+##### 1. Разделение функций и полномочий
+
+Согласована модель с разделением следующих функций:
+
+1. **Technical Recovery & Reconciliation** — Recovery & Reconciliation Engine восстанавливает и сверяет состояние системы и доказательства.
+2. **Independent Technical Verification** — Independent Technical Controller независимо проверяет результат технического восстановления.
+3. **Administrative Approval** — Review Panel принимает административное решение при установленном кворуме и квалифицированном большинстве.
+4. **Technical Execution** — Ledger Service или иные уполномоченные технические компоненты исполняют разрешённые действия с проверкой актуальности authority epoch и fencing.
+5. **Recovery Gate / Operational Re-admission** — отдельная проверка условий допуска восстановленной системы и её компонентов к эксплуатационной работе.
+
+Independent Control (включая Security Review Group, Federation Oversight Board, независимых аудиторов и назначенные контрольные органы) сохраняется как отдельная функция контроля и не смешивается с техническим исполнением или административным разрешением.
+
+Это разделение обязанностей, а не административная иерархия над Ledger. Полномочия Review Panel, прямо установленные OI-01 для Controlled Recovery, не следует автоматически расширять на окончательный допуск всего AMS к эксплуатации.
+
+##### 2. Согласованная последовательность Controlled Recovery
+
+1. **Containment** — немедленная изоляция небезопасных операций, сохранение доказательств и блокировка защищённых действий при необходимости.
+2. **Technical Recovery & Reconciliation** — восстановление и сверка состояния компонентов, данных и независимых доказательств.
+3. **Independent Technical Verification** — отдельная проверка результата Independent Technical Controller.
+4. **Administrative Approval** — получение Controlled Recovery Authorization от Review Panel в соответствии с установленными кворумом и квалифицированным большинством.
+5. **Controlled Technical Execution** — выполнение разрешённых действий при проверке authority epoch, fencing и иных технических ограничений.
+6. **Recovery Gate / Operational Re-admission** — отдельное подтверждение готовности соответствующего контура к возвращению в эксплуатацию.
+
+Порядок отражает согласованный принцип разделения функций. Детальная формальная state machine, допустимые параллельные действия и точные условия переходов остаются предметом технического проектирования.
+
+##### 3. Обязательные ограничения
+
+- Успешное административное решение не отменяет неуспешную техническую валидацию.
+- Recovery & Reconciliation Engine не вправе самостоятельно выдавать административное разрешение.
+- Independent Technical Verification не подменяет ни техническое восстановление, ни административное решение.
+- Отсутствие требуемого кворума Review Panel не позволяет считать Controlled Recovery разрешённым.
+- Потеря безопасного authority/fencing, неопределённость состояния или неполнота критических доказательств требуют безопасного ограниченного состояния; защищённые записи не должны продолжаться на основании предположений.
+- Экстренное Containment может инициироваться немедленно без ожидания административной процедуры, но не предоставляет права обходить Controlled Recovery Authorization.
+- Обычный администратор не может вручную снять блокировку выдачи OI-01.
+- `QUORUM_CONFIRMED_RESERVATION` остаётся необратимой точкой: восстановление не освобождает, не заменяет и не переиспользует уже зарезервированный идентификатор.
+- Восстановление из резервной копии не должно автоматически возвращать отозванные grants, sessions или полномочия; после восстановления необходима проверка актуальности политик и состояния доступа.
+
+##### 4. Критерии проверки FCR-02
+
+| ID | Критерий |
+|---|---|
+| FCR-02-A | Technical Recovery & Reconciliation не заменяет Administrative Approval |
+| FCR-02-B | Recovery Engine не может самостоятельно разрешить Controlled Recovery |
+| FCR-02-C | Review Panel не может отменить отрицательный результат технической валидации |
+| FCR-02-D | Independent Technical Controller выполняет отдельную независимую проверку |
+| FCR-02-E | Решение Review Panel требует установленного кворума и квалифицированного большинства |
+| FCR-02-F | Техническое исполнение проверяет актуальность authority epoch и fencing |
+| FCR-02-G | Решения, доказательства, проверки и действия фиксируются для аудита |
+| FCR-02-H | Неопределённость или потеря безопасного управления приводит к fail-closed / BLOCKED поведению |
+
+**Статус всех проверок:** `NOT_TESTED`. Критерии сформулированы; исполнение тестов и доказательства реализации отсутствуют.
+
+##### 5. Открытые технические и governance-вопросы
+
+- Кто и каким образом вправе инициировать Controlled Recovery; какие условия запускают обязательное восстановление.
+- Как формируется альтернативный Review Panel или иной допустимый административный маршрут при компрометации либо недоступности обычного состава; кто подтверждает легитимность такого маршрута.
+- Какие минимальные доказательства и методы проверки обязательны для Independent Technical Controller.
+- Как административное решение криптографически или иным проверяемым способом привязывается к конкретному Recovery Case, версии состояния и хешу набора доказательств.
+- Кто обладает полномочием окончательно разрешить Operational Re-admission всего AMS за пределами специальной процедуры OI-01; этот вопрос нельзя считать решённым расширительным толкованием полномочий Review Panel.
+- Как определяются частичное восстановление, избирательный допуск отдельных компонентов и условия, при которых частичный допуск недопустим.
+
+##### 6. Граница согласования и точка продолжения
+
+FCR-02 согласует принцип разделения технической валидации, независимой проверки, административного разрешения и технического исполнения. Критерии FCR-02-A–H остаются непроверенными. Согласование не означает, что Recovery Gate пройден, что AMS готов к production или что все полномочия и переходы уже формализованы.
+
+**Точка продолжения:** FCR-03 — API / Storage Transfer Boundary. Проверить границу между внутренним Storage Adapter и контролируемой временной передачей содержимого клиенту; исключить прямое управление Storage Objects клиентами и обход регистрации, проверки целостности, доступа и отзыва.
 
 **Граница изменений:** настоящая запись изменяет только DRAGA1. Blueprint, AMS Architecture, Technical Design, OI-01, исходный код, Supabase и DRAGA не изменялись.
