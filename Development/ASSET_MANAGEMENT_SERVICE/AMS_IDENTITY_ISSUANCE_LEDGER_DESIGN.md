@@ -1,9 +1,9 @@
 # AMS — IDENTITY ISSUANCE LEDGER DESIGN
 
 **Document ID:** AMS-OI-01  
-**Version:** 0.2  
+**Version:** 0.3  
 **Date:** 2026-12-31  
-**Status:** Draft for Consolidation Review  
+**Status:** Approved Conceptual Design Baseline — Implementation Decisions Open  
 **Target path:** `Development/ASSET_MANAGEMENT_SERVICE/AMS_IDENTITY_ISSUANCE_LEDGER_DESIGN.md`
 
 ---
@@ -125,7 +125,7 @@ The baseline topology consists of three independent Consensus nodes distributed 
 
 Quorum: 2 of 3 nodes.
 
-Geographic separation alone does not establish administrative independence. Operational independence of node operators remains a required control.
+Geographic separation alone does not establish administrative independence. Operational independence of node operators remains a required control. Independence must be assessed across geography, ownership and administrative control, infrastructure, operational access and cryptographic control. Three geographic sites do not by themselves prove three independent operators. Periodic and event-driven reviews are required, including after changes of ownership, provider, administrative composition, infrastructure or security incidents. Affected nodes may be isolated only where the remaining nodes still form a separately verified safe quorum; isolation must not be treated as proof of quorum safety.
 
 ### 6.3 Epoch and fencing
 
@@ -146,7 +146,7 @@ If quorum or a valid Lease is lost, new issuance is blocked.
 
 A rejoining node must reconcile and validate its state before participating in issuance.
 
-Consensus configuration, membership and key changes must be controlled and auditable.
+Consensus configuration, membership and key changes must be controlled and auditable. Changes to Consensus keys, membership or cluster configuration must not be performed unilaterally. Administrative authorization, independent technical verification and technical execution are separate functions. The applicable approval quorum and authorized participants must be defined in the Federation Governance Framework and implementation controls. No configuration change may lower or bypass the required safe quorum during an incident.
 
 ## 7. Identity Reservation and Issuance
 
@@ -246,6 +246,10 @@ Ordinary issuance may continue during WORM unavailability only while both limits
 
 The threshold values are implementation decisions.
 
+### 9.7 Evidence for governance and technical-control actions
+
+Actions under GAP-01 through GAP-07 that affect appointments, register integrity, Consensus operators, Consensus keys, emergency restrictions, technical policy approval or activation must produce traceable records. Required records are appended to the Independent Journal; events designated critical by the applicable policy require WORM checkpointing. Evidence must identify the applicable authority, approval, technical execution, policy version and verification result. A WORM checkpoint does not replace the required administrative approval or technical validation.
+
 ### 9.4 Critical events
 
 The initial list of events requiring immediate WORM protection includes:
@@ -295,6 +299,20 @@ Requirements:
 Historical signatures must be assessed against the suspected compromise interval. Compromise does not automatically invalidate every historical signature.
 
 Key restoration and replacement procedures must be independently verified.
+
+### 10.1 Separation of Ledger Signing Keys and Consensus Keys
+
+`LEDGER SIGNING KEY` and `CONSENSUS KEYS` serve different security purposes and must not be treated as one key class. Ledger Signing Keys sign Ledger records and evidence. Consensus Keys establish the authority and trust of Consensus participants. Their custody, authorization, rotation, revocation and recovery controls must remain separately identifiable, even where a coordinated incident procedure is used.
+
+### 10.2 Consensus Key governance and emergency revocation
+
+Consensus Key changes require multi-party authorization using a qualified majority and predefined quorum, followed by independent technical verification and separate technical execution. Initiation, approval and execution must not be concentrated in one participant or body. The authorized participants, quorum parameters and conflict rules must be defined before implementation.
+
+Any authorized technical or independent-control participant who identifies substantiated indicators of compromise may initiate an emergency incident procedure. Initiation does not grant authority to approve or execute revocation.
+
+Where there are substantiated indicators of compromise, the technical contour may immediately apply a temporary protective restriction to the suspected key pending independent review. This restriction is not the final revocation decision. If it removes the safe Consensus quorum, new ASSET_ID issuance is automatically blocked. No emergency quorum bypass is permitted.
+
+The coordinated procedure is named `CONSENSUS KEY INCIDENT & ROTATION PROTOCOL`. It covers incident registration, temporary restriction, independent revocation approval, technical execution, generation and verification of replacement keys, confirmation of a safe quorum, required Journal/WORM evidence and independent audit. New issuance resumes only after the new configuration and safe quorum are verified. The procedure must preserve the distinction between Ledger Signing Keys and Consensus Keys.
 
 ## 11. Ledger Lifecycle and Governance
 
@@ -396,6 +414,28 @@ The agreed governance model includes:
 
 The Federation Governance Framework is not an identity issuance authority. None of its governance bodies may directly issue IDs, alter `LEDGER_EPOCH`, change Consensus leadership or independently lift technical issuance blocks.
 
+### 12.1 Governance succession and transition mandates (GAP-01)
+
+The Federation Governance Framework must define individual transition-mandate parameters for each federation body in advance. The Membership Assembly approves the rules; the Federation Oversight Board oversees compliance. A body may not extend its own transition mandate.
+
+If the Membership Assembly is unavailable when a mandate expires, the affected body enters a predefined limited mode. Limited mode permits only the functions expressly necessary for institutional continuity; it does not permit self-appointment, mandate extension, ordinary new appointments or strategic changes to the governance framework or technical policies. Any narrowly defined emergency exception must use the pre-established independent approval route, be time-limited, be recorded and must not alter the body's own powers or extend its mandate. No indefinite extension is implied.
+
+If both the Membership Assembly and Federation Governance Council are unavailable, healthy technical issuance may continue provided the technical issuance contour remains safe. Appointments and rotations pause and governance bodies remain subject to their predefined mandate limits.
+
+### 12.2 IRO backup, freshness and reconciliation (GAP-02)
+
+IRO must maintain an independently restorable read-only backup and protected control snapshots of its candidate register. Recovery must reconcile the snapshot, the ordered change history and the current register. The integrity of a snapshot alone is insufficient to prove freshness: before a backup is used to form an Alternate Oversight Panel, its state must be reconciled against the Independent Journal and independently checked for unconfirmed changes affecting candidate qualification or independence.
+
+The last independently verified read-only copy may be used for this limited purpose only when its integrity and relevant freshness are confirmed. If those conditions cannot be established, formation of a new Alternate Oversight Panel pauses. Disputed entries are preserved; corrections are appended rather than destructively overwritten. After IRO restoration, a full reconciliation and independent audit are required.
+
+### 12.3 Independent Registry Auditor continuity (GAP-03)
+
+The Independent Registry Auditor remains separate from IRO and is appointed by the Membership Assembly through independent selection. Qualification, conflicts of interest, limited tenure, mandatory rotation and procedural oversight must be defined in the Federation Governance Framework. The auditor may not appoint or select their own successor.
+
+A prequalified independent alternate may temporarily perform the necessary audit functions when the primary auditor is unavailable, provided the alternate was selected through the predefined independent process and their current eligibility is verified against the last independently verified IRO register. The auditor may not extend their own mandate. If neither the auditor nor an eligible alternate is available, new appointments and changes to the candidate register pause; historical records and existing appointments are preserved. Following restoration, affected periods and changes are independently audited.
+
+Where the Oversight Board has a conflict, the Alternate Oversight Panel performs oversight only within its predefined authority. If neither is available, the relevant independent oversight pauses; the affected body may not substitute its own approval.
+
 ## 13. Failure and Recovery Scenarios
 
 ### Scenario A — Loss of Consensus Quorum
@@ -468,6 +508,22 @@ Historical decisions are not automatically invalidated.
 
 Audit publication may be delayed. Technical identity issuance is not automatically affected.
 
+### Scenario M — Membership Assembly and Federation Governance Council Unavailable
+
+If the technical issuance contour remains healthy and safe, technical ASSET_ID issuance may continue. Appointments and rotations pause. Each governance body remains subject to its predefined transition mandate; expiry leads to the limited mode defined by GAP-01. No body may extend its own mandate or use the outage to alter its powers.
+
+### Scenario N — Federation Oversight Board and Alternate Oversight Panel Unavailable
+
+Decisions requiring independent oversight pause. Healthy technical identity issuance may continue if the technical contour remains safe. Existing decisions are not automatically invalidated. No supervised body may replace the missing independent oversight with its own approval.
+
+### Scenario O — IRO and Independent Registry Auditor Unavailable
+
+The last independently verified IRO backup may be used only for read-only verification and only within its verified freshness. New appointments, register changes and formation of new Alternate Oversight Panels pause where candidate freshness or independence cannot be established. Existing appointments and historical records remain preserved. Following restoration, full reconciliation and independent audit are required. Technical ASSET_ID issuance may continue if Consensus remains safe because IRO is not part of the identity-issuance authority.
+
+### Scenario P — Consensus Keys Compromised and Safe Quorum Lost
+
+New ASSET_ID issuance is immediately blocked. All previously confirmed reservations remain consumed and are not released or reissued. Suspected keys and affected nodes are restricted or isolated under the `CONSENSUS KEY INCIDENT & ROTATION PROTOCOL`. Independent revocation approval, separate technical execution, replacement-key verification and validation of Consensus history are required. Issuance resumes only after a safe quorum and the integrity of the new configuration and relevant history are independently confirmed. No emergency quorum bypass is permitted.
+
 ## 14. Error and Status Model
 
 ### 14.1 Issuance commit status
@@ -530,6 +586,16 @@ The OI-01 design must satisfy the following acceptance conditions:
 - preservation of evidence during incidents;
 - controlled succession and replacement of independent control roles.
 
+Additional GAP acceptance conditions:
+- governance bodies cannot extend their own transition mandates;
+- use of an IRO backup for alternate-panel selection requires independently verified integrity and relevant freshness;
+- Independent Registry Auditor continuity uses a prequalified independent alternate and cannot rely on self-appointment;
+- Consensus Key changes and emergency revocation use separated initiation, approval and execution;
+- temporary key restriction triggers an issuance halt whenever safe quorum is lost;
+- Consensus operator independence is assessed beyond geographic separation;
+- technical policies are versioned, independently reviewed, approved and activated under controlled procedures;
+- affected Consensus changes trigger a GAP-05 independence assessment and, where relevant, an event-driven audit.
+
 These are conceptual acceptance requirements. They are not yet executable tests.
 
 ## 16. Open Implementation and Governance Gaps
@@ -538,19 +604,21 @@ The consolidation audits identified the following unresolved gaps.
 
 | ID | Open issue | Required clarification |
 |---|---|---|
-| GAP-01 | Governance succession | Define succession and continuity where a governance body's term expires while the Membership Assembly is unavailable. |
-| GAP-02 | IRO resilience | Define backup, restoration and independent verification of the current candidate register. |
-| GAP-03 | Registry Auditor governance | Define appointment, independence verification, conflict handling and replacement of the Independent Registry Auditor. |
-| GAP-04 | Consensus key governance | Define controls preventing unilateral changes to Consensus keys, membership or cluster configuration. |
-| GAP-05 | Consensus operator independence | Define organizational and administrative independence of the three node operators, not merely geographic separation. |
-| GAP-06 | Emergency key revocation | Define separate roles for initiating, approving and technically executing emergency key revocation. |
-| GAP-07 | Technical policy governance | Define controlled approval, versioning, activation and audit of technical policies affecting issuance and recovery. |
+### GAP-01–GAP-07 — Consolidated conceptual decisions
 
-These gaps are not treated as resolved by the current design.
+| ID | Consolidated decision | Remaining implementation / governance parameters |
+|---|---|---|
+| GAP-01 | Predefined, body-specific transition mandates; Membership Assembly approval; Oversight Board monitoring; no self-extension; limited mode and controlled emergency exceptions. | Exact duration, permitted limited-mode functions and succession details for each body. |
+| GAP-02 | Independent read-only backup and control snapshots; reconciliation against ordered change history; independently verified freshness before alternate-panel selection. | Snapshot frequency, recovery objectives, retention and detailed reconciliation controls. |
+| GAP-03 | Independent Registry Auditor appointed by Membership Assembly; limited tenure and rotation; prequalified independent alternate; no self-appointment; pause register changes if neither is available. | Detailed selection, qualification, removal, alternate activation and audit schedule. |
+| GAP-04 | Multi-party Consensus Key governance; qualified majority and predefined quorum; separate authorization, independent verification and execution. | Authorized participants, quorum values, key ceremonies and operational implementation. |
+| GAP-05 | Five-dimensional operator independence: geographic, administrative, infrastructure, operational-access and cryptographic; periodic and event-driven audits. | Measurable independence criteria, evidence thresholds and audit intervals. |
+| GAP-06 | Separated initiation, approval and execution; broad authorized initiation; temporary protective restriction; no safe quorum means issuance halt; unified incident and rotation protocol. | Exact approval roster, response times, technical restriction mechanics and key-rotation runbooks. |
+| GAP-07 | Controlled technical-policy lifecycle, versioning, multi-party approval, separate implementation, policy-specific activation date and non-retroactive application. | Version identifier schema, approval parameters, migration windows and policy registry implementation. |
 
-GAP-01 through GAP-03 primarily require the Federation Governance Framework, with OI-01 retaining the relevant interface and safety requirements.
+The seven GAPs are **conceptually agreed**. They are no longer classified as unresolved architectural questions. Their detailed technical, operational and governance parameters remain open for subsequent design and implementation.
 
-GAP-04 through GAP-07 require OI-01 technical and governance controls, with external governance references where appropriate.
+GAP-01 through GAP-03 primarily require the separate Federation Governance Framework, with OI-01 retaining the necessary interface and safety requirements. GAP-04 through GAP-07 require OI-01 controls and the corresponding governance interfaces.
 
 ## 17. Traceability to AMS Baseline
 
@@ -572,20 +640,25 @@ OI-01 does not replace the AMS-wide architecture or technical design.
 
 This document consolidates the 60 conceptual design decisions agreed for OI-01 and the subsequent consolidation audit findings.
 
-**Current status:**
+**Current status — v0.3:**
 
-- 60 design checks: agreed conceptually;
+- 60 original OI-01 design checks: preserved and conceptually agreed;
 - consolidation audit №1: completed at conceptual level;
 - consolidation audit №2: completed at conceptual level;
 - consolidation audit №3: completed at conceptual level;
-- GAP-01–GAP-07: open;
+- GAP-01–GAP-07: conceptually agreed and incorporated;
+- cross-GAP integration rules: incorporated;
+- combined failure scenarios M–P: incorporated;
 - executable tests: not yet implemented;
 - physical database schema: not yet finalized;
-- implementation and deployment: not yet performed.
+- implementation and deployment: not yet performed;
+- Federation Governance Framework: referenced as a separate required document; not yet created.
 
-Any change to the agreed architecture must be recorded with its reason, scope, impact and approval status.
+The conceptual design baseline is approved for publication. This approval does not mean that implementation-level parameters, executable tests, physical schema, deployment procedures or the separate Federation Governance Framework are complete.
 
-This document remains a design artifact until the open gaps and implementation-level decisions are sufficiently resolved and the document is formally approved.
+Technical policies must use controlled versions. Each operation requiring policy traceability must retain the applicable `TECHNICAL_POLICY_VERSION_ID` in its records or associated evidence. A new policy applies from its declared activation time; completed operations retain the policy version applicable when they occurred. Incident investigation or correction may add new findings, but must not rewrite historical records. Changes affecting Consensus nodes, operators, keys or quorum trigger an impact assessment and, where operator independence is affected, an event-driven GAP-05 audit before activation.
+
+Any future change to this approved conceptual baseline must be recorded with its reason, scope, impact and approval status. The original v0.2 revision remains part of the repository history.
 
 ---
 
