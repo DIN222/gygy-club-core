@@ -13944,3 +13944,192 @@ INVALIDATE не удаляет историю. Прежний результат
 **Следующая точка продолжения:** перевести согласованную модель в технически однозначные правила и контракты, начиная с таблицы оценки и алгоритма агрегирования; затем связать их с существующими T-01.D и A-04 без дублирования предметной ответственности.
 
 **Граница фиксации:** в рамках данного разрешения изменяется только Development/DRAGA1.md, добавляется §125.26. Другие файлы, код и существующие разделы не изменяются.
+
+
+### 125.27. ASSET MANAGEMENT SERVICE — DM-22.2 TECHNICAL FORMALIZATION BASELINE & DM-22.3 TECHNICAL SPECIFICATION CONSOLIDATION
+
+**Назначение эпизода:** сохранить согласованный в чате массив технической формализации DM-22.2 и консолидации спецификации DM-22.3. Эпизод продолжает §125.26, не заменяя и не переписывая ранее сохранённую историю.
+
+#### 1. DM-22.2 — TECHNICAL FORMALIZATION BASELINE
+
+Согласована цепочка соответствия:
+
+`ARCHITECTURE DECISIONS → TECHNICAL SPECIFICATION → IMPLEMENTATION → TESTS`.
+
+Техническая реализация должна исполнять согласованную спецификацию; она не вправе молча менять архитектурную или предметную семантику. Неоднозначности, пробелы и противоречия подлежат отдельному согласованию.
+
+Первоначальное логическое ядро включает:
+- Requirement Model;
+- Applicability Evaluator;
+- Validation Evaluator;
+- Decision Aggregator;
+- Decision Revision & Reconciliation.
+
+Внешние интеграции, UI, полноценная пользовательская авторизация, биллинг, Supabase и реальные внешние сервисы отложены.
+
+DM-22.2 согласован по семи направлениям:
+
+**A — Scope, Traceability & Boundaries**
+- §125.26 является архитектурной исходной точкой.
+- Техническая спецификация уточняет архитектурные решения, код реализует спецификацию, тесты проверяют соответствие.
+- Первоначально реализуется чистое логическое ядро; внешние интеграции и эксплуатационные функции отложены.
+- T-01.D оценивает зависимости; A-04 координирует HANDOFF; Authorization Gate проверяет полномочия; внешние домены остаются владельцами своих фактов.
+
+**B — Data Structures & Types**
+- Разделены PERSISTENT ENTITIES, EMBEDDED STRUCTURES и DERIVED VIEWS.
+- Согласованы логические структуры DEPENDENCY_REQUIREMENT_DEFINITION, DEPENDENCY_REQUIREMENT, REQUIREMENT_STATUS_EVENT, DEPENDENCY_REQUIREMENT_EVALUATION, ACTOR_REFERENCE, EVIDENCE, EVIDENCE_REFERENCE, DEPENDENCY_WAIVER, WAIVER_LIFECYCLE_EVENT, HANDOFF_DECISION, HANDOFF_DECISION_LIFECYCLE_EVENT, DECISION_REVISION_OPERATION, DECISION_REVISION_OPERATION_EVENT, RECONCILIATION_OPERATION, RECONCILIATION_EVIDENCE_LINK, RECONCILIATION_GATE и RECONCILIATION_GATE_EVENT.
+- HANDOFF_DECISION_SNAPSHOT предварительно рассматривается как вложенная структура; окончательная классификация требует проверки объёма, воспроизводимости и аудита.
+- Определены логические поля Requirement, переиспользуемые неизменяемые версии Definition, унифицированный ACTOR_REFERENCE, разделение Evidence и Evidence Reference.
+- Источник идентичности/полномочий остаётся внешним владельцем соответствующих фактов; локальная ссылка не передаёт владение или полномочия.
+- Жизненные циклы и события состояний фиксируются отдельно; исторические версии не перезаписываются.
+
+**C — State & Result Models**
+- Разделены состояние сущности, результат проверки, статус выполнения операции и жизненный цикл Decision.
+- Evaluation Status: PENDING, IN_PROGRESS, COMPLETED, PROCESSING_FAILED, CANCELLED.
+- Validation Result: PASS, FAIL, UNKNOWN. COMPLETED + UNKNOWN означает завершённую, но неопределённую оценку; PROCESSING_FAILED является технической ошибкой, а не предметным FAIL.
+- Определены независимые жизненные циклы Requirement, Evidence, Evidence Reference, HANDOFF Decision и Decision Revision Operation.
+- Завершённые оценки неизменяемы; повторная проверка создаёт новую запись.
+- Decision Status отделён от Decision Lifecycle Status (CURRENT, SUPERSEDED, INVALIDATED, REVOKED).
+
+**D — Evaluation Rules**
+- Applicability: APPLICABLE, NOT_APPLICABLE, UNKNOWN, EVALUATION_ERROR.
+- Validation Result: PASS, FAIL, UNKNOWN; технический сбой обработки не превращается в FAIL.
+- Evidence Admissibility проверяется по идентичности, происхождению, целостности, соответствию субъекту, области, версии и сроку действия.
+- Freshness: CURRENT, STALE, EXPIRED, UNKNOWN, NOT_APPLICABLE; устаревшие, истёкшие или неизвестные результаты нельзя молча считать актуальными.
+- Applicability, Validation и Freshness сохраняются раздельно, с точными версиями входных данных и правил.
+- Waiver Policy: NOT_WAIVABLE, CONTRACT_AUTHORIZED, POLICY_AUTHORIZED.
+- DEPENDENCY_WAIVER является отдельной записью с ограниченной областью действия, сроком и полномочиями; только ACTIVE Waiver может учитываться. Waiver не меняет Requirement, его критичность или Validation Result.
+
+**E — Decision Aggregation**
+- Decision формируется по точным ревизиям HANDOFF, MANIFEST, контракта, требований, оценок, Evidence и Waivers.
+- Подтверждённое NOT_APPLICABLE может быть исключено; UNKNOWN Applicability не позволяет молча исключить требование.
+- Проверяются полнота и согласованность входов, допустимость Evidence, Freshness, критичность и область действия Waiver.
+- Итоговые статусы: READY, READY_WITH_WARNINGS, CONDITIONALLY_BLOCKED, REVALIDATION_REQUIRED, HARD_BLOCKED.
+- Сохраняются все причины и вклады отдельных требований, даже если итоговый статус определяется наиболее строгим препятствием.
+- RECONCILIATION Gate остаётся отдельным операционным Gate.
+- READY и READY_WITH_WARNINGS допускают рассмотрение отправки только при отсутствии активного Reconciliation Gate и после требуемой повторной проверки. Decision определяет допустимость, но не исполняет HANDOFF.
+
+**F — Revision & Reconciliation**
+- Изменения классифицируются как MATERIAL_CHANGE, VALIDITY_CHANGE, NON_MATERIAL_CHANGE, UNKNOWN_IMPACT.
+- Повторная оценка выборочная; неизвестное влияние блокирует автоматическое продолжение.
+- Новая ревизия Decision создаётся при изменении статуса, оснований, области действия, Waiver или набора поддерживающих оценок.
+- История сохраняется; SUPERSEDED означает замену новым решением, INVALIDATED — потерю применимости без подмены этого факта новым решением.
+- UNKNOWN_OUTCOME при риске дублирующего эффекта требует Reconciliation до повтора.
+- Reconciliation различает CONFIRMED_COMPLETED, CONFIRMED_NOT_COMPLETED, PARTIALLY_COMPLETED, UNRESOLVED. Отсутствие ответа не доказывает отсутствие исполнения.
+- Частичное исполнение требует отдельного анализа безопасного остатка; UNRESOLVED блокирует повтор.
+- Результат Reconciliation сам по себе не снимает Gate: требуются надлежащие основание, полномочия и отдельное разрешение продолжения.
+- Reconciliation Operation и Gate имеют собственные записи, события и историю.
+
+**G — Test Specification**
+- Пять уровней: Unit, Aggregation, Lifecycle, Integrity & Concurrency, End-to-End.
+- Предусмотрены проверки enum и переходов, UNKNOWN/missing/technical error, негативные сценарии, Waiver, Revision, Reconciliation, транзакции, конкурентные конфликты и восстановление.
+- E2E охватывает пять типов HANDOFF: Generator → Editor; Generator → Atelier; Atelier → Print Core; Generator/Atelier → External; Return.
+- Traceability Matrix связывает ARCHITECTURE RULE → TECHNICAL REQUIREMENT → IMPLEMENTATION COMPONENT → TEST CASE → TEST RESULT.
+- WAIVED не считается PASSED; исключение требует отдельного разрешения и документированного основания.
+- Согласование тестовой спецификации не означает, что тесты уже реализованы или выполнены.
+
+#### 2. DM-22.3 — TECHNICAL SPECIFICATION CONSOLIDATION (Q1–Q29)
+
+**Q1–Q5 — структура, внешние ссылки и ответственность**
+- Принята трёхуровневая классификация Persistent Entities, Embedded Structures и Derived Views.
+- HANDOFF является внешней доменной сущностью A-04 / HANDOFF Coordinator. T-01.D хранит идентификаторы, ревизии и локальные ссылки, но не присваивает себе владение HANDOFF.
+- DOMAIN_OBJECT_REFERENCE — общая вложенная структура для точной ссылки на внешний объект и его версию; ссылка не передаёт владение.
+- Установлена матрица ответственности: T-01.D владеет локальными Requirement/Evaluation/Decision-записями; внешние владельцы сохраняют ответственность за факты и Evidence; Authorization Gate отвечает за разрешение; A-04 координирует исполнение HANDOFF.
+- ACTOR_REFERENCE не является полномочием или разрешением.
+
+**Q6–Q10 — связи, версии, время и целостность**
+- Согласованы кардинальности связей Definition–Requirement, Requirement–Events/Evaluations, Evaluation–Evidence, Evidence–References, Requirement–Waivers, HANDOFF–Requirements/Decisions, Decision–Events, HANDOFF–Reconciliation и Operation–Evidence Links.
+- Каждая постоянная сущность получает уникальный неизменяемый ID; версии и ревизии не перезаписывают историю.
+- Evaluation и Decision фиксируют точные версии использованных объектов и доказательств.
+- Временные отметки хранятся в UTC; различаются occurred_at и recorded_at, а также created_at, updated_at, valid_from/until и evaluated_at.
+- Целостность разделена на ограничения БД и прикладную проверку бизнес-правил.
+- Классификация ошибок: DOMAIN_NEGATIVE, DOMAIN_UNKNOWN, TECHNICAL_ERROR, INTEGRITY_ERROR, AUTHORIZATION_ERROR. Ошибка полномочий не переписывает предметный Evaluation Result.
+
+**Q11–Q18 — операции, аудит, безопасность и надёжность**
+- Определены атомарные границы Evaluation Commit, Decision Formation, Decision Revision, Waiver Activation/Revocation, Reconciliation Result Commit и Gate Transition.
+- Внешние сетевые вызовы не выполняются внутри длительных транзакций БД; локальная транзакция не гарантирует атомарность между системами.
+- Эффект-порождающие операции используют idempotency_key; повтор с теми же параметрами возвращает прежний результат, с другими параметрами — конфликт. UNKNOWN_OUTCOME запрещает слепой повтор.
+- Разделены DOMAIN RECORD, STATE TRANSITION EVENT и OPERATION RECORD; история не удаляется обычными операциями.
+- Архивирование не равно физическому удалению. LEGAL_ERASURE — отдельная процедура с оценкой влияния на Evidence, Decision, Audit и воспроизводимость.
+- Установлены LEAST PRIVILEGE и разделение IDENTITY, AUTHORITY, PERMISSION и SCOPE. AI не выдаёт полномочия, не утверждает Waiver и не освобождает Gate.
+- Correlation ID связывает операции и события; логи и метрики не являются источником истины и не меняют бизнес-состояния.
+- Reliability Baseline включает BACKUP & RESTORE с проверенным восстановлением, MONITORING & LOGGING и DISASTER RECOVERY. RPO, RTO и сроки хранения остаются открытыми.
+- RULESET_VERSION, EVALUATOR_VERSION и CONFIGURATION_VERSION версионируются; оценки и решения сохраняют использованные версии.
+
+**Q19–Q23 — компоненты, API, интеграции и среды**
+- Определены семь доменных компонентов: Requirement Manager, Applicability Evaluator, Validation Evaluator, Freshness Evaluator, Waiver Manager, Decision Engine, Reconciliation Manager.
+- Определены пять общих технических компонентов: Authorization Adapter, Repository Layer, Audit & Event Service, Observability Service, Configuration & Ruleset Registry.
+- Принята модульная архитектура: внутренние компоненты взаимодействуют через интерфейсы; Repository Layer не содержит бизнес-правил; Decision Engine не исполняет HANDOFF.
+- Operation Contract включает operation_id, operation_type, operation_status, correlation_id, idempotency_key, initiated_by, started_at, completed_at, result_reference и error_reference.
+- Operation Response различает SUCCESS, REJECTED, FAILED и UNKNOWN_OUTCOME. Успешное выполнение операции может вернуть Decision со статусом HARD_BLOCKED: успех операции не означает положительное предметное решение.
+- Внешние системы подключаются через специализированные адаптеры; предусмотрены HANDOFF, Authorization, Identity, Evidence, Contract, Storage и Notification Adapters. Первоначально используются Mock Adapters.
+- Разделены DEVELOPMENT, TEST и PRODUCTION; данные, секреты и полномочия сред не смешиваются. STAGING может быть добавлен позднее.
+
+**Q24–Q27 — стек, БД и последовательность реализации**
+- Принят первоначальный стек: Python 3.13, FastAPI, Uvicorn, Pydantic, SQLite, SQLAlchemy 2.x, Alembic, pytest, OpenAPI; Docker — позднее. Совместимость и версии зависимостей подлежат проверке.
+- SQLite используется для локального прототипа; бизнес-логика не должна зависеть от особенностей SQLite. PostgreSQL — целевая база для многопользовательской/производственной эксплуатации.
+- Стратегия: LOGICAL MODEL → PHYSICAL SCHEMA → MIGRATIONS → PORTABILITY VALIDATION.
+- Переход SQLite → PostgreSQL должен включать миграцию, сверку количества записей, связей, версий и контрольных сумм, план отката и проверки готовности.
+- Начальная реализация: Python Core, SQLite, внутренние интерфейсы, Mock Adapters, детерминированная логика и автоматизированные тесты.
+- Шесть этапов: FOUNDATION; REQUIREMENT CORE; EVALUATION CORE; DECISION CORE; RECOVERY CORE; VERIFICATION.
+- Отложены реальные интеграции, полноценная пользовательская авторизация, биллинг, Production PostgreSQL, полный UI, Supabase и производственное развёртывание.
+- Критерий E2E: HANDOFF INPUT → REQUIREMENTS → EVALUATIONS → WAIVER (IF APPLICABLE) → DECISION → RECONCILIATION GATE → TESTED OUTCOME.
+
+**Q28 — PROTOTYPE DEFINITION OF DONE**
+Приняты 12 критериев готовности прототипа:
+1. Завершены шесть этапов реализации.
+2. Согласованные сущности и связи реализованы без потери предметных различий.
+3. Проверены все обязательные переходы состояний.
+4. UNKNOWN, FAIL и технические ошибки корректно разделены.
+5. Waiver, Decision Revision и Reconciliation реализованы по согласованным правилам.
+6. Обязательные G1–G7 тесты имеют результаты и Traceability.
+7. Пройдены пять E2E-сценариев HANDOFF.
+8. Критические негативные сценарии блокируют запрещённые действия.
+9. История и snapshot позволяют воспроизвести Decision.
+10. Продемонстрировано восстановление после тестовых сбоев.
+11. Нет необъяснённых расхождений между спецификацией, реализацией и тестами.
+12. Открытые ограничения и непроверенные интеграции документированы.
+
+Prototype Definition of Done не является Production Readiness; производственная готовность требует отдельного набора требований и проверок.
+
+**Q29 — CONTROLLED SPECIFICATION BASELINE**
+- Спецификация получает идентификатор и версию.
+- Зафиксированная версия является обязательной основой реализации.
+- Изменения оформляются формальными предложениями с причиной и анализом влияния.
+- Изменения архитектурной семантики DM-22.1 возвращаются на отдельное согласование.
+- Технические уточнения без изменения согласованной семантики оформляются новой редакцией.
+- Каждая версия связана с тестами и Traceability Matrix.
+- Реализация не вправе молча менять согласованные правила.
+
+#### 3. ОБЯЗАТЕЛЬНЫЙ ОБЩИЙ АУДИТ DM-22.3
+
+До объявления DM-22.3 окончательно консолидированным необходимо проверить следующие потенциальные несогласованности. Они зарегистрированы как вопросы аудита, а не как автоматически исправленные решения:
+
+1. В F10 присутствует переход UNRESOLVED → RELEASED, противоречащий F7/F11, где UNRESOLVED блокирует освобождение Gate.
+2. Проверить приоритет CONDITIONALLY_BLOCKED и REVALIDATION_REQUIRED при одновременном возникновении.
+3. Уточнить связь нескольких Evidence и их Freshness с одной Evaluation.
+4. Проверить, достаточно ли вложенного HANDOFF_DECISION_SNAPSHOT для воспроизводимости, объёма хранения и аудита.
+5. Уточнить границу владения локальным RECONCILIATION_GATE между T-01.D и A-04, учитывая, что фактическое исполнение HANDOFF остаётся у A-04.
+6. Проверить полноту DECISION_REVISION_OPERATION_EVENT в общей событийной модели.
+7. Убедиться, что авторизация и внешние проверки являются предварительными условиями, а не длительными сетевыми действиями внутри DB-транзакций.
+8. Детализировать соответствие REJECTED и FAILED категориям ошибок и условиям возникновения.
+9. Разграничить общий DOMAIN_OBJECT_REFERENCE и специализированный EVIDENCE_REFERENCE.
+10. Убедиться, что локальный ACTOR_REFERENCE является ссылкой/проекцией, а не копией источника идентичности и полномочий.
+11. Проверить полноту переходов Evidence и Evidence Reference, включая ARCHIVED.
+12. Сопоставить пять типов HANDOFF в G6 с десятью сквозными сценариями из Generator Extract §38.17; недостающие случаи должны быть добавлены как тестовые overlays, а не потеряны.
+
+Корректировки по результатам аудита требуют отдельного согласования; уже принятые положения не пересматриваются без конкретного основания.
+
+#### 4. СТАТУС И ТОЧКА ПРОДОЛЖЕНИЯ
+
+- DM-22.1 — основные логические решения сохранены в §125.26.
+- DM-22.2 A–G — согласованы в чате; техническая реализация и выполнение тестов не подтверждены.
+- DM-22.3 Q1–Q29 — согласованы в чате; общий аудит ещё не завершён.
+- Единый консолидированный технический пакет ещё не подготовлен.
+- Реализация кода не начата.
+- Локальная среда Python подготовлена частично: Python 3.13.7, FastAPI и Uvicorn установлены; приложение не создано. SQLAlchemy, Alembic и pytest не подтверждены как установленные.
+- Принятые технологические решения являются первоначальным базисом и требуют проверки совместимости зависимостей.
+
+**Следующая точка продолжения:** DM-22.3.A — ENTITY & RELATIONSHIP CONSISTENCY AUDIT; затем State Consistency, Decision Logic, Operations & Recovery и Implementation Readiness. После аудита подготовить единый консолидированный технический пакет.
+
+**Граница фиксации:** данный эпизод добавляется в конец Development/DRAGA1.md как §125.27. Существующие разделы и другие файлы не изменяются. Код и Supabase не затрагиваются.
