@@ -60,20 +60,46 @@ Physical PostgreSQL schema, metadata contract, constraints, indexes, exact trans
 
 The model separates an Operation, its Attempts, and the statuses of affected entities.
 
-An operation record is expected to preserve operation identity, authenticated client context, authorized tenant context, operation type, idempotency key and request fingerprint, status, timestamps, result/error references, and correlation data. Attempts are appendable history; they do not overwrite the original operation.
+An Operation represents the original business request and retains a stable `OPERATION_ID`. Each execution Attempt has a distinct `ATTEMPT_ID` and is append-only. Attempts do not overwrite the original Operation or change the identity of affected entities.
+
+An operation record is expected to preserve operation identity, authenticated client context, authorized tenant context, operation type, idempotency key and request fingerprint, status, timestamps, result/error references and correlation data.
+
+### Retry, Resume and Reconciliation
+
+These are distinct mechanisms:
+
+- **Retry** re-requests the original Operation. It resolves to the same `OPERATION_ID` and returns its current status or result. Retry does not itself create a new business Operation or a new Attempt.
+- **Resume** continues execution of the original Operation and creates a new `ATTEMPT_ID` linked to the same `OPERATION_ID`.
+- **Reconciliation** resolves an uncertain or ambiguous outcome before further execution is allowed. Uncertainty is not silently treated as success or failure.
 
 Idempotency baseline:
-- Same key + same request returns/resumes the original operation.
+- Same key + same request resolves to the original Operation and its result/status.
 - Same key + different request is a conflict.
-- Concurrent requests with the same key resolve to one operation.
+- Concurrent requests with the same key resolve to one Operation.
 - A lost response must not cause duplicate work.
 - Idempotency expiry does not release or permit reuse of an issued Asset ID.
+- Retry and Resume must not create duplicate Assets, Versions or identity reservations.
 
-Candidate operation statuses: `ACCEPTED`, `PROCESSING`, `COMPLETED`, `FAILED`, `BLOCKED`, `CANCELLED`. Exact state transitions and terminal-state semantics require a formal state-machine contract.
+### OI-01 issuance boundary
 
-Upload baseline: create session → stage content → verify size and SHA-256 → commit storage object → verify stored object → register `ASSET_CONTENT` → complete operation → make version available. PostgreSQL and Object Storage are separate transaction systems; no global atomic commit is assumed. Persisted operation state, retry, and reconciliation are required.
+Before `QUORUM_CONFIRMED_RESERVATION`, an issuance attempt may fail without a confirmed identity reservation; the outcome must be reconciled against Consensus and evidence before a new protected action is considered.
 
-Retry, Resume, and Reconciliation are distinct mechanisms. Ambiguous state is not silently treated as success. Transfer is a specialized operation; sharing remains distinct from transfer.
+After `QUORUM_CONFIRMED_RESERVATION`:
+- the identity is permanently consumed;
+- Retry and Resume continue the original issuance Operation;
+- a replacement identity or second reservation must not be generated for that Operation;
+- an unresolved outcome is treated as reserved until reconciliation;
+- `ISSUANCE_ABORTED` does not release the identity;
+- the client receives the confirmed `ASSET_ID` only after `DURABILITY_VERIFIED`.
+
+OI-01 state values remain distinct from general AMS Operation statuses. The exact OI-01 and AMS state-machine contracts remain implementation work.
+
+Candidate general operation statuses: `ACCEPTED`, `PROCESSING`, `COMPLETED`, `FAILED`, `BLOCKED`, `CANCELLED`. Exact state transitions and terminal-state semantics require a formal state-machine contract. `CANCELLED` must not imply release of an already consumed identity.
+
+Upload baseline: create session → stage content → verify size and SHA-256 → commit storage object → verify stored object → register `ASSET_CONTENT` → complete operation → make version available. PostgreSQL and Object Storage are separate transaction systems; no global atomic commit is assumed. Persisted operation state, retry, resume and reconciliation are required.
+
+Transfer is a specialized operation; sharing remains distinct from transfer.
+
 
 ## 5. E4 — Unified Security Model
 
@@ -125,15 +151,55 @@ Full protocols, credential/key lifecycle, privacy/erasure and detailed audit/evi
 
 ## 6. E5 — Unified API Boundary
 
-Clients (including Generator, Editor, and PRINT CORE) interact with AMS through managed APIs. They do not directly access AMS PostgreSQL, internal Registry, or Storage Adapter, and cannot bypass identity, tenant, authorization, version, or history controls.
+Clients (including Generator, Editor and PRINT CORE) interact with AMS through managed APIs. They do not directly access AMS PostgreSQL, internal Registry or Storage Adapter, and cannot bypass identity, tenant, authorization, version or history controls.
 
-The nine API groups are Asset, Identity, Version, Content, Storage, Access, Lifecycle, Operation, and Audit. Core operations from AMS-TD-001 include `REGISTER_ASSET`, `GET_ASSET`, `CREATE_VERSION`, `CREATE_DERIVED_ASSET`, `LIST_ASSET_CONTENTS`, `START_UPLOAD`, `UPLOAD_CONTENT`, `COMPLETE_UPLOAD`, `RETRIEVE_CONTENT`, `CHECK_ACCESS`, `RESTRICT_ASSET`, `ARCHIVE_ASSET`, `REQUEST_DELETION`, and `GET_OPERATION`.
+The nine API groups are Asset, Identity, Version, Content, Storage, Access, Lifecycle, Operation and Audit. Core operations from AMS-TD-001 include `REGISTER_ASSET`, `GET_ASSET`, `CREATE_VERSION`, `CREATE_DERIVED_ASSET`, `LIST_ASSET_CONTENTS`, `START_UPLOAD`, `UPLOAD_CONTENT`, `COMPLETE_UPLOAD`, `RETRIEVE_CONTENT`, `CHECK_ACCESS`, `RESTRICT_ASSET`, `ARCHIVE_ASSET`, `REQUEST_DELETION` and `GET_OPERATION`.
 
-Each API contract must define method/path, API version, request/response schema, authentication, authorization and tenant context, idempotency, concurrency, synchronous/asynchronous behavior, errors, audit, and compatibility. The authenticated principal determines `CLIENT_ID`; client-supplied identity is not authoritative. HTTP status, Operation status, Asset status, and Version status remain distinct.
+Each API contract must define method/path, API version, request/response schema, authentication, authorization and tenant context, idempotency, concurrency, synchronous/asynchronous behavior, errors, audit and compatibility. The authenticated principal determines `CLIENT_ID`; client-supplied identity is not authoritative. HTTP status, Operation status, Asset status and Version status remain distinct.
 
-ETag/`If-Match` or an equivalent concurrency mechanism is a candidate, not a final decision. OpenAPI, error catalogue, exact schemas, API version policy, upload and delivery contracts, webhook contract, and client adapters remain open.
+ETag/`If-Match` or an equivalent concurrency mechanism is a candidate, not a final decision. OpenAPI, error catalogue, exact schemas, API version policy, upload and delivery contracts, webhook contract and client adapters remain open.
 
-Generator owns generation specification, style, variants, FEED, and user choice. AMS owns asset identity, registry, versions, content, storage, access enforcement, operations, and history. Editor receives an exact authorized version and submits an edited result with a base-version reference. PRINT CORE consumes authorized material without bypassing AMS controls.
+### Managed storage transfer boundary
+
+AMS controls authorization, operation, object registration and lifecycle of every transfer. It need not physically proxy every byte, but clients must never obtain general or permanent direct storage access.
+
+Two transfer modes are permitted:
+
+1. **AMS-mediated transfer** — the primary mode for initial implementation. AMS mediates upload or retrieval and enforces the applicable authorization and session controls.
+2. **Temporary authorized transfer** — a restricted temporary authority issued by AMS may permit a client to transfer bytes directly to or from Object Storage for a specific operation/session.
+
+Temporary authority must be scoped to the authenticated `CLIENT_ID`, authorized `TENANT_ID` context, specific `ASSET_ID` / `ASSET_VERSION_ID` / `CONTENT_ID` or isolated staging area, permitted action, operation/session, expiry and applicable limits such as size or content type. It is not an independent `ASSET_ACCESS_GRANT` and cannot expand the client's rights.
+
+AMS assigns storage keys and locations. Clients receive no permanent storage credentials and cannot register Storage Objects or modify internal AMS links.
+
+Upload control:
+- AMS creates the `UPLOAD_SESSION` and isolated staging area.
+- Any temporary transfer authority is limited to that staging area and operation.
+- AMS verifies required size, SHA-256 and applicable content constraints.
+- AMS commits and verifies the stored object before registering `ASSET_CONTENT`.
+- Content is not exposed as active version content before successful completion.
+
+Retrieval control:
+- AMS checks authorization for the exact version/content and creates an `ACCESS_SESSION`.
+- AMS-mediated delivery is preferred.
+- Temporary delivery authority, where used, is narrowly scoped and short-lived.
+
+Revocation and expiry:
+- Revocation prevents new temporary authority and triggers re-evaluation of pending operations.
+- Already issued temporary permissions may not be immediately revocable depending on provider capabilities; scope and expiry must therefore be minimized.
+- Where immediate revocation is required, use AMS-mediated transfer or a verified provider revocation mechanism.
+- Bytes already delivered cannot be recalled.
+
+Every transfer authorization, activity, result and error must be correlated with the relevant `OPERATION_ID`, `UPLOAD_SESSION` or `ACCESS_SESSION`, `CLIENT_ID`, tenant context and applicable asset/version/content references.
+
+The exact temporary transfer protocol (for example, presigned URL or another constrained mechanism), expiry duration, size/MIME/multipart limits, provider profile and immediate revocation capabilities remain open technical decisions (including OQ-08 and OQ-13).
+
+### Client responsibilities and staged integration
+
+Generator owns generation specification, style, variants, FEED and user choice. AMS owns asset identity, registry, versions, content, storage, access enforcement, operations and history. Editor receives an exact authorized version and submits an edited result with a base-version reference. PRINT CORE consumes authorized material without bypassing AMS controls.
+
+The common API architecture supports all three clients from the beginning, but operational integration is staged: Generator first; Editor is mandatory in the first E2E cycle `GENERATOR → AMS → EDITOR → AMS → GENERATOR`; PRINT CORE is integrated in a separate subsequent phase and is not a blocker for the first integration release.
+
 
 ## 7. E6 — Unified Recovery Model
 
@@ -286,13 +352,13 @@ The following are principal unresolved technical areas, not evidence that the co
 - Provenance/evidence model: OQ-17.
 - Recovery after compromise: OQ-18.
 
-**GAP-19 — OI-01 Controlled Recovery Sequence Alignment (P0, BLOCKING)**
+**GAP-19 — OI-01 Controlled Recovery Sequence Alignment (P0; DOCUMENT ALIGNMENT CLOSED; IMPLEMENTATION CONTROL RETAINED)**
 
 OI-01 v0.4 §14.3, E4 and E6 now share the FCR-02 sequence: Containment when required → Recovery Case Initiation → Technical Recovery & Reconciliation → Independent Technical Verification → Review Panel Administrative Approval → Controlled Technical Execution → Recovery Evidence Verification → Recovery Gate / Operational Re-admission.
 
 Mandatory constraints: Case Initiation does not authorize execution; evidence is preserved throughout; administrative approval cannot override failed technical verification; Recovery Engine cannot grant administrative authorization; Review Panel unavailability blocks progression; an authorized predefined Controller alternate is required; technical execution is restricted to the approved Case and validates authority/fencing/Consensus; approval does not itself remove an issuance block; confirmed identity reservations remain irreversible; OI-01 re-admission does not automatically re-admit whole AMS.
 
-**Closure:** source alignment is published in OI-01 v0.4 and reflected in E4/E6. Implementation and acceptance testing remain separate; Controlled Recovery is not implementation-complete. GAP-19's document-alignment condition is satisfied by this Blueprint/OI-01 revision; execution tests remain `NOT_TESTED`.
+**Closure:** source alignment is published in OI-01 v0.4 and reflected in E4/E6. The normative document-alignment condition is CLOSED. Implementation and acceptance testing remain separate; Controlled Recovery is not implementation-complete. The associated P0 implementation control remains active until executable recovery criteria are implemented and verified; tests remain `NOT_TESTED`.
 
 Package-specific GAP groups:
 - E2: Metadata Contract, Registry Constraints, Transfer Atomicity, Deletion Coordination.
