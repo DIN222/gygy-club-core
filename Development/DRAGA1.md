@@ -1,9 +1,9 @@
 # DRAGA1
 ## Промежуточное рабочее пространство GY-GY Club и ORCHESTRA
 
-**Версия:** 0.5.2  
+**Версия:** 0.5.3  
 **Дата:** 2027-01-01  
-**Статус:** AMS GAP-19 DECISION AND CONTROLLED RECOVERY ALIGNMENT RECORDED; WORKING DOCUMENT — T-01.A, T-01.B, T-01.C AND T-01.E RECORDED; T-01.D TRANSFERRED TO GENERATOR REPOSITORY; GCC-12 HANDOFF CONTRACTS, HANDOFF EXECUTION & DELIVERY CONTROL, HANDOFF RECEIPT & DELIVERY RECONCILIATION, HANDOFF CLOSURE & LIFECYCLE FINALIZATION, AND HANDOFF EXCEPTION & DISPUTE MANAGEMENT RECORDED; FGF v0.1 AND ITS 33-DECISION RECONCILIATION RECORDED; AMS INTERFACE CONTRACT IF-01–IF-06 AND CROSS-04 RECORDED; AMS FINAL REVIEW FCR-01, FCR-02, FCR-03, FCR-04, FCR-05 AND FCR-06 RECORDED; EXISTING WORKING UNITS RETAINED
+**Статус:** AMS PACKAGE F INTERMEDIATE TRACEABILITY AUDIT RECORDED; AMS GAP-19 DECISION AND CONTROLLED RECOVERY ALIGNMENT RECORDED; WORKING DOCUMENT — T-01.A, T-01.B, T-01.C AND T-01.E RECORDED; T-01.D TRANSFERRED TO GENERATOR REPOSITORY; GCC-12 HANDOFF CONTRACTS, HANDOFF EXECUTION & DELIVERY CONTROL, HANDOFF RECEIPT & DELIVERY RECONCILIATION, HANDOFF CLOSURE & LIFECYCLE FINALIZATION, AND HANDOFF EXCEPTION & DISPUTE MANAGEMENT RECORDED; FGF v0.1 AND ITS 33-DECISION RECONCILIATION RECORDED; AMS INTERFACE CONTRACT IF-01–IF-06 AND CROSS-04 RECORDED; AMS FINAL REVIEW FCR-01, FCR-02, FCR-03, FCR-04, FCR-05 AND FCR-06 RECORDED; EXISTING WORKING UNITS RETAINED
 
 ### 1. Назначение и область применения
 
@@ -12925,4 +12925,113 @@ FCR-02 устанавливал другой порядок: Technical Recovery 
 **GAP-19: нормативное и документальное согласование завершено.** Реализация Controlled Recovery и её acceptance tests остаются отдельной работой; до их выполнения нельзя считать механизм operationally verified.
 
 **Граница изменений:** настоящая запись фиксирует обновления OI-01 v0.4 и Blueprint v0.2. AMS Architecture, Technical Design, Package D, исходный код, Supabase и DRAGA не изменялись.
+
+### 125.20. AMS — Package F: промежуточная консолидация трассировки требований и аудит тестового покрытия
+
+**Дата:** 2027-01-01  
+**Статус:** WORKING TRACEABILITY BASELINE / TESTS NOT TESTED  
+**Связанные материалы:** AMS-TD-001 v0.2; OI-01 v0.4; AMS Unified Implementation Blueprint v0.2; Package D; FCR-01–FCR-06.
+
+#### 1. Цель и границы этапа
+
+Продолжена подготовка сквозной трассировки требований AMS:
+
+`Источник → Требование → Функциональный блок → Модуль / механизм → Work Package → Gate → Acceptance Test → Evidence → Result`.
+
+Package F не считается завершённым. Восстановленные названия и идентификаторы требований являются рабочей нормализацией там, где их историческое происхождение не подтверждено исходным реестром. Предлагаемые тесты — рабочая декомпозиция, а не утверждённый окончательный Test Register.
+
+#### 2. Правила трассировки
+
+Для рабочего реестра используются следующие группы статусов:
+
+- Source confidence: `VERIFIED`, `PARTIAL`, `NOT_RECOVERED`, `CONFLICT`.
+- Traceability: `UNMAPPED`, `CANDIDATE`, `VERIFIED`, `CONFLICT`, `BLOCKED`.
+- Test status: `NOT_TESTED`, `PASS`, `FAIL`, `BLOCKED`, `NOT_APPLICABLE`, `WAIVED` (только с зафиксированными основанием и полномочием).
+
+Рабочая запись требования должна включать REQUIREMENT_ID, REQUIREMENT_NAME, SOURCE, SOURCE_STATUS, RESPONSIBLE_MODULE, DEPENDENCIES, PRIORITY, WORK_PACKAGE, PRIMARY_GATE, SCENARIO_ID, ACCEPTANCE_TEST_ID, ACCEPTANCE_CRITERIA, IMPLEMENTATION_STATUS, TEST_STATUS, EVIDENCE и OPEN_GAP.
+
+Одно требование может иметь несколько тестов и свидетельств; один тест может покрывать несколько требований, но связи должны быть явными. TR-01–TR-32, функциональные Acceptance Tests и Gate Tests остаются разными уровнями проверки. Primary Gate не исключает меж-Gate зависимостей.
+
+#### 3. Функциональные блоки, прошедшие рабочую нормализацию и аудит
+
+| Блок | Рабочих требований | Первоначальных тестов | Предлагаемых тестов |
+|---|---:|---:|---:|
+| FS-01 Identity | 14 | 8 | 13 |
+| FS-02 Asset Registry | 12 | 7 | 12 |
+| FS-03 Version & Derivation | 12 | 8 | 14 |
+| FS-04 Content & Storage | 15 | 8 | 14 |
+| FS-05 Lifecycle | 12 | 8 | 15 |
+| FS-06 Client Registry & Isolation | 9 | 8 | 13 |
+| FS-07 Access Control | 11 | 9 | 15 |
+| FS-10 Integrity Verification | 14 | 12 | 14 |
+| FS-11 Backup, Restore & Recovery | 15 | 12 | 18 |
+| FS-13 API & Integration | 12 | 10 | 15 |
+| FS-14 Monitoring & Platform Operations | 12 | 10 | 16 |
+| **Итого** | **138** | **100** | **159** |
+
+Эти 138 требований — часть общего рабочего массива из 185 требований. Оставшиеся 47 относятся к FS-08, FS-09, FS-12 и FS-15 и ещё требуют отдельной проверки. Все 159 предлагаемых тестов относятся только к перечисленным 11 блокам; это не итоговое количество тестов AMS.
+
+#### 4. Результаты аудита и существенные уточнения
+
+**FS-01 — Asset Identity.** Нормализованы 14 рабочих требований ID-001–ID-014. Предлагается 13 тестов вместо первоначальных восьми. Сохранены глобальная уникальность ASSET_ID, постоянство ISSUER_NAMESPACE, разделение Issuer Authority и Management Authority, запрет повторного использования ID, идемпотентность, конфликт одинакового ключа с разными запросами, quorum-confirmed reservation, `DURABILITY_VERIFIED`, непрерывность Ledger и разделение идентификаторов AMS/Client/Tenant/Asset. После `QUORUM_CONFIRMED_RESERVATION` ID необратимо потреблён; при последующем сбое продолжается исходная операция без выдачи замещающего ID.
+
+**FS-02 — Asset Registry.** Нормализованы 12 рабочих требований REG-001–REG-012; предлагается 12 тестов вместо семи. Сохранены различия между административной Tenant Association и юридической собственностью, Sharing и Transfer, а также Transfer и Independent Copy. Transfer сохраняет ASSET_ID и историю, меняет административную Tenant Association и требует переоценки Grants, Sessions и Pending Operations. Independent Copy получает новый ASSET_ID и Provenance Relationship.
+
+**FS-03 — Version & Derivation.** Нормализованы 12 рабочих требований VER-001–VER-012; предлагается 14 тестов вместо восьми. Версия сохраняет ASSET_ID и получает новый ASSET_VERSION_ID; независимый производный Asset получает новый ASSET_ID. Provenance фиксирует происхождение, но не предоставляет прав или разрешений. Типы DERIVED_FROM, INSPIRED_BY, USED_AS_REFERENCE, COMPOSED_FROM и RELATED_TO остаются различными.
+
+**FS-04 — Content & Storage.** Проведён аудит 15 рабочих требований STO-001–STO-015; предлагается 14 тестов вместо восьми. Разделены проверки Post-write Verification, Version Availability Gate, Storage Object Immutability, нового Storage Object при изменении содержимого, безопасного физического удаления и DB/Object Storage Reconciliation. Сохранена последовательность: Upload Session → Staging → Size/Checksum Validation → Storage Object Commit → Post-write Verification → ASSET_CONTENT Registration → Version Availability. Непроверенное содержимое не становится доступным как готовый результат. FS-04 и FS-10 остаются отдельными функциональными областями.
+
+**FS-05 — Lifecycle.** Нормализованы 12 рабочих требований LIF-001–LIF-012; предлагается 15 тестов вместо восьми. Раздельно рассматриваются жизненные циклы Asset, Version, Operation, Upload Session, Access Session и Restriction; отдельно — Archival, Deletion Request, Logical Deletion и Physical Deletion. Физическое удаление требует проверки ссылок, Retention, Restrictions, Pending Operations и Recovery/Backup constraints.
+
+**FS-06 — Client Registry & Isolation.** Проверены девять рабочих требований; предлагается 13 тестов вместо восьми. Client Identity, Registration, Authentication, Authorization, Tenant Context и Client Isolation не объединяются в один механизм. Аутентификация сама по себе не предоставляет доступ к произвольному Tenant или Asset. Client Registry остаётся cross-cutting capability и не обязательно отдельным deployable module.
+
+**FS-07 — Access Control & Policy Enforcement.** Нормализованы 11 рабочих требований ACC-001–ACC-011; предлагается 15 тестов вместо девяти. Разделены Access Grant, Access Session, Policy Evaluation, Policy Revalidation, Revocation, Enforcement и Temporary Storage Authorization. В соответствии с FCR-03 временная авторизация ограничивается CLIENT_ID, Tenant Context, Asset/Version/Content либо staging, действием, Operation/Session, сроком и лимитами; она не является постоянным Grant и не расширяет исходные полномочия. Мгновенный отзыв уже выданного разрешения Storage Provider не предполагается без соответствующей поддержки провайдера или посреднической передачи.
+
+**FS-10 — Integrity Verification.** Проверены 14 рабочих требований INT-001–INT-014; предлагается 14 тестов вместо 12. Разделены Checksum Calculation, Checksum Verification, Upload Integrity Gate, Post-write Verification, Periodic Fixity, Failure Detection/Isolation, Migration Verification, Recovery Integrity Verification, Integrity Evidence и Algorithm Agility. Checksum, Verification, Fixity и Evidence не взаимозаменяемы. Signed Manifest не утверждён как обязательный элемент первой реализации и остаётся открытым вопросом.
+
+**FS-11 — Backup, Restore & Recovery.** Проверены 15 рабочих требований REC-001–REC-015; предлагается 18 тестов вместо 12. Сохранено разделение семи этапов OI-01 Controlled Recovery: Case Initiation; Technical Recovery & Reconciliation; Independent Technical Verification; Administrative Approval; Controlled Technical Execution; Recovery Evidence Verification; Recovery Gate & Operational Re-admission. Административное одобрение не отменяет отрицательную техническую проверку; Recovery Engine не выдаёт административное разрешение; Emergency Containment не разрешает выполнение или возобновление выдачи; подтверждённая резервация ASSET_ID необратима; восстановленные Grants, Sessions, Credentials, Keys и Authority подлежат повторной оценке. RPO, RTO, периодичность и сроки хранения резервных копий остаются открытыми.
+
+**FS-13 — API & Integration.** Проверены 12 рабочих требований API-001–API-012; предлагается 15 тестов вместо десяти. Выделены API Boundary, Asset/Version/Content/Access/Operation/Lifecycle/Audit APIs, Authentication, Versioning & Compatibility, Error Contracts, Operation Status, Generator Integration, Editor Integration и Temporary Storage Authorization. Первая обязательная E2E-последовательность: `GENERATOR → AMS → EDITOR → AMS → GENERATOR`. PRINT CORE остаётся следующим отдельным этапом интеграции и не блокирует первую интеграцию Generator/Editor.
+
+**FS-14 — Monitoring, Logging & Platform Operations.** Проверены 12 рабочих требований MON-001–MON-012; предлагается 16 тестов вместо десяти. Рассмотрены Application/Database/Storage/Worker Health, Failed Operations, Upload/Retrieval Performance, Integrity Monitoring, Recovery Backlog, Security Events, Audit Correlation, Capacity, Operational Reporting, Alert Delivery, Performance Thresholds и Recovery Backlog Escalation. Выявлены два возможных пробела — Structured Operational Logging и Alerting & Incident Notification. Они обозначены как кандидаты MON-CAND-13 и MON-CAND-14 со статусом SOURCE_REVIEW_REQUIRED и не добавляются к исходным 185 требованиям до сверки с исходной спецификацией. Monitoring, Operational Logging и Audit не являются взаимозаменяемыми.
+
+#### 5. Межблочные зависимости
+
+Сохранены, в частности, следующие связи:
+
+- FS-01 ↔ OI-01: выдача и непрерывность идентификаторов.
+- FS-02 ↔ FS-06/FS-07: Tenant Association, Client Context и изоляция.
+- FS-03 ↔ FS-04/FS-09: версии, содержимое и Provenance.
+- FS-04 ↔ FS-10: хранение содержимого и проверка целостности.
+- FS-05 ↔ FS-08: жизненный цикл и управление операциями.
+- FS-07 ↔ FS-08: изменение полномочий и незавершённые операции.
+- FS-09 ↔ FS-14: Audit Events и Operational Logging.
+- FS-10 ↔ FS-11: Integrity Verification при восстановлении.
+- FS-11 ↔ OI-01: Controlled Recovery и Operational Re-admission.
+- FS-13 ↔ FS-15: API Contracts и сквозная интеграция.
+
+#### 6. Промежуточный статус
+
+- Рабочая нормализация и аудит тестового покрытия выполнены для 11 из 15 функциональных блоков.
+- В этих блоках учтено 138 рабочих требований из общего массива 185.
+- Первоначальная тестовая структура для этих блоков содержала 100 тестов; предлагается 159 тестов после декомпозиции и уточнения покрытия.
+- Все предлагаемые тесты имеют статус `NOT_TESTED`.
+- Историческая трассировка всех строк требований не подтверждена.
+- Результаты не являются свидетельством реализации или прохождения какого-либо Gate.
+- Количество 159 не является окончательным объёмом Test Register AMS; окончательная структура определяется после проверки оставшихся блоков и устранения пересечений.
+
+#### 7. Следующие действия и точка продолжения
+
+1. Продолжить Package F с FS-08 Operation Control & Idempotency.
+2. Проверить FS-09 Audit, History & Provenance.
+3. Проверить FS-12 Privacy & Data Governance.
+4. Проверить FS-15 End-to-End Acceptance.
+5. Провести сквозной аудит всех 15 функциональных блоков.
+6. Сверить рабочие требования и тесты с исходными источниками.
+7. Устранить дублирование тестов, сохранив явные межблочные связи.
+8. Сформировать единый Traceability Register и обновлённый Test Register.
+
+**Точка продолжения:** FS-08 Operation Control & Idempotency.
+
+**Граница изменений:** настоящая запись фиксирует результаты архитектурного анализа и рабочие предложения. Она не утверждает окончательную RTM, не подтверждает выполнение тестов и не меняет статус реализации AMS. В рамках данной операции изменяется только DRAGA1; другие документы, исходный код, Supabase и DRAGA не затрагиваются.
 
