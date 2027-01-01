@@ -1,9 +1,9 @@
 # DRAGA1
 ## Промежуточное рабочее пространство GY-GY Club и ORCHESTRA
 
-**Версия:** 0.5.0  
+**Версия:** 0.5.1  
 **Дата:** 2027-01-01  
-**Статус:** WORKING DOCUMENT — T-01.A, T-01.B, T-01.C AND T-01.E RECORDED; T-01.D TRANSFERRED TO GENERATOR REPOSITORY; GCC-12 HANDOFF CONTRACTS, HANDOFF EXECUTION & DELIVERY CONTROL, HANDOFF RECEIPT & DELIVERY RECONCILIATION, HANDOFF CLOSURE & LIFECYCLE FINALIZATION, AND HANDOFF EXCEPTION & DISPUTE MANAGEMENT RECORDED; FGF v0.1 AND ITS 33-DECISION RECONCILIATION RECORDED; AMS INTERFACE CONTRACT IF-01–IF-06 AND CROSS-04 RECORDED; AMS FINAL REVIEW FCR-01, FCR-02, FCR-03 AND FCR-04 RECORDED; EXISTING WORKING UNITS RETAINED
+**Статус:** WORKING DOCUMENT — T-01.A, T-01.B, T-01.C AND T-01.E RECORDED; T-01.D TRANSFERRED TO GENERATOR REPOSITORY; GCC-12 HANDOFF CONTRACTS, HANDOFF EXECUTION & DELIVERY CONTROL, HANDOFF RECEIPT & DELIVERY RECONCILIATION, HANDOFF CLOSURE & LIFECYCLE FINALIZATION, AND HANDOFF EXCEPTION & DISPUTE MANAGEMENT RECORDED; FGF v0.1 AND ITS 33-DECISION RECONCILIATION RECORDED; AMS INTERFACE CONTRACT IF-01–IF-06 AND CROSS-04 RECORDED; AMS FINAL REVIEW FCR-01, FCR-02, FCR-03, FCR-04, FCR-05 AND FCR-06 RECORDED; EXISTING WORKING UNITS RETAINED
 
 ### 1. Назначение и область применения
 
@@ -12801,4 +12801,66 @@ Gate не может считаться `PASSED` только на основа�
 **Точка продолжения:** FCR-06 — Client Integration Sequencing. Уточнить очередность и границы интеграции Generator, Editor и PRINT CORE, не создавая впечатления, что все клиенты должны интегрироваться одновременно.
 
 **Граница изменений:** настоящая запись предназначена только для DRAGA1. Blueprint, AMS Architecture, Technical Design, OI-01, исходный код, Supabase и DRAGA не изменялись.
+
+### 125.18. AMS Final Review — FCR-06: Client Integration Sequencing
+
+**Дата:** 2027-01-01  
+**Статус:** AGREED  
+**Объект:** AMS Unified Implementation Blueprint v0.1 (E5, E7, E8), Package D, AMS-TD-001 и FS-15.
+
+#### 1. Принцип поэтапной интеграции
+
+Общая API-архитектура AMS проектируется с учётом трёх клиентов: GY-GY PRINT GENERATOR, EDITOR и PRINT CORE. Фактическое подключение клиентов выполняется последовательно, по мере готовности необходимых механизмов и подтверждения их работоспособности.
+
+#### 2. Очерёдность подключения
+
+- **Generator** — первый operational client AMS. Первая интеграция проверяет основные механизмы идентификации, регистрации Asset, версионирования, хранения, доступа и управления операциями.
+- **Editor** — обязательный участник первого сквозного интеграционного цикла. Получает конкретную разрешённую версию, возвращает результат редактирования с указанием исходной версии (`base-version reference`).
+- **PRINT CORE** — отдельный следующий этап интеграции. Получает разрешённые материалы через управляемый API AMS. Его подключение не является условием готовности первого интеграционного выпуска.
+
+#### 3. Единая архитектурная основа
+
+Все клиенты используют общие механизмы AMS:
+- Client Registry и CLIENT_ID;
+- идентификацию и аутентификацию;
+- scopes и Access Control;
+- Tenant Context и изоляцию;
+- версионируемые API-контракты;
+- Operation Control, Idempotency и единые правила ошибок;
+- Audit и фиксацию существенных действий.
+
+Ни один клиент не получает прямого доступа к внутренней БД AMS, Registry или Storage Adapter и не может обходить механизмы контроля AMS.
+
+#### 4. Сквозная приёмка
+
+Первый обязательный E2E-сценарий:
+
+`GENERATOR → AMS → EDITOR → AMS → GENERATOR`
+
+Интеграция PRINT CORE проходит отдельную проверку получения точного разрешённого содержимого, контроля доступа, сессий и целостности.
+
+#### 5. Условия перехода
+
+- Generator подключается после готовности необходимых Identity, Registry, Storage, Operation и Access механизмов.
+- Editor подключается после проверки версий, производных материалов, прав доступа и истории.
+- PRINT CORE подключается после проверки выдачи содержимого, Access Session, Integrity Verification и ограничений доступа.
+- Проектирование общей архитектуры и контрактов может идти параллельно; фактическое подключение зависит от подтверждённой готовности соответствующих механизмов.
+
+#### 6. Принятое решение
+
+Принята модель **Staged Client Integration**:
+
+1. Общая архитектура поддерживает всех трёх клиентов с самого начала.
+2. Generator — первый operational client.
+3. Editor — обязательный участник первого E2E-цикла.
+4. PRINT CORE — следующий этап интеграции, не блокирующий первый выпуск.
+5. Все клиенты используют единые механизмы безопасности, изоляции, контроля операций и аудита.
+
+**Концептуальная готовность:** ориентировочно 90%.  
+**Реализация и тестирование:** NOT_TESTED.  
+**Открытые вопросы:** конкретные API scopes, клиентские адаптеры, протоколы и критерии приёмки отдельных интеграций уточняются на этапе технической реализации.
+
+**Точка продолжения:** общий Final Review E1–E8 и определение необходимости консолидированного Blueprint v0.2.
+
+**Граница изменений:** настоящая запись внесена только в DRAGA1. Blueprint, AMS Architecture, Technical Design, OI-01, исходный код, Supabase и DRAGA не изменялись.
 
