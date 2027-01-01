@@ -1,9 +1,9 @@
 # AMS Unified Implementation Blueprint
 
 **Document ID:** AMS-UIB-001  
-**Version:** v0.1  
+**Version:** v0.2  
 **Date:** 2027-01-01  
-**Status:** CONCEPTUAL IMPLEMENTATION BLUEPRINT — PACKAGE E (E1–E8) CONSOLIDATED  
+**Status:** CONCEPTUAL IMPLEMENTATION BLUEPRINT — PACKAGE E (E1–E8) CONSOLIDATED; FINAL REVIEW REFINEMENTS FCR-01–FCR-06 AND GAP-19 INTEGRATED  
 **Repository:** `DIN222/gygy-club-core`  
 **Path:** `Development/ASSET_MANAGEMENT_SERVICE/AMS_UNIFIED_IMPLEMENTATION_BLUEPRINT.md`
 
@@ -13,7 +13,7 @@ This document consolidates Package E, the Unified AMS Implementation Blueprint, 
 
 It is a conceptual and planning artifact. It does **not** represent implemented software, executed acceptance tests, a passed Gate, production readiness, or closure of the technical open questions. All proposed acceptance tests remain `NOT_TESTED` until supported by execution evidence.
 
-Primary technical baseline: `ASSET_MANAGEMENT_SERVICE_TECHNICAL_DESIGN.md` (AMS-TD-001 v0.2). Higher-level architectural context: `ASSET_MANAGEMENT_SERVICE_ARCHITECTURE.md` (AMS-ARCH-001 v0.1). Identity issuance boundary: `AMS_IDENTITY_ISSUANCE_LEDGER_DESIGN.md` (OI-01 v0.3). Package D cross-gate baseline: `AMS_CROSS_GATE_CONSOLIDATION.md` (v0.1).
+Primary technical baseline: `ASSET_MANAGEMENT_SERVICE_TECHNICAL_DESIGN.md` (AMS-TD-001 v0.2). Higher-level architectural context: `ASSET_MANAGEMENT_SERVICE_ARCHITECTURE.md` (AMS-ARCH-001 v0.1). Identity issuance boundary: `AMS_IDENTITY_ISSUANCE_LEDGER_DESIGN.md` (OI-01 v0.4). Package D cross-gate baseline: `AMS_CROSS_GATE_CONSOLIDATION.md` (v0.1).
 
 ## 2. E1 — Unified Module Map
 
@@ -77,7 +77,7 @@ Retry, Resume, and Reconciliation are distinct mechanisms. Ambiguous state is no
 
 ## 5. E4 — Unified Security Model
 
-AMS enforces confirmed technical authority; it does not independently decide ownership, authorship, rights, or consent.
+AMS enforces confirmed technical authority; it does not independently decide ownership, authorship, rights or consent.
 
 Security layers:
 1. Client identity and registry.
@@ -88,11 +88,40 @@ Security layers:
 6. Enforcement.
 7. Audit and evidence.
 
-Baseline controls include DENY BY DEFAULT, OAuth 2.0 Client Credentials, short-lived tokens, scopes, least privilege, and optional mTLS. A client-supplied `TENANT_ID` is not trusted without authorization. Access decisions must consider client, tenant, asset/version/content, action, scope, and applicable conditions.
+Baseline controls include DENY BY DEFAULT, OAuth 2.0 Client Credentials, short-lived tokens, scopes, least privilege and optional mTLS. A client-supplied `TENANT_ID` is not trusted without authorization. Access decisions must consider client, tenant, asset/version/content, action, scope and applicable conditions.
 
-Unknown, stale, expired, restricted, or revoked authorization must not be treated as ALLOW. AC-03 requires recovery-safe access: a restored grant is not automatically current; revalidation is required, revocation wins, and unverifiable state fails closed. Grants and sessions are separate. Revocation can stop pending or managed active delivery at enforcement checkpoints; bytes already delivered cannot be recalled.
+Unknown, stale, expired, restricted or revoked authorization must not be treated as ALLOW. AC-03 requires recovery-safe access: a restored grant is not automatically current; revalidation is required, revocation wins, and unverifiable state fails closed. Grants and sessions are separate. Revocation can stop pending or managed active delivery at enforcement checkpoints; bytes already delivered cannot be recalled.
 
-AC-02 Authority Fencing requires one active management authority, authority epoch progression on handover, and rejection of stale writers. AC-05 Federation Trust preserves separate trust states (`UNKNOWN`, `VERIFIED`, `TRUSTED`, `RESTRICTED`, `REVOKED`) and requires validation of signer, key, scope, and freshness. Full protocols, credential/key lifecycle, privacy/erasure, and detailed audit/evidence contracts remain open.
+AC-02 Authority Fencing requires one active management authority, authority epoch progression on handover and rejection of stale writers. AC-05 Federation Trust preserves separate trust states (`UNKNOWN`, `VERIFIED`, `TRUSTED`, `RESTRICTED`, `REVOKED`) and requires validation of signer, key, scope and freshness.
+
+### Controlled Recovery authority sequence
+
+Controlled Recovery uses the following mandatory sequence:
+
+1. Emergency Containment, when required.
+2. Controlled Recovery Case Initiation.
+3. Technical Recovery & Reconciliation by the Recovery & Reconciliation Engine.
+4. Independent Technical Verification by the Independent Technical Controller or an authorized predefined alternate.
+5. Administrative Approval by the Review Panel under predefined quorum and qualified majority.
+6. Controlled Technical Execution by authorized technical components.
+7. Recovery Evidence Verification, including required Independent Journal and WORM evidence.
+8. Recovery Gate and Operational Re-admission.
+
+The following authority boundaries are mandatory:
+
+- Recovery Case Initiation registers the procedure; it does not authorize execution or resumption.
+- Evidence is preserved and recorded throughout the procedure; final completeness and integrity are verified before recovery completion.
+- The Recovery Engine performs technical work but cannot grant administrative authorization.
+- The Independent Technical Controller verifies technical results independently and does not replace the Review Panel.
+- The Review Panel grants administrative approval but cannot override failed or incomplete technical validation or independent verification.
+- Review Panel unavailability blocks administrative progression; no emergency bypass is permitted.
+- If the Independent Technical Controller and all authorized alternates are unavailable, recovery remains blocked.
+- Controlled Technical Execution is limited to the approved Recovery Case and must validate authority epoch, fencing and Consensus safety.
+- Administrative approval does not itself remove an issuance block or authorize resumption.
+- `QUORUM_CONFIRMED_RESERVATION` remains irreversible.
+- OI-01 Recovery Gate approval applies to the issuance contour within its defined scope. Whole-AMS Operational Re-admission remains a separate service-level decision.
+
+Full protocols, credential/key lifecycle, privacy/erasure and detailed audit/evidence contracts remain open implementation work.
 
 ## 6. E5 — Unified API Boundary
 
@@ -109,24 +138,39 @@ Generator owns generation specification, style, variants, FEED, and user choice.
 ## 7. E6 — Unified Recovery Model
 
 Recovery has three separate outcomes:
+
 - **Service Recovery:** application and infrastructure can run.
-- **Data Recovery:** PostgreSQL, Object Storage, OI-01 and independent evidence have been reconciled.
-- **Operational Re-admission:** the service is permitted to resume client operations after Recovery Gate.
+- **Data and Authority Recovery:** PostgreSQL, Object Storage, OI-01 and independent evidence have been reconciled; authority, quorum and fencing are verified.
+- **Operational Re-admission:** the relevant service or issuance contour is permitted to resume operations after its applicable Recovery Gate.
 
-A successful process start does not authorize client traffic. Recovery covers PostgreSQL, Object Storage, OI-01 Primary Ledger, Independent Journal/WORM evidence, authority epoch/fencing, grants and sessions, credentials/keys, operations, audit, and provenance.
+A successful process start or data restore does not authorize client traffic or identity issuance.
 
-Candidate recovery sequence:
-1. Declare and contain the incident; freeze unsafe writes/issuance as appropriate.
-2. Restore components in an isolated environment.
-3. Reconcile OI-01 ledger, journal, WORM checkpoints, and authority/fencing evidence.
-4. Reconcile database records, storage objects, versions, content links, checksums, and unfinished operations.
-5. Revalidate credentials, keys, grants, sessions, and external policy decisions.
-6. Execute Recovery Gate checks.
-7. Re-admit only the verified services and operations.
+Recovery scope includes PostgreSQL, Object Storage, OI-01 Primary Ledger, Independent Journal and WORM evidence, Consensus history, authority epoch/fencing, grants and sessions, credentials and keys, operations, audit and provenance.
 
-Recovery Gate outcomes: `PASS`, `BLOCKED`, `FAIL`. Unknown or unverifiable critical state is not PASS. A stale database backup cannot cancel an OI-01 confirmed reservation. A restored grant is not automatically valid. Unfinished operations must be reconciled without uncontrolled duplication.
+### OI-01 Controlled Recovery sequence
 
-Backup architecture, RPO, RTO, SLA, retention, backup frequency, DR topology, and recovery rehearsal cadence remain OPEN; no numerical targets are invented.
+1. **Containment:** preserve evidence and isolate unsafe activity; freeze unsafe writes or issuance as appropriate.
+2. **Case Initiation:** register the Recovery Case, scope, initiating authority and evidence references. Initiation does not authorize execution.
+3. **Technical Recovery & Reconciliation:** restore components in an isolated environment and reconcile Ledger, Journal, WORM, Consensus, authority/fencing, database records, storage objects, versions, content links, checksums and unfinished operations.
+4. **Independent Technical Verification:** obtain independent verification from the Independent Technical Controller or authorized predefined alternate. If unavailable, block progression.
+5. **Administrative Approval:** obtain Review Panel approval with predefined quorum and qualified majority. If unavailable, block progression; no emergency bypass.
+6. **Controlled Technical Execution:** execute only the actions covered by the approved Recovery Case, validating authority epoch, fencing and Consensus safety.
+7. **Recovery Evidence Verification:** verify the signed recovery report and required Journal/WORM evidence. Evidence preservation and recording apply throughout all stages.
+8. **Recovery Gate / Operational Re-admission:** permit only the verified scope to resume. OI-01 issuance recovery does not automatically re-admit the entire AMS.
+
+### Recovery outcomes
+
+- `PASS` — all mandatory technical, independent, administrative and evidence conditions for the defined scope are satisfied.
+- `BLOCKED` — a required authority, quorum, verification, evidence item or safe technical condition is unavailable or incomplete.
+- `FAIL` — recovery validation identifies an unrecoverable or unacceptable integrity/safety failure for the attempted recovery scope.
+
+Unknown or unverifiable critical state is never PASS. A stale database backup cannot cancel an OI-01 confirmed reservation. A restored grant is not automatically valid. Unfinished operations must be reconciled without uncontrolled duplication.
+
+### Recovery sequencing alignment
+
+This model follows FCR-02 and the agreed GAP-19 resolution. OI-01 v0.4 §14.3 is the normative sequence. Controlled Recovery remains a design requirement and is not implementation-complete or tested by this document.
+
+Backup architecture, RPO, RTO, SLA, retention, backup frequency, DR topology and recovery rehearsal cadence remain OPEN; no numerical targets are invented.
 
 ## 8. E7 — Unified Implementation Work Breakdown
 
@@ -145,6 +189,34 @@ Dependencies: WP-01 precedes safe identity-dependent registry work; WP-02 and WP
 
 The plan does not require strictly serial execution. Parallel workstreams are possible where dependencies and interface contracts are stable.
 
+
+
+### Work Package lifecycle and Gate distinction
+
+Work Package lifecycle statuses:
+
+| Status | Meaning |
+|---|---|
+| `NOT_STARTED` | Work has not started |
+| `IN_DESIGN` | Design and decision refinement |
+| `IN_IMPLEMENTATION` | Implementation is underway |
+| `IN_VERIFICATION` | Verification, testing and evidence collection |
+| `BLOCKED` | Work is stopped by an unresolved dependency or obstacle |
+| `DONE` | All Work Package completion criteria are satisfied |
+| `DEFERRED` | Work is intentionally moved outside the current scope |
+
+Gate statuses remain `READY`, `BLOCKED` and `PASSED`. A Gate not yet assessed is reported as unassessed, not as a new formal status. `READY` means prepared for assessment, not passed.
+
+Work Package and Gate statuses are independent but linked: one Work Package may support multiple Gates, and one Gate may depend on several Work Packages. `DONE` does not imply `PASSED`; `PASSED` does not imply `PRODUCTION_READY`. Production readiness is a separate release-level decision requiring mandatory P0 Gate criteria, required acceptance outcomes, no unresolved critical safety issues and sufficient reproducible evidence.
+
+### Staged client integration
+
+The common API architecture supports Generator, Editor and PRINT CORE from the beginning, but their operational integration is staged:
+
+1. Generator is the first operational client.
+2. Editor is a mandatory participant in the first E2E cycle: `GENERATOR → AMS → EDITOR → AMS → GENERATOR`.
+3. PRINT CORE is integrated in a separate subsequent phase and is not a blocker for the first integration release.
+
 Definition of Done requires an approved technical result, defined interfaces/dependencies, implemented behavior, positive and negative tests, relevant failure/recovery tests, retained evidence, closed blocking GAPs, and traceability from requirement to implementation. `DONE` is not synonymous with `PRODUCTION_READY`.
 
 Advanced full federation, full DAIP implementation, AI & Intelligence Layer, automated advanced digital preservation, advanced provenance/evidence services, automated economic optimization, and full operator-transfer packaging are candidates for deferral. Foundational identity, security, integrity, audit, and recovery controls are not thereby deferred.
@@ -153,24 +225,24 @@ Advanced full federation, full DAIP implementation, AI & Intelligence Layer, aut
 
 The working Functional Specification contains 15 blocks and 185 decomposed requirement rows. These row identifiers and descriptions are working decompositions; they are not claimed to be recovered verbatim historical source identifiers or titles.
 
-| FS | Functional block | Working rows | Principal module/capability | Gate |
-|---|---|---:|---|---|
-| FS-01 | Asset Identity | 14 | Asset Identity / OI-01 | G1 |
-| FS-02 | Asset Registry | 12 | Asset Registry | G2 |
-| FS-03 | Version & Derivation | 12 | Version & Derivation | G2 |
-| FS-04 | Content & Storage | 15 | Asset Storage | G3 |
-| FS-05 | Lifecycle | 12 | Lifecycle Manager | G2–G5 |
-| FS-06 | Client Registry & Isolation | 9 | Client Registry | G4 |
-| FS-07 | Access Control | 11 | Access Control | G4 |
-| FS-08 | Operation Control | 12 | Operation Control | G1–G6 |
-| FS-09 | Audit & Provenance | 11 | Audit | G1–G6 |
-| FS-10 | Integrity Verification | 14 | Integrity capability | G3–G5 |
-| FS-11 | Backup, Restore & Recovery | 15 | Recovery capabilities | G5 |
-| FS-12 | Privacy & Data Governance | 10 | Privacy cross-cutting | G4–G5 |
-| FS-13 | API & Integration | 12 | API & Integration | G6 |
-| FS-14 | Monitoring & Operations | 12 | Monitoring / Operation Control | G5 |
-| FS-15 | End-to-End Acceptance | 14 | Cross-module | G6 |
-| **Total** | **15 blocks** | **185** | | |
+| № | Mandatory functional area | FS | Primary module / capability | WP | Primary Gate |
+|---:|---|---|---|---|---|
+| 1 | Asset Identity & Issuance Continuity | FS-01 | Asset Identity + OI-01 | WP-01 | G1 |
+| 2 | Asset Registry | FS-02 | Asset Registry | WP-02 | G2 |
+| 3 | Version & Derivation | FS-03 | Version & Derivation | WP-02 | G2 |
+| 4 | Content & Storage | FS-04 | Asset Storage + Integrity | WP-03 | G3 |
+| 5 | Lifecycle Management | FS-05 | Lifecycle Manager | WP-02, WP-03, WP-04 | G2 |
+| 6 | Client Registry & Isolation | FS-06 | Client Registry / Tenant Context | WP-04 | G4 |
+| 7 | Access Control & Policy Enforcement | FS-07 | Access Control | WP-04 | G4 |
+| 8 | Operation Control & Idempotency | FS-08 | Operation Control | WP-03 | G3 |
+| 9 | Audit, History & Baseline Provenance | FS-09 | Audit | WP-04, cross-cutting | G4 |
+| 10 | Integrity Verification | FS-10 | Integrity Verification | WP-03, WP-05 | G3 |
+| 11 | Backup, Restore & Recovery | FS-11 | Recovery capabilities | WP-05 | G5 |
+| 12 | Privacy & Data Governance | FS-12 | Privacy capability | WP-04, WP-05 | G4 |
+| 13 | API & Integration | FS-13 | API & Integration | WP-06 | G6 |
+| 14 | Monitoring, Logging & Platform Operations | FS-14 | Monitoring / Operation Control | WP-05 | G5 |
+
+FS-15 remains the end-to-end acceptance block, not a fifteenth mandatory functional area or deployable module. The working Functional Specification still contains 15 blocks, 185 decomposed requirement rows and 142 proposed tests; all 142 tests remain `NOT_TESTED`.
 
 Traceability chain: source / architecture decision → functional requirement → module/capability → Work Package / Gate → scenario / acceptance test → execution evidence → acceptance result.
 
@@ -214,6 +286,14 @@ The following are principal unresolved technical areas, not evidence that the co
 - Provenance/evidence model: OQ-17.
 - Recovery after compromise: OQ-18.
 
+**GAP-19 — OI-01 Controlled Recovery Sequence Alignment (P0, BLOCKING)**
+
+OI-01 v0.4 §14.3, E4 and E6 now share the FCR-02 sequence: Containment when required → Recovery Case Initiation → Technical Recovery & Reconciliation → Independent Technical Verification → Review Panel Administrative Approval → Controlled Technical Execution → Recovery Evidence Verification → Recovery Gate / Operational Re-admission.
+
+Mandatory constraints: Case Initiation does not authorize execution; evidence is preserved throughout; administrative approval cannot override failed technical verification; Recovery Engine cannot grant administrative authorization; Review Panel unavailability blocks progression; an authorized predefined Controller alternate is required; technical execution is restricted to the approved Case and validates authority/fencing/Consensus; approval does not itself remove an issuance block; confirmed identity reservations remain irreversible; OI-01 re-admission does not automatically re-admit whole AMS.
+
+**Closure:** source alignment is published in OI-01 v0.4 and reflected in E4/E6. Implementation and acceptance testing remain separate; Controlled Recovery is not implementation-complete. GAP-19's document-alignment condition is satisfied by this Blueprint/OI-01 revision; execution tests remain `NOT_TESTED`.
+
 Package-specific GAP groups:
 - E2: Metadata Contract, Registry Constraints, Transfer Atomicity, Deletion Coordination.
 - E3: Operation State Machine, Attempt Model, Idempotency Contract, Upload Protocol, Storage Commit, Reconciliation, Version Concurrency, Transfer Atomicity, Cancellation, Operation Retention.
@@ -232,8 +312,10 @@ Conceptual preparation of E1–E8 does not establish that any Gate has passed. A
 
 ## 12. Consolidated maturity and next step
 
-Package E (E1–E8) is conceptually consolidated as a v0.1 blueprint. Section maturity estimates used during preparation were E1 90%, E2 85%, E3 85%, E4 85%, E5 85%, E6 80%, E7 85%, and E8 85%. These are qualitative working estimates, not measured implementation completion. The overall Package E conceptual preparation was considered complete for this consolidation checkpoint; technical GAPs and implementation work remain.
+Package E (E1–E8) is conceptually consolidated as a v0.2 blueprint after integration of FCR-01–FCR-06 and GAP-19. Section maturity estimates used during preparation were E1 90%, E2 85%, E3 85%, E4 85%, E5 85%, E6 80%, E7 85%, and E8 85%. These are qualitative working estimates, not measured implementation completion. The overall Package E conceptual preparation was considered complete for this consolidation checkpoint; technical GAPs and implementation work remain.
 
-**Next step:** conduct a Package E Final Review against AMS-ARCH-001 v0.1, AMS-TD-001 v0.2, OI-01 v0.3, and Package D v0.1; resolve or explicitly register inconsistencies, refine requirement-level traceability, consolidate the GAP register, and prepare the next controlled technical-design/implementation stage.
+**Final Review:** E1–E8 have undergone internal and cross-document review. FCR-01–FCR-06 are integrated. GAP-19's normative sequence alignment is reflected in OI-01 v0.4 and E4/E6. All 142 proposed tests remain NOT_TESTED; implementation GAPs and OQ-01–OQ-18 remain open unless explicitly resolved elsewhere.
+
+**Next step:** proceed to detailed requirement-level traceability and controlled implementation planning against AMS-ARCH-001 v0.1, AMS-TD-001 v0.2, OI-01 v0.4, and Package D v0.1; resolve or explicitly register inconsistencies, refine requirement-level traceability, consolidate the GAP register, and prepare the next controlled technical-design/implementation stage.
 
 No software implementation or acceptance test execution is claimed by this document.
