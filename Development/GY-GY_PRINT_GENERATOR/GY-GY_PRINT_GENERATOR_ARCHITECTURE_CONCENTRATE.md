@@ -1,10 +1,10 @@
 # GY-GY PRINT GENERATOR — ARCHITECTURE CONCENTRATE
 
 - **Document:** GY-GY_PRINT_GENERATOR_ARCHITECTURE_CONCENTRATE
-- **Version:** 0.9.7
+- **Version:** 0.9.8
 - **Date:** 2026-12-30
-- **Status:** Consolidated architectural baseline v0.9.7. This revision preserves v0.9.6 and completes the functional mapping of the original twelve-module, three-layer and five-mechanism baseline; records AC-01–AC-04 and their responsibility boundaries; defines the cross-system functional boundaries and the canonical GENERATOR–ORCHESTRA SYSTEM CONNECTION INTERFACE. It does not claim complete sequential reconciliation of DRAGA1, completion of companion-document synchronization, technical design completion, implementation, executed tests, deployment, or operational readiness.
-- **Supersedes:** v0.9.6
+- **Status:** Consolidated architectural baseline v0.9.8. This revision preserves the v0.9.7 baseline and adds §44, aligning the Generator-specific application of T-01.C and T-01.E with their source models, the Interface Registry, and the common migration and recovery architecture. It does not claim complete sequential reconciliation of DRAGA1, completion of companion-document synchronization, technical design completion, implementation, executed tests, deployment, or operational readiness.
+- **Supersedes:** v0.9.7
 - **Repository location:** `Development/GY-GY_PRINT_GENERATOR/`
 - **Related control document:** `AUTHORIZATION_CONTROL_SPECIFICATION.md` v0.1.2
 - **Execution coordination model:** [GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md](GENERATOR_EXECUTION_COORDINATION_FUNCTIONAL_MODEL.md) v0.1.0 — dependencies, admission, concurrency and resource coordination; T-01.D-01–T-01.D-21 agreed at functional architectural level.
@@ -5699,3 +5699,144 @@ This is a targeted reconciliation of DRAGA1 §110. It is not a claim that the co
 **Exit status:** FUNCTIONALLY DEFINED — v0.1.
 
 This status does not mean that interface layouts, technical schemas, database structures, responsive breakpoints, accessibility conformance, autosave mechanisms, integrations, implementation or tests are complete. Those matters remain subject to subsequent technical design, implementation and validation.
+
+
+## 44. T-01.C / T-01.E / MIGRATION TRACEABILITY & ARCHITECTURAL ALIGNMENT
+
+### 44.1. SOURCE DOCUMENTS AND RESPONSIBILITY BOUNDARIES
+
+This section establishes traceability between the Generator Architecture Concentrate and the source and companion documents relevant to event/state/history, ENGINE interaction, migration and recovery.
+
+The documents retain distinct responsibilities:
+
+- **DRAGA1 §§114–115** preserve the source logical models and accepted architectural decisions for T-01.C and T-01.E, including their unresolved technical questions.
+- **GY-GY PRINT GENERATOR ARCHITECTURE CONCENTRATE** defines the Generator-specific functional application of those models. Its existing canonical functional rules remain in §§5, 27, 39, 40 and 42; this section provides alignment and traceability rather than replacing or duplicating them.
+- **GENERATOR INTERPACKAGE INTERFACE REGISTRY** is authoritative for inter-package interface identifiers, boundaries, maturity and open interface work.
+- **GY-GY CLUB COMMON DATA ARCHITECTURE (CDA)** defines common Club-wide migration and controlled transition mechanisms, including the requirements recorded in §§16–18.
+
+A reference in this section does not transfer ownership of a source model, change the maturity assigned by its authoritative document, or establish that a technical mechanism has been implemented or tested.
+
+### 44.2. T-01.C — EVENT, STATE, HISTORY & RECOVERY TRACEABILITY
+
+The Generator applies the shared T-01.C model. It does not introduce a parallel event, state, history or recovery subsystem.
+
+The following history categories must remain distinguishable:
+
+1. **EVENT HISTORY** — records what happened, including event identity, source, correlation and relevant evidence.
+2. **STATE TRANSITION HISTORY** — records how and why an entity's state changed, including the before-state, after-state and transition basis.
+3. **RECORD HISTORY** — records changes to the record itself, distinct from the business event and the resulting state transition.
+4. **RECOVERY HISTORY** — records recovery and reconciliation actions, their authority, basis, evidence, links to the original event or operation, and their outcomes.
+
+RECOVERY HISTORY is a distinct category of recorded information implemented through the shared T-01.C history and audit mechanisms. It is not a competing or independent history subsystem.
+
+Generator functional locations and related contracts include:
+
+- §§5.2–5.3 — UNKNOWN outcome and reconciliation safeguards.
+- §§40.1–40.8 — ENGINE execution monitoring, response handling, retry, recovery/resumption, cancellation and escalation.
+- §42.3 — diagnostic and recovery-related audit information.
+- §42.6 — Generator domain recovery checkpoints, validation and resumption policy.
+- §§42.11–42.13 — responsibility boundaries and cross-model invariants.
+- Interface Registry IF-AC-02 — identity, causation, event/entity correlation and history.
+- Interface Registry IF-CE-06 — EVENT/STATE interaction with ENGINE execution.
+
+The following invariants apply:
+
+- EVENT HISTORY, STATE TRANSITION HISTORY, RECORD HISTORY and RECOVERY HISTORY must not be conflated.
+- An UNKNOWN OUTCOME is neither FAILED nor NOT STARTED. Reconciliation against available evidence is required before an action that could duplicate an effect.
+- RETRY, RESUMPTION, COMPENSATION and MANUAL RESOLUTION are distinct recovery actions and must retain their own identity, basis, authorization where required, evidence links and outcome.
+- Recovery records must use the shared T-01.C mechanisms; this section does not create an alternative event or history engine.
+
+IF-AC-02 covers identity and correlation responsibilities; it does not, by itself, specify every T-01.C delivery, transaction, persistence or recovery mechanism. IF-CE-06 defines the EVENT/STATE-to-ENGINE interface boundary; its remaining technical work is retained in the Interface Registry, including §6.10.
+
+### 44.3. T-01.E — ENGINE INTERACTION & EXECUTION CONTRACT TRACEABILITY
+
+T-01.E defines the logical model for Generator interaction with external and internal execution engines. Its 21 accepted points remain recorded in DRAGA1 §115. This section provides a grouped principal-location crosswalk to the existing Generator functional model; it is not a claim that every point has been independently verified as fully specified, implemented or tested.
+
+| T-01.E points | Principal Generator locations | Related interfaces |
+|---|---|---|
+| E-01 ENGINE REGISTRY; E-02 ENGINE CONNECTION; E-03 ENGINE CAPABILITIES; E-04 ENGINE COMPATIBILITY CHECK; E-05 ENGINE SELECTION; E-06 ENGINE BINDING TO ATTEMPT | §§27.1–27.5, 39.2–39.4 | IF-AE-03; IF-BE-05 |
+| E-07 ENGINE INTERFACE CONTRACT; E-08 ENGINE ADAPTER; E-09 ENGINE REQUEST; E-10 ENGINE REQUEST DELIVERY | §§39.4, 40.2–40.3 | IF-BE-05 |
+| E-11 ENGINE ACCEPTANCE; E-12 ENGINE EXECUTION START; E-13 ENGINE EXECUTION STATUS; E-14 ENGINE STATUS ORDERING & CONFLICTS; E-15 ENGINE EXECUTION COMPLETION | §§40.2–40.3 | IF-BE-05; IF-CE-06 |
+| E-16 ENGINE RESPONSE NORMALIZATION; E-17 ENGINE ERROR CLASSIFICATION; E-18 ENGINE TIMEOUT | §§40.3–40.5 | IF-BE-05; IF-CE-06 |
+| E-19 ENGINE CANCELLATION; E-20 ENGINE UNAVAILABILITY & FAILOVER | §§27.8, 40.6–40.8 | IF-BE-05; IF-CE-06 |
+| E-21 ENGINE VERSION | §§27.1, 39.2 | IF-AE-03 |
+
+The crosswalk identifies the principal functional locations and relevant interfaces. It does not replace the detailed source decisions in DRAGA1 §115 or the interface definitions in the Registry.
+
+The following execution distinctions remain normative:
+
+- ENGINE, ENGINE CONNECTION, ENGINE CAPABILITIES and ENGINE VERSION are separate entities or dimensions; ENGINE identity and connection identity must not be conflated.
+- Each ATTEMPT remains bound to the ENGINE and CONNECTION selected for it. Silent engine substitution is prohibited.
+- Request dispatch, delivery, acceptance, execution start, status updates and completion are distinct facts.
+- Raw ENGINE responses must be retained alongside normalized data where required for diagnosis, traceability and reproducibility.
+- UNKNOWN OUTCOME must not be converted into an error or an assumption that execution did not start.
+- Retry, re-delivery, re-execution, cancellation and failover are distinct actions and must not be treated as interchangeable.
+
+The existing canonical functional model for ENGINE execution monitoring, response handling, retry, recovery/resumption, cancellation/abort and escalation remains §40, as identified in §39.5. This section does not duplicate or supersede it.
+
+### 44.4. INTERPACKAGE INTERFACE REGISTRY — MATURITY ALIGNMENT
+
+The Interface Registry v0.5 remains authoritative for interface status. The following table records its maturity as relevant to the Generator architecture:
+
+| Interface | Responsibility / boundary | Registry maturity |
+|---|---|---|
+| IF-AB-01 | Functional package boundary and interaction | Functionally agreed; logically cross-checked |
+| IF-AC-02 | Identity, causation, event/entity correlation and history | Functionally agreed; logically cross-checked |
+| IF-BE-05 | Domain Entities ↔ ENGINE | Functionally agreed; logically checked |
+| IF-CE-06 | EVENT/STATE ↔ ENGINE | Functionally agreed; logically checked |
+| IF-AE-03 | Identity ↔ ENGINE References | Functional identity boundaries clarified; partially defined |
+| IF-DE-09 | Dependency ↔ ENGINE | Functional information boundary clarified; partially defined |
+| IF-BC-04 | Domain Entities ↔ EVENT/STATE | Partially defined |
+| IF-BD-07 | Domain Entities ↔ Dependency | Partially defined |
+| IF-CD-08 | EVENT/STATE ↔ Dependency | Partially defined |
+
+For interpretation:
+
+- **Functionally agreed** records an accepted functional responsibility or boundary.
+- **Logically checked / logically cross-checked** records a logical consistency review; it is not a software test or implementation result.
+- **Partially defined** means that the interface boundary or direction has been clarified but its complete logical and/or technical definition remains open.
+- No maturity status in this table implies implementation, successful integration testing or operational readiness.
+
+Any later change to an interface identifier, boundary or maturity must be made in the Interface Registry and then reflected in this cross-reference through a separately controlled update.
+
+### 44.5. §105 — COMMON MIGRATION, INTEGRITY, OWNERSHIP TRANSFER & RESUMPTION
+
+DRAGA1 §105 records the migration and recovery requirements transferred to the GY-GY CLUB COMMON DATA ARCHITECTURE, §§16–18. Those common requirements govern Club-wide migration and controlled transition. The Generator Concentrate retains only the Generator-specific application of those requirements and must not duplicate the CDA as a second common migration specification.
+
+The relevant CDA responsibilities are:
+
+- **CDA §16 — Implementation & Migration Strategy:** migration planning, scope, classification and controlled sequencing for affected Generator assets and records.
+- **CDA §17 — Existing Database Compatibility:** compatibility assessment of existing Generator structures, identifiers, references and retained data.
+- **CDA §18 — Controlled Migration Execution, Validation, Acceptance and Closure:** controlled transfer and validation of Generator records and their dependencies, including JOB, GENERATION OPERATION, ATTEMPT, EXECUTION OPERATION, RESULT, STATE and EVENT where applicable.
+- **CDA §18.11 — Execution Ownership Transfer:** controlled transfer of execution ownership, with one active owner and exclusion of stale or parallel commands.
+- **CDA §18.12 — Post-Migration Resumption:** integrity, state, ownership and authority checks before any permitted resumption.
+
+Generator-specific application remains in:
+
+- §40 — ENGINE execution recovery, reconciliation and resumption.
+- §42.6 — Generator domain recovery checkpoints and validation.
+- §43.10 — workspace draft persistence and recovery.
+
+The following distinctions are mandatory:
+
+- Successful data transfer does not by itself establish migration acceptance, operational resumption or transfer of execution authority.
+- Source retirement or deletion is not implied by the existence of a replacement; it requires the controlled approval and closure process defined by the CDA.
+- Conflicting branches or versions must not be silently merged or overwritten.
+- Execution ownership transfer must preserve a single active execution owner and prevent stale commands or concurrent execution under superseded ownership.
+- Execution ownership transfer does not transfer creative authorization.
+- Recovery does not automatically restart execution. Resumption requires separate state, integrity, ownership and authorization checks.
+- Fencing, lease and generation-token mechanisms remain technical design requirements for future resolution; this section does not claim that they are implemented.
+
+### 44.6. OPEN TECHNICAL WORK AND MATURITY LIMITS
+
+The logical models for T-01.C and T-01.E are accepted at the architectural level as recorded in DRAGA1 §§114–115. Their acceptance does not close the remaining technical design or implementation work.
+
+The canonical locations for outstanding work remain:
+
+- **T-01.C:** DRAGA1 §114 and Interface Registry IF-CE-06 §6.10, including event and payload structures, source-message retention, normalization and versioning, identity/correlation keys, ordering, delivery and acknowledgement, atomic EVENT/STATE persistence, concurrency, reconciliation evidence, recovery-action records and authorization enforcement.
+- **T-01.E:** DRAGA1 §115 and the relevant Interface Registry entries, including IF-AE-03, IF-DE-09, IF-BE-05, IF-BC-04, IF-CD-08 and IF-BD-07; detailed API/request/response schemas, transport, authentication and secrets, adapter functions, webhook/polling/acknowledgement behavior, normalization, status/error mapping, capability freshness, timeout, cancellation and failover behavior remain subject to technical definition.
+- **Generator execution:** §40.11 remains the canonical location for ENGINE execution technical open work.
+- **Generator domain recovery:** §§42.6–42.14 remain the canonical locations for domain recovery, validation, responsibility and cross-model details.
+- **Common migration and transition:** CDA §§16–18 remain authoritative for common migration, validation, acceptance, ownership transfer and post-migration resumption.
+
+This section is an architectural traceability and alignment addition. It does not claim complete sequential reconciliation of all DRAGA1 material, complete synchronization of all companion documents, completion of technical design, implementation, executed tests, deployment or operational readiness. Existing source histories and open questions remain preserved.
