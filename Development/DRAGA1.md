@@ -1,7 +1,7 @@
 # DRAGA1
 ## Промежуточное рабочее пространство GY-GY Club и ORCHESTRA
 
-**Версия:** 0.5.3  
+**Версия:** 0.5.4  
 **Дата:** 2027-01-01  
 **Статус:** AMS PACKAGE F INTERMEDIATE TRACEABILITY AUDIT RECORDED; AMS GAP-19 DECISION AND CONTROLLED RECOVERY ALIGNMENT RECORDED; WORKING DOCUMENT — T-01.A, T-01.B, T-01.C AND T-01.E RECORDED; T-01.D TRANSFERRED TO GENERATOR REPOSITORY; GCC-12 HANDOFF CONTRACTS, HANDOFF EXECUTION & DELIVERY CONTROL, HANDOFF RECEIPT & DELIVERY RECONCILIATION, HANDOFF CLOSURE & LIFECYCLE FINALIZATION, AND HANDOFF EXCEPTION & DISPUTE MANAGEMENT RECORDED; FGF v0.1 AND ITS 33-DECISION RECONCILIATION RECORDED; AMS INTERFACE CONTRACT IF-01–IF-06 AND CROSS-04 RECORDED; AMS FINAL REVIEW FCR-01, FCR-02, FCR-03, FCR-04, FCR-05 AND FCR-06 RECORDED; EXISTING WORKING UNITS RETAINED
 
@@ -13035,3 +13035,150 @@ Package F не считается завершённым. Восстановле
 
 **Граница изменений:** настоящая запись фиксирует результаты архитектурного анализа и рабочие предложения. Она не утверждает окончательную RTM, не подтверждает выполнение тестов и не меняет статус реализации AMS. В рамках данной операции изменяется только DRAGA1; другие документы, исходный код, Supabase и DRAGA не затрагиваются.
 
+
+
+### 125.21. AMS — Package F: подробная проверка FS-08, FS-09 и FS-12
+
+**Дата:** 2027-01-01  
+**Статус:** INTERMEDIATE ARCHITECTURAL REVIEW COMPLETED; IMPLEMENTATION AND TESTS NOT VERIFIED  
+**Область:** FS-08 Operation Control & Idempotency; FS-09 Audit, History & Provenance; FS-12 Privacy & Data Governance.  
+**Связанные материалы:** AMS-TD-001 v0.2; OI-01 v0.4; AMS Unified Implementation Blueprint v0.2; Package D; FCR-01–FCR-06; DRAGA1 §125.20.
+
+#### 1. Назначение и правила интерпретации
+
+Зафиксирован следующий промежуточный этап Package F после §125.20. Проверены модели состояний, идемпотентность, обработка отказов, Reconciliation, Audit/Provenance, Privacy Erasure и взаимодействие с Backup Recovery.
+
+Идентификаторы OPS-001–012, AUD-001–011 и PRI-001–010 — нормализованные рабочие идентификаторы; их историческое происхождение и точные исходные названия требований не подтверждены.
+
+В записи разделяются:
+- ранее согласованные архитектурные правила;
+- аналитические выводы, полученные при проверке сценариев;
+- предлагаемые архитектурные уточнения, ожидающие формальной валидации;
+- открытые технические и реализационные решения.
+
+Настоящая запись не изменяет AMS Architecture, AMS Technical Design, OI-01 или опубликованный Unified Implementation Blueprint.
+
+#### 2. FS-08 — Operation Control & Idempotency
+
+**Концептуальная зрелость:** приблизительно 95%.  
+**Рабочие требования:** OPS-001–OPS-012.  
+**Предлагаемые acceptance tests:** OPS-AT-01–OPS-AT-27.  
+**Статус тестирования:** NOT_TESTED.
+
+**Operation и Attempt.** Operation сохраняет стабильный OPERATION_ID; каждый запуск получает отдельный ATTEMPT_ID; история Attempt append-only. Retry повторно обращается к исходной Operation и сам по себе не создаёт новый Attempt. Resume продолжает исходную Operation через новый Attempt. Неопределённый результат требует Reconciliation. Для одной Operation не допускается более одного одновременно активного Attempt. Fencing или эквивалентный механизм должен защищать от записи результата устаревшим исполнителем.
+
+Рабочая модель состояний Operation: ACCEPTED, IN_PROGRESS, RECONCILIATION_REQUIRED, RESUMABLE, COMPLETED, FAILED_FINAL, CANCELLED. Рабочая модель Attempt: CREATED, RUNNING, SUCCEEDED, FAILED, INTERRUPTED, OUTCOME_UNKNOWN. Списки являются рабочими моделями; точные таблицы переходов, терминальные ограничения и техническое обеспечение остаются открытыми.
+
+**Idempotency и Concurrency.** Одинаковый ключ с тем же запросом разрешает исходную Operation; тот же ключ с другим запросом приводит к CONFLICT. Параллельные идентичные запросы не должны создавать несколько логических Operations; параллельные Resume сериализуются. Нужны каноникализация и fingerprint запроса, атомарная регистрация и отдельные гарантии идемпотентности/сверки для внешних эффектов.
+
+Предлагаемая область уникальности: CLIENT_ID + TENANT_CONTEXT + OPERATION_TYPE + IDEMPOTENCY_KEY. Это логическое предложение, а не утверждённое физическое ограничение БД.
+
+**Failure Handling, Timeout и Reconciliation.** Timeout не доказывает, что внешняя операция не состоялась. Различаются результаты сверки: EFFECT_CONFIRMED, NO_EFFECT_CONFIRMED, PARTIAL_EFFECT, UNRESOLVED. Reconciliation собирает доказательства, сравнивает ожидаемое и фактическое состояние, классифицирует результат и допускает только безопасное разрешение. Автоматический Resume возможен после подтверждения отсутствия эффекта либо по явно определённому безопасному протоколу продолжения. Частичный эффект требует правила конкретной операции. Compensation оформляется отдельной контролируемой Operation и не стирает историю исходных эффектов.
+
+Проверен сценарий: Generator upload → внешний Storage timeout → Reconciliation → Resume → ASSET_CONTENT registration → Version availability → повторный запрос клиента. Требуются отсутствие дублирующих Operations и Storage Objects, идемпотентная регистрация Content, проверка целостности до доступности Version и возврат исходного результата при повторном запросе.
+
+**Граница OI-01.** До QUORUM_CONFIRMED_RESERVATION выдача не подтверждена; после этой точки ASSET_ID необратимо потреблён. При последующем отказе продолжается исходная операция, замещающий ID не выдаётся; подтверждение клиенту возвращается только после DURABILITY_VERIFIED. Общая логика AMS Retry/Resume/Reconciliation не отменяет специальных правил OI-01.
+
+**Открытые вопросы FS-08:** точные таблицы состояний; каноникализация/fingerprint; срок хранения idempotency records и tombstones; concurrency/fencing; checkpoints; внешние idempotency contracts; компенсационные правила; исполняемые acceptance tests.
+
+#### 3. FS-09 — Audit, History & Provenance
+
+**Концептуальная зрелость:** приблизительно 90%.  
+**Рабочие требования:** AUD-001–AUD-011.  
+**Предлагаемые acceptance tests:** AUD-AT-01–AUD-AT-21.  
+**Статус тестирования:** NOT_TESTED.
+
+Подтверждено разделение трёх механизмов:
+1. Operation History — жизненный цикл Operations и Attempts.
+2. Audit Events — значимые действия, решения, субъекты, полномочия и результаты.
+3. Provenance — происхождение и отношения Assets/Versions.
+
+Механизмы могут ссылаться друг на друга, но не взаимозаменяемы и не должны сливаться в одну запись.
+
+Требуются Event Catalogue; Actor identification; различение инициатора, исполнителя и уполномочивающего органа; Action Attribution; раздельные времена события и регистрации; append-only история; независимая проверка целостности доказательств; privacy-aware Audit и контролируемый доступ аудитора. Append-only таблица PostgreSQL сама по себе не обеспечивает независимую защиту от компрометации привилегированным администратором БД.
+
+Типы Provenance остаются раздельными: DERIVED_FROM, INSPIRED_BY, USED_AS_REFERENCE, COMPOSED_FROM, RELATED_TO. Provenance не устанавливает автоматически собственность, авторство, согласие или юридическое разрешение. Исправление ошибочной связи должно сохранять прежнюю историю и регистрировать корректирующее действие.
+
+Проверен сценарий создания производного Asset, отзыва доступа, Transfer в другой Tenant, неопределённого результата PostgreSQL Commit, Reconciliation и независимого аудита. Производный Asset требует Operation и Provenance; отказ в доступе не должен создавать Asset/связь; отзыв разрешения не переписывает историю; Transfer сохраняет ASSET_ID и исторический Provenance, меняет административную Tenant Association и требует переоценки Grants/Sessions/Pending Operations; фактический результат Transfer устанавливается через Reconciliation.
+
+**Предлагаемое техническое уточнение — Transactional Outbox.** Для начального Modular Monolith предлагается записывать обязательное Audit Event в той же PostgreSQL transaction, что и соответствующее изменение состояния; дальнейшую доставку во внешние системы выполнять через Transactional Outbox с идемпотентной доставкой и корреляцией по Operation/Reconciliation. Внешняя доставка не доказывает, что исходная транзакция БД была зафиксирована. Схема, Event Catalogue, гарантии доставки и граница независимого хранения доказательств остаются предметом технического проектирования.
+
+**Открытые вопросы FS-09:** Event Catalogue; Actor/Authority Model; независимая защита Audit Evidence; retention/privacy; Provenance correction workflow; внешняя проверка доказательств; модель доступа независимого аудитора; исполняемые тесты.
+
+#### 4. FS-12 — Privacy & Data Governance
+
+**Концептуальная зрелость:** приблизительно 90%.  
+**Рабочие требования:** PRI-001–PRI-010.  
+**Предлагаемые acceptance tests:** PRI-AT-01–PRI-AT-25.  
+**Статус тестирования:** NOT_TESTED.
+
+Проверены Data Classification, Personal Data Identification, Data Minimization, Purpose Limitation, Privacy-aware Access Control, Data Retention, Data Erasure, Privacy-safe Audit, Data Export & Portability и Privacy Governance.
+
+Asset Content, Metadata, Operation History, Audit, Provenance, Monitoring Logs и Backups требуют отдельных правил назначения, доступа, хранения и удаления; единый срок хранения для всех категорий не является достаточной моделью.
+
+**Erasure workflow — предлагаемая модель.** Erasure Case, связанный с Operation, предлагается как рабочая модель обработки Privacy Erasure. Предлагаемые состояния: RECEIVED → VALIDATING → APPROVED → EXECUTING → VERIFYING → COMPLETED; дополнительные состояния ON_HOLD, PARTIALLY_COMPLETED, REJECTED, FAILED. Состояния требуют дальнейшей технической и policy-валидации.
+
+До удаления необходимо выявлять зависимости Assets, Versions, ASSET_CONTENT, STORAGE_OBJECT, производных материалов, Metadata, Audit, Operation History, Provenance, внешних копий и Backups. Retention Hold должен иметь определённую область, основание и условия пересмотра и не должен автоматически блокировать удаление несвязанных данных.
+
+Сохранение Audit Evidence не является универсальным исключением из удаления. Необходимо различать данные для удаления, данные для минимизации/обезличивания, доказательства, которые допустимо сохранять на применимом основании, и данные под действующим Hold. Pseudonymization не равна anonymization, если повторная идентификация возможна. Provenance также требует privacy-оценки, если позволяет идентифицировать человека.
+
+**Backup Recovery и Erasure.** Сценарный анализ выявил кандидат межфункционального инварианта, ожидающий формальной технической валидации: восстановление старой Backup не должно незаметно возвращать данные, удаление которых уже подтверждено.
+
+Предлагаемая последовательность:
+1. Restore в изолированную среду.
+2. Получение авторитетных записей Erasure и действующих Holds.
+3. Reconciliation восстановленных данных с этими записями.
+4. Повторное применение необходимого удаления/обезличивания.
+5. Проверка Content, Metadata, Storage Objects, Versions и зависимых материалов.
+6. Operational Re-admission только после успешной проверки.
+
+Если восстановленная среда содержит ранее удалённые данные, она остаётся изолированной до повторного применения и проверки необходимых контролей. Это предлагаемый обязательный Recovery control; его acceptance criteria и технический контракт остаются открытыми.
+
+**Erasure Registry — предлагаемый компонент, не утверждённое архитектурное решение.** Рассмотрена идея реестра, доступного Recovery независимо от восстанавливаемой основной БД, для хранения минимально необходимой информации, препятствующей повторному появлению удалённых данных. Предлагаемые поля: ERASURE_CASE_ID, SUBJECT_REFERENCE, DATA_SCOPE_REFERENCE, ERASURE_STATUS, HOLD_REFERENCE, CONFIRMED_AT, EVIDENCE_REFERENCE, POLICY_VERSION.
+
+Реестр не должен становиться вторым полным Asset Registry или хранить избыточные персональные данные. Его физическое размещение, независимость, доступность, authority model и защита целостности открыты. Следует сравнить отдельный Registry с защищённым Erasure Ledger или эквивалентным механизмом.
+
+**Открытые вопросы FS-12:** Data Classification Schema; Data Inventory; Retention Matrix; Erasure Case contract; Erasure Registry или эквивалент; dependency-aware Erasure; Backup Erasure/Recovery Reconciliation; производные материалы; privacy-safe Audit/Provenance; Export contract; управление ключами и cryptographic erasure; исполняемые тесты.
+
+#### 5. Межфункциональные зависимости
+
+Сохранить в Package F следующие связи:
+- FS-08 Reconciliation → доказательства для FS-09 Audit.
+- FS-09 → история действий и решений без избыточных персональных данных.
+- FS-12 → правила сохранения, минимизации и удаления Audit/Provenance.
+- FS-11 Recovery → проверка авторитетных Erasure records до Operational Re-admission.
+- FS-07 Access Control → отдельная защита Audit Evidence и Erasure records.
+- FS-14 Monitoring → исключение секретов и избыточных персональных данных из operational logs.
+
+#### 6. Тестовая база и сверка
+
+| Блок | Рабочие требования | Первоначальные тесты | Расширенные предложения | Статус |
+|---|---:|---:|---:|---|
+| FS-08 | 12 | 9 | 27 | NOT_TESTED |
+| FS-09 | 11 | 9 | 21 | NOT_TESTED |
+| FS-12 | 10 | 10 | 25 | NOT_TESTED |
+| **Итого** | **33** | **28** | **73** | **NOT_TESTED** |
+
+73 — расширенные рабочие предложения, не исторически подтверждённые идентификаторы и не окончательная замена исходной тестовой базы. Для трёх блоков необходимо сопоставить 73 предложения с 28 первоначальными тестами: определить сохранённые, уточнённые/разделённые, новые, дублирующиеся и объединяемые тесты, а также критерии приёмки.
+
+Исходная рабочая база Package F содержала 142 предложенных теста по FS-01–FS-15. Нельзя автоматически прибавлять к ней 73 или подменять ею исходные 28 тестов этих блоков. Все первоначальные и расширенные тесты остаются NOT_TESTED до появления результатов исполнения и доказательств.
+
+#### 7. Прогресс Package F и точка продолжения
+
+| Область | Рабочие требования |
+|---|---:|
+| Проверено и отражено ранее, §125.20 | 138 |
+| FS-08 | 12 |
+| FS-09 | 11 |
+| FS-12 | 10 |
+| **Проверено на текущем этапе** | **171** |
+| FS-15 — осталось | 14 |
+| **Общая рабочая база** | **185** |
+
+Числа относятся к нормализованной рабочей базе и не подтверждают исторический исходный RTM.
+
+FS-08, FS-09 и FS-12 прошли текущую концептуальную проверку и анализ межфункциональных сценариев. Это не означает завершения реализации, финализации технических контрактов, прохождения тестов или Gate, готовности AMS к production либо формального утверждения всех предложенных уточнений.
+
+**Следующий этап:** FS-15 End-to-End Validation, включая сверку расширенных тестовых предложений с исходной рабочей базой Package F и единой межфункциональной моделью приёмки.
+
+**Граница изменений:** настоящая запись фиксирует результаты архитектурного анализа и рабочие предложения. Она не утверждает окончательную RTM, не подтверждает выполнение тестов и не меняет статус реализации AMS. В рамках данной операции изменяется только Development/DRAGA1.md; другие документы, исходный код, Supabase и DRAGA не затрагиваются.
