@@ -1,9 +1,9 @@
 # DRAGA1
 ## Промежуточное рабочее пространство GY-GY Club и ORCHESTRA
 
-**Версия:** 0.5.1  
+**Версия:** 0.5.2  
 **Дата:** 2027-01-01  
-**Статус:** WORKING DOCUMENT — T-01.A, T-01.B, T-01.C AND T-01.E RECORDED; T-01.D TRANSFERRED TO GENERATOR REPOSITORY; GCC-12 HANDOFF CONTRACTS, HANDOFF EXECUTION & DELIVERY CONTROL, HANDOFF RECEIPT & DELIVERY RECONCILIATION, HANDOFF CLOSURE & LIFECYCLE FINALIZATION, AND HANDOFF EXCEPTION & DISPUTE MANAGEMENT RECORDED; FGF v0.1 AND ITS 33-DECISION RECONCILIATION RECORDED; AMS INTERFACE CONTRACT IF-01–IF-06 AND CROSS-04 RECORDED; AMS FINAL REVIEW FCR-01, FCR-02, FCR-03, FCR-04, FCR-05 AND FCR-06 RECORDED; EXISTING WORKING UNITS RETAINED
+**Статус:** AMS GAP-19 DECISION AND CONTROLLED RECOVERY ALIGNMENT RECORDED; WORKING DOCUMENT — T-01.A, T-01.B, T-01.C AND T-01.E RECORDED; T-01.D TRANSFERRED TO GENERATOR REPOSITORY; GCC-12 HANDOFF CONTRACTS, HANDOFF EXECUTION & DELIVERY CONTROL, HANDOFF RECEIPT & DELIVERY RECONCILIATION, HANDOFF CLOSURE & LIFECYCLE FINALIZATION, AND HANDOFF EXCEPTION & DISPUTE MANAGEMENT RECORDED; FGF v0.1 AND ITS 33-DECISION RECONCILIATION RECORDED; AMS INTERFACE CONTRACT IF-01–IF-06 AND CROSS-04 RECORDED; AMS FINAL REVIEW FCR-01, FCR-02, FCR-03, FCR-04, FCR-05 AND FCR-06 RECORDED; EXISTING WORKING UNITS RETAINED
 
 ### 1. Назначение и область применения
 
@@ -12863,4 +12863,66 @@ Gate не может считаться `PASSED` только на основа�
 **Точка продолжения:** общий Final Review E1–E8 и определение необходимости консолидированного Blueprint v0.2.
 
 **Граница изменений:** настоящая запись внесена только в DRAGA1. Blueprint, AMS Architecture, Technical Design, OI-01, исходный код, Supabase и DRAGA не изменялись.
+
+
+
+#### 125.19. AMS Final Review — GAP-19: OI-01 Controlled Recovery Sequence Alignment
+
+**Дата:** 2027-01-01  
+**Статус:** ARCHITECTURAL DECISION AGREED / DOCUMENT ALIGNMENT PUBLISHED  
+**Связанные материалы:** OI-01 v0.4 §11.4, §14.3, Scenarios G/H; FCR-02 (§125.14); AMS Unified Implementation Blueprint v0.2, E4/E6; Package D.
+
+##### 1. Обнаруженное расхождение
+
+OI-01 v0.3 §14.3 перечислял Review Panel Administrative Approval перед Technical Validation и Independent Technical Verification.
+
+FCR-02 устанавливал другой порядок: Technical Recovery & Reconciliation и Independent Technical Verification предшествуют Administrative Approval.
+
+Это было нормативное расхождение последовательности Controlled Recovery.
+
+##### 2. Принятое архитектурное решение
+
+Сохранить последовательность FCR-02 и привести OI-01 §14.3 в соответствие с ней.
+
+Опубликованная последовательность:
+
+1. Emergency Containment, когда требуется.
+2. Controlled Recovery Case Initiation.
+3. Technical Recovery & Reconciliation.
+4. Independent Technical Verification.
+5. Administrative Approval — Review Panel.
+6. Controlled Technical Execution.
+7. Recovery Evidence Verification.
+8. Recovery Gate / Operational Re-admission.
+
+##### 3. Уточнения и ограничения
+
+- Case Initiation регистрирует процедуру, но не предоставляет разрешения на техническое исполнение или возобновление выдачи.
+- Доказательства сохраняются и регистрируются на протяжении всей процедуры.
+- Review Panel Approval не может отменить отрицательную или незавершённую техническую проверку и независимую верификацию.
+- Recovery Engine не вправе самостоятельно выдавать административное разрешение.
+- При недоступности Review Panel административное одобрение не обходится чрезвычайной процедурой.
+- При недоступности Independent Technical Controller используется только заранее уполномоченный независимый заместитель; при его отсутствии восстановление блокируется.
+- Техническое исполнение ограничено одобренным Recovery Case и проверкой authority epoch, fencing и Consensus safety.
+- Административное одобрение само по себе не снимает issuance block.
+- `QUORUM_CONFIRMED_RESERVATION` остаётся необратимой точкой.
+- Восстановление OI-01 не означает автоматического допуска всего AMS к эксплуатации.
+
+##### 4. Результат проверки совместимости
+
+Проверены OI-01 §11.4 — Separation of Powers, Scenario G — Review Panel Unavailable, Scenario H — Independent Technical Controller Unavailable и §14.3.
+
+Общая модель разделения полномочий и сценарии G/H совместимы с принятым решением. Нормативная последовательность §14.3 приведена в соответствие.
+
+##### 5. Опубликованные изменения
+
+- OI-01 обновлён до v0.4: §14.3 заменён согласованной последовательностью.
+- AMS Unified Implementation Blueprint обновлён до v0.2: FCR-01–FCR-06 интегрированы; E4/E6 синхронизированы; GAP-19 включён как P0; E7/E8 дополнены согласованными статусами и crosswalk.
+- Все 142 предложенных acceptance tests остаются `NOT_TESTED`. Публикация документов не означает реализацию или прохождение Gates.
+
+##### 6. Итог и точка продолжения
+
+**GAP-19: нормативное и документальное согласование завершено.** Реализация Controlled Recovery и её acceptance tests остаются отдельной работой; до их выполнения нельзя считать механизм operationally verified.
+
+**Граница изменений:** настоящая запись фиксирует обновления OI-01 v0.4 и Blueprint v0.2. AMS Architecture, Technical Design, Package D, исходный код, Supabase и DRAGA не изменялись.
 
