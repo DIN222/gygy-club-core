@@ -1,9 +1,9 @@
 # AMS — IDENTITY ISSUANCE LEDGER DESIGN
 
 **Document ID:** AMS-OI-01  
-**Version:** 0.3  
-**Date:** 2026-12-31  
-**Status:** Approved Conceptual Design Baseline — Implementation Decisions Open  
+**Version:** v0.4  
+**Date:** 2027-01-01  
+**Status:** APPROVED CONCEPTUAL DESIGN BASELINE — CONTROLLED RECOVERY SEQUENCE ALIGNED; IMPLEMENTATION DECISIONS OPEN  
 **Target path:** `Development/ASSET_MANAGEMENT_SERVICE/AMS_IDENTITY_ISSUANCE_LEDGER_DESIGN.md`
 
 ---
@@ -550,22 +550,76 @@ WORM checkpoint status is tracked separately from issuance commit status.
 
 An ordinary issuance may reach `DURABILITY_VERIFIED` without an individual WORM checkpoint, provided the applicable checkpoint policy and degradation limits are satisfied.
 
-### 14.3 Recovery authorization
+### 14.3 Controlled Recovery
 
 No ordinary administrator may manually lift an issuance block.
 
-Controlled recovery requires:
+Controlled Recovery is a formally registered and controlled procedure. Initiation of a Recovery Case does not itself authorize protected technical execution, removal of an issuance block or resumption of identity issuance.
 
-1. `CONTROLLED RECOVERY AUTHORIZATION`;
-2. independent administrative approval by the Review Panel;
-3. successful technical validation by the Recovery & Reconciliation Engine;
-4. independent technical verification by the Independent Technical Controller;
-5. signed recovery report;
-6. required Journal and WORM evidence.
+The procedure shall follow this sequence:
 
-Review Panel approval cannot override failed technical validation.
+**1. Controlled Recovery Case Initiation**
 
-The Recovery Engine cannot independently grant administrative authorization.
+- An authorized initiating authority, defined by the applicable governance and incident procedures, registers a uniquely identified Recovery Case.
+- The Case identifies the affected scope, reason for recovery, initiating authority and available evidence.
+- The affected issuance contour remains blocked or in a safe restricted state as required.
+- Case initiation does not grant technical execution or administrative approval.
+
+**2. Technical Recovery & Reconciliation**
+
+- The Recovery & Reconciliation Engine performs technical restoration and reconciliation.
+- It evaluates the Primary Ledger, Independent Journal, WORM checkpoints, Consensus history, authority epoch and fencing state.
+- Unresolved evidence conflicts, unsafe authority conditions or incomplete mandatory technical evidence block progression.
+
+**3. Independent Technical Verification**
+
+- The Independent Technical Controller independently verifies the technical recovery and reconciliation results.
+- Verification must be independent of the Recovery Engine's execution.
+- If the designated Controller is unavailable or compromised, an authorized alternate from the predefined independent register may act within the applicable authority.
+- If no authorized independent Controller is available, recovery remains blocked.
+- Failed or incomplete verification blocks progression.
+
+**4. Administrative Approval**
+
+- The Review Panel considers the Recovery Case, technical validation results and independent verification.
+- Approval requires the predefined quorum and qualified majority.
+- The decision must identify and be bound to the specific Recovery Case and its evidence.
+- Administrative approval cannot override failed, incomplete or unavailable technical validation or independent verification.
+- If the Review Panel is unavailable, no emergency bypass or substitute technical approval is permitted. The recovery remains blocked until an authorized administrative decision can be made.
+
+**5. Controlled Technical Execution**
+
+- Authorized technical components execute only actions covered by the approved Recovery Case.
+- Execution validates the current authority epoch, fencing conditions, Consensus safety and all applicable technical constraints.
+- The Recovery & Reconciliation Engine cannot independently grant administrative authorization.
+- Any material change in scope or evidence requires reassessment under the applicable procedure.
+
+**6. Recovery Evidence Verification**
+
+- Evidence is preserved and recorded throughout the entire recovery procedure, not only after technical execution.
+- The final recovery report records the Case, technical recovery, independent verification, administrative decision, execution and final verification.
+- The report must be signed by the designated authorities in accordance with the applicable evidence policy.
+- Required Independent Journal records and WORM checkpoints must be completed and verified.
+- Missing, invalid or conflicting mandatory evidence prevents recovery completion.
+
+**7. Recovery Gate and Operational Re-admission**
+
+- Resumption of identity issuance is permitted only after the applicable Recovery Gate conditions have been verified.
+- The Recovery Gate confirms that the issuance contour is safe, consistent and operating under valid authority, quorum and fencing conditions.
+- Administrative approval does not automatically remove an issuance block or authorize operational resumption.
+- Recovery approval for OI-01 does not automatically authorize re-admission of the entire AMS or unrelated components. Their re-admission remains subject to their own applicable controls.
+
+**Mandatory safety constraints**
+
+- Emergency Containment may be initiated immediately without waiting for administrative approval. Containment does not authorize Controlled Technical Execution or resumption.
+- Administrative approval cannot override failed or incomplete technical validation or independent verification.
+- The Recovery Engine cannot independently grant administrative authorization.
+- No ordinary administrator may manually remove an issuance block.
+- `QUORUM_CONFIRMED_RESERVATION` remains irreversible. Recovery cannot release, replace or reuse an already confirmed identity reservation.
+- Restored grants, sessions, credentials, keys and authority state must be re-evaluated; restoration alone does not establish current validity.
+- If safe authority, fencing, quorum or mandatory evidence cannot be established, the affected issuance contour remains blocked or in a safe restricted state.
+
+These requirements define the mandatory control sequence. Detailed state transitions, Recovery Case evidence binding, report signatures, alternate-controller activation and executable acceptance tests remain subject to implementation design.
 
 ## 15. Requirements and Acceptance Baseline
 
