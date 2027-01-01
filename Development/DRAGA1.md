@@ -1,7 +1,7 @@
 # DRAGA1
 ## Промежуточное рабочее пространство GY-GY Club и ORCHESTRA
 
-**Версия:** 0.5.5  
+**Версия:** 0.5.6  
 **Дата:** 2027-01-01  
 **Статус:** AMS PACKAGE F CROSS-FUNCTIONAL CONSOLIDATION RECORDED; AMS PACKAGE F INTERMEDIATE TRACEABILITY AUDIT RECORDED; AMS GAP-19 DECISION AND CONTROLLED RECOVERY ALIGNMENT RECORDED; WORKING DOCUMENT — T-01.A, T-01.B, T-01.C AND T-01.E RECORDED; T-01.D TRANSFERRED TO GENERATOR REPOSITORY; GCC-12 HANDOFF CONTRACTS, HANDOFF EXECUTION & DELIVERY CONTROL, HANDOFF RECEIPT & DELIVERY RECONCILIATION, HANDOFF CLOSURE & LIFECYCLE FINALIZATION, AND HANDOFF EXCEPTION & DISPUTE MANAGEMENT RECORDED; FGF v0.1 AND ITS 33-DECISION RECONCILIATION RECORDED; AMS INTERFACE CONTRACT IF-01–IF-06 AND CROSS-04 RECORDED; AMS FINAL REVIEW FCR-01, FCR-02, FCR-03, FCR-04, FCR-05 AND FCR-06 RECORDED; EXISTING WORKING UNITS RETAINED
 
@@ -13335,3 +13335,94 @@ PRINT CORE остаётся отдельной последующей фазой
 
 Настоящая аналитическая консолидация не означает реализации, исполнения тестов, прохождения Gate или production readiness.
 
+
+
+### 125.23. AMS PACKAGE E — UNIFIED IMPLEMENTATION BLUEPRINT v0.3: CROSS-FUNCTIONAL CONSOLIDATION AND PUBLICATION
+
+**Дата:** 2027-01-01  
+**Статус:** BLUEPRINT v0.3 PUBLISHED AND VERIFIED; TECHNICAL IMPLEMENTATION AND ACCEPTANCE VALIDATION OPEN  
+**Package:** E — Unified Implementation Blueprint; cross-functional alignment with Package F  
+**Целевой документ:** `Development/ASSET_MANAGEMENT_SERVICE/AMS_UNIFIED_IMPLEMENTATION_BLUEPRINT.md`
+
+#### 1. Основание и назначение
+
+После публикации AMS Cross-Gate Consolidation v0.2 выполнена итоговая сверка Unified Implementation Blueprint v0.2 с:
+
+- AMS Cross-Gate Consolidation v0.2;
+- AMS Technical Design v0.2;
+- OI-01 Identity Issuance Ledger Design v0.4;
+- результатами FCR-01–FCR-06;
+- GAP-19;
+- Package F cross-functional consolidation, DRAGA1 §125.22.
+
+Цель — устранить устаревшие ссылки и согласовать единый концептуальный план реализации AMS с результатами функционального и межфункционального анализа.
+
+#### 2. Основные изменения Blueprint v0.3
+
+1. **E1 — Unified Module Map:** уточнены границы девяти логических модулей, четырнадцати обязательных функциональных областей и сквозных механизмов. Сохранена архитектура Modular Monolith. OI-01 остаётся отдельной подсистемой выпуска идентификаторов.
+
+2. **E2 — Unified Data Model:** закреплены согласованные границы Asset, Version, Content и Storage Object; различия административной Tenant association, Sharing, Transfer и Independent Copy; самостоятельность Provenance.
+
+3. **E3 — Unified Operation Model:** интегрированы результаты FS-08: Operation, Attempt, Retry, Resume, Reconciliation, Idempotency, Timeout и Failure Handling. Семь состояний Operation и шесть состояний Attempt обозначены как рабочая концептуальная модель, требующая технической валидации, а не как утверждённая исполняемая state machine.
+
+4. **E4 — Unified Security Model:** сохранено разграничение Access Grant, Access Session и Temporary Storage Authorization. Интегрирована последовательность Controlled Recovery по OI-01 v0.4. Erasure Registry обозначен как кандидатный механизм, а не утверждённый компонент.
+
+5. **E5 — Unified API Boundary:** уточнены границы Generator, Editor и PRINT CORE. Зафиксирована необходимость привязки результата Editor к точному разрешённому `ASSET_VERSION_ID`, проверки результата при изменении полномочий и получения итогового результата после длительного Reconciliation.
+
+6. **E6 — Unified Recovery Model:** уточнены три уровня восстановления: Service Recovery, Data and Authority Recovery, Operational Re-admission. Восстановление должно учитывать ранее исполненные решения Erasure и применимые Retention Holds. Повторный допуск не разрешается до необходимых проверок и повторного применения решений об удалении.
+
+7. **E7 — Unified Implementation Work Breakdown:** уточнены зависимости WP-01–WP-06, связь Work Packages с шестью Gates и последовательность интеграции Generator → Editor → PRINT CORE.
+
+8. **E8 — Unified Acceptance Matrix:** сохранены четырнадцать обязательных функциональных областей и отдельная роль FS-15 как E2E-проверки. Разграничены пять уровней тестирования: функциональные, Cross-FS, E2E, Gate и TR-01–TR-32.
+
+#### 3. Сохранённые ограничения и открытые вопросы
+
+- 185 нормализованных рабочих требований не объявляются восстановленным историческим RTM.
+- Исходная рабочая база — 142 предложенных acceptance tests; все остаются `NOT_TESTED`.
+- Расширенные предложения тестов не добавляются автоматически к исходной базе.
+- Пять дополнительных кандидатов FS-15 остаются предметом сверки.
+- OQ-01–OQ-18 сохраняют исходные идентификаторы и не считаются закрытыми только вследствие консолидации.
+- GAP-19: нормативное выравнивание документов закрыто; P0-контроль реализации Controlled Recovery сохраняется.
+- Erasure Registry, transactional outbox и другие предложенные механизмы не получают статуса утверждённых компонентов только в силу включения в Blueprint.
+- Реализация, исполнение тестов, прохождение Gate и Production Readiness не подтверждаются.
+
+#### 4. Публикация и проверка
+
+По отдельному разрешению пользователя обновлён файл:
+
+`Development/ASSET_MANAGEMENT_SERVICE/AMS_UNIFIED_IMPLEMENTATION_BLUEPRINT.md`
+
+Версия: v0.2 → v0.3.
+
+**Commit:** `7421293981d492b58f37ab984dfd038e87635625`  
+**Blob SHA:** `290a4db753395b02103a3825a64ed654070f20c3`  
+**Размер опубликованного документа:** 1 189 строк.
+
+После публикации файл повторно прочитан из `main`.
+
+Проверены:
+- версия v0.3;
+- ссылка на Cross-Gate v0.2;
+- наличие и содержание разделов E1–E8;
+- семь кандидатных состояний Operation;
+- границы Erasure Registry;
+- привязка результата Editor к точной версии;
+- Recovery и повторное применение решений Erasure;
+- база 185 рабочих требований и 142 тестов;
+- пять уровней тестирования;
+- сохранение OQ-01–OQ-18 и GAP-19;
+- отсутствие устаревшей ссылки на Cross-Gate v0.1.
+
+Все перечисленные проверки завершились успешно.
+
+#### 5. Границы изменений
+
+В рамках данной публикации изменён только Blueprint.
+
+DRAGA1 на момент публикации оставался v0.5.5.  
+AMS Technical Design и OI-01 не изменялись.  
+Исходный код, Supabase и другие документы не затрагивались.
+
+Настоящая запись фиксирует проверенную передачу результата в GitHub, но не означает очистку соответствующих рабочих материалов из DRAGA1.
+
+**Точка продолжения:** перейти к следующему этапу контролируемой консолидации AMS: сверке открытых OQ-01–OQ-18, расширенных тестовых предложений и подготовке детального Traceability Register на основе доступных первоисточников.
