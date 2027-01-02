@@ -138,7 +138,6 @@ RESUMPTION continues the same unfinished GENERATION OPERATION, subject to reconc
 
 Any material change to GENERATION requirements—including PROMPT, STYLE, OUTPUT PROFILE or another requirement that affects the requested creative realization—creates a new SPECIFICATION REVISION and a new JOB. The changed task requires a separately authorized GENERATION OPERATION under that new JOB. ENGINE/provider substitution within an already authorized EXECUTION SCOPE does not constitute a material change to creative requirements; it creates a new ATTEMPT within the existing GENERATION OPERATION and JOB.
 
-Equivalent ENGINE/provider substitution within the authorization boundary creates a new ATTEMPT, not a new GENERATION OPERATION.
 
 REPRODUCE is a technical reproduction action. RE-GENERATION is new creative work and requires a new GENERATION OPERATION.
 
@@ -925,7 +924,7 @@ The following distinctions remain mandatory:
 
 The next practical stage is to close only the domain questions that block the first executable vertical slice, then prepare a minimal Mock Engine and run the first end-to-end cycle:
 
-**User Request → GENERATION SPECIFICATION → JOB → GENERATION OPERATION → ATTEMPT → Mock Engine → RESULT → RESULT ASSET → FEED / user selection**
+**User Request → GENERATION SPECIFICATION → JOB → GENERATION OPERATION → ATTEMPT → Mock Engine → RESULT → RESULT ASSET → VARIANT association → GENERATOR FEED membership → user opens VARIANT → user selects RESULT/revision**
 
 The first E2E must verify identity, cardinality, admission, status, history, provenance, retry behavior and failure diagnostics—not merely the appearance of an output.
 
